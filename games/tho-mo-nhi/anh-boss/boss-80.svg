@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <radialGradient id="bg80" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#dc2626" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#7f1d1d" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="body80" cx="38%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" rx="36" fill="url(#bg80)"/>
+  <circle cx="150" cy="142" r="108" fill="#ffffff" fill-opacity="0.10"/>
+  <circle cx="54" cy="60" r="7" fill="#fef08a" opacity="0.85"/>
+  <circle cx="252" cy="76" r="5" fill="#fef08a" opacity="0.8"/>
+  <circle cx="242" cy="222" r="6" fill="#ffffff" opacity="0.65"/>
+  <circle cx="62" cy="212" r="5" fill="#ffffff" opacity="0.6"/>
+  <path d="M92,88 Q68,52 96,42 Q98,66 112,78 Z" fill="#fb923c" stroke="#7f1d1d" stroke-width="3"/><path d="M208,88 Q232,52 204,42 Q202,66 188,78 Z" fill="#fb923c" stroke="#7f1d1d" stroke-width="3"/>
+  <ellipse cx="150" cy="166" rx="74" ry="68" fill="url(#body80)" stroke="#7f1d1d" stroke-width="5"/>
+  <ellipse cx="150" cy="196" rx="46" ry="30" fill="#ffffff" fill-opacity="0.22"/>
+  <polygon points="105,64 125,36 150,56 175,36 195,64" fill="#fde047" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="122" cy="146" r="17" fill="#ffffff"/>
+  <circle cx="178" cy="146" r="17" fill="#ffffff"/>
+  <circle cx="125" cy="147" r="9.5" fill="#1e293b"/>
+  <circle cx="175" cy="147" r="9.5" fill="#1e293b"/>
+  <circle cx="128" cy="143" r="3.5" fill="#ffffff"/>
+  <circle cx="178" cy="143" r="3.5" fill="#ffffff"/>
+  <ellipse cx="102" cy="166" rx="11" ry="6" fill="#fda4af" opacity="0.75"/>
+  <ellipse cx="198" cy="166" rx="11" ry="6" fill="#fda4af" opacity="0.75"/>
+  <path d="M128,176 Q150,196 172,176" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="34" y="244" width="232" height="38" rx="19" fill="#0f172a" fill-opacity="0.78"/>
+  <text x="150" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#fde047">BOSS MÀN 80 • 800m</text>
+</svg>

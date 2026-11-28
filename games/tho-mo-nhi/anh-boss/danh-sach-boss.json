@@ -1,0 +1,102 @@
+[
+  {
+    "man": 10,
+    "ten": "Vua Đá Cuội Khổng Lồ",
+    "anh": "anh-boss/boss-10.svg",
+    "cau_chao": "Hừm! Muốn qua tầng 100m, hãy giải hết câu đố của ta!",
+    "mau_chinh": "#a68a64",
+    "mau_hao_quang": "#f59e0b",
+    "do_sau_met": 100,
+    "thuong_ciecas": 15
+  },
+  {
+    "man": 20,
+    "ten": "Cua Lam Ngọc Sapphire",
+    "anh": "anh-boss/boss-20.svg",
+    "cau_chao": "Càng ngọc của ta rất sắc bén, hai bé có dám thử sức không?",
+    "mau_chinh": "#0284c7",
+    "mau_hao_quang": "#38bdf8",
+    "do_sau_met": 200,
+    "thuong_ciecas": 20
+  },
+  {
+    "man": 30,
+    "ten": "Golem Hoàng Kim",
+    "anh": "anh-boss/boss-30.svg",
+    "cau_chao": "Ta là người gác cổng Lõi Hoàng Kim, giải đúng để mở kho báu!",
+    "mau_chinh": "#eab308",
+    "mau_hao_quang": "#fde047",
+    "do_sau_met": 300,
+    "thuong_ciecas": 25
+  },
+  {
+    "man": 40,
+    "ten": "Rồng Pha Lê Tím",
+    "anh": "anh-boss/boss-40.svg",
+    "cau_chao": "Ánh sáng pha lê tím sẽ thử tài trí tuệ của Lucie và Lucas!",
+    "mau_chinh": "#7c3aed",
+    "mau_hao_quang": "#c084fc",
+    "do_sau_met": 400,
+    "thuong_ciecas": 30
+  },
+  {
+    "man": 50,
+    "ten": "Bạch Tuộc Sông Ngầm",
+    "anh": "anh-boss/boss-50.svg",
+    "cau_chao": "8 xúc tu của ta đang giữ chiếc rương sông ngầm đấy!",
+    "mau_chinh": "#0ea5e9",
+    "mau_hao_quang": "#67e8f9",
+    "do_sau_met": 500,
+    "thuong_ciecas": 35
+  },
+  {
+    "man": 60,
+    "ten": "Khủng Long Hóa Thạch T-Rex",
+    "anh": "anh-boss/boss-60.svg",
+    "cau_chao": "Gầm gừ! Chào mừng hai nhà thám hiểm tới kỷ Khủng Long!",
+    "mau_chinh": "#d97706",
+    "mau_hao_quang": "#fbbf24",
+    "do_sau_met": 600,
+    "thuong_ciecas": 40
+  },
+  {
+    "man": 70,
+    "ten": "Hiệp Sĩ Thành Phố Đá Quý",
+    "anh": "anh-boss/boss-70.svg",
+    "cau_chao": "Chỉ thợ mỏ thông minh nhất mới vượt qua cổng Thành Phố Đá Quý!",
+    "mau_chinh": "#059669",
+    "mau_hao_quang": "#34d399",
+    "do_sau_met": 700,
+    "thuong_ciecas": 45
+  },
+  {
+    "man": 80,
+    "ten": "Thần Lửa Lõi Nham Thạch",
+    "anh": "anh-boss/boss-80.svg",
+    "cau_chao": "Nóng bỏng chưa nào? Bình tĩnh tính nhanh là thắng được ta!",
+    "mau_chinh": "#dc2626",
+    "mau_hao_quang": "#fb923c",
+    "do_sau_met": 800,
+    "thuong_ciecas": 50
+  },
+  {
+    "man": 90,
+    "ten": "Nhân Sư Kho Báu Cổ Đại",
+    "anh": "anh-boss/boss-90.svg",
+    "cau_chao": "Giải mã 10 bí ẩn cổ đại để tiến vào Tâm Trái Đất!",
+    "mau_chinh": "#b45309",
+    "mau_hao_quang": "#fcd34d",
+    "do_sau_met": 900,
+    "thuong_ciecas": 55
+  },
+  {
+    "man": 100,
+    "ten": "Phượng Hoàng Tâm Trái Đất",
+    "anh": "anh-boss/boss-100.svg",
+    "cau_chao": "Tuyệt vời! Vượt qua ta, hai bé sẽ trở thành Huyền Thoại Thợ Mỏ!",
+    "mau_chinh": "#db2777",
+    "mau_hao_quang": "#f472b6",
+    "do_sau_met": 1000,
+    "thuong_ciecas": 60
+  }
+]

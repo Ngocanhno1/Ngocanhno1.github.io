@@ -507,6 +507,236 @@
         "gia_tri": 4
       },
       "thuong_ciecas": 200
+    },
+    {
+      "id": "boss_tho_mo_10",
+      "ten": "Kẻ Đánh Bại Vua Đá Cuội",
+      "hang": "dong",
+      "icon": "🪨",
+      "mo_ta": "Hạ gục Boss Màn 10 (100m) trong Thợ Mỏ Nhí",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 10
+      },
+      "thuong_ciecas": 10
+    },
+    {
+      "id": "boss_tho_mo_20",
+      "ten": "Chủ Nhân Động Sapphire",
+      "hang": "dong",
+      "icon": "💎",
+      "mo_ta": "Hạ gục Cua Lam Ngọc ở Màn 20 (200m) Thợ Mỏ Nhí",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 20
+      },
+      "thuong_ciecas": 15
+    },
+    {
+      "id": "boss_tho_mo_30",
+      "ten": "Hiệp Sĩ Lõi Hoàng Kim",
+      "hang": "bac",
+      "icon": "🛡️",
+      "mo_ta": "Hạ gục Golem Hoàng Kim ở Màn 30 (300m) Thợ Mỏ Nhí",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 30
+      },
+      "thuong_ciecas": 20
+    },
+    {
+      "id": "boss_tho_mo_40",
+      "ten": "Kỵ Sĩ Rồng Pha Lê Tím",
+      "hang": "bac",
+      "icon": "🐉",
+      "mo_ta": "Hạ gục Rồng Pha Lê Tím ở Màn 40 (400m) Thợ Mỏ Nhí",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 40
+      },
+      "thuong_ciecas": 25
+    },
+    {
+      "id": "boss_tho_mo_50",
+      "ten": "Chinh Phục Sông Ngầm",
+      "hang": "vang",
+      "icon": "🐙",
+      "mo_ta": "Hạ gục Bạch Tuộc Sông Ngầm ở Màn 50 (500m)",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 50
+      },
+      "thuong_ciecas": 30
+    },
+    {
+      "id": "boss_tho_mo_60",
+      "ten": "Thợ Săn Khủng Long T-Rex",
+      "hang": "vang",
+      "icon": "🦖",
+      "mo_ta": "Hạ gục Khủng Long Hóa Thạch ở Màn 60 (600m)",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 60
+      },
+      "thuong_ciecas": 35
+    },
+    {
+      "id": "boss_tho_mo_70",
+      "ten": "Vua Thành Phố Đá Quý",
+      "hang": "kim_cuong",
+      "icon": "👑",
+      "mo_ta": "Vượt qua Hiệp Sĩ Đá Quý ở Màn 70 (700m)",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 70
+      },
+      "thuong_ciecas": 40
+    },
+    {
+      "id": "boss_tho_mo_80",
+      "ten": "Chiến Binh Lõi Nham Thạch",
+      "hang": "kim_cuong",
+      "icon": "🌋",
+      "mo_ta": "Hạ gục Thần Lửa Lõi Nham Thạch ở Màn 80 (800m)",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 80
+      },
+      "thuong_ciecas": 50
+    },
+    {
+      "id": "boss_tho_mo_90",
+      "ten": "Giải Mã Kho Báu Cổ Đại",
+      "hang": "huyen_thoai",
+      "icon": "🏺",
+      "mo_ta": "Chinh phục Nhân Sư Kho Báu ở Màn 90 (900m)",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 90
+      },
+      "thuong_ciecas": 60
+    },
+    {
+      "id": "boss_tho_mo_100",
+      "ten": "Bá Chủ Phượng Hoàng Lòng Đất",
+      "hang": "huyen_thoai",
+      "icon": "🔥",
+      "mo_ta": "Chiến thắng Boss cuối Màn 100 (1.000m) Thợ Mỏ Nhí",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "tho-mo-nhi",
+        "gia_tri": 100
+      },
+      "thuong_ciecas": 100
+    },
+    {
+      "id": "combo_30",
+      "ten": "Siêu Chuỗi 30 Câu Thông Thái",
+      "hang": "kim_cuong",
+      "icon": "⚡",
+      "mo_ta": "Trả lời đúng liên tiếp 30 câu không sai",
+      "dieu_kien": {
+        "loai": "combo_max",
+        "gia_tri": 30
+      },
+      "thuong_ciecas": 40
+    },
+    {
+      "id": "hoa_tieu_10",
+      "ten": "Hoa Tiêu Sóng Biển",
+      "hang": "dong",
+      "icon": "⛵",
+      "mo_ta": "Hoàn thành 10 chặng Đua Thuyền Hai Chị Em",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "dua-thuyen",
+        "gia_tri": 10
+      },
+      "thuong_ciecas": 10
+    },
+    {
+      "id": "dua_xe_25",
+      "ten": "Chiến Thần Đường Đua",
+      "hang": "bac",
+      "icon": "🏎️",
+      "mo_ta": "Hoàn thành 25 chặng Đua Xe Tia Chớp 3D",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "dua-xe",
+        "gia_tri": 25
+      },
+      "thuong_ciecas": 20
+    },
+    {
+      "id": "chuong_vang_25",
+      "ten": "Bảng Nhãn Chuông Vàng",
+      "hang": "bac",
+      "icon": "🔔",
+      "mo_ta": "Chinh phục 25 vòng Rung Chuông Vàng",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "rung-chuong-vang",
+        "gia_tri": 25
+      },
+      "thuong_ciecas": 20
+    },
+    {
+      "id": "kho_bau_25",
+      "ten": "Nhà Hàng Hải Đảo Toán",
+      "hang": "bac",
+      "icon": "🗺️",
+      "mo_ta": "Hoàn thành 25 màn Đảo Kho Báu Toán Học",
+      "dieu_kien": {
+        "loai": "man_game",
+        "game": "dao-kho-bau-toan-hoc",
+        "gia_tri": 25
+      },
+      "thuong_ciecas": 20
+    },
+    {
+      "id": "tich_1000_ciecas",
+      "ten": "Đại Phú Hộ CIECAS",
+      "hang": "huyen_thoai",
+      "icon": "💰",
+      "mo_ta": "Tích lũy tổng cộng 1.000 xu CIECAS",
+      "dieu_kien": {
+        "loai": "tong_ciecas",
+        "gia_tri": 1000
+      },
+      "thuong_ciecas": 80
+    },
+    {
+      "id": "bo_suu_tap_45",
+      "ten": "Bảo Tàng 45 Cúp Vàng",
+      "hang": "huyen_thoai",
+      "icon": "🏆",
+      "mo_ta": "Mở khóa ít nhất 45/54 Trophies toàn hệ thống",
+      "dieu_kien": {
+        "loai": "so_cup",
+        "gia_tri": 45
+      },
+      "thuong_ciecas": 80
+    },
+    {
+      "id": "chinh_phuc_7_game",
+      "ten": "Vua Toàn Năng 7 Game",
+      "hang": "huyen_thoai",
+      "icon": "🌟",
+      "mo_ta": "Đạt mốc 50 màn ở cả 7 tựa game học tập",
+      "dieu_kien": {
+        "loai": "so_game_dat_50",
+        "gia_tri": 7
+      },
+      "thuong_ciecas": 120
     }
   ]
 }
