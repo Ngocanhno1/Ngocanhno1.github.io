@@ -172,3 +172,13 @@
   }
   setInterval(quetBoss, 1500);
 })();
+
+
+/* V4: Tự động nạp Tủ Giáp Hoàng Gia CIECAS & Đồ Họa Nhân Vật trong Thợ Mỏ Nhí */
+(function () {
+  if (!/tho-mo-nhi/i.test(location.pathname) || document.querySelector('script[src*="tu-giap-nhan-vat.js"]')) return;
+  var sc = document.createElement("script");
+  sc.src = "tu-giap-nhan-vat.js?v=20261129";
+  sc.defer = true;
+  (document.head || document.documentElement).appendChild(sc);
+})();

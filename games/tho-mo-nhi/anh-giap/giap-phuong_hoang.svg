@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" width="240" height="260">
+  <defs>
+    <radialGradient id="g_phuong_hoang" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#b91c1c" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <linearGradient id="m_phuong_hoang" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="260" rx="28" fill="url(#g_phuong_hoang)"/>
+  <circle cx="42" cy="48" r="4" fill="#fef08a"/>
+  <circle cx="198" cy="58" r="5" fill="#fef08a"/>
+  <circle cx="196" cy="204" r="4" fill="#ffffff" opacity="0.8"/>
+  
+  <path d="M58,136 Q12,78 24,146 Q34,174 64,172 Z" fill="#f59e0b" stroke="#fde047" stroke-width="3" opacity="0.92"/>
+  <path d="M182,136 Q228,78 216,146 Q206,174 176,172 Z" fill="#f59e0b" stroke="#fde047" stroke-width="3" opacity="0.92"/>
+  <!-- Helmet / Head Frame -->
+  <rect x="78" y="44" width="84" height="72" rx="16" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="4"/>
+  <rect x="90" y="58" width="60" height="46" rx="12" fill="#0f172a" fill-opacity="0.35"/>
+  <polygon points="88,46 100,22 120,38 140,22 152,46" fill="#fde047" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Voxel Armor Torso -->
+  <rect x="66" y="120" width="108" height="74" rx="14" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="4"/>
+  <!-- Shoulder Pads -->
+  <rect x="44" y="120" width="28" height="48" rx="10" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="3"/>
+  <rect x="168" y="120" width="28" height="48" rx="10" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="3"/>
+  <!-- Chest Crystal Core -->
+  <polygon points="120,134 136,154 120,174 104,154" fill="#fef08a" stroke="#ffffff" stroke-width="3"/>
+  <!-- Belt & Boots -->
+  <rect x="68" y="182" width="104" height="14" rx="5" fill="#1e293b" stroke="#fde047" stroke-width="2"/>
+  <rect x="108" y="180" width="24" height="18" rx="4" fill="#fde047"/>
+  <rect x="74" y="198" width="38" height="38" rx="10" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="3"/>
+  <rect x="128" y="198" width="38" height="38" rx="10" fill="url(#m_phuong_hoang)" stroke="#fde047" stroke-width="3"/>
+  <!-- Glowing Diamond Pickaxe -->
+  <line x1="184" y1="154" x2="218" y2="112" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M196,98 Q218,96 226,120" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round"/>
+</svg>
