@@ -2,15 +2,6 @@ name: Gemini Dong Bo Drive
 
 on:
   workflow_dispatch:
-    inputs:
-      chay_veo_ai:
-        description: "Chạy tạo Video hoạt hình AI (Veo API) trong lượt này"
-        type: boolean
-        default: true
-      so_clip_veo:
-        description: "Số clip AI mỗi vòng (10-20)"
-        type: string
-        default: "15"
   schedule:
     - cron: "*/5 * * * *"
 
@@ -27,40 +18,28 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Tu dong bo goi moi tu Google Drive
+      - name: Tu dong bo goi DEPLOY moi tu Google Drive
         run: |
           mkdir -p .github
           touch .github/gemini_done.txt
-          curl -fsSL "https://docs.google.com/document/d/10FVwm_-aHYWkTzTRvi4zuamoxtfkJguGVhCwDTc_128/export?format=txt" | grep -oE '[A-Za-z0-9_-]{25,}' > ids.txt
+          curl -fsSL "https://docs.google.com/document/d/10FVwm_-aHYWkTzTRvi4zuamoxtfkJguGVhCwDTc_128/export?format=txt" | grep -oE '[A-Za-z0-9_-]{25,}' > ids.txt || true
           while IFS= read -r FID || [ -n "$FID" ]; do
             [ -z "$FID" ] && continue
             if ! grep -qxF "$FID" .github/gemini_done.txt; then
               echo "Dang tai goi moi: $FID"
               curl -fsSL "https://drive.usercontent.google.com/download?id=${FID}&export=download&confirm=t" -o goi.zip
               unzip -tq goi.zip
-              unzip -o goi.zip -x "__MACOSX/*"
+              unzip -o goi.zip -x "__MACOSX/*" ".github/workflows/*"
               rm -f goi.zip
               echo "$FID" >> .github/gemini_done.txt
             fi
           done < ids.txt
           rm -f ids.txt
-          [ -f "games/sach-truyen/truyen/gop_lich_1_ngay.py" ] && python3 games/sach-truyen/truyen/gop_lich_1_ngay.py
-
-      - name: Tao hang loat Video hoat hinh AI bang Gemini Veo API
-        if: github.event_name == 'workflow_dispatch' && inputs.chay_veo_ai == true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          VEO_BATCH_SIZE: ${{ inputs.so_clip_veo }}
-        run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "LOI: Chua cai dat GEMINI_API_KEY trong GitHub Repository Secrets!"
-            exit 1
-          fi
-          [ -f "scripts/tao_video_gemini_veo.py" ] && python3 scripts/tao_video_gemini_veo.py
+          [ -f "games/sach-truyen/truyen/gop_lich_1_ngay.py" ] && python3 games/sach-truyen/truyen/gop_lich_1_ngay.py || true
 
       - name: Day len GitHub Pages
         run: |
           git config user.name "Gemini Sync"
           git config user.email "ngocanhbtg88@gmail.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Gemini cap nhat & tao video hoat hinh AI" && git pull --rebase origin main && git push)
+          git diff --cached --quiet || (git commit -m "Gemini dong bo goi DEPLOY moi" && git pull --rebase --autostash origin main && git push)
