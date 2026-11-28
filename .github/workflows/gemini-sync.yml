@@ -2,18 +2,32 @@ name: Gemini Dong Bo Drive
 
 on:
   workflow_dispatch:
+    inputs:
+      chay_veo_ai:
+        description: "Chạy tạo Video hoạt hình AI (Veo API) trong lượt này"
+        type: boolean
+        default: true
+      so_clip_veo:
+        description: "Số clip AI mỗi vòng (10-20)"
+        type: string
+        default: "15"
   schedule:
     - cron: "*/5 * * * *"
 
 permissions:
   contents: write
 
+concurrency:
+  group: gemini-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Tu dong bo goi moi & bien doi dan anh thanh video MP4
+
+      - name: Tu dong bo goi moi tu Google Drive
         run: |
           mkdir -p .github
           touch .github/gemini_done.txt
@@ -31,10 +45,22 @@ jobs:
           done < ids.txt
           rm -f ids.txt
           [ -f "games/sach-truyen/truyen/gop_lich_1_ngay.py" ] && python3 games/sach-truyen/truyen/gop_lich_1_ngay.py
-          [ -f "scripts/bien_anh_thanh_video.py" ] && python3 scripts/bien_anh_thanh_video.py
+
+      - name: Tao hang loat Video hoat hinh AI bang Gemini Veo API
+        if: github.event_name == 'workflow_dispatch' && inputs.chay_veo_ai == true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VEO_BATCH_SIZE: ${{ inputs.so_clip_veo }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "LOI: Chua cai dat GEMINI_API_KEY trong GitHub Repository Secrets!"
+            exit 1
+          fi
+          [ -f "scripts/tao_video_gemini_veo.py" ] && python3 scripts/tao_video_gemini_veo.py
+
       - name: Day len GitHub Pages
         run: |
           git config user.name "Gemini Sync"
           git config user.email "ngocanhbtg88@gmail.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Gemini cap nhat & bien doi video MP4" && git pull --rebase origin main && git push)
+          git diff --cached --quiet || (git commit -m "Gemini cap nhat & tao video hoat hinh AI" && git pull --rebase origin main && git push)
