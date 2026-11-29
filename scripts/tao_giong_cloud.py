@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Tự động sinh toàn bộ giọng đọc MP3 tiếng Việt bằng DUY NHẤT giọng Hoài My (vi-VN-HoaiMyNeural)
 qua Edge Neural TTS ngay trên GitHub Actions, khớp 100% mã hash FNV-1a với giong-noi.js.
-- Quét cả tệp .json lẫn các tệp du-lieu.js (Sách Truyện, Trường Kỹ Năng và các game kiến thức).
-- Mặc định TTS_MAX_PER_RUN=0 (sinh toàn bộ câu còn thiếu trong 1 lượt, có trần thời gian an toàn 420s).
+- Quét toàn bộ tệp .json (Sách Truyện, Trường Kỹ Năng, 7.400 câu hỏi 7 game, 10 Boss, 8 Giáp, 54 Cúp)
+  lẫn các tệp du-lieu.js (hỗ trợ cả dấu nháy kép lẫn nháy đơn).
+- Mặc định TTS_MAX_PER_RUN=0, Semaphore=12, MAX_SECONDS=600s để sinh sạch toàn bộ câu mới trong 1 lượt.
 """
 import asyncio
 import json
@@ -23,11 +24,20 @@ VN_RE = re.compile(r"[àáâãèéêìíòóôõùúýăđĩũơưạảấầ�
 
 VOICE = "vi-VN-HoaiMyNeural"
 RATE = os.environ.get("TTS_RATE", "-4%")
-MAX_PER_RUN = int(os.environ.get("TTS_MAX_PER_RUN", "0"))  # 0 = sinh toàn bộ
-MAX_SECONDS = int(os.environ.get("TTS_MAX_SECONDS", "420"))
+MAX_PER_RUN = int(os.environ.get("TTS_MAX_PER_RUN", "0"))
+MAX_SECONDS = int(os.environ.get("TTS_MAX_SECONDS", "600"))
 
-JS_FIELD_RE = re.compile(
-    r'(?:doc|doc_tieu_de|doc_bai_hoc|doc_chuc|loi|cau|giai_thich|thong_diep|tieu_de)\s*:\s*"((?:[^"\\]|\\.)*)"'
+TEXT_KEYS = (
+    "doc", "doc_tieu_de", "doc_bai_hoc", "doc_chuc",
+    "loi", "cau", "giai_thich", "thong_diep",
+    "cau_chao", "mo_ta"
+)
+
+JS_FIELD_DQ_RE = re.compile(
+    r'(?:doc|doc_tieu_de|doc_bai_hoc|doc_chuc|loi|cau|giai_thich|thong_diep|tieu_de|cau_chao)\s*:\s*"((?:[^"\\]|\\.)*)"'
+)
+JS_FIELD_SQ_RE = re.compile(
+    r"(?:doc|doc_tieu_de|doc_bai_hoc|doc_chuc|loi|cau|giai_thich|thong_diep|tieu_de|cau_chao)\s*:\s*'((?:[^'\\]|\\.)*)'"
 )
 
 
@@ -67,7 +77,7 @@ def tach_cau(raw_text: str):
 def gom_tu_json(obj, bucket: list):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("doc", "doc_tieu_de", "doc_bai_hoc", "doc_chuc", "loi", "cau", "giai_thich", "thong_diep") and isinstance(v, str):
+            if k in TEXT_KEYS and isinstance(v, str):
                 bucket.append(v)
             elif k in ("doc_dap", "dieu") and isinstance(v, list):
                 bucket.extend([x for x in v if isinstance(x, str)])
@@ -93,13 +103,15 @@ def gom_tu_json(obj, bucket: list):
 
 
 def gom_tu_js(js_text: str, bucket: list):
-    for m in JS_FIELD_RE.finditer(js_text):
-        try:
-            val = json.loads('"' + m.group(1) + '"')
-            if isinstance(val, str) and VN_RE.search(val):
-                bucket.append(val)
-        except Exception:
-            pass
+    for rx in (JS_FIELD_DQ_RE, JS_FIELD_SQ_RE):
+        for m in rx.finditer(js_text):
+            try:
+                val = m.group(1).encode("utf-8").decode("unicode_escape")
+                if isinstance(val, str) and VN_RE.search(val):
+                    bucket.append(val)
+            except Exception:
+                if VN_RE.search(m.group(1)):
+                    bucket.append(m.group(1))
 
 
 async def sinh_1_cau(sem, text: str, dst: Path, start_ts: float):
@@ -128,7 +140,7 @@ async def main():
     giong_dir.mkdir(parents=True, exist_ok=True)
 
     raw_texts = []
-    skip = {"danh-sach.json", "giong.json", "package.json", "manifest.json", "danh-sach-video.json"}
+    skip = {"danh-sach.json", "giong.json", "package.json", "manifest.json", "danh-sach-video.json", "veo-done.json"}
     for jf in sorted((repo / "games").rglob("*.json")):
         if jf.name in skip or "anh-chung/giong" in str(jf).replace("\\", "/"):
             continue
@@ -137,7 +149,7 @@ async def main():
         except Exception:
             pass
 
-    for jsf in sorted((repo / "games").rglob("du-lieu.js")):
+    for jsf in sorted((repo / "games").rglob("du-lieu*.js")):
         try:
             gom_tu_js(jsf.read_text(encoding="utf-8"), raw_texts)
         except Exception:
@@ -156,7 +168,7 @@ async def main():
     batch = todo if MAX_PER_RUN <= 0 else todo[:MAX_PER_RUN]
     print(f"Giong: {VOICE} | Tong cau: {len(sentences)} | Con thieu: {len(todo)} | Sinh dot nay: {len(batch)}")
 
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(12)
     if batch:
         results = await asyncio.gather(
             *(sinh_1_cau(sem, seg, dst, start_ts) for _, seg, dst in batch),
