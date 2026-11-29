@@ -23,9 +23,11 @@
   "silver": {
    "file": "Silver_crystal.jpg",
    "trang": "https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg"
+  },
+  "skin-hiep-si": {
+   "file": "Tranh AI Pollinations",
+   "trang": "https://pollinations.ai"
   }
  },
- "loi": {
-  "skin-hiep-si": "{'ai': 'cute voxel cube style kid knight in silver armor, original character', 'seed': 507}: HTTP Error 402: Payment Required"
- }
+ "loi": {}
 }
