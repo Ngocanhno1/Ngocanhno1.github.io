@@ -12,14 +12,17 @@
   var KEY = "cuaHang_v1";
   var KIDS = ["lucie", "lucas"];
   var QUA_MAC_DINH = [
-    { id: "q1", icon: "🎡", ten: "Một buổi đi công viên", gia: 300, cho: "ca" },
+    { id: "q1", icon: "🎡", ten: "Một buổi đi công viên", gia: 700, cho: "ca" },
     { id: "q2", icon: "📚", ten: "Một cuốn truyện mới", gia: 600, cho: "ca" },
     { id: "q3", icon: "🍦", ten: "Một que kem", gia: 90, cho: "ca" },
     { id: "q4", icon: "📺", ten: "Thêm 15 phút xem hoạt hình", gia: 80, cho: "ca" },
     { id: "q5", icon: "🍕", ten: "Cả nhà đi ăn pizza", gia: 480, cho: "ca" },
-    { id: "q6", icon: "🏊", ten: "Một buổi đi bơi", gia: 360, cho: "ca" },
+    { id: "q6", icon: "🏊", ten: "Một buổi đi bơi", gia: 700, cho: "ca" },
     { id: "q7", icon: "🎬", ten: "Đi xem phim ở rạp", gia: 720, cho: "ca" },
-    { id: "q8", icon: "🧸", ten: "Một món đồ chơi con chọn", gia: 900, cho: "ca" }
+    { id: "q8", icon: "🧸", ten: "Một món đồ chơi con chọn", gia: 900, cho: "ca" },
+    { id: "q9", icon: "🍿", ten: "Một gói bim bim", gia: 200, cho: "ca" },
+    { id: "q10", icon: "🍨", ten: "Một cây kem", gia: 200, cho: "ca" },
+    { id: "q11", icon: "🥛", ten: "Một hộp sữa con thích", gia: 200, cho: "ca" }
   ];
   function rd(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
@@ -118,6 +121,12 @@
       // danh sách quà, cách tính, mã số bố mẹ: bản sửa sau cùng thắng
       if (C.qua && (C.qua.sua || 0) > (s.suaQua || 0)) { s.qua = mang(C.qua.ds); s.suaQua = C.qua.sua; doi = true; }
       else if (!C.qua || (s.suaQua || 0) > (C.qua.sua || 0)) { s.suaQua = s.suaQua || 1; vua.qua = { sua: s.suaQua, ds: s.qua }; }
+      // cập nhật 29/11/2026: thêm bim bim, kem, sữa (200); công viên, đi bơi lên 700
+      if (!s.qua.some(function (q) { return q.id === "q9"; })) {
+        s.qua.forEach(function (q) { if (q.id === "q1" || q.id === "q6") q.gia = 700; });
+        QUA_MAC_DINH.slice(8).forEach(function (q) { s.qua.push(JSON.parse(JSON.stringify(q))); });
+        s.suaQua = Date.now(); vua.qua = { sua: s.suaQua, ds: s.qua }; doi = true;
+      }
       if (C.cauHinh && (C.cauHinh.sua || 0) > (s.suaCH || 0)) { s.cauHinh = C.cauHinh.v; s.suaCH = C.cauHinh.sua; doi = true; }
       else if (!C.cauHinh || (s.suaCH || 0) > (C.cauHinh.sua || 0)) { s.suaCH = s.suaCH || 1; vua.cauHinh = { sua: s.suaCH, v: s.cauHinh }; }
       KIDS.forEach(function (c) {
