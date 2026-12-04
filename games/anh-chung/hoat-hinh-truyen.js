@@ -1,30 +1,45 @@
-/* Trình phát Video Hoạt Hình AI thật (V5) cho Sách Truyện (sach-truyen) & Trường Kỹ Năng (ky-nang)
-   1. Tắt hoàn toàn hiệu ứng CSS zoom ra/vào và KHÔNG phát các clip FFmpeg zoom tạm (chỉ phát video AI thật).
-   2. Chỉ nạp danh sách video AI thật từ video/veo-done.json (cộng bộ tuan-30 có sẵn).
-   3. Ảnh chưa có video AI thật sẽ hiển thị tĩnh, sắc nét, không rung lắc; bảo vệ ảnh thật lucie.webp / lucas.webp.
+/* Trình phát Video Hoạt Hình AI Gemini (V6 — 05/12/2026)
+   1. Chỉ phát <video> cho các clip hoạt hình AI đẹp từ Gemini có trong video/veo-done.json (bỏ sạch clip SVD-XT/FFmpeg tạm).
+   2. Ép đủ thuộc tính autoplay muted loop playsinline webkit-playsinline để phát mượt 100% trên iPhone Safari & Smart TV LG webOS.
+   3. Các ảnh .webp chưa có clip Gemini AI dùng chuyển động điện ảnh Ken Burns cực nhẹ (~2.5% trong 22s, không gây chóng mặt).
+   4. Vá nút Home trên màn hình điện thoại (không đè vào tiêu đề/chữ truyện).
 */
 (function () {
-  if (window.__hoatHinhTruyenV5) return;
+  if (window.__hoatHinhTruyenV6) return;
+  window.__hoatHinhTruyenV6 = true;
   window.__hoatHinhTruyenV5 = true;
   window.__hoatHinhTruyenV4 = true;
   window.__hoatHinhTruyenV3 = true;
   window.__hoatHinhTruyenV2 = true;
 
-  // Chỉ đăng ký sẵn các clip hoạt hình AI thật đã kiểm duyệt (KHÔNG nạp 213 clip FFmpeg zoom tạm)
   var CO_VIDEO_AI = {
-    "tuan-30-bia": 1,
-    "tuan-30-1": 1,
-    "tuan-30-2": 1,
-    "tuan-30-3": 1,
-    "tuan-30-4": 1,
-    "tuan-30-5": 1,
-    "tuan-30-6": 1
+    "tuan-01-bia": 1,
+    "tuan-16-bia": 1, "tuan-16-1": 1, "tuan-16-2": 1, "tuan-16-3": 1, "tuan-16-4": 1, "tuan-16-5": 1, "tuan-16-6": 1,
+    "tuan-17-bia": 1, "tuan-17-1": 1, "tuan-17-2": 1, "tuan-17-3": 1, "tuan-17-4": 1,
+    "tuan-30-bia": 1, "tuan-30-1": 1, "tuan-30-2": 1, "tuan-30-3": 1, "tuan-30-4": 1, "tuan-30-5": 1, "tuan-30-6": 1
   };
   var LA_TRUYEN_HOAC_KY_NANG = /(sach-truyen|ky-nang)/i.test(location.href);
 
-  function goStyleZoomCu() {
-    var oldSt = document.getElementById("ll-hh-v4-css");
-    if (oldSt && oldSt.parentNode) oldSt.parentNode.removeChild(oldSt);
+  function chenStyleV6() {
+    var old4 = document.getElementById("ll-hh-v4-css");
+    if (old4 && old4.parentNode) old4.parentNode.removeChild(old4);
+    if (document.getElementById("ll-hh-v6-css")) return;
+    var st = document.createElement("style");
+    st.id = "ll-hh-v6-css";
+    st.textContent = [
+      "@keyframes llKbSoftA { 0% { transform: scale(1.00) translate3d(0,0,0); } 50% { transform: scale(1.032) translate3d(-0.6%,-0.4%,0); } 100% { transform: scale(1.00) translate3d(0,0,0); } }",
+      "@keyframes llKbSoftB { 0% { transform: scale(1.028) translate3d(0.6%,0,0); } 50% { transform: scale(1.00) translate3d(-0.5%,0.3%,0); } 100% { transform: scale(1.028) translate3d(0.6%,0,0); } }",
+      ".ll-kb-wrap { overflow: hidden !important; }",
+      ".ll-kb-0 { animation: llKbSoftA 22s ease-in-out infinite; will-change: transform; }",
+      ".ll-kb-1 { animation: llKbSoftB 24s ease-in-out infinite; will-change: transform; }",
+      "@media (max-width: 768px) {",
+      "  a[href$='index.html'].home-btn, a[href='/'].home-btn, .nut-trang-chu, #btnHome, a.back-home {",
+      "    position: fixed !important; top: auto !important; bottom: 12px !important; left: 12px !important; z-index: 9990 !important;",
+      "    padding: 8px 12px !important; font-size: 13px !important; opacity: 0.92 !important;",
+      "  }",
+      "}"
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(st);
   }
 
   function xoaVideoCu(imgEl) {
@@ -35,7 +50,7 @@
   }
 
   function apDungVideo() {
-    goStyleZoomCu();
+    chenStyleV6();
     var imgs = document.querySelectorAll("img");
     for (var i = 0; i < imgs.length; i++) {
       var img = imgs[i];
@@ -43,7 +58,6 @@
       if (!src || /xu-ciecas|lucie\.webp|lucas\.webp|icon-/i.test(src)) continue;
       if (img.offsetWidth > 0 && img.offsetWidth < 140) continue;
 
-      // Gỡ mọi class zoom CSS nếu trang cũ từng gắn
       if (img.className && /ll-motion-\d/.test(img.className)) {
         img.className = img.className.replace(/\bll-motion-\d\b/g, "").trim();
       }
@@ -60,6 +74,11 @@
           xoaVideoCu(img);
           img.style.display = "";
         }
+        if (!img.dataset.llKbSet) {
+          img.dataset.llKbSet = "1";
+          if (img.parentNode && img.parentNode.classList) img.parentNode.classList.add("ll-kb-wrap");
+          img.classList.add("ll-kb-" + (i % 2));
+        }
         continue;
       }
 
@@ -74,12 +93,13 @@
 
       (function (imgEl, imgSrc, url, expectedStem) {
         var vid = document.createElement("video");
-        vid.className = (imgEl.className || "").replace(/\bll-motion-\d\b/g, "") + " ll-auto-video";
+        vid.className = (imgEl.className || "").replace(/\bll-(?:motion|kb)-\d\b/g, "") + " ll-auto-video";
         vid.src = url;
         vid.poster = imgSrc;
         vid.autoplay = true;
         vid.loop = true;
         vid.muted = true;
+        vid.defaultMuted = true;
         vid.playsInline = true;
         vid.setAttribute("autoplay", "");
         vid.setAttribute("loop", "");
@@ -107,11 +127,13 @@
   }
 
   function khoiChay() {
-    // Chỉ nạp video/veo-done.json (danh sách clip hoạt hình AI thật, bỏ qua các clip FFmpeg zoom tạm)
     fetch("video/veo-done.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (arr) {
-        if (Array.isArray(arr)) arr.forEach(function (k) { CO_VIDEO_AI[String(k).toLowerCase()] = 1; });
+        if (Array.isArray(arr)) {
+          CO_VIDEO_AI = {};
+          arr.forEach(function (k) { CO_VIDEO_AI[String(k).toLowerCase()] = 1; });
+        }
         apDungVideo();
       })
       .catch(function () { apDungVideo(); });
