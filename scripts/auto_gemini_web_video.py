@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Auto Gemini Pro Web Video Generator V5 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
+"""Auto Gemini Pro Web Video Generator V6 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
 - Tự động đóng Chrome đang khóa profile (không đụng Chrome cá nhân).
 - Đính kèm ảnh gốc (.webp -> .png) bằng 2 tầng đảm bảo:
   (1) Bấm nút '+' -> 'Tải tệp lên' / 'Upload files' qua expect_file_chooser
@@ -41,7 +41,7 @@ VIDEO_TIMEOUT_SEC = int(os.environ.get("GEMINI_VIDEO_TIMEOUT", "240"))
 AUTO_PUSH_GIT = os.environ.get("GEMINI_AUTO_PUSH", "1") == "1"
 
 IMAGE_EXTS = {".webp", ".png", ".jpg", ".jpeg"}
-SKIP_NAME_RE = re.compile(r"^(lucie|lucas|icon-|xu-ciecas)", re.I)
+SKIP_NAME_RE = re.compile(r"^(lucie|lucas|icon-|xu-ciecas|nhan-vat)", re.I)
 
 PROMPT_I2V = (
     "Tạo một video hoạt hình 3D phong cách Pixar chuyển động mượt mà từ bức ảnh đính kèm này. "
@@ -65,6 +65,8 @@ REFUSAL_PATTERNS = [
     "just a language model",
     "cannot generate videos",
     "không thể tạo video",
+    "dựa trên văn bản",
+    "không thể trợ giúp về điều đó",
 ]
 
 
@@ -340,20 +342,15 @@ def attach_image_reliably(page, editor, png_path: Path) -> bool:
 
 
 def try_enable_video_tool(page):
-    """Tự bấm chọn công cụ Tạo video (Veo) nếu có trong thanh Công cụ hoặc menu '+'."""
-    try:
-        for sel in ["button:has-text('Công cụ')", "button:has-text('Tools')"]:
-            loc = page.locator(sel)
-            if loc.count() > 0 and loc.first.is_visible():
-                loc.first.click()
-                time.sleep(0.8)
-                break
+    """Tự bấm chọn công cụ Tạo video (Veo) trong thanh Công cụ hoặc menu dấu '+'."""
+    def click_video_item():
         for vsel in [
             "button:has-text('Tạo video')",
             "[role='menuitem']:has-text('Tạo video')",
             "button:has-text('Create video')",
             "[role='menuitem']:has-text('Create video')",
-            "button:has-text('Video')",
+            "[role='menuitem']:has-text('Video')",
+            "button:has-text('Veo')",
             "[role='menuitem']:has-text('Veo')",
         ]:
             vloc = page.locator(vsel)
@@ -361,7 +358,29 @@ def try_enable_video_tool(page):
                 vloc.first.click()
                 time.sleep(0.8)
                 log("  🎥 Đã bật chế độ Tạo video trên Gemini Web.")
-                return
+                return True
+        return False
+
+    try:
+        if click_video_item():
+            return
+        # Thử mở menu Công cụ / Tools hoặc menu dấu '+'
+        for sel in [
+            "button:has-text('Công cụ')",
+            "button:has-text('Tools')",
+            "button[aria-label*='Thêm']",
+            "button[aria-label*='Open upload']",
+            "button.upload-card-button",
+            "uploader button",
+        ]:
+            loc = page.locator(sel)
+            if loc.count() > 0 and loc.first.is_visible():
+                loc.first.click()
+                time.sleep(0.8)
+                if click_video_item():
+                    return
+                page.keyboard.press("Escape")
+                time.sleep(0.3)
     except Exception:
         pass
 
@@ -476,7 +495,7 @@ def run_all():
         RAW_DIR.mkdir(parents=True, exist_ok=True)
 
         queue, done_map = build_queue()
-        log(f"🎬 Auto Gemini-Only V5 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
+        log(f"🎬 Auto Gemini-Only V6 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
         if not queue:
             log("🎉 100% kho truyện & kỹ năng đều đã là Video AI từ Gemini!")
             return
