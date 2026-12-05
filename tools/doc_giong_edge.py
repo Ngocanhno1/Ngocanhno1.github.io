@@ -56,7 +56,7 @@ nguon = open(G.__file__, encoding="utf-8").read()
 nguon = nguon.replace('co = {f[:-4] for f in os.listdir(thu) if f.endswith(".mp3")}',
                       'co = {k for k in ds if k in XONG or int(k, 16) % SO_MANH != MANH}')
 nguon = nguon.replace('tts.save(wav, "/tmp/c.wav")', 'tts.save(wav, f"{thu}/{k}.mp3")')
-nguon = re.sub(r'GIONG_PHU = \[.*?\]\n', 'GIONG_PHU = []\n', nguon, flags=re.S)
+nguon = re.sub(r'^GIONG_PHU = .*$', 'GIONG_PHU = []', nguon, flags=re.M)   # sửa 05/12: regex cũ nuốt cả dòng RA khi có chú thích
 nguon = nguon.replace('Giọng VieNeu', 'Giọng Hoài My').replace('if __name__ == "__main__":\n    main()', '')
 ns = vars(G); ns.update(XONG=xong, SO_MANH=SO, MANH=MANH)
 exec(compile(nguon, G.__file__, "exec"), ns)
