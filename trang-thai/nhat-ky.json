@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "01:10:44 06/12/2026",
-  "tai_khoan": "acc1",
-  "clip_moi_nhat": "sach-truyen/tuan-03-1.mp4",
-  "so_clip_sach_truyen": 36,
+  "cap_nhat_luc": "01:14:49 06/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "sach-truyen/tuan-17-6.mp4",
+  "so_clip_sach_truyen": 37,
   "so_clip_ky_nang": 0,
   "logs": [
     "[01:04:42] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -28,6 +28,17 @@
     "[01:10:42]   ⚠️ [acc3] Ảnh sach-truyen/tuan-03-4 bị từ chối lần 1 -> Trả lại hàng đợi thử 1 lần nữa ở acc khác.",
     "[01:10:43] 👋 [acc3] Đã hoàn tất ca chạy.",
     "[01:10:43] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
-    "[01:10:44]   ✅ [acc1] Xong sach-truyen/tuan-03-1.mp4 (1263 KB — 960px chuẩn TV)"
+    "[01:10:44]   ✅ [acc1] Xong sach-truyen/tuan-03-1.mp4 (1263 KB — 960px chuẩn TV)",
+    "[01:10:59] 👤 [acc4] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/4183e97652f68ca7",
+    "[01:11:05]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-03-5 ...",
+    "[01:12:04]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-03-1.mp4",
+    "[01:12:05]   ☕ [acc1] Nghỉ giãn nhịp 31s cho an toàn IP trước clip kế...",
+    "[01:12:36]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-03-6 ...",
+    "[01:12:51]   ⏳ [acc1] Hết hạn mức tạo video hôm nay! Trả lại tuan-03-6 vào hàng đợi cho acc khác.",
+    "[01:12:51] 👋 [acc1] Đã hoàn tất ca chạy.",
+    "[01:12:51] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
+    "[01:13:08] 👤 [acc5] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[01:13:15]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-17-6 ...",
+    "[01:14:49]   ✅ [acc5] Xong sach-truyen/tuan-17-6.mp4 (931 KB — 960px chuẩn TV)"
   ]
 }
