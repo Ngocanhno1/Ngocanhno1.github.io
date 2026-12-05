@@ -182,3 +182,14 @@
   sc.defer = true;
   (document.head || document.documentElement).appendChild(sc);
 })();
+
+
+/* V5: Tự động nạp Thế Giới Thú Cưng Đồng Hành & Vòng Quay May Mắn Hằng Ngày trên toàn hệ thống */
+(function () {
+  if (window.__theGioiThuCungNap || document.querySelector('script[src*="the-gioi-thu-cung-va-vong-quay.js"]')) return;
+  window.__theGioiThuCungNap = true;
+  var sc = document.createElement("script");
+  sc.src = "/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261205";
+  sc.defer = true;
+  (document.head || document.documentElement).appendChild(sc);
+})();
