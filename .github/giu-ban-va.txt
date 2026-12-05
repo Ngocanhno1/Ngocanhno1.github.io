@@ -1,0 +1,10 @@
+# Bản vá phải giữ: mỗi dòng "tệp | đoạn chữ bắt buộc còn trong tệp".
+# Gói DEPLOY nào làm mất đoạn chữ này (tức Gemini sửa từ bản cũ) thì tệp đó được trả về bản trên kho,
+# ghi cảnh báo vào trang-thai/canh-bao.txt. Muốn sửa các tệp này: tải bản mới nhất trên GitHub về rồi sửa tiếp.
+scripts/auto_gemini_web_video.py | THU_MUC_DAY
+scripts/auto_gemini_web_video.py | LẶP LIỀN MẠCH
+scripts/auto_gemini_web_video.py | def thu_tu_uu_tien
+games/anh-chung/hoat-hinh-truyen.js | lapDay
+games/anh-chung/nhac-nen.js | hamTieng
+games/anh-chung/giong-noi.js | bỏ lệnh load()
+tools/doc_giong_edge.py | edge-xong-*.txt

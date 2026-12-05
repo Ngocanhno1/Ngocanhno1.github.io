@@ -35,6 +35,18 @@ jobs:
             fi
           done < ids.txt
           rm -f ids.txt
+          # Claude 05/12/2026: giữ bản vá — gói nào làm mất bản vá (dựng từ bản cũ) thì trả tệp đó về bản trên kho
+          if [ -f .github/giu-ban-va.txt ]; then
+            grep -v '^#' .github/giu-ban-va.txt | while IFS='|' read -r TEP DAU; do
+              TEP=$(echo "$TEP" | xargs); DAU=$(echo "$DAU" | sed 's/^ *//;s/ *$//')
+              [ -z "$TEP" ] && continue
+              if [ -f "$TEP" ] && ! grep -qF -- "$DAU" "$TEP" && git cat-file -e "HEAD:$TEP" 2>/dev/null; then
+                git checkout HEAD -- "$TEP"
+                mkdir -p trang-thai
+                echo "$(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M') Giữ bản vá: gói DEPLOY mới làm mất '$DAU' trong $TEP (sửa từ bản cũ) -> đã trả về bản trên kho" >> trang-thai/canh-bao.txt
+              fi
+            done
+          fi
           [ -f "games/sach-truyen/truyen/gop_lich_1_ngay.py" ] && python3 games/sach-truyen/truyen/gop_lich_1_ngay.py || true
 
       - name: Day len GitHub Pages
