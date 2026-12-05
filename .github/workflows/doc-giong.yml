@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: doc-giong
+  group: doc-giong-dem
   cancel-in-progress: false
 
 jobs:
