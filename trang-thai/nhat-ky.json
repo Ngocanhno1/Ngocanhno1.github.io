@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "01:06:44 06/12/2026",
+  "cap_nhat_luc": "01:10:44 06/12/2026",
   "tai_khoan": "acc1",
-  "clip_moi_nhat": "sach-truyen/tuan-02-1.mp4",
-  "so_clip_sach_truyen": 35,
+  "clip_moi_nhat": "sach-truyen/tuan-03-1.mp4",
+  "so_clip_sach_truyen": 36,
   "so_clip_ky_nang": 0,
   "logs": [
     "[01:04:42] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -13,6 +13,21 @@
     "[01:04:51]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-1 ...",
     "[01:05:08] 👤 [acc2] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/ecd8f247bf7cae7d",
     "[01:05:15]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-4 ...",
-    "[01:06:44]   ✅ [acc1] Xong sach-truyen/tuan-02-1.mp4 (879 KB — 960px chuẩn TV)"
+    "[01:06:44]   ✅ [acc1] Xong sach-truyen/tuan-02-1.mp4 (879 KB — 960px chuẩn TV)",
+    "[01:08:01]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-02-1.mp4",
+    "[01:08:02]   ☕ [acc1] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
+    "[01:08:22]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-03-1 ...",
+    "[01:08:32]   📌 [acc1] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/6aaced76fc2103cd",
+    "[01:09:46]   ⚠️ [acc2] Quá thời gian chờ sach-truyen/tuan-02-4, chuyển sang clip kế.",
+    "[01:09:46]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-03-2 ...",
+    "[01:10:01]   ⏳ [acc2] Hết hạn mức tạo video hôm nay! Trả lại tuan-03-2 vào hàng đợi cho acc khác.",
+    "[01:10:01] 👋 [acc2] Đã hoàn tất ca chạy.",
+    "[01:10:01] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
+    "[01:10:18] 👤 [acc3] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[01:10:26]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-03-4 ...",
+    "[01:10:42]   ⚠️ [acc3] Ảnh sach-truyen/tuan-03-4 bị từ chối lần 1 -> Trả lại hàng đợi thử 1 lần nữa ở acc khác.",
+    "[01:10:43] 👋 [acc3] Đã hoàn tất ca chạy.",
+    "[01:10:43] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
+    "[01:10:44]   ✅ [acc1] Xong sach-truyen/tuan-03-1.mp4 (1263 KB — 960px chuẩn TV)"
   ]
 }
