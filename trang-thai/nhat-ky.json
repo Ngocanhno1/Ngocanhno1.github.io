@@ -1,22 +1,22 @@
 {
-  "cap_nhat_luc": "00:16:53 06/12/2026",
+  "cap_nhat_luc": "00:31:46 06/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-01-6.mp4",
-  "so_clip_sach_truyen": 26,
+  "clip_moi_nhat": "sach-truyen/tuan-02-2.mp4",
+  "so_clip_sach_truyen": 28,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[00:10:08] 🎬 Auto Gemini-Only V8 | Hàng đợi: 347 clip | Tài khoản: ['acc1', 'acc2', 'acc3', 'acc4', 'acc5']",
-    "[00:10:09] \n=== 👤 Đang chạy tài khoản Gemini [acc1] ===",
-    "[00:10:12]   ▶ [acc1] Gemini đang tạo clip 1/347: sach-truyen/tuan-01-2 ...",
-    "[00:10:21]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[00:10:28]   ⚠️ Tài khoản/chế độ hiện tại trả lời từ chối ('dựa trên văn bản') -> Chuyển sang tài khoản kế tiếp!",
-    "[00:10:28] \n=== 👤 Đang chạy tài khoản Gemini [acc2] ===",
-    "[00:10:30]   ▶ [acc2] Gemini đang tạo clip 1/347: sach-truyen/tuan-01-2 ...",
-    "[00:10:39]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[00:12:18]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-01-2.mp4 (1167 KB)",
-    "[00:12:26] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-01-2.mp4",
-    "[00:12:27]   ▶ [acc2] Gemini đang tạo clip 2/347: sach-truyen/tuan-01-6 ...",
-    "[00:12:36]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[00:16:53]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-01-6.mp4 (1190 KB)"
+    "[00:27:21] 🚀 CHẠY SONG SONG 4 TÀI KHOẢN (['acc1', 'acc2', 'acc3', 'acc4']) | 1 Ô CHAT DUY NHẤT/ACC | Hàng đợi: 344 clip",
+    "[00:27:22] 👤 [acc1] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[00:27:25] 👤 [acc2] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[00:27:29] 👤 [acc3] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[00:27:29]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-1 ...",
+    "[00:27:31]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-2 ...",
+    "[00:27:32] 👤 [acc4] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[00:27:38]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-3 ...",
+    "[00:27:45]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-4 ...",
+    "[00:28:00]   ⚠️ [acc3] Bị từ chối tạo video! Trả lại tuan-02-4 vào hàng đợi.",
+    "[00:28:00] 👋 [acc3] Đã hoàn tất ca chạy.",
+    "[00:28:27] 👋 [acc4] Đã hoàn tất ca chạy.",
+    "[00:31:46]   ✅ [acc2] Xong sach-truyen/tuan-02-2.mp4 (671 KB — 960px chuẩn TV)"
   ]
 }
