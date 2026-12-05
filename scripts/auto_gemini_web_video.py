@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Auto Gemini Pro Web Video Generator V7 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
+"""Auto Gemini Pro Web Video Generator V8 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
 - Tự động đóng Chrome đang khóa profile (không đụng Chrome cá nhân).
 - Đính kèm ảnh gốc (.webp -> .png) bằng 2 tầng đảm bảo:
   (1) Bấm nút '+' -> 'Tải tệp lên' / 'Upload files' qua expect_file_chooser
@@ -70,9 +70,61 @@ REFUSAL_PATTERNS = [
 ]
 
 
+
+RECENT_LOGS = []
+
+
+def _send_telegram_ping(text: str):
+    """Tự gửi thông báo Telegram nếu tìm thấy token/chat_id trong C:\GeminiAutoVideo\telegram.json hoặc C:\GeminiBot\.env."""
+    token, chat_id = "", ""
+    try:
+        cfg = BASE_WORK / "telegram.json"
+        if cfg.exists():
+            d = json.loads(cfg.read_text(encoding="utf-8"))
+            token = str(d.get("token", "")).strip()
+            chat_id = str(d.get("chat_id", "")).strip()
+        if not token:
+            env_f = Path(r"C:\GeminiBot\.env")
+            if env_f.exists():
+                for line in env_f.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    if "=" in line and not line.strip().startswith("#"):
+                        k, v = line.split("=", 1)
+                        k, v = k.strip(), v.strip().strip('"').strip("'")
+                        if "TOKEN" in k.upper() and not token:
+                            token = v
+                        elif "CHAT" in k.upper() and not chat_id:
+                            chat_id = v.split(",")[0].strip()
+        if token and chat_id:
+            import urllib.parse, urllib.request
+            url = f"https://api.telegram.org/bot{token}/sendMessage"
+            data = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode("utf-8")
+            urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=10).read()
+    except Exception:
+        pass
+
+
+def write_web_status(acc: str, last_clip: str, done_map: dict):
+    try:
+        st_dir = REPO_DIR / "trang-thai"
+        st_dir.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "cap_nhat_luc": datetime.now().strftime("%H:%M:%S %d/%m/%Y"),
+            "tai_khoan": acc,
+            "clip_moi_nhat": last_clip,
+            "so_clip_sach_truyen": len(done_map.get("sach-truyen", (None, set()))[1]),
+            "so_clip_ky_nang": len(done_map.get("ky-nang", (None, set()))[1]),
+            "logs": RECENT_LOGS[-40:],
+        }
+        (st_dir / "nhat-ky.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
 def log(msg: str):
     ts = datetime.now().strftime("%H:%M:%S")
     line = f"[{ts}] {msg}"
+    RECENT_LOGS.append(line)
+    if len(RECENT_LOGS) > 60:
+        del RECENT_LOGS[:-60]
     print(line, flush=True)
     try:
         LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -237,7 +289,7 @@ def git_sync_push(msg: str):
     if not AUTO_PUSH_GIT:
         return
     try:
-        subprocess.run(["git", "-C", str(REPO_DIR), "add", "games/sach-truyen/video", "games/ky-nang/video"], check=True)
+        subprocess.run(["git", "-C", str(REPO_DIR), "add", "games/sach-truyen/video", "games/ky-nang/video", "trang-thai"], check=True)
         diff = subprocess.run(["git", "-C", str(REPO_DIR), "diff", "--cached", "--quiet"])
         if diff.returncode != 0:
             subprocess.run(["git", "-C", str(REPO_DIR), "commit", "-m", msg], check=True)
@@ -522,7 +574,7 @@ def run_all():
         RAW_DIR.mkdir(parents=True, exist_ok=True)
 
         queue, done_map = build_queue()
-        log(f"🎬 Auto Gemini-Only V7 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
+        log(f"🎬 Auto Gemini-Only V8 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
         if not queue:
             log("🎉 100% kho truyện & kỹ năng đều đã là Video AI từ Gemini!")
             return
@@ -574,8 +626,10 @@ def run_all():
                             q_idx += 1
                             total_created += 1
                             done_since_push += 1
+                            write_web_status(acc, f"{proj}/{stem}.mp4", done_map)
                             if done_since_push >= BATCH_PUSH:
                                 git_sync_push(f"Gemini Video AI: {proj}/{stem}.mp4")
+                                _send_telegram_ping(f"✅ [{acc}] Đã up thẳng lên game: {proj}/{stem}.mp4 (Tổng ST: {len(done_map['sach-truyen'][1])} clip)")
                                 done_since_push = 0
                                 self_update_and_reexec()
                         else:

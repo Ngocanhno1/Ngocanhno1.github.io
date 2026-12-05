@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật Ký & Tiến Độ Tự Động — ngocanhno1.github.io</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 21px; color: #fde047; }
+    .btn { background: #2563eb; color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-weight: 800; text-decoration: none; cursor: pointer; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 14px; }
+    .lbl { font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .val { font-size: 26px; font-weight: 900; color: #38bdf8; margin-top: 4px; }
+    .sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .bar-bg { height: 10px; background: #334155; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar-fg { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); width: 0%; transition: width .4s; }
+    .sec { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .sec h2 { margin: 0 0 10px; font-size: 16px; color: #fde047; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .chip.ok { background: #065f46; color: #a7f3d0; }
+    .chip.part { background: #92400e; color: #fde68a; }
+    .logbox { background: #020617; border-radius: 12px; padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.55; max-height: 360px; overflow: auto; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>Bảng Theo Dõi Tiến Độ & Nhật Ký Tự Động</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="taiDuLieu()">Làm mới ngay</button>
+        <a class="btn" style="background:#334155;" href="/">Về Trang Chủ</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="lbl">Sách Truyện (Video AI thật)</div>
+        <div class="val" id="v-st">...</div>
+        <div class="bar-bg"><div class="bar-fg" id="b-st"></div></div>
+        <div class="sub" id="s-st">Đang tải...</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Trường Kỹ Năng (Video AI)</div>
+        <div class="val" id="v-kn">...</div>
+        <div class="bar-bg"><div class="bar-fg" id="b-kn"></div></div>
+        <div class="sub" id="s-kn">Đang tải...</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Clip Mới Nhất Vừa Lên Web</div>
+        <div class="val" id="v-last" style="font-size:18px;color:#34d399;">...</div>
+        <div class="sub" id="s-time">Cập nhật: --</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Tiến độ từng tuần Sách Truyện (xanh = đủ 7/7 clip, vàng = đang làm)</h2>
+      <div class="chips" id="tuan-chips">Đang tải...</div>
+    </div>
+
+    <div class="sec">
+      <h2>Nhật ký chạy thực tế trên máy cơ quan (40 dòng mới nhất)</h2>
+      <div class="logbox" id="logbox">Chưa có nhật ký từ V8 (sẽ tự động hiện ngay sau clip tiếp theo máy cơ quan đẩy lên!).</div>
+    </div>
+  </div>
+
+  <script>
+    function taiDuLieu() {
+      var q = "?t=" + Date.now();
+      Promise.all([
+        fetch("/games/sach-truyen/video/veo-done.json" + q, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+        fetch("/games/ky-nang/video/veo-done.json" + q, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+        fetch("/trang-thai/nhat-ky.json" + q, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        var st = Array.isArray(res[0]) ? res[0] : [];
+        var kn = Array.isArray(res[1]) ? res[1] : [];
+        var nk = res[2];
+
+        var stTot = (nk && nk.tong_sach_truyen) || 183;
+        var knTot = (nk && nk.tong_ky_nang) || 30;
+        document.getElementById("v-st").textContent = st.length + " / " + stTot;
+        document.getElementById("b-st").style.width = Math.min(100, Math.round(st.length * 100 / stTot)) + "%";
+        document.getElementById("s-st").textContent = Math.round(st.length * 100 / stTot) + "% hoàn thành";
+
+        document.getElementById("v-kn").textContent = kn.length + " / " + knTot;
+        document.getElementById("b-kn").style.width = Math.min(100, Math.round(kn.length * 100 / knTot)) + "%";
+        document.getElementById("s-kn").textContent = kn.length > 0 ? (kn.length + " clip AI") : "Đang dùng ảnh sắc nét + Ken Burns";
+
+        // Nhóm theo tuần
+        var byTuan = {};
+        st.forEach(function (name) {
+          var m = String(name).match(/^(tuan-\d+)/i);
+          if (m) byTuan[m[1].toLowerCase()] = (byTuan[m[1].toLowerCase()] || 0) + 1;
+        });
+        var keys = Object.keys(byTuan).sort();
+        document.getElementById("tuan-chips").innerHTML = keys.length
+          ? keys.map(function (k) {
+              var n = byTuan[k];
+              return '<span class="chip ' + (n >= 7 ? "ok" : "part") + '">' + k + ' (' + n + '/7)</span>';
+            }).join("")
+          : '<span style="color:#94a3b8">Chưa có clip nào.</span>';
+
+        if (nk) {
+          document.getElementById("v-last").textContent = nk.clip_moi_nhat || "--";
+          document.getElementById("s-time").textContent = "Cập nhật: " + (nk.cap_nhat_luc || "--") + (nk.tai_khoan ? " (" + nk.tai_khoan + ")" : "");
+          if (Array.isArray(nk.logs) && nk.logs.length) {
+            document.getElementById("logbox").textContent = nk.logs.join("\n");
+          }
+        } else {
+          document.getElementById("v-last").textContent = st.length ? st[st.length - 1] : "--";
+          document.getElementById("s-time").textContent = "Tổng đang bật: " + (st.length + kn.length) + " clip AI";
+        }
+      });
+    }
+    taiDuLieu();
+    setInterval(taiDuLieu, 30000);
+  </script>
+</body>
+</html>
