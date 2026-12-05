@@ -189,7 +189,7 @@
   if (window.__theGioiThuCungNap || document.querySelector('script[src*="the-gioi-thu-cung-va-vong-quay.js"]')) return;
   window.__theGioiThuCungNap = true;
   var sc = document.createElement("script");
-  sc.src = "/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261205";
+  sc.src = "/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261205b";
   sc.defer = true;
   (document.head || document.documentElement).appendChild(sc);
 })();

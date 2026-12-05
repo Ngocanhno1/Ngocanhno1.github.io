@@ -340,7 +340,8 @@
     wrap.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
     wrap.innerHTML =
       '<button id="ll-btn-vong-quay" style="border:none;background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;cursor:pointer;">Vòng Quay May Mắn</button>' +
-      '<button id="ll-btn-thu-cung" style="border:none;background:linear-gradient(135deg,#10b981,#0284c7);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;cursor:pointer;">Nhà Thú Cưng</button>';
+      '<button id="ll-btn-thu-cung" style="border:none;background:linear-gradient(135deg,#10b981,#0284c7);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;cursor:pointer;">Nhà Thú Cưng</button>' +
+      '<a href="/trang-thai/" style="display:inline-block;text-decoration:none;background:#0f172a;color:#fde047;font-weight:800;border-radius:12px;padding:6px 12px;border:1px solid #334155;">Tiến Độ & Log</a>';
     bar.appendChild(wrap);
     document.getElementById("ll-btn-vong-quay").onclick = moVongQuayModal;
     document.getElementById("ll-btn-thu-cung").onclick = moTuThuCungModal;
