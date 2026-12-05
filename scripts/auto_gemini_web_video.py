@@ -266,14 +266,29 @@ def build_queue():
 
 
 def compress_for_tv(ffmpeg_bin: str, raw_mp4: Path, dst_mp4: Path) -> int:
+    """Nén chuẩn TV LG / iPhone và làm clip LẶP LIỀN MẠCH (Claude 05/12/2026):
+    hòa mờ 0,8 giây cuối vào 0,8 giây đầu nên khi phát loop không bị giật về đầu.
+    Giữ rộng tối đa 960px (khung tranh trên TV ~870px) cho nét hơn bản 640px cũ."""
+    import re as _re
     dst_mp4.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst_mp4.with_suffix(".tmp.mp4")
+    err = subprocess.run([ffmpeg_bin, "-hide_banner", "-i", str(raw_mp4)], capture_output=True, text=True, errors="ignore").stderr
+    m = _re.search(r"Duration: (\d+):(\d+):([\d.]+)", err or "")
+    d = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0
+    mo = 0.8
+    co_ban = "scale='min(960,iw)':-2:flags=lanczos,fps=24,format=yuv420p,setsar=1"
+    if d >= 3 * mo + 1:
+        loc = (f"[0:v]{co_ban},split[a][b];[a]trim=start={mo},setpts=PTS-STARTPTS[a1];"
+               f"[b]trim=end={mo},setpts=PTS-STARTPTS[b1];"
+               f"[a1][b1]xfade=transition=fade:duration={mo}:offset={d - 2 * mo:.3f},format=yuv420p[v]")
+        vf = ["-filter_complex", loc, "-map", "[v]"]
+    else:
+        vf = ["-vf", co_ban]
     subprocess.run([
         ffmpeg_bin, "-y", "-loglevel", "error",
-        "-i", str(raw_mp4),
-        "-vf", "scale=640:-2:flags=lanczos,fps=24",
+        "-i", str(raw_mp4), *vf,
         "-c:v", "libx264", "-profile:v", "main", "-level", "3.1",
-        "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "28",
+        "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", "25", "-g", "48",
         "-an", "-movflags", "+faststart",
         str(tmp),
     ], check=True)

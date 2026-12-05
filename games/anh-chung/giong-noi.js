@@ -44,7 +44,7 @@
       }
       if (head && /\/games\//i.test(location.href) && !window.__hoatHinhTruyenV6 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
         var scHH = document.createElement("script");
-        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261205";
+        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261205b";
         scHH.defer = true;
         head.appendChild(scHH);
       }
@@ -158,9 +158,7 @@
     var au = p.au;
     dangPhat = au;
     au.volume = job.u.volume == null ? 1 : job.u.volume;
-    if (job.ds.length && job.ds[0].au) {
-      try { job.ds[0].au.load(); } catch (e) {}
-    }
+    // (Claude 05/12/2026) bỏ lệnh load() câu kế: lệnh này xóa phần đã tải sẵn, làm hở khoảng lặng giữa các câu trên TV
     var daXong = false;
     au.onended = function () { if (daXong) return; daXong = true; tiep(job); };
     au.onerror = function () {

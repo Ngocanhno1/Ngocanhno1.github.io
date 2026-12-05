@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: doc-giong
+  cancel-in-progress: false
+
 jobs:
   doc:
     runs-on: ubuntu-latest

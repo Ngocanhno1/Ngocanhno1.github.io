@@ -1,14 +1,16 @@
 """Đọc lại TOÀN BỘ giọng game và truyện bằng edge-tts (giọng Hoài My), thay giọng VieNeu bị ngắt quãng.
 Dùng lại đúng cách gom câu của tools/doc_giong.py (cùng mã file), chia nhiều máy: MANH=<i> SO_MANH=<n>.
 Bỏ qua câu truyện đã đọc bằng Gemini (giong-gemini/da-doc.json). Nhớ tiến độ ở games/anh-chung/giong/edge-xong-<i>.txt."""
-import asyncio, json, os, re, sys, types
+import asyncio, glob, json, os, re, sys, types
 sys.path.insert(0, os.path.dirname(__file__))
 import doc_giong as G
 
 MANH, SO = int(os.environ.get("MANH", "0")), int(os.environ.get("SO_MANH", "1"))
 GIONG = "vi-VN-HoaiMyNeural"
 SO_FILE = f"{G.RA}/edge-xong-{MANH}.txt"
-xong = set(open(SO_FILE).read().split()) if os.path.exists(SO_FILE) else set()
+xong = set()
+for _f in glob.glob(f"{G.RA}/edge-xong-*.txt"):   # gộp sổ của mọi mảng: câu nào Hoài My đã đọc thì không đọc lại
+    xong.update(open(_f).read().split())
 try:
     cau = json.load(open("giong-gemini/cau.json", encoding="utf-8"))
     for m in json.load(open("giong-gemini/da-doc.json")):

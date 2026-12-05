@@ -38,8 +38,14 @@
     var s = ctx.createBufferSource(), h = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; h.type = "highpass"; h.frequency.value = 6000; g.gain.value = v;
     s.connect(h); h.connect(g); g.connect(out); s.start(t);
   }
+  var hamTieng = null;
   function tick() {
     var spb = 60 / BPM;
+    // Claude 05/12/2026: đang có giọng đọc thì nhạc nền tự nhỏ xuống (còn 35%) cho con nghe rõ lời, đọc xong to lại
+    try {
+      var doc = !!(window.speechSynthesis && window.speechSynthesis.speaking);
+      if (doc !== hamTieng && out) { hamTieng = doc; out.gain.setTargetAtTime(doc ? AM * 0.35 : AM, ctx.currentTime, doc ? 0.08 : 0.4); }
+    } catch (e) {}
     while (nextT < ctx.currentTime + 0.25) {
       var len = RHY[i % RHY.length] * spb, n = NOTES[i % NOTES.length], f = freq(n);
       if (pass % 4 === 3 && i % 2 === 1) f *= 0.5;   // lượt thứ 4 đổi màu giai điệu cho đỡ nhàm

@@ -1,4 +1,4 @@
-/* Trình phát Video Hoạt Hình AI Gemini (V6 — 05/12/2026)
+/* Trình phát Video Hoạt Hình AI Gemini (V6.1 — 05/12/2026, Claude: clip lấp đầy khung tranh, dừng khi ẩn tab)
    1. Chỉ phát <video> cho các clip hoạt hình AI đẹp từ Gemini có trong video/veo-done.json (bỏ sạch clip SVD-XT/FFmpeg tạm).
    2. Ép đủ thuộc tính autoplay muted loop playsinline webkit-playsinline để phát mượt 100% trên iPhone Safari & Smart TV LG webOS.
    3. Các ảnh .webp chưa có clip Gemini AI dùng chuyển động điện ảnh Ken Burns cực nhẹ (~2.5% trong 22s, không gây chóng mặt).
@@ -106,11 +106,19 @@
         vid.setAttribute("muted", "");
         vid.setAttribute("playsinline", "");
         vid.setAttribute("webkit-playsinline", "");
-        vid.style.cssText = (imgEl.style.cssText || "") + ";width:100%;height:auto;display:block;object-fit:cover;border-radius:inherit;";
+        vid.setAttribute("disablepictureinpicture", "");
+        vid.preload = "auto";
 
         vid.addEventListener("canplay", function () {
           if (imgEl.dataset.llVideoKey !== expectedStem) return;
           if (imgEl.parentNode && !vid.parentNode) {
+            // Claude 05/12/2026: clip lấp ĐÚNG khung tranh cũ (trước đây height:auto nên clip 16:9 chỉ phủ 60% khung 4:3 trên TV, để lộ mảng trống)
+            var par = imgEl.parentNode, cs = window.getComputedStyle(imgEl);
+            var lapDay = par.clientHeight > 0 && imgEl.offsetHeight > 0 && Math.abs(imgEl.offsetHeight - par.clientHeight) <= 3;
+            var tile = imgEl.naturalWidth && imgEl.naturalHeight ? imgEl.naturalWidth + "/" + imgEl.naturalHeight : "4/3";
+            vid.style.cssText = (imgEl.style.cssText || "") + ";display:block;object-fit:cover;border-radius:inherit;width:100%;" +
+              (lapDay ? "height:100%;" : "height:auto;aspect-ratio:" + tile + ";") +
+              (cs.position === "absolute" ? "position:absolute;top:" + cs.top + ";left:" + cs.left + ";" : "");
             xoaVideoCu(imgEl);
             imgEl.parentNode.insertBefore(vid, imgEl);
             imgEl.style.display = "none";
@@ -138,6 +146,13 @@
       })
       .catch(function () { apDungVideo(); });
 
+    // Ẩn tab / tắt màn hình: dừng clip cho TV và điện thoại đỡ nóng máy, mở lại thì phát tiếp
+    document.addEventListener("visibilitychange", function () {
+      var vs = document.querySelectorAll("video.ll-auto-video");
+      for (var k = 0; k < vs.length; k++) {
+        try { if (document.hidden) vs[k].pause(); else { var p = vs[k].play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+      }
+    });
     var mo = new MutationObserver(function () { apDungVideo(); });
     if (document.body) mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
     setInterval(apDungVideo, 1800);
