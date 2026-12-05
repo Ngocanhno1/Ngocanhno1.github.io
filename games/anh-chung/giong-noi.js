@@ -38,13 +38,13 @@
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261127";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261205";
         scUx.defer = true;
         head.appendChild(scUx);
       }
-      if (head && /\/games\//i.test(location.href) && !window.__hoatHinhTruyenV5 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
+      if (head && /\/games\//i.test(location.href) && !window.__hoatHinhTruyenV6 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
         var scHH = document.createElement("script");
-        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261128d";
+        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261205";
         scHH.defer = true;
         head.appendChild(scHH);
       }
