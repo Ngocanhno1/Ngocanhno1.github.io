@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "00:46:24 06/12/2026",
-  "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-02-5.mp4",
-  "so_clip_sach_truyen": 30,
+  "cap_nhat_luc": "00:48:28 06/12/2026",
+  "tai_khoan": "acc2",
+  "clip_moi_nhat": "sach-truyen/tuan-02-6.mp4",
+  "so_clip_sach_truyen": 31,
   "so_clip_ky_nang": 0,
   "logs": [
     "[00:43:16] 🚀 CHẠY ỔN ĐỊNH 2 LUỒNG SONG SONG XOAY VÒNG TẤT CẢ 9 ACC (['acc1', 'acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9']) | 1 Ô CHAT/ACC | Hàng đợi: 343 clip",
@@ -25,6 +25,12 @@
     "[00:46:00]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-02-3.mp4",
     "[00:46:02]   ☕ [acc2] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
     "[00:46:21]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-6 ...",
-    "[00:46:24]   ✅ [acc4] Xong sach-truyen/tuan-02-5.mp4 (657 KB — 960px chuẩn TV)"
+    "[00:46:24]   ✅ [acc4] Xong sach-truyen/tuan-02-5.mp4 (657 KB — 960px chuẩn TV)",
+    "[00:46:31]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-02-5.mp4",
+    "[00:46:32]   ☕ [acc4] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
+    "[00:46:32]   📌 [acc2] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/ecd8f247bf7cae7d",
+    "[00:46:54]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-02-bia ...",
+    "[00:47:04]   📌 [acc4] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/4183e97652f68ca7",
+    "[00:48:28]   ✅ [acc2] Xong sach-truyen/tuan-02-6.mp4 (781 KB — 960px chuẩn TV)"
   ]
 }
