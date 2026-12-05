@@ -66,3 +66,16 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Commit thẳng vào main (anh không duyệt PR), tác giả "Nguyễn Hoàng Ngọc Anh" <ngocanhbtg88@gmail.com>, lời commit tiếng Việt.
 - Không xóa tệp trong games/anh-chung/giong/, anh/, games/*/anh/ (máy chủ tạo).
 - GitHub Pages cập nhật sau ~1 phút; TV, điện thoại tự thấy bản mới.
+
+## 9. Clip hoạt hình và giọng đọc (chốt 05/12/2026 — mọi AI phải giữ)
+- LUÔN lấy bản mới nhất trên kho (git pull / tải raw từ GitHub) TRƯỚC khi sửa một tệp rồi đóng gói DEPLOY, vì gói zip ghi đè cả tệp:
+  dùng bản cũ trong trí nhớ sẽ xóa mất bản vá của người khác (hoat-hinh-truyen.js, giong-noi.js, nhac-nen.js, auto_gemini_web_video.py, tools/doc_giong*.py).
+- Clip: chỉ phát clip có tên trong games/<sach-truyen|ky-nang>/video/veo-done.json. Clip không đạt thì XÓA hẳn tệp, không để thừa trong kho.
+  Nén bằng tools/lap_muot_video.py (H.264 main 3.1, yuv420p, 24fps, rộng tối đa 960px, không tiếng, faststart, hòa mờ 0,8 giây cuối vào đầu để LẶP LIỀN MẠCH).
+  Tên clip trùng tên ảnh gốc (tuan-XX-bia, tuan-XX-1..6; Trường Kỹ Năng 01-1 ... theo tên ảnh trong games/ky-nang/anh/).
+  hoat-hinh-truyen.js tự cho clip phủ kín đúng khung tranh (không đặt height:auto). Soát clip trước khi thêm vào veo-done: mặt không nhòe, nhân vật không quay lưng, Lucie kính hồng, Lucas không kính.
+- Máy cơ quan (scripts/auto_gemini_web_video.py) làm clip theo thứ tự: truyện dở dang → truyện sắp phát (ngày gần nhất) → Trường Kỹ Năng → truyện cũ.
+- Giọng đọc: DUY NHẤT Hoài My (edge-tts vi-VN-HoaiMyNeural). Không dùng VieNeu, không chạy tools/kiem_giong.py (đọc lại bằng VieNeu).
+  Máy chủ: doc-giong.yml (mỗi đêm + khi sửa game, đọc câu mới) và doc-giong-edge.yml (đọc lại hàng loạt, 6 máy). Sổ đã đọc: games/anh-chung/giong/edge-xong-*.txt.
+  Truyện đã đọc bằng Gemini TTS ghi ở giong-gemini/da-doc.json (không đọc đè).
+- Nhạc nền (nhac-nen.js) tự nhỏ xuống 35% khi đang có giọng đọc.

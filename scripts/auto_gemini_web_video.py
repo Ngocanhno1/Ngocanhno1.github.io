@@ -262,7 +262,35 @@ def build_queue():
             stem = img.stem.lower()
             if stem not in done:
                 queue.append((proj, stem, img))
+    queue.sort(key=lambda q: thu_tu_uu_tien(q, done_map))
     return queue, done_map
+
+
+def thu_tu_uu_tien(q, done_map):
+    """Claude 05/12/2026: hạn mức video Gemini mỗi ngày có hạn, nên làm theo thứ tự có ích nhất cho các con:
+    0) truyện đang làm dở (vd tuan-17 còn 2 clip) cho trọn bộ;
+    1) truyện sắp phát (ngày phát >= hôm nay), truyện gần nhất trước;
+    2) Trường Kỹ Năng; 3) truyện đã phát từ trước (các con ít đọc lại)."""
+    import datetime as _dt
+    proj, stem, _ = q
+    stem = stem.replace("-bia", "-0")   # ảnh bìa (hiện ở Tủ sách) làm trước các trang
+    if proj != "sach-truyen":
+        return (2, natural_key(stem))
+    m = re.match(r"(tuan-\d+)", stem)
+    ma = m.group(1) if m else stem
+    done = done_map.get(proj, (None, set()))[1]
+    if any(d.startswith(ma + "-") for d in done):
+        return (0, natural_key(stem))
+    ngay = ""
+    try:
+        f = REPO_DIR / "games" / "sach-truyen" / "truyen" / (ma + ".json")
+        ngay = json.loads(f.read_text(encoding="utf-8")).get("ngay", "")
+    except Exception:
+        pass
+    hom_nay = _dt.date.today().isoformat()
+    if ngay and ngay >= hom_nay:
+        return (1, ngay, natural_key(stem))
+    return (3, natural_key(stem))
 
 
 def compress_for_tv(ffmpeg_bin: str, raw_mp4: Path, dst_mp4: Path) -> int:
