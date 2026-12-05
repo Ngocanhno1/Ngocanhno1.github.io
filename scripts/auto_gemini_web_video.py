@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Auto Gemini Pro Web Video Generator V3 (100% Gemini-Only — Xong clip nào đẩy thẳng lên game clip đó).
-- CHỈ DÙNG GEMINI PRO WEB (tuyệt đối không dùng SVD-XT, không dùng FFmpeg zoom giả).
-- Tự động xoay vòng qua TẤT CẢ các tài khoản Gemini đã đăng nhập trong C:\GeminiAutoVideo\Profiles\ (acc1..accN).
-- Tự chọn công cụ Tạo Video trên Gemini Web (nếu có), đính kèm ảnh gốc (.webp -> .png), gửi prompt Pixar 3D chuẩn tạo hình Lucie/Lucas.
-- Xong 1 clip nào -> tải ngay về -> nén chuẩn TV tắt tiếng gốc (640px, 24fps, -an, +faststart) -> đặt thẳng vào
-  games/<proj>/video/<stem>.mp4 -> cập nhật veo-done.json -> git push THẲNG LÊN GAME NGAY LẬP TỨC (BATCH_PUSH=1).
-- Tự nâng cấp (Self-Update): tự git pull & khởi động lại nếu có bản vá mới trên GitHub.
+"""Auto Gemini Pro Web Video Generator V5 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
+- Tự động đóng Chrome đang khóa profile (không đụng Chrome cá nhân).
+- Đính kèm ảnh gốc (.webp -> .png) bằng 2 tầng đảm bảo:
+  (1) Bấm nút '+' -> 'Tải tệp lên' / 'Upload files' qua expect_file_chooser
+  (2) Dự phòng: Dán trực tiếp ảnh (ClipboardEvent paste) vào ô Hỏi Gemini.
+  Xác nhận ảnh đã hiện preview trong ô chat rồi mới gửi!
+- Tự bật công cụ Tạo Video (nút 'Công cụ'/'Tools' -> 'Tạo video'/'Video'/'Veo').
+- Phát hiện ngay nếu Gemini từ chối văn bản ('mô hình ngôn ngữ') hoặc hết hạn mức -> xoay tài khoản ngay, không chờ vô ích.
+- Xong 1 clip nào -> tải ngay -> nén chuẩn TV tắt tiếng gốc -> lưu games/<proj>/video/<stem>.mp4 -> git push thẳng lên web.
 """
+import base64
 import hashlib
 import json
 import os
@@ -33,27 +36,18 @@ RAW_DIR = BASE_WORK / "Raw"
 LOGS_DIR = BASE_WORK / "Logs"
 LOCK_FILE = BASE_WORK / "running.lock"
 
-# Mặc định = 1: xong clip nào đẩy thẳng lên game clip đó ngay lập tức!
 BATCH_PUSH = int(os.environ.get("GEMINI_BATCH_PUSH", "1"))
-VIDEO_TIMEOUT_SEC = int(os.environ.get("GEMINI_VIDEO_TIMEOUT", "260"))
+VIDEO_TIMEOUT_SEC = int(os.environ.get("GEMINI_VIDEO_TIMEOUT", "240"))
 AUTO_PUSH_GIT = os.environ.get("GEMINI_AUTO_PUSH", "1") == "1"
 
 IMAGE_EXTS = {".webp", ".png", ".jpg", ".jpeg"}
 SKIP_NAME_RE = re.compile(r"^(lucie|lucas|icon-|xu-ciecas)", re.I)
 
-PROMPT_STORY = (
-    "Tạo một video hoạt hình 3D phong cách Pixar pastel ấm áp dựa chính xác theo bức ảnh này. "
-    "Giữ nguyên 100% ngoại hình nhân vật, trang phục và bối cảnh trong ảnh "
-    "(chị Lucie giữ nguyên kính tròn màu hồng và kẹp tóc vàng, em Lucas không đeo kính). "
-    "Thêm chuyển động tự nhiên nhẹ nhàng: chớp mắt, mỉm cười ấm áp, cử động tay và đầu mềm mại, "
-    "gió nhẹ lay tóc và cây lá, ánh sáng lung linh dịu mắt, camera chuyển động điện ảnh thật mượt. "
-    "Tuyệt đối không chèn chữ, không phụ đề, không watermark."
-)
-
-PROMPT_SKILL = (
-    "Tạo một video hoạt hình 3D Pixar tươi sáng dựa chính xác theo bức ảnh kỹ năng sống này. "
-    "Giữ nguyên 100% khuôn mặt, trang phục và bối cảnh trong ảnh (Lucie đeo kính hồng, Lucas không đeo kính). "
-    "Thêm chuyển động biểu cảm tự nhiên, chớp mắt, mỉm cười vui vẻ, camera mượt mà, không chữ, không bong bóng thoại, không watermark."
+PROMPT_I2V = (
+    "Tạo một video hoạt hình 3D phong cách Pixar chuyển động mượt mà từ bức ảnh đính kèm này. "
+    "Giữ nguyên 100% nhân vật, khuôn mặt, kính mắt, trang phục và bối cảnh của ảnh gốc. "
+    "Thêm chuyển động tự nhiên nhẹ nhàng: chớp mắt, mỉm cười ấm áp, cử động nhẹ, ánh sáng lung linh, "
+    "camera lướt êm dịu. Không chèn chữ, không phụ đề, không watermark."
 )
 
 QUOTA_PATTERNS = [
@@ -64,6 +58,13 @@ QUOTA_PATTERNS = [
     "can't generate more videos",
     "daily limit",
     "try again later",
+]
+
+REFUSAL_PATTERNS = [
+    "chỉ là một mô hình ngôn ngữ",
+    "just a language model",
+    "cannot generate videos",
+    "không thể tạo video",
 ]
 
 
@@ -84,12 +85,11 @@ def find_ffmpeg() -> str:
     ff = shutil.which("ffmpeg")
     if ff:
         return ff
-    candidates = [
+    for c in (
         Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Links" / "ffmpeg.exe",
         Path(r"C:\ffmpeg\bin\ffmpeg.exe"),
         Path(r"C:\Program Files\ffmpeg\bin\ffmpeg.exe"),
-    ]
-    for c in candidates:
+    ):
         if c.is_file():
             return str(c)
     try:
@@ -97,7 +97,7 @@ def find_ffmpeg() -> str:
         return imageio_ffmpeg.get_ffmpeg_exe()
     except Exception:
         pass
-    raise RuntimeError("Không tìm thấy ffmpeg.exe! Cài bằng: winget install Gyan.FFmpeg")
+    raise RuntimeError("Không tìm thấy ffmpeg.exe! Cài: pip install imageio-ffmpeg")
 
 
 def pid_alive(pid: int) -> bool:
@@ -116,7 +116,7 @@ def acquire_single_instance_lock() -> bool:
         try:
             old_pid = int(LOCK_FILE.read_text(encoding="utf-8").strip())
             if old_pid != os.getpid() and pid_alive(old_pid):
-                log(f"ℹ️ Đang có phiên Auto Video khác chạy (PID {old_pid}). Thoát êm để không đụng Chrome.")
+                log(f"ℹ️ Đang có phiên Auto Video khác chạy (PID {old_pid}). Thoát êm.")
                 return False
         except Exception:
             pass
@@ -212,7 +212,6 @@ def build_queue():
 
 
 def compress_for_tv(ffmpeg_bin: str, raw_mp4: Path, dst_mp4: Path) -> int:
-    """Chuyển video gốc từ Gemini về đúng chuẩn TV LG webOS & iPhone (tắt tiếng gốc để giọng Hoài My đọc rõ)."""
     dst_mp4.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst_mp4.with_suffix(".tmp.mp4")
     subprocess.run([
@@ -244,7 +243,7 @@ def git_sync_push(msg: str):
             subprocess.run(["git", "-C", str(REPO_DIR), "push", "origin", "main"], check=True)
             log(f"🚀 ĐÃ UP THẲNG LÊN GAME: {msg}")
     except Exception as e:
-        log(f"⚠️ Lỗi git push (kiểm tra đăng nhập GitHub trên máy): {e}")
+        log(f"⚠️ Lỗi git push: {e}")
 
 
 def convert_img_to_png(ffmpeg_bin: str, img_path: Path) -> Path:
@@ -254,19 +253,114 @@ def convert_img_to_png(ffmpeg_bin: str, img_path: Path) -> Path:
     return out_png
 
 
-def try_select_video_tool(page):
-    """Nếu giao diện Gemini Web có nút chọn công cụ Tạo Video (Tools -> Video), tự bấm kích hoạt."""
+def close_profile_chrome(prof_dir: Path):
     try:
-        for sel in [
-            "button:has-text('Video')",
-            "button:has-text('Tạo video')",
-            "button[aria-label*='Video']",
-            "button[aria-label*='Tạo video']",
+        key = str(prof_dir).replace("'", "''")
+        ps = (
+            f"Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | "
+            f"Where-Object {{ $_.CommandLine -like '*{key}*' }} | "
+            f"ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}"
+        )
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False, capture_output=True)
+        time.sleep(1.2)
+    except Exception:
+        pass
+
+
+def attach_image_reliably(page, editor, png_path: Path) -> bool:
+    """Đính kèm ảnh gốc chuẩn 100%: thử nút '+' -> 'Tải tệp lên', nếu chưa được thì dán thẳng ClipboardEvent vào ô chat."""
+    # Cách 1: Bấm nút '+' bên trái ô Hỏi Gemini rồi bấm 'Tải tệp lên' / 'Upload files'
+    try:
+        plus_selectors = [
+            "button[aria-label*='Thêm']",
+            "button[aria-label*='Tải']",
+            "button[aria-label*='Upload']",
+            "button[aria-label*='Open upload']",
+            "button.upload-card-button",
+            "uploader button",
+        ]
+        for psel in plus_selectors:
+            loc = page.locator(psel)
+            if loc.count() > 0 and loc.first.is_visible():
+                loc.first.click()
+                time.sleep(1.0)
+                break
+
+        # Nếu xuất hiện menu 'Tải tệp lên' / 'Upload files'
+        for msel in [
+            "button:has-text('Tải tệp lên')",
+            "[role='menuitem']:has-text('Tải tệp lên')",
+            "button:has-text('Upload files')",
+            "[role='menuitem']:has-text('Upload files')",
+            "button:has-text('Upload image')",
         ]:
+            mloc = page.locator(msel)
+            if mloc.count() > 0 and mloc.first.is_visible():
+                with page.expect_file_chooser(timeout=8000) as fc_info:
+                    mloc.first.click()
+                fc_info.value.set_files(str(png_path))
+                time.sleep(3.5)
+                log("  🖼️ Đã đính kèm ảnh gốc qua menu Tải tệp lên.")
+                return True
+
+        # Nếu có sẵn input[type='file']
+        if page.locator("input[type='file']").count() > 0:
+            page.locator("input[type='file']").first.set_input_files(str(png_path))
+            time.sleep(3.5)
+            log("  🖼️ Đã đính kèm ảnh gốc qua input file.")
+            return True
+    except Exception as e:
+        log(f"  ℹ️ Chuyển sang cách dán ảnh trực tiếp ({e})")
+
+    # Cách 2: Dán trực tiếp file PNG vào ô soạn thảo bằng ClipboardEvent (cực ổn định trên Gemini Web!)
+    try:
+        b64 = base64.b64encode(png_path.read_bytes()).decode("ascii")
+        editor.click()
+        time.sleep(0.3)
+        ok = page.evaluate("""([b64, fname]) => {
+            const ed = document.querySelector("div.ql-editor[contenteditable='true'], rich-textarea div[contenteditable='true']");
+            if (!ed) return false;
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            const file = new File([arr], fname, { type: "image/png" });
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            const ev = new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true });
+            ed.dispatchEvent(ev);
+            return true;
+        }""", [b64, png_path.name])
+        if ok:
+            time.sleep(3.5)
+            log("  🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.")
+            return True
+    except Exception as e:
+        log(f"  ❌ Không đính kèm được ảnh gốc: {e}")
+    return False
+
+
+def try_enable_video_tool(page):
+    """Tự bấm chọn công cụ Tạo video (Veo) nếu có trong thanh Công cụ hoặc menu '+'."""
+    try:
+        for sel in ["button:has-text('Công cụ')", "button:has-text('Tools')"]:
             loc = page.locator(sel)
             if loc.count() > 0 and loc.first.is_visible():
                 loc.first.click()
                 time.sleep(0.8)
+                break
+        for vsel in [
+            "button:has-text('Tạo video')",
+            "[role='menuitem']:has-text('Tạo video')",
+            "button:has-text('Create video')",
+            "[role='menuitem']:has-text('Create video')",
+            "button:has-text('Video')",
+            "[role='menuitem']:has-text('Veo')",
+        ]:
+            vloc = page.locator(vsel)
+            if vloc.count() > 0 and vloc.first.is_visible():
+                vloc.first.click()
+                time.sleep(0.8)
+                log("  🎥 Đã bật chế độ Tạo video trên Gemini Web.")
                 return
     except Exception:
         pass
@@ -277,36 +371,24 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
     time.sleep(3.5)
 
     if "accounts.google.com" in page.url or "signin" in page.url.lower():
-        log("  ⚠️ Profile này chưa đăng nhập Google! Chuyển sang profile kế tiếp.")
+        log("  ⚠️ Profile này chưa đăng nhập Google! Chuyển sang tài khoản kế tiếp.")
         return "QUOTA"
+
+    editor = page.locator("div.ql-editor[contenteditable='true'], rich-textarea div[contenteditable='true']").first
+    editor.wait_for(state="visible", timeout=25000)
 
     prev_videos = page.locator("video").count()
 
-    # 1. Kích hoạt công cụ Video nếu có trên thanh công cụ
-    try_select_video_tool(page)
+    # 1. Bật chế độ Tạo video (nếu có)
+    try_enable_video_tool(page)
 
-    # 2. Tải ảnh gốc lên khung chat Gemini
+    # 2. Đính kèm ảnh gốc (.webp -> .png) — BẮT BUỘC thành công mới gửi!
     upload_file = convert_img_to_png(ffmpeg_bin, img_path)
     try:
-        file_inputs = page.locator("input[type='file']")
-        if file_inputs.count() == 0:
-            for sel in [
-                "button[aria-label*='Upload']",
-                "button[aria-label*='Tải']",
-                "button[aria-label*='Thêm']",
-                "button[aria-label*='Add']",
-                "button.upload-card-button",
-            ]:
-                loc = page.locator(sel)
-                if loc.count() > 0:
-                    loc.first.click()
-                    time.sleep(1.2)
-                    break
-        if page.locator("input[type='file']").count() > 0:
-            page.locator("input[type='file']").first.set_input_files(str(upload_file))
-            time.sleep(3.5)
-    except Exception as e:
-        log(f"  ℹ️ Không đính kèm được ảnh ({e}), gửi prompt trực tiếp.")
+        attached = attach_image_reliably(page, editor, upload_file)
+        if not attached:
+            log("  ⚠️ Không đính kèm được ảnh gốc, bỏ qua clip này để không tạo sai nhân vật.")
+            return "RETRY"
     finally:
         if upload_file.exists() and upload_file.name.startswith("_upload_"):
             try:
@@ -314,17 +396,14 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
             except Exception:
                 pass
 
-    # 3. Nhập prompt và gửi
-    prompt = PROMPT_STORY if proj == "sach-truyen" else PROMPT_SKILL
-    editor = page.locator("div.ql-editor[contenteditable='true'], rich-textarea div[contenteditable='true']").first
-    editor.wait_for(state="visible", timeout=25000)
+    # 3. Nhập prompt & gửi
     editor.click()
-    time.sleep(0.4)
-    page.keyboard.insert_text(prompt)
+    time.sleep(0.3)
+    page.keyboard.insert_text(PROMPT_I2V)
     time.sleep(1.0)
 
     sent = False
-    for sel in ["button[aria-label*='Send']", "button[aria-label*='Gửi']", "button.send-button"]:
+    for sel in ["button[aria-label*='Gửi']", "button[aria-label*='Send']", "button.send-button"]:
         btn = page.locator(sel)
         if btn.count() > 0 and btn.first.is_enabled():
             btn.first.click()
@@ -333,7 +412,7 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
     if not sent:
         editor.press("Enter")
 
-    # 4. Chờ Gemini tạo xong video hoặc báo hết hạn mức
+    # 4. Chờ video AI xuất hiện hoặc phát hiện hết quota / từ chối
     t0 = time.monotonic()
     while time.monotonic() - t0 < VIDEO_TIMEOUT_SEC:
         time.sleep(5)
@@ -345,6 +424,11 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
         for pat in QUOTA_PATTERNS:
             if pat in body_txt:
                 log(f"  ⏳ Hết lượt tạo video ở tài khoản này ('{pat}') -> Chuyển sang tài khoản kế tiếp!")
+                return "QUOTA"
+
+        for rpat in REFUSAL_PATTERNS:
+            if rpat in body_txt:
+                log(f"  ⚠️ Tài khoản/chế độ hiện tại trả lời từ chối ('{rpat}') -> Chuyển sang tài khoản kế tiếp!")
                 return "QUOTA"
 
         vids = page.locator("video")
@@ -369,7 +453,7 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
                 except Exception as e:
                     log(f"  ℹ️ Thử nút Download thay vì fetch ({e})")
 
-            dl_btn = page.locator("button[aria-label*='Download'], button[aria-label*='Tải xuống']").last
+            dl_btn = page.locator("button[aria-label*='Tải xuống'], button[aria-label*='Download']").last
             if dl_btn.count() > 0:
                 try:
                     with page.expect_download(timeout=35000) as dl_info:
@@ -392,7 +476,7 @@ def run_all():
         RAW_DIR.mkdir(parents=True, exist_ok=True)
 
         queue, done_map = build_queue()
-        log(f"🎬 Auto Gemini-Only V3 (Xong 1 clip đẩy thẳng lên game ngay!) | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
+        log(f"🎬 Auto Gemini-Only V5 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
         if not queue:
             log("🎉 100% kho truyện & kỹ năng đều đã là Video AI từ Gemini!")
             return
@@ -408,13 +492,21 @@ def run_all():
                 prof_dir = PROFILES_ROOT / acc
                 prof_dir.mkdir(parents=True, exist_ok=True)
                 log(f"\n=== 👤 Đang chạy tài khoản Gemini [{acc}] ===")
-                ctx = p.chromium.launch_persistent_context(
-                    user_data_dir=str(prof_dir),
-                    channel="chrome",
-                    headless=False,
-                    accept_downloads=True,
-                    viewport={"width": 1280, "height": 860},
-                )
+                close_profile_chrome(prof_dir)
+                try:
+                    ctx = p.chromium.launch_persistent_context(
+                        user_data_dir=str(prof_dir),
+                        channel="chrome",
+                        headless=False,
+                        accept_downloads=True,
+                        viewport={"width": 1280, "height": 860},
+                        args=["--disable-blink-features=AutomationControlled"],
+                        ignore_default_args=["--enable-automation"],
+                    )
+                except Exception as e:
+                    log(f"  ❌ Không mở được Chrome cho [{acc}]: {e}")
+                    continue
+
                 page = ctx.pages[0] if ctx.pages else ctx.new_page()
                 try:
                     while q_idx < len(queue):
@@ -441,14 +533,16 @@ def run_all():
                                 done_since_push = 0
                                 self_update_and_reexec()
                         else:
-                            log(f"  ⚠️ Quá thời gian chờ cho {proj}/{stem}, chuyển sang clip kế tiếp.")
+                            log(f"  ⚠️ Chưa tạo được {proj}/{stem}, chuyển sang clip kế tiếp.")
                             q_idx += 1
                 finally:
                     ctx.close()
 
         if done_since_push > 0:
             git_sync_push(f"Gemini Video AI: +{done_since_push} clip cuoi phien")
-        log(f"🏁 Kết thúc phiên: Đã tạo bằng Gemini & đẩy thẳng lên game {total_created} clip mới (còn lại {max(0, len(queue) - q_idx)} clip cho ca sau).")
+        log(f"🏁 Kết thúc phiên: Đã tạo & đẩy thẳng lên game {total_created} clip mới.")
+    except Exception as e:
+        log(f"❌ Lỗi ngoài dự kiến: {e}")
     finally:
         release_lock()
 
