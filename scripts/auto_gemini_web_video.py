@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Auto Gemini Pro Web Video Generator V6 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
+"""Auto Gemini Pro Web Video Generator V7 (100% Gemini-Only — Đính kèm ảnh gốc chuẩn 100% + Bật nút Tạo Video).
 - Tự động đóng Chrome đang khóa profile (không đụng Chrome cá nhân).
 - Đính kèm ảnh gốc (.webp -> .png) bằng 2 tầng đảm bảo:
   (1) Bấm nút '+' -> 'Tải tệp lên' / 'Upload files' qua expect_file_chooser
@@ -341,6 +341,32 @@ def attach_image_reliably(page, editor, png_path: Path) -> bool:
     return False
 
 
+def ensure_auto_or_pro_model(page):
+    """Nếu tài khoản đang bị kẹt ở model chỉ-văn-bản (như Neon), tự đổi về Tự động / Auto / Pro để tạo được video."""
+    try:
+        neon_btn = page.locator("button:has-text('Neon')")
+        if neon_btn.count() > 0 and neon_btn.first.is_visible():
+            neon_btn.first.click()
+            time.sleep(0.8)
+            for target in [
+                "[role='menuitem']:has-text('Tự động')",
+                "button:has-text('Tự động')",
+                "[role='menuitem']:has-text('Auto')",
+                "button:has-text('Auto')",
+                "[role='menuitem']:has-text('Pro')",
+                "button:has-text('Pro')",
+            ]:
+                tloc = page.locator(target)
+                if tloc.count() > 0 and tloc.first.is_visible():
+                    tloc.first.click()
+                    time.sleep(0.8)
+                    log("  🔀 Đã tự đổi model từ Neon sang Tự động/Pro để bật tạo video!")
+                    return
+            page.keyboard.press("Escape")
+    except Exception:
+        pass
+
+
 def try_enable_video_tool(page):
     """Tự bấm chọn công cụ Tạo video (Veo) trong thanh Công cụ hoặc menu dấu '+'."""
     def click_video_item():
@@ -398,7 +424,8 @@ def generate_one_clip_on_page(page, ffmpeg_bin: str, proj: str, stem: str, img_p
 
     prev_videos = page.locator("video").count()
 
-    # 1. Bật chế độ Tạo video (nếu có)
+    # 1. Đảm bảo không bị kẹt ở model Neon + bật chế độ Tạo video (nếu có)
+    ensure_auto_or_pro_model(page)
     try_enable_video_tool(page)
 
     # 2. Đính kèm ảnh gốc (.webp -> .png) — BẮT BUỘC thành công mới gửi!
@@ -495,7 +522,7 @@ def run_all():
         RAW_DIR.mkdir(parents=True, exist_ok=True)
 
         queue, done_map = build_queue()
-        log(f"🎬 Auto Gemini-Only V6 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
+        log(f"🎬 Auto Gemini-Only V7 | Hàng đợi: {len(queue)} clip | Tài khoản: {accounts}")
         if not queue:
             log("🎉 100% kho truyện & kỹ năng đều đã là Video AI từ Gemini!")
             return
