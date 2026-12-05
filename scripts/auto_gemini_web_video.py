@@ -194,6 +194,7 @@ def self_update_and_reexec() -> None:
     me = Path(__file__).resolve()
     before = file_sha256(me)
     try:
+        subprocess.run(["git", "-C", str(REPO_DIR), "rebase", "--abort"], check=False, capture_output=True)   # gỡ kẹt rebase cũ nếu có
         subprocess.run(["git", "-C", str(REPO_DIR), "pull", "--rebase", "--autostash", "origin", "main"], check=False)
     except Exception as e:
         log(f"[AutoUpdate] Bỏ qua git pull: {e}")
@@ -234,7 +235,7 @@ def save_manifests(vid_dir: Path, done_set: set):
     (vid_dir / "veo-done.json").write_text(
         json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    vids = sorted(p.stem for p in vid_dir.glob("*.mp4") if p.stat().st_size > 15000)
+    vids = sorted(done_set)   # Claude 05/12: chỉ liệt kê clip đạt (đã duyệt), không tính tệp cũ còn sót
     (vid_dir / "danh-sach-video.json").write_text(
         json.dumps(vids, ensure_ascii=False), encoding="utf-8"
     )
@@ -328,19 +329,75 @@ def compress_for_tv(ffmpeg_bin: str, raw_mp4: Path, dst_mp4: Path) -> int:
     raise RuntimeError("File MP4 sau nén quá nhỏ hoặc lỗi.")
 
 
+THU_MUC_DAY = ["games/sach-truyen/video", "games/ky-nang/video", "trang-thai"]
+
+
+def _git(*a, check=False):
+    return subprocess.run(["git", "-C", str(REPO_DIR), *a], capture_output=True, text=True, errors="ignore", check=check)
+
+
 def git_sync_push(msg: str):
+    """Claude 05/12/2026: đẩy clip kiểu KHÔNG BAO GIỜ KẸT.
+    Bản cũ dùng pull --rebase: nếu trên kho có người sửa cùng tệp (xóa clip cũ, sửa veo-done.json)
+    thì rebase dừng giữa chừng, mọi lần đẩy sau và cả tự nâng cấp đều hỏng.
+    Bản này: chụp lại clip vừa làm -> đưa máy về đúng bản mới nhất trên GitHub (chỉ đụng thư mục video, trang-thai)
+    -> chép clip vào lại -> gộp veo-done.json (hợp hai bên) -> xóa clip thừa không có trong veo-done -> đẩy; lỗi thì thử lại."""
     if not AUTO_PUSH_GIT:
         return
-    try:
-        subprocess.run(["git", "-C", str(REPO_DIR), "add", "games/sach-truyen/video", "games/ky-nang/video", "trang-thai"], check=True)
-        diff = subprocess.run(["git", "-C", str(REPO_DIR), "diff", "--cached", "--quiet"])
-        if diff.returncode != 0:
-            subprocess.run(["git", "-C", str(REPO_DIR), "commit", "-m", msg], check=True)
-            subprocess.run(["git", "-C", str(REPO_DIR), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
-            subprocess.run(["git", "-C", str(REPO_DIR), "push", "origin", "main"], check=True)
-            log(f"🚀 ĐÃ UP THẲNG LÊN GAME: {msg}")
-    except Exception as e:
-        log(f"⚠️ Lỗi git push: {e}")
+    for lan in range(4):
+        try:
+            _git("rebase", "--abort"); _git("merge", "--abort")
+            _git("fetch", "-q", "origin", "main", check=True)
+            doi = set(_git("diff", "--name-only", "origin/main", "--", *THU_MUC_DAY).stdout.split())
+            doi |= set(_git("ls-files", "--others", "--exclude-standard", "--", *THU_MUC_DAY).stdout.split())
+            chup = {}
+            for rp in doi:
+                f = REPO_DIR / rp
+                if f.is_file():
+                    chup[rp] = f.read_bytes()
+            _git("reset", "-q", "HEAD", "--", *THU_MUC_DAY)
+            _git("checkout", "-q", "--", *THU_MUC_DAY)
+            _git("clean", "-fdq", "--", *THU_MUC_DAY)
+            if _git("reset", "-q", "--keep", "origin/main").returncode != 0:
+                log("⚠️ Máy có sửa tay ở tệp khác trùng với bản trên GitHub, tạm dừng đẩy (không ghi đè việc của anh).")
+                for rp, b in chup.items():
+                    (REPO_DIR / rp).parent.mkdir(parents=True, exist_ok=True); (REPO_DIR / rp).write_bytes(b)
+                return
+            for d in ["games/sach-truyen/video", "games/ky-nang/video"]:
+                vd = REPO_DIR / d
+                kho = load_veo_done(vd)
+                rp_vd = d + "/veo-done.json"
+                may = set()
+                if rp_vd in chup:
+                    txt = chup[rp_vd].decode("utf-8", "ignore")
+                    try:
+                        may = {str(x).lower() for x in json.loads(txt)}
+                    except Exception:   # tệp dính dấu xung đột git: vẫn nhặt đủ tên clip của cả hai bên
+                        may = {x.lower() for x in re.findall(r'"([A-Za-z0-9_-]+)"', txt)}
+                hop = kho | may
+                for rp, b in chup.items():
+                    if rp.startswith(d + "/") and rp.endswith(".mp4") and Path(rp).stem.lower() in hop:
+                        (REPO_DIR / rp).write_bytes(b)
+                if vd.is_dir():
+                    for f in vd.glob("*.mp4"):
+                        if f.stem.lower() not in hop:
+                            f.unlink()   # clip thừa (bản SVD cũ, clip bị loại) không phát nữa thì bỏ cho gọn kho
+                    save_manifests(vd, hop)
+            for rp, b in chup.items():
+                if rp.startswith("trang-thai/"):
+                    (REPO_DIR / rp).parent.mkdir(parents=True, exist_ok=True); (REPO_DIR / rp).write_bytes(b)
+            _git("add", "-A", "--", *THU_MUC_DAY, check=True)
+            if _git("diff", "--cached", "--quiet").returncode == 0:
+                return
+            _git("commit", "-q", "-m", msg, check=True)
+            if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
+                log(f"🚀 ĐÃ UP THẲNG LÊN GAME: {msg}")
+                return
+            log(f"  … GitHub vừa có bản mới, thử đẩy lại ({lan + 1}/4)")
+            time.sleep(5 + 5 * lan)
+        except Exception as e:
+            log(f"⚠️ Lỗi git push (lần {lan + 1}): {e}")
+            time.sleep(5)
 
 
 def convert_img_to_png(ffmpeg_bin: str, img_path: Path) -> Path:
