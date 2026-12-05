@@ -348,7 +348,10 @@ def git_sync_push(msg: str):
         try:
             _git("rebase", "--abort"); _git("merge", "--abort")
             _git("fetch", "-q", "origin", "main", check=True)
-            doi = set(_git("diff", "--name-only", "origin/main", "--", *THU_MUC_DAY).stdout.split())
+            # chỉ lấy tệp CHÍNH MÁY NÀY đổi (chưa commit, hoặc commit chưa lên GitHub) — không lấy tệp
+            # chỉ GitHub đổi (vd clip vừa được làm liền mạch trên máy chủ), kẻo đè bản cũ của máy lên
+            doi = set(_git("diff", "--name-only", "HEAD", "--", *THU_MUC_DAY).stdout.split())
+            doi |= set(_git("diff", "--name-only", "origin/main...HEAD", "--", *THU_MUC_DAY).stdout.split())
             doi |= set(_git("ls-files", "--others", "--exclude-standard", "--", *THU_MUC_DAY).stdout.split())
             chup = {}
             for rp in doi:
