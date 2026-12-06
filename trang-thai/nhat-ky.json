@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "06:47:59 07/12/2026",
-  "tai_khoan": "acc7",
-  "clip_moi_nhat": "ky-nang/01-3.mp4",
+  "cap_nhat_luc": "06:49:44 07/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "ky-nang/01-4.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 9,
+  "so_clip_ky_nang": 10,
   "logs": [
-    "[06:37:28] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
-    "[06:37:29] ⏭️ Tự động bỏ qua 5 acc đã chạy/hết hạn mức hôm nay: acc1 (Hết hạn mức hôm nay (đã tạo 4 clip)), acc2 (Hết hạn mức hôm nay (đã tạo 9 clip)), acc3 (Hết hạn mức hôm nay (đã tạo 5 clip)), acc4 (Hết hạn mức hôm nay (đã tạo 1 clip)), acc6 (Đã tạo 2 clip hôm nay)",
-    "[06:37:29] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 216 clip).",
-    "[06:37:29] 🚀 CHẠY TIẾP 2 LUỒNG SONG SONG | 5 ACC CHƯA CHẠY HÔM NAY (['acc5', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 216 clip",
     "[06:37:29] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
     "[06:37:30] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
     "[06:37:36]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-6 ...",
@@ -44,6 +40,10 @@
     "[06:46:55]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: ky-nang/01-2.mp4",
     "[06:46:56]   ☕ [acc5] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
     "[06:47:26]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: ky-nang/01-4 ...",
-    "[06:47:59]   ✅ [acc7] Xong ky-nang/01-3.mp4 (1170 KB — 960px chuẩn TV)"
+    "[06:47:59]   ✅ [acc7] Xong ky-nang/01-3.mp4 (1170 KB — 960px chuẩn TV)",
+    "[06:48:05]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: ky-nang/01-3.mp4",
+    "[06:48:06]   ☕ [acc7] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
+    "[06:48:34]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: ky-nang/02-3 ...",
+    "[06:49:44]   ✅ [acc5] Xong ky-nang/01-4.mp4 (1131 KB — 960px chuẩn TV)"
   ]
 }
