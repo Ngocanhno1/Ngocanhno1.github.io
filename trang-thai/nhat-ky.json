@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "16:37:41 06/12/2026",
-  "tai_khoan": "acc8",
-  "clip_moi_nhat": "sach-truyen/tuan-39-5.mp4",
-  "so_clip_sach_truyen": 110,
+  "cap_nhat_luc": "16:40:25 06/12/2026",
+  "tai_khoan": "acc7",
+  "clip_moi_nhat": "sach-truyen/tuan-39-6.mp4",
+  "so_clip_sach_truyen": 111,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[16:23:30]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-1 ...",
-    "[16:25:32]   ✅ [acc6] Xong sach-truyen/tuan-38-1.mp4 (832 KB — 960px chuẩn TV)",
-    "[16:25:38]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-38-1.mp4",
-    "[16:25:38]   ☕ [acc6] Nghỉ giãn nhịp 18s cho an toàn IP trước clip kế...",
-    "[16:26:00]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-2 ...",
-    "[16:28:05]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-37-6 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
-    "[16:28:05]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-3 ...",
-    "[16:28:19]   ✅ [acc6] Xong sach-truyen/tuan-38-2.mp4 (755 KB — 960px chuẩn TV)",
     "[16:28:24]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-38-2.mp4",
     "[16:28:25]   ☕ [acc6] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
     "[16:29:01]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-4 ...",
@@ -44,6 +36,14 @@
     "[16:35:34]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-4 ...",
     "[16:35:46] 👤 [acc8 (tbtgdvtw@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
     "[16:35:58]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-5 ...",
-    "[16:37:41]   ✅ [acc8] Xong sach-truyen/tuan-39-5.mp4 (600 KB — 960px chuẩn TV)"
+    "[16:37:41]   ✅ [acc8] Xong sach-truyen/tuan-39-5.mp4 (600 KB — 960px chuẩn TV)",
+    "[16:37:46]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-39-5.mp4",
+    "[16:37:47]   ☕ [acc8] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
+    "[16:37:53]   ℹ️ [acc7] Gemini đã trả lời xong nhưng không xuất video cho tuan-39-4.",
+    "[16:37:53]   ⚠️ [acc7] Chưa ra video cho sach-truyen/tuan-39-4 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
+    "[16:37:57]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-6 ...",
+    "[16:38:18]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-40-bia ...",
+    "[16:38:26]   📌 [acc8] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/bd0f5a26331d64f2",
+    "[16:40:25]   ✅ [acc7] Xong sach-truyen/tuan-39-6.mp4 (562 KB — 960px chuẩn TV)"
   ]
 }
