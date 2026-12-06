@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "17:25:59 06/12/2026",
+  "cap_nhat_luc": "17:28:32 06/12/2026",
   "tai_khoan": "acc3",
-  "clip_moi_nhat": "sach-truyen/tuan-32-2.mp4",
-  "so_clip_sach_truyen": 119,
+  "clip_moi_nhat": "sach-truyen/tuan-32-3.mp4",
+  "so_clip_sach_truyen": 120,
   "so_clip_ky_nang": 3,
   "logs": [
     "[17:21:55] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -24,6 +24,10 @@
     "[17:23:41]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-31-6.mp4",
     "[17:23:42]   ☕ [acc3] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
     "[17:24:02]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-32-2 ...",
-    "[17:25:59]   ✅ [acc3] Xong sach-truyen/tuan-32-2.mp4 (775 KB — 960px chuẩn TV)"
+    "[17:25:59]   ✅ [acc3] Xong sach-truyen/tuan-32-2.mp4 (775 KB — 960px chuẩn TV)",
+    "[17:26:04]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-32-2.mp4",
+    "[17:26:05]   ☕ [acc3] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
+    "[17:26:32]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-32-3 ...",
+    "[17:28:32]   ✅ [acc3] Xong sach-truyen/tuan-32-3.mp4 (686 KB — 960px chuẩn TV)"
   ]
 }
