@@ -1,16 +1,10 @@
 {
-  "cap_nhat_luc": "14:41:35 06/12/2026",
+  "cap_nhat_luc": "14:45:12 06/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-33-3.mp4",
-  "so_clip_sach_truyen": 88,
+  "clip_moi_nhat": "sach-truyen/tuan-33-5.mp4",
+  "so_clip_sach_truyen": 89,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[14:10:18]   ⚠️ [acc3] Quá thời gian chờ sach-truyen/tuan-29-2, chuyển sang clip kế.",
-    "[14:10:21]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-4 ...",
-    "[14:14:19]   ⚠️ [acc2] Quá thời gian chờ sach-truyen/tuan-29-3, chuyển sang clip kế.",
-    "[14:14:20]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-31-4 ...",
-    "[14:14:52]   ⚠️ [acc3] Quá thời gian chờ sach-truyen/tuan-29-4, chuyển sang clip kế.",
-    "[14:14:55]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-31-6 ...",
     "[14:18:50]   ⚠️ [acc2] Quá thời gian chờ sach-truyen/tuan-31-4, chuyển sang clip kế.",
     "[14:18:50]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-32-bia ...",
     "[14:19:26]   ⚠️ [acc3] Quá thời gian chờ sach-truyen/tuan-31-6, chuyển sang clip kế.",
@@ -44,6 +38,12 @@
     "[14:38:58]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-3 ...",
     "[14:39:31]   ⚠️ [acc4] Quá thời gian chờ sach-truyen/tuan-33-1, chuyển sang clip kế.",
     "[14:39:34]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-4 ...",
-    "[14:41:35]   ✅ [acc2] Xong sach-truyen/tuan-33-3.mp4 (660 KB — 960px chuẩn TV)"
+    "[14:41:35]   ✅ [acc2] Xong sach-truyen/tuan-33-3.mp4 (660 KB — 960px chuẩn TV)",
+    "[14:41:41]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-3.mp4",
+    "[14:41:42]   ☕ [acc2] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
+    "[14:42:06]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-5 ...",
+    "[14:44:05]   ⚠️ [acc4] Quá thời gian chờ sach-truyen/tuan-33-4, chuyển sang clip kế.",
+    "[14:44:08]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-6 ...",
+    "[14:45:12]   ✅ [acc2] Xong sach-truyen/tuan-33-5.mp4 (782 KB — 960px chuẩn TV)"
   ]
 }
