@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "16:22:59 06/12/2026",
+  "cap_nhat_luc": "16:25:32 06/12/2026",
   "tai_khoan": "acc6",
-  "clip_moi_nhat": "sach-truyen/tuan-38-bia.mp4",
-  "so_clip_sach_truyen": 106,
+  "clip_moi_nhat": "sach-truyen/tuan-38-1.mp4",
+  "so_clip_sach_truyen": 107,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[16:09:41]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-3 ...",
-    "[16:10:19]   ℹ️ [acc3] Gemini đã trả lời xong nhưng không xuất video cho tuan-36-3.",
-    "[16:10:19]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-36-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[16:10:19]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-4 ...",
     "[16:10:58]   ℹ️ [acc3] Gemini đã trả lời xong nhưng không xuất video cho tuan-36-4.",
     "[16:10:58]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-36-4 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[16:10:58]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-5 ...",
@@ -44,6 +40,10 @@
     "[16:21:12]   ⚠️ [acc6] Chưa ra video cho sach-truyen/tuan-37-5 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[16:21:15]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-bia ...",
     "[16:21:23]   📌 [acc6] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/74673b36e17846ce",
-    "[16:22:59]   ✅ [acc6] Xong sach-truyen/tuan-38-bia.mp4 (863 KB — 960px chuẩn TV)"
+    "[16:22:59]   ✅ [acc6] Xong sach-truyen/tuan-38-bia.mp4 (863 KB — 960px chuẩn TV)",
+    "[16:23:05]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-38-bia.mp4",
+    "[16:23:06]   ☕ [acc6] Nghỉ giãn nhịp 21s cho an toàn IP trước clip kế...",
+    "[16:23:30]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-1 ...",
+    "[16:25:32]   ✅ [acc6] Xong sach-truyen/tuan-38-1.mp4 (832 KB — 960px chuẩn TV)"
   ]
 }
