@@ -99,8 +99,10 @@ def _send_telegram_ping(text: str):
             url = f"https://api.telegram.org/bot{token}/sendMessage"
             data = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode("utf-8")
             urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=10).read()
-    except Exception:
-        pass
+        elif token and not chat_id:
+            log("ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).")
+    except Exception as e:
+        log(f"⚠️ Gửi Telegram lỗi: {e}")   # Claude 06/12: trước đây nuốt lỗi im lặng nên không biết vì sao không có tin
 
 
 def write_web_status(acc: str, last_clip: str, done_map: dict):

@@ -79,3 +79,9 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
   Máy chủ: doc-giong.yml (mỗi đêm + khi sửa game, đọc câu mới) và doc-giong-edge.yml (đọc lại hàng loạt, 6 máy). Sổ đã đọc: games/anh-chung/giong/edge-xong-*.txt.
   Truyện đã đọc bằng Gemini TTS ghi ở giong-gemini/da-doc.json (không đọc đè).
 - Nhạc nền (nhac-nen.js) tự nhỏ xuống 35% khi đang có giọng đọc.
+
+## 10. Bot Telegram (06/12/2026)
+- scripts/bot_telegram.py chạy trên máy cơ quan (Start_AutoVideo.bat tự bật, hoặc Chay_Bot_Telegram.bat). Chỉ dùng thư viện chuẩn Python.
+- Token/chat_id: C:\GeminiAutoVideo\telegram.json hoặc C:\GeminiBot\.env; chưa có chat_id thì nhắn /start, bot tự lưu. Chỉ trả lời đúng chat_id đã lưu.
+- Lệnh: /trangthai /clip /giong /loi /giup. Tự báo 10 phút/lần: workflow lỗi, gói DEPLOY mới, cảnh báo giữ bản vá, máy ngừng đẩy clip >2 giờ, tổng kết 21h.
+- Dữ liệu lấy từ GitHub công khai (raw + API), nên đúng cả khi kho trên máy chưa cập nhật. Nhật ký: C:\GeminiAutoVideo\Logs\bot-telegram.log.
