@@ -1,21 +1,10 @@
 {
-  "cap_nhat_luc": "00:36:18 07/12/2026",
+  "cap_nhat_luc": "00:39:13 07/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-37-5.mp4",
-  "so_clip_sach_truyen": 141,
+  "clip_moi_nhat": "sach-truyen/tuan-37-6.mp4",
+  "so_clip_sach_truyen": 142,
   "so_clip_ky_nang": 3,
   "logs": [
-    "[00:15:09]   ✅ [acc2] Xong sach-truyen/tuan-33-1.mp4 (1006 KB — 960px chuẩn TV)",
-    "[00:15:13]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-4 ...",
-    "[00:15:16]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-1.mp4",
-    "[00:15:17]   ☕ [acc2] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
-    "[00:15:21]   📌 [acc1] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/d9ca97ccba76a29b",
-    "[00:15:37]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-35-3 ...",
-    "[00:15:45]   📌 [acc2] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/253786e166cb7cb2",
-    "[00:17:21]   ✅ [acc1] Xong sach-truyen/tuan-33-4.mp4 (1044 KB — 960px chuẩn TV)",
-    "[00:17:28]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-4.mp4",
-    "[00:17:30]   ☕ [acc1] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
-    "[00:17:43]   ✅ [acc2] Xong sach-truyen/tuan-35-3.mp4 (701 KB — 960px chuẩn TV)",
     "[00:17:49]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-35-3.mp4",
     "[00:17:50]   ☕ [acc2] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
     "[00:18:01]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-35-6 ...",
@@ -44,6 +33,17 @@
     "[00:30:41]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-4 ...",
     "[00:33:55]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-37-3 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[00:33:55]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-5 ...",
-    "[00:36:18]   ✅ [acc2] Xong sach-truyen/tuan-37-5.mp4 (978 KB — 960px chuẩn TV)"
+    "[00:36:18]   ✅ [acc2] Xong sach-truyen/tuan-37-5.mp4 (978 KB — 960px chuẩn TV)",
+    "[00:36:24]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-37-5.mp4",
+    "[00:36:25]   ☕ [acc2] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
+    "[00:36:51]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-6 ...",
+    "[00:37:50]   ⚠️ [acc1] Chưa ra video cho sach-truyen/tuan-37-4 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[00:37:51]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-3 ...",
+    "[00:38:04]   ⏳ [acc1] Hết hạn mức tạo video hôm nay! Trả lại tuan-38-3 vào hàng đợi cho acc khác.",
+    "[00:38:04] 👋 [acc1] Đã hoàn tất ca chạy.",
+    "[00:38:04] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
+    "[00:38:21] 👤 [acc3 (lucielucas2027@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
+    "[00:38:26]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-5 ...",
+    "[00:39:13]   ✅ [acc2] Xong sach-truyen/tuan-37-6.mp4 (655 KB — 960px chuẩn TV)"
   ]
 }
