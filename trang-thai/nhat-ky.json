@@ -1,9 +1,9 @@
 {
-  "cap_nhat_luc": "06:45:12 07/12/2026",
-  "tai_khoan": "acc7",
-  "clip_moi_nhat": "ky-nang/01-1.mp4",
+  "cap_nhat_luc": "06:46:49 07/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "ky-nang/01-2.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 7,
+  "so_clip_ky_nang": 8,
   "logs": [
     "[06:37:28] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
     "[06:37:29] ⏭️ Tự động bỏ qua 5 acc đã chạy/hết hạn mức hôm nay: acc1 (Hết hạn mức hôm nay (đã tạo 4 clip)), acc2 (Hết hạn mức hôm nay (đã tạo 9 clip)), acc3 (Hết hạn mức hôm nay (đã tạo 5 clip)), acc4 (Hết hạn mức hôm nay (đã tạo 1 clip)), acc6 (Đã tạo 2 clip hôm nay)",
@@ -36,6 +36,10 @@
     "[06:44:09]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-39-4.mp4",
     "[06:44:10]   ☕ [acc5] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
     "[06:44:37]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: ky-nang/01-2 ...",
-    "[06:45:12]   ✅ [acc7] Xong ky-nang/01-1.mp4 (1478 KB — 960px chuẩn TV)"
+    "[06:45:12]   ✅ [acc7] Xong ky-nang/01-1.mp4 (1478 KB — 960px chuẩn TV)",
+    "[06:45:18]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: ky-nang/01-1.mp4",
+    "[06:45:19]   ☕ [acc7] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
+    "[06:45:51]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: ky-nang/01-3 ...",
+    "[06:46:49]   ✅ [acc5] Xong ky-nang/01-2.mp4 (1346 KB — 960px chuẩn TV)"
   ]
 }
