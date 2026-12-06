@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "16:57:26 06/12/2026",
+  "cap_nhat_luc": "17:01:31 06/12/2026",
   "tai_khoan": "acc9",
-  "clip_moi_nhat": "ky-nang/02-1.mp4",
+  "clip_moi_nhat": "ky-nang/02-4.mp4",
   "so_clip_sach_truyen": 117,
-  "so_clip_ky_nang": 2,
+  "so_clip_ky_nang": 3,
   "logs": [
-    "[16:44:24]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-40-4 ...",
-    "[16:46:23]   ✅ [acc7] Xong sach-truyen/tuan-40-3.mp4 (764 KB — 960px chuẩn TV)",
-    "[16:46:28]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-40-3.mp4",
-    "[16:46:29]   ☕ [acc7] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
     "[16:46:47]   ✅ [acc8] Xong sach-truyen/tuan-40-4.mp4 (644 KB — 960px chuẩn TV)",
     "[16:46:53]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-40-4.mp4",
     "[16:46:54]   ☕ [acc8] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
@@ -44,6 +40,10 @@
     "[16:55:33] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[16:55:50] 👤 [acc10 (lucielucas2031@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
     "[16:55:55]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: ky-nang/02-3 ...",
-    "[16:57:26]   ✅ [acc9] Xong ky-nang/02-1.mp4 (1257 KB — 960px chuẩn TV)"
+    "[16:57:26]   ✅ [acc9] Xong ky-nang/02-1.mp4 (1257 KB — 960px chuẩn TV)",
+    "[16:57:32]   🚀 [acc9] ĐÃ UP THẲNG LÊN GAME: ky-nang/02-1.mp4",
+    "[16:57:33]   ☕ [acc9] Nghỉ giãn nhịp 23s cho an toàn IP trước clip kế...",
+    "[16:57:59]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/02-4 ...",
+    "[17:01:31]   ✅ [acc9] Xong ky-nang/02-4.mp4 (2481 KB — 960px chuẩn TV)"
   ]
 }
