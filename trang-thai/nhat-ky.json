@@ -1,19 +1,10 @@
 {
-  "cap_nhat_luc": "09:14:09 06/12/2026",
+  "cap_nhat_luc": "09:17:06 06/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-26-1.mp4",
-  "so_clip_sach_truyen": 58,
+  "clip_moi_nhat": "sach-truyen/tuan-26-3.mp4",
+  "so_clip_sach_truyen": 59,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[08:55:12] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-25-1.mp4",
-    "[08:55:13]   ▶ [acc1] Gemini đang tạo clip 14/333: sach-truyen/tuan-25-2 ...",
-    "[08:55:21]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:55:28]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
-    "[08:55:28] \n=== 👤 Đang chạy tài khoản Gemini [acc2] ===",
-    "[08:55:30]   ▶ [acc2] Gemini đang tạo clip 14/333: sach-truyen/tuan-25-2 ...",
-    "[08:55:39]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:59:42]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-25-2.mp4 (1342 KB)",
-    "[08:59:47] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-25-2.mp4",
     "[08:59:48]   ▶ [acc2] Gemini đang tạo clip 15/333: sach-truyen/tuan-25-3 ...",
     "[08:59:57]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[09:01:30]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-25-3.mp4 (1120 KB)",
@@ -44,6 +35,15 @@
     "[09:11:37] \n=== 👤 Đang chạy tài khoản Gemini [acc4] ===",
     "[09:11:39]   ▶ [acc4] Gemini đang tạo clip 20/333: sach-truyen/tuan-26-1 ...",
     "[09:11:49]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:14:09]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-26-1.mp4 (1300 KB)"
+    "[09:14:09]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-26-1.mp4 (1300 KB)",
+    "[09:14:16] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-26-1.mp4",
+    "[09:14:16]   ▶ [acc4] Gemini đang tạo clip 21/333: sach-truyen/tuan-26-2 ...",
+    "[09:14:52]   ℹ️ Chuyển sang cách dán ảnh trực tiếp (Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"button[aria-label*='Upload']\").first\n    - locator resolved to <button maticonbutton=\"\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-disabled=\"false\" matbadgeposition=\"after\" aria-label=\"Upload & tools\" _ngcontent-ng-c1039354860=\"\" mat-ripple-loader-centered=\"\" mat-ripple-loader-uninitialized=\"\" jslog=\"300142;track:generic_click,impression\" mat-ripple-loader-class-name=\"mat-mdc-button-ripple\" class=\"mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden n…>…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n)",
+    "[09:15:22]   ❌ Không đính kèm được ảnh gốc: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"div.ql-editor[contenteditable='true'], rich-textarea div[contenteditable='true']\").first\n    - locator resolved to <div dir=\"ltr\" role=\"textbox\" data-gramm=\"false\" aria-multiline=\"true\" contenteditable=\"true\" data-placeholder=\"Ask Gemini\" aria-label=\"Enter a prompt for Gemini\" class=\"ql-editor ql-blank textarea new-input-ui rich-query-formatting-enabled input-url-linkification-enabled inline-chips-enabled\">…</div>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"cdk-overlay-backdrop cdk-overlay-backdrop-showing\"></div> from <div class=\"cdk-overlay-container\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+    "[09:15:22]   ⚠️ Không đính kèm được ảnh gốc, bỏ qua clip này để không tạo sai nhân vật.",
+    "[09:15:22]   ⚠️ Chưa tạo được sach-truyen/tuan-26-2, chuyển sang clip kế tiếp.",
+    "[09:15:22]   ▶ [acc4] Gemini đang tạo clip 22/333: sach-truyen/tuan-26-3 ...",
+    "[09:15:31]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:17:06]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-26-3.mp4 (1166 KB)"
   ]
 }
