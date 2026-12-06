@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "08:45:48 06/12/2026",
+  "cap_nhat_luc": "08:47:36 06/12/2026",
   "tai_khoan": "acc1",
-  "clip_moi_nhat": "sach-truyen/tuan-24-3.mp4",
-  "so_clip_sach_truyen": 46,
+  "clip_moi_nhat": "sach-truyen/tuan-24-4.mp4",
+  "so_clip_sach_truyen": 47,
   "so_clip_ky_nang": 0,
   "logs": [
     "[08:31:17] 🎬 Auto Gemini-Only V8 | Hàng đợi: 333 clip | Tài khoản: ['acc1', 'acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9']",
@@ -37,6 +37,10 @@
     "[08:44:11] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-24-2.mp4",
     "[08:44:12]   ▶ [acc1] Gemini đang tạo clip 8/333: sach-truyen/tuan-24-3 ...",
     "[08:44:20]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:45:48]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-24-3.mp4 (776 KB)"
+    "[08:45:48]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-24-3.mp4 (776 KB)",
+    "[08:45:54] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-24-3.mp4",
+    "[08:45:54]   ▶ [acc1] Gemini đang tạo clip 9/333: sach-truyen/tuan-24-4 ...",
+    "[08:46:03]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:47:36]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-24-4.mp4 (1029 KB)"
   ]
 }
