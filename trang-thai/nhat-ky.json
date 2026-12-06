@@ -1,13 +1,10 @@
 {
-  "cap_nhat_luc": "16:43:29 06/12/2026",
-  "tai_khoan": "acc7",
-  "clip_moi_nhat": "sach-truyen/tuan-40-1.mp4",
-  "so_clip_sach_truyen": 113,
+  "cap_nhat_luc": "16:43:49 06/12/2026",
+  "tai_khoan": "acc8",
+  "clip_moi_nhat": "sach-truyen/tuan-40-2.mp4",
+  "so_clip_sach_truyen": 114,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[16:32:38]   ⚠️ [acc6] Chưa ra video cho sach-truyen/tuan-38-5 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[16:32:42]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-38-6 ...",
-    "[16:33:25]   ℹ️ [acc6] Gemini đã trả lời xong nhưng không xuất video cho tuan-38-6.",
     "[16:33:25]   ⚠️ [acc6] Chưa ra video cho sach-truyen/tuan-38-6 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[16:33:28]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-bia ...",
     "[16:34:06]   ℹ️ [acc6] Gemini đã trả lời xong nhưng không xuất video cho tuan-39-bia.",
@@ -44,6 +41,9 @@
     "[16:41:09]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-40-bia.mp4",
     "[16:41:10]   ☕ [acc8] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
     "[16:41:39]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-40-2 ...",
-    "[16:43:29]   ✅ [acc7] Xong sach-truyen/tuan-40-1.mp4 (905 KB — 960px chuẩn TV)"
+    "[16:43:29]   ✅ [acc7] Xong sach-truyen/tuan-40-1.mp4 (905 KB — 960px chuẩn TV)",
+    "[16:43:35]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-40-1.mp4",
+    "[16:43:36]   ☕ [acc7] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
+    "[16:43:49]   ✅ [acc8] Xong sach-truyen/tuan-40-2.mp4 (630 KB — 960px chuẩn TV)"
   ]
 }
