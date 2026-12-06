@@ -193,6 +193,7 @@
     xoaHenGio();
     if (!job.ds.length) return xong(job);
     var p = job.ds.shift();
+    if (p.src && !p.au) { p.au = new Audio(p.src); p.au.preload = "auto"; }
     if (p.au) phatAudio(job, p, 2);
     else doiMay(job, p.text);
   }
@@ -244,9 +245,7 @@
       if (!p || !coChuSo(p)) return;
       var duongDan = timFileChoCau(p);
       if (duongDan) {
-        var au = new Audio(BASE + duongDan + ".mp3");
-        au.preload = "auto";
-        ds.push({ au: au, text: p });
+        /* TV_SINGLE_AUDIO_PATCH */ ds.push({ src: BASE + duongDan + ".mp3", text: p });
         coFile++;
       } else {
         ds.push({ text: p });
@@ -271,7 +270,7 @@
     luotCho++;
     xoaHenGio();
     var j = hang; hang = null; dangDoc = false;
-    try { if (dangPhat) dangPhat.pause(); } catch (e) {}
+    try { if (dangPhat) { dangPhat.pause(); dangPhat.removeAttribute("src"); dangPhat.load(); } } catch (e) {}
     dangPhat = null; goc.cancel();
     if (j) try { j.u.dispatchEvent(new Event("end")); } catch (e) {}
   };
