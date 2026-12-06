@@ -365,7 +365,9 @@ def chay(mot_vong=False):
         pass
     chi_bao = (NGUON_TOKEN["v"] == "geminibot" or token in tok_sp) and not mot_vong
     if chi_bao:
-        log("Dùng chung bot với Super Power: chế độ CHỈ BÁO (lệnh /trangthai... do Super Power trả lời).")
+        # 06/12: Super Power (bot tổng năng) đã tự theo dõi và tự báo — tắt bot này để không báo trùng 2 lần
+        log("Dùng chung bot với Super Power: Super Power đã lo theo dõi và báo tin, bot này tự tắt.")
+        sys.exit(0)
     if not chat:
         log("Chưa có chat_id: anh nhắn /start cho bot, bot sẽ tự lưu.")
     else:

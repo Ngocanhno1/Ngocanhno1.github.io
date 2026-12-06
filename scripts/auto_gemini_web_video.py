@@ -77,6 +77,8 @@ RECENT_LOGS = []
 def _send_telegram_ping(text: str):
     """Tự gửi thông báo Telegram nếu tìm thấy token/chat_id trong C:\GeminiAutoVideo\telegram.json hoặc C:\GeminiBot\.env."""
     token, chat_id = "", ""
+    if (BASE_WORK / "tat-bao-tung-clip.txt").exists():   # anh tắt bằng lệnh /baoclip tat trên bot Super Power
+        return
     try:
         cfg = BASE_WORK / "telegram.json"
         if cfg.exists():
