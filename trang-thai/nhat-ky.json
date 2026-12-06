@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "09:56:48 06/12/2026",
+  "cap_nhat_luc": "09:58:31 06/12/2026",
   "tai_khoan": "acc5",
-  "clip_moi_nhat": "sach-truyen/tuan-28-3.mp4",
-  "so_clip_sach_truyen": 66,
+  "clip_moi_nhat": "sach-truyen/tuan-28-4.mp4",
+  "so_clip_sach_truyen": 67,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[09:22:26]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:24:25]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-27-bia.mp4 (1467 KB)",
-    "[09:24:31] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-27-bia.mp4",
-    "[09:24:32]   ▶ [acc4] Gemini đang tạo clip 27/333: sach-truyen/tuan-27-1 ...",
     "[09:24:41]   🖼️ Đã đính kèm ảnh gốc qua input file.",
     "[09:28:43]   ⚠️ Chưa tạo được sach-truyen/tuan-27-1, chuyển sang clip kế tiếp.",
     "[09:28:43]   ▶ [acc4] Gemini đang tạo clip 28/333: sach-truyen/tuan-27-2 ...",
@@ -44,6 +40,10 @@
     "[09:54:18] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-28-2.mp4",
     "[09:54:19]   ▶ [acc5] Gemini đang tạo clip 36/333: sach-truyen/tuan-28-3 ...",
     "[09:54:28]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[09:56:48]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-28-3.mp4 (1192 KB)"
+    "[09:56:48]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-28-3.mp4 (1192 KB)",
+    "[09:56:55] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-28-3.mp4",
+    "[09:56:56]   ▶ [acc5] Gemini đang tạo clip 37/333: sach-truyen/tuan-28-4 ...",
+    "[09:57:04]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[09:58:31]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-28-4.mp4 (1018 KB)"
   ]
 }
