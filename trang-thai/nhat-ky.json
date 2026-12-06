@@ -1,17 +1,10 @@
 {
-  "cap_nhat_luc": "16:05:32 06/12/2026",
+  "cap_nhat_luc": "16:08:40 06/12/2026",
   "tai_khoan": "acc5",
-  "clip_moi_nhat": "sach-truyen/tuan-35-5.mp4",
-  "so_clip_sach_truyen": 101,
+  "clip_moi_nhat": "sach-truyen/tuan-36-bia.mp4",
+  "so_clip_sach_truyen": 102,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[15:42:14]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-34-bia (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[15:42:18]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-34-2 ...",
-    "[15:42:22]   ℹ️ [acc4] Gemini đã trả lời xong nhưng không xuất video cho tuan-34-1.",
-    "[15:42:22]   ⚠️ [acc4] Chưa ra video cho sach-truyen/tuan-34-1 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[15:42:25]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-34-3 ...",
-    "[15:42:43]   ⏳ [acc4] Hết hạn mức tạo video hôm nay! Trả lại tuan-34-3 vào hàng đợi cho acc khác.",
-    "[15:42:44] 👋 [acc4] Đã hoàn tất ca chạy.",
     "[15:42:44] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[15:43:00] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/8f41d295269d15ea",
     "[15:43:13]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-34-4 ...",
@@ -44,6 +37,13 @@
     "[16:00:19]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-35-5 ...",
     "[16:00:29]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-35-3 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[16:00:34]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-35-6 ...",
-    "[16:05:32]   ✅ [acc5] Xong sach-truyen/tuan-35-5.mp4 (858 KB — 960px chuẩn TV)"
+    "[16:05:32]   ✅ [acc5] Xong sach-truyen/tuan-35-5.mp4 (858 KB — 960px chuẩn TV)",
+    "[16:05:37]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-35-5.mp4",
+    "[16:05:38]   ☕ [acc5] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
+    "[16:05:57]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-bia ...",
+    "[16:07:08]   ℹ️ [acc3] Gemini đã trả lời xong nhưng không xuất video cho tuan-35-6.",
+    "[16:07:08]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-35-6 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
+    "[16:07:12]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-1 ...",
+    "[16:08:40]   ✅ [acc5] Xong sach-truyen/tuan-36-bia.mp4 (1183 KB — 960px chuẩn TV)"
   ]
 }
