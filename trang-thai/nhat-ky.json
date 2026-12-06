@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "00:26:08 07/12/2026",
+  "cap_nhat_luc": "00:36:18 07/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-37-2.mp4",
-  "so_clip_sach_truyen": 140,
+  "clip_moi_nhat": "sach-truyen/tuan-37-5.mp4",
+  "so_clip_sach_truyen": 141,
   "so_clip_ky_nang": 3,
   "logs": [
-    "[00:12:51] 👤 [acc1 (ngocanhbtg88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/9d4ee1886758bdc9",
-    "[00:13:04]   🔀 [acc1] Đã tự chuyển chế độ sang 'Tự động' để tạo video!",
-    "[00:13:04]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-32-bia ...",
-    "[00:13:16] 👤 [acc2 (lucielucas2025@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
-    "[00:13:22]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-1 ...",
-    "[00:14:41]   ✅ [acc1] Xong sach-truyen/tuan-32-bia.mp4 (1033 KB — 960px chuẩn TV)",
-    "[00:14:48]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-32-bia.mp4",
-    "[00:14:50]   ☕ [acc1] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
     "[00:15:09]   ✅ [acc2] Xong sach-truyen/tuan-33-1.mp4 (1006 KB — 960px chuẩn TV)",
     "[00:15:13]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-4 ...",
     "[00:15:16]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-1.mp4",
@@ -44,6 +36,14 @@
     "[00:23:34]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-36-5.mp4",
     "[00:23:35]   ☕ [acc2] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
     "[00:23:55]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-2 ...",
-    "[00:26:08]   ✅ [acc2] Xong sach-truyen/tuan-37-2.mp4 (764 KB — 960px chuẩn TV)"
+    "[00:26:08]   ✅ [acc2] Xong sach-truyen/tuan-37-2.mp4 (764 KB — 960px chuẩn TV)",
+    "[00:26:13]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-37-2.mp4",
+    "[00:26:14]   ☕ [acc2] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
+    "[00:26:46]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-3 ...",
+    "[00:30:41]   ⚠️ [acc1] Chưa ra video cho sach-truyen/tuan-36-6 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[00:30:41]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-4 ...",
+    "[00:33:55]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-37-3 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[00:33:55]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-5 ...",
+    "[00:36:18]   ✅ [acc2] Xong sach-truyen/tuan-37-5.mp4 (978 KB — 960px chuẩn TV)"
   ]
 }
