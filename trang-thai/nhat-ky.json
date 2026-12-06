@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "14:30:30 06/12/2026",
+  "cap_nhat_luc": "14:35:15 06/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-32-4.mp4",
-  "so_clip_sach_truyen": 85,
+  "clip_moi_nhat": "sach-truyen/tuan-33-bia.mp4",
+  "so_clip_sach_truyen": 86,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[14:04:45] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
-    "[14:04:46] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 287 clip).",
-    "[14:04:46] 🚀 CHẠY ỔN ĐỊNH 2 LUỒNG SONG SONG XOAY VÒNG TẤT CẢ 11 ACC (['acc1', 'acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10', 'acc11']) | 1 Ô CHAT/ACC | Hàng đợi: 287 clip",
-    "[14:04:46] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
-    "[14:04:47] 👤 [acc1] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/7e3490e4ce25f010",
     "[14:04:53]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-27-6 ...",
     "[14:05:12] 👤 [acc2] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/ecd8f247bf7cae7d",
     "[14:05:18]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-1 ...",
@@ -43,6 +38,12 @@
     "[14:29:52] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[14:30:08] 👤 [acc4] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/4183e97652f68ca7",
     "[14:30:24]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-32-6 ...",
-    "[14:30:30]   ✅ [acc2] Xong sach-truyen/tuan-32-4.mp4 (982 KB — 960px chuẩn TV)"
+    "[14:30:30]   ✅ [acc2] Xong sach-truyen/tuan-32-4.mp4 (982 KB — 960px chuẩn TV)",
+    "[14:30:36]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-32-4.mp4",
+    "[14:30:37]   ☕ [acc2] Nghỉ giãn nhịp 21s cho an toàn IP trước clip kế...",
+    "[14:30:59]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-bia ...",
+    "[14:34:55]   ⚠️ [acc4] Quá thời gian chờ sach-truyen/tuan-32-6, chuyển sang clip kế.",
+    "[14:35:00]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-1 ...",
+    "[14:35:15]   ✅ [acc2] Xong sach-truyen/tuan-33-bia.mp4 (1223 KB — 960px chuẩn TV)"
   ]
 }
