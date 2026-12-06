@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "00:17:21 07/12/2026",
-  "tai_khoan": "acc1",
-  "clip_moi_nhat": "sach-truyen/tuan-33-4.mp4",
-  "so_clip_sach_truyen": 134,
+  "cap_nhat_luc": "00:17:43 07/12/2026",
+  "tai_khoan": "acc2",
+  "clip_moi_nhat": "sach-truyen/tuan-35-3.mp4",
+  "so_clip_sach_truyen": 135,
   "so_clip_ky_nang": 3,
   "logs": [
     "[00:12:50] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -24,6 +24,9 @@
     "[00:15:21]   📌 [acc1] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/d9ca97ccba76a29b",
     "[00:15:37]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-35-3 ...",
     "[00:15:45]   📌 [acc2] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/253786e166cb7cb2",
-    "[00:17:21]   ✅ [acc1] Xong sach-truyen/tuan-33-4.mp4 (1044 KB — 960px chuẩn TV)"
+    "[00:17:21]   ✅ [acc1] Xong sach-truyen/tuan-33-4.mp4 (1044 KB — 960px chuẩn TV)",
+    "[00:17:28]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-4.mp4",
+    "[00:17:30]   ☕ [acc1] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
+    "[00:17:43]   ✅ [acc2] Xong sach-truyen/tuan-35-3.mp4 (701 KB — 960px chuẩn TV)"
   ]
 }
