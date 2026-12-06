@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "14:35:15 06/12/2026",
+  "cap_nhat_luc": "14:38:23 06/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-33-bia.mp4",
-  "so_clip_sach_truyen": 86,
+  "clip_moi_nhat": "sach-truyen/tuan-33-2.mp4",
+  "so_clip_sach_truyen": 87,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[14:04:53]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-27-6 ...",
-    "[14:05:12] 👤 [acc2] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/ecd8f247bf7cae7d",
-    "[14:05:18]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-1 ...",
-    "[14:05:18]   ⏳ [acc1] Hết hạn mức tạo video hôm nay! Trả lại tuan-27-6 vào hàng đợi cho acc khác.",
     "[14:05:19] 👋 [acc1] Đã hoàn tất ca chạy.",
     "[14:05:19] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[14:05:35] 👤 [acc3] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/7cdb9a968f781851",
@@ -44,6 +40,10 @@
     "[14:30:59]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-bia ...",
     "[14:34:55]   ⚠️ [acc4] Quá thời gian chờ sach-truyen/tuan-32-6, chuyển sang clip kế.",
     "[14:35:00]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-1 ...",
-    "[14:35:15]   ✅ [acc2] Xong sach-truyen/tuan-33-bia.mp4 (1223 KB — 960px chuẩn TV)"
+    "[14:35:15]   ✅ [acc2] Xong sach-truyen/tuan-33-bia.mp4 (1223 KB — 960px chuẩn TV)",
+    "[14:35:21]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-bia.mp4",
+    "[14:35:22]   ☕ [acc2] Nghỉ giãn nhịp 25s cho an toàn IP trước clip kế...",
+    "[14:35:48]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-2 ...",
+    "[14:38:23]   ✅ [acc2] Xong sach-truyen/tuan-33-2.mp4 (444 KB — 960px chuẩn TV)"
   ]
 }
