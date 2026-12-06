@@ -1,16 +1,10 @@
 {
-  "cap_nhat_luc": "14:38:23 06/12/2026",
+  "cap_nhat_luc": "14:41:35 06/12/2026",
   "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-33-2.mp4",
-  "so_clip_sach_truyen": 87,
+  "clip_moi_nhat": "sach-truyen/tuan-33-3.mp4",
+  "so_clip_sach_truyen": 88,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[14:05:19] 👋 [acc1] Đã hoàn tất ca chạy.",
-    "[14:05:19] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
-    "[14:05:35] 👤 [acc3] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/7cdb9a968f781851",
-    "[14:05:48]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-2 ...",
-    "[14:09:49]   ⚠️ [acc2] Quá thời gian chờ sach-truyen/tuan-29-1, chuyển sang clip kế.",
-    "[14:09:49]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-3 ...",
     "[14:10:18]   ⚠️ [acc3] Quá thời gian chờ sach-truyen/tuan-29-2, chuyển sang clip kế.",
     "[14:10:21]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-29-4 ...",
     "[14:14:19]   ⚠️ [acc2] Quá thời gian chờ sach-truyen/tuan-29-3, chuyển sang clip kế.",
@@ -44,6 +38,12 @@
     "[14:35:21]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-bia.mp4",
     "[14:35:22]   ☕ [acc2] Nghỉ giãn nhịp 25s cho an toàn IP trước clip kế...",
     "[14:35:48]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-2 ...",
-    "[14:38:23]   ✅ [acc2] Xong sach-truyen/tuan-33-2.mp4 (444 KB — 960px chuẩn TV)"
+    "[14:38:23]   ✅ [acc2] Xong sach-truyen/tuan-33-2.mp4 (444 KB — 960px chuẩn TV)",
+    "[14:38:29]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-33-2.mp4",
+    "[14:38:30]   ☕ [acc2] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
+    "[14:38:58]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-3 ...",
+    "[14:39:31]   ⚠️ [acc4] Quá thời gian chờ sach-truyen/tuan-33-1, chuyển sang clip kế.",
+    "[14:39:34]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-33-4 ...",
+    "[14:41:35]   ✅ [acc2] Xong sach-truyen/tuan-33-3.mp4 (660 KB — 960px chuẩn TV)"
   ]
 }
