@@ -49,6 +49,9 @@ def log(msg):
 
 
 # ---------- cấu hình ----------
+NGUON_TOKEN = {"v": ""}
+
+
 def doc_cau_hinh():
     token, chat = "", ""
     try:
@@ -68,6 +71,7 @@ def doc_cau_hinh():
             uu = [k for k in cap if "TOKEN" in k and ("TELEGRAM" in k or "BOT" in k or k == "TOKEN")]
             if uu:
                 token = cap[uu[0]]
+                NGUON_TOKEN["v"] = "geminibot"
         if not chat:
             for k in cap:
                 if any(t in k for t in ("CHAT", "ADMIN", "OWNER", "USER_ID", "ALLOWED")):
@@ -349,14 +353,43 @@ def chay(mot_vong=False):
         if not mot_vong:
             time.sleep(120)
         return
+    # 06/12: token mượn của bot Super Power (C:\GeminiBot\.env) thì CHỈ GỬI BÁO, không nhận lệnh,
+    # vì hai chương trình cùng nhận tin một bot sẽ tranh nhau (lỗi 409) và cả hai đều không trả lời.
+    tok_sp = set()
+    try:
+        if ENV_BOT.exists():
+            for line in ENV_BOT.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if "=" in line and "TOKEN" in line.split("=", 1)[0].upper():
+                    tok_sp.add(line.split("=", 1)[1].strip().strip('"').strip("'"))
+    except Exception:
+        pass
+    chi_bao = (NGUON_TOKEN["v"] == "geminibot" or token in tok_sp) and not mot_vong
+    if chi_bao:
+        log("Dùng chung bot với Super Power: chế độ CHỈ BÁO (lệnh /trangthai... do Super Power trả lời).")
     if not chat:
         log("Chưa có chat_id: anh nhắn /start cho bot, bot sẽ tự lưu.")
     else:
-        gui(token, chat, "🤖 Bot Lucie & Lucas đã bật. Gõ /giup để xem lệnh.")
+        gui(token, chat, "🤖 Theo dõi trang game đã bật (tự báo lỗi, clip, tổng kết 21h)." if chi_bao
+            else "🤖 Bot Lucie & Lucas đã bật. Gõ /giup để xem lệnh.")
     s = doc_state()
     lan_soat = 0
     offset = s.get("offset", 0)
     while True:
+        if chi_bao:
+            if chat and time.time() - lan_soat > SOAT_PHUT * 60:
+                lan_soat = time.time()
+                try:
+                    tu_soat(token, chat, s)
+                except Exception as e:
+                    log(f"Lỗi tự soát: {e}")
+                ghi_state(s)
+            time.sleep(30)
+            try:
+                if hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != ma_tep:
+                    os.execv(sys.executable, [sys.executable] + sys.argv)
+            except Exception:
+                pass
+            continue
         try:
             r = tg(token, "getUpdates", offset=offset, timeout=0 if mot_vong else 50,
                    allowed_updates='["message"]')
