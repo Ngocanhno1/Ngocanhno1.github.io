@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "08:55:06 06/12/2026",
-  "tai_khoan": "acc1",
-  "clip_moi_nhat": "sach-truyen/tuan-25-1.mp4",
-  "so_clip_sach_truyen": 51,
+  "cap_nhat_luc": "08:59:42 06/12/2026",
+  "tai_khoan": "acc2",
+  "clip_moi_nhat": "sach-truyen/tuan-25-2.mp4",
+  "so_clip_sach_truyen": 52,
   "so_clip_ky_nang": 0,
   "logs": [
-    "[08:37:05] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-03-4.mp4",
-    "[08:37:06]   ▶ [acc1] Gemini đang tạo clip 4/333: sach-truyen/tuan-03-5 ...",
-    "[08:37:14]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:38:59]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-03-5.mp4 (1136 KB)",
-    "[08:39:06] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-03-5.mp4",
-    "[08:39:07]   ▶ [acc1] Gemini đang tạo clip 5/333: sach-truyen/tuan-03-6 ...",
-    "[08:39:15]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:40:43]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-03-6.mp4 (765 KB)",
     "[08:40:49] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-03-6.mp4",
     "[08:40:50]   ▶ [acc1] Gemini đang tạo clip 6/333: sach-truyen/tuan-24-1 ...",
     "[08:40:58]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
@@ -44,6 +36,14 @@
     "[08:52:59] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-25-bia.mp4",
     "[08:52:59]   ▶ [acc1] Gemini đang tạo clip 13/333: sach-truyen/tuan-25-1 ...",
     "[08:53:08]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:55:06]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-25-1.mp4 (1912 KB)"
+    "[08:55:06]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-25-1.mp4 (1912 KB)",
+    "[08:55:12] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-25-1.mp4",
+    "[08:55:13]   ▶ [acc1] Gemini đang tạo clip 14/333: sach-truyen/tuan-25-2 ...",
+    "[08:55:21]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:55:28]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
+    "[08:55:28] \n=== 👤 Đang chạy tài khoản Gemini [acc2] ===",
+    "[08:55:30]   ▶ [acc2] Gemini đang tạo clip 14/333: sach-truyen/tuan-25-2 ...",
+    "[08:55:39]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:59:42]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-25-2.mp4 (1342 KB)"
   ]
 }
