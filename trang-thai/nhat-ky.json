@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "18:46:17 06/12/2026",
-  "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-34-2.mp4",
-  "so_clip_sach_truyen": 126,
+  "cap_nhat_luc": "18:47:56 06/12/2026",
+  "tai_khoan": "acc1",
+  "clip_moi_nhat": "sach-truyen/tuan-34-3.mp4",
+  "so_clip_sach_truyen": 127,
   "so_clip_ky_nang": 3,
   "logs": [
     "[18:39:29] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -40,6 +40,10 @@
     "[18:44:50]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-34-1.mp4",
     "[18:44:51]   ☕ [acc1] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
     "[18:45:10]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-34-3 ...",
-    "[18:46:17]   ✅ [acc4] Xong sach-truyen/tuan-34-2.mp4 (1054 KB — 960px chuẩn TV)"
+    "[18:46:17]   ✅ [acc4] Xong sach-truyen/tuan-34-2.mp4 (1054 KB — 960px chuẩn TV)",
+    "[18:46:23]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-34-2.mp4",
+    "[18:46:24]   ☕ [acc4] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
+    "[18:46:52]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-34-5 ...",
+    "[18:47:56]   ✅ [acc1] Xong sach-truyen/tuan-34-3.mp4 (857 KB — 960px chuẩn TV)"
   ]
 }
