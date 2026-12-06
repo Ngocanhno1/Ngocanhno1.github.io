@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "00:42:57 07/12/2026",
+  "cap_nhat_luc": "00:46:01 07/12/2026",
   "tai_khoan": "acc3",
-  "clip_moi_nhat": "sach-truyen/tuan-39-bia.mp4",
-  "so_clip_sach_truyen": 145,
+  "clip_moi_nhat": "sach-truyen/tuan-39-2.mp4",
+  "so_clip_sach_truyen": 146,
   "so_clip_ky_nang": 3,
   "logs": [
-    "[00:22:59]   ✅ [acc1] Xong sach-truyen/tuan-36-4.mp4 (992 KB — 960px chuẩn TV)",
-    "[00:23:06]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-36-4.mp4",
-    "[00:23:07]   ☕ [acc1] Nghỉ giãn nhịp 25s cho an toàn IP trước clip kế...",
-    "[00:23:28]   ✅ [acc2] Xong sach-truyen/tuan-36-5.mp4 (707 KB — 960px chuẩn TV)",
-    "[00:23:32]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-36-6 ...",
     "[00:23:34]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-36-5.mp4",
     "[00:23:35]   ☕ [acc2] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
     "[00:23:55]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-37-2 ...",
@@ -44,6 +39,11 @@
     "[00:42:28]   ✅ [acc2] Xong sach-truyen/tuan-38-6.mp4 (880 KB — 960px chuẩn TV)",
     "[00:42:35]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-38-6.mp4",
     "[00:42:37]   ☕ [acc2] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
-    "[00:42:57]   ✅ [acc3] Xong sach-truyen/tuan-39-bia.mp4 (1117 KB — 960px chuẩn TV)"
+    "[00:42:57]   ✅ [acc3] Xong sach-truyen/tuan-39-bia.mp4 (1117 KB — 960px chuẩn TV)",
+    "[00:43:04]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-39-bia.mp4",
+    "[00:43:05]   ☕ [acc3] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
+    "[00:43:06]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-1 ...",
+    "[00:43:33]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-39-2 ...",
+    "[00:46:00]   ✅ [acc3] Xong sach-truyen/tuan-39-2.mp4 (721 KB — 960px chuẩn TV)"
   ]
 }
