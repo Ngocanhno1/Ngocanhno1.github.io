@@ -1,19 +1,10 @@
 {
-  "cap_nhat_luc": "15:12:10 07/12/2026",
+  "cap_nhat_luc": "15:19:36 07/12/2026",
   "tai_khoan": "acc6",
-  "clip_moi_nhat": "sach-truyen/tuan-07-4.mp4",
-  "so_clip_sach_truyen": 159,
+  "clip_moi_nhat": "sach-truyen/tuan-07-6.mp4",
+  "so_clip_sach_truyen": 160,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[14:47:15]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-05-6.",
-    "[14:47:15]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-05-6 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[14:47:15]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-1 ...",
-    "[14:50:07]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-1.",
-    "[14:50:07]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-1 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[14:50:07]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-2 ...",
-    "[14:53:15]   ⏳ [acc4] Clip tuan-06-bia vẫn đang render sau 420s -> Tự gia hạn chờ tối đa 540s (không hủy ngang)...",
-    "[14:54:33]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-2.",
-    "[14:54:33]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-2 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[14:54:33]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-3 ...",
     "[14:55:14]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-3.",
     "[14:55:14]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
@@ -44,6 +35,15 @@
     "[15:09:02]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-07-2.mp4",
     "[15:09:07]   ☕ [acc6] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
     "[15:09:40]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-07-4 ...",
-    "[15:12:10]   ✅ [acc6] Xong sach-truyen/tuan-07-4.mp4 (971 KB — 960px chuẩn TV)"
+    "[15:12:10]   ✅ [acc6] Xong sach-truyen/tuan-07-4.mp4 (971 KB — 960px chuẩn TV)",
+    "[15:12:16]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-07-4.mp4",
+    "[15:12:17]   ☕ [acc6] Nghỉ giãn nhịp 29s cho an toàn IP trước clip kế...",
+    "[15:12:46]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-07-5 ...",
+    "[15:15:11]   ℹ️ [acc6] Gemini đã trả lời xong nhưng không xuất video cho tuan-07-5.",
+    "[15:15:11]   ⚠️ [acc6] Chưa ra video cho sach-truyen/tuan-07-5 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
+    "[15:15:12]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-07-6 ...",
+    "[15:15:56]   ⚠️ [acc4] Chưa ra video cho sach-truyen/tuan-07-3 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[15:15:57]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-08-bia ...",
+    "[15:19:36]   ✅ [acc6] Xong sach-truyen/tuan-07-6.mp4 (726 KB — 960px chuẩn TV)"
   ]
 }
