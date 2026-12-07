@@ -193,3 +193,14 @@
   sc.defer = true;
   (document.head || document.documentElement).appendChild(sc);
 })();
+
+
+/* V6: Tự động nạp mục Bố Mẹ Tặng Thưởng Thêm CIECAS trong chỗ Duyệt Quà & Trang chủ */
+(function () {
+  if (window.__boMeTangThuongNap || document.querySelector('script[src*="bo-me-tang-thuong-ciecas.js"]')) return;
+  window.__boMeTangThuongNap = true;
+  var sc = document.createElement("script");
+  sc.src = "/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261208";
+  sc.defer = true;
+  (document.head || document.documentElement).appendChild(sc);
+})();
