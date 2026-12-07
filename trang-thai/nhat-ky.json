@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "07:16:45 07/12/2026",
+  "cap_nhat_luc": "07:19:19 07/12/2026",
   "tai_khoan": "acc10",
-  "clip_moi_nhat": "ky-nang/07-2.mp4",
+  "clip_moi_nhat": "ky-nang/07-3.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 23,
+  "so_clip_ky_nang": 24,
   "logs": [
-    "[07:04:38]   ✅ [acc9] Xong ky-nang/04-4.mp4 (1211 KB — 960px chuẩn TV)",
-    "[07:04:44]   🚀 [acc9] ĐÃ UP THẲNG LÊN GAME: ky-nang/04-4.mp4",
-    "[07:04:45]   ☕ [acc9] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
-    "[07:05:09]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/05-3 ...",
-    "[07:05:38]   ✅ [acc8] Xong ky-nang/05-2.mp4 (993 KB — 960px chuẩn TV)",
     "[07:05:44]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: ky-nang/05-2.mp4",
     "[07:05:45]   ☕ [acc8] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
     "[07:06:12]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: ky-nang/05-4 ...",
@@ -44,6 +39,11 @@
     "[07:14:46] ☕ Luồng #1 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[07:15:02] 👤 [acc10 (lucielucas2031@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
     "[07:15:15]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-2 ...",
-    "[07:16:45]   ✅ [acc10] Xong ky-nang/07-2.mp4 (1030 KB — 960px chuẩn TV)"
+    "[07:16:45]   ✅ [acc10] Xong ky-nang/07-2.mp4 (1030 KB — 960px chuẩn TV)",
+    "[07:16:51]   🚀 [acc10] ĐÃ UP THẲNG LÊN GAME: ky-nang/07-2.mp4",
+    "[07:16:52]   ☕ [acc10] Nghỉ giãn nhịp 23s cho an toàn IP trước clip kế...",
+    "[07:17:19]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-3 ...",
+    "[07:17:27]   📌 [acc10] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/053f2e550b0558f2",
+    "[07:19:19]   ✅ [acc10] Xong ky-nang/07-3.mp4 (1027 KB — 960px chuẩn TV)"
   ]
 }
