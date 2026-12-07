@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "07:12:29 07/12/2026",
-  "tai_khoan": "acc8",
-  "clip_moi_nhat": "ky-nang/06-1.mp4",
+  "cap_nhat_luc": "07:13:35 07/12/2026",
+  "tai_khoan": "acc9",
+  "clip_moi_nhat": "ky-nang/06-2.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 21,
+  "so_clip_ky_nang": 22,
   "logs": [
-    "[06:59:35]   ⏳ [acc7] Hết hạn mức tạo video hôm nay! Trả lại 04-1 vào hàng đợi cho acc khác.",
-    "[06:59:36] 👋 [acc7] Đã hoàn tất ca chạy.",
-    "[06:59:36] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
-    "[06:59:51]   ✅ [acc8] Xong ky-nang/03-5.mp4 (1041 KB — 960px chuẩn TV)",
     "[06:59:53] 👤 [acc9 (doanthanhnienvufo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app",
     "[06:59:58]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: ky-nang/03-5.mp4",
     "[06:59:59]   ☕ [acc8] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
@@ -44,6 +40,10 @@
     "[07:10:27]   🚀 [acc9] ĐÃ UP THẲNG LÊN GAME: ky-nang/05-5.mp4",
     "[07:10:28]   ☕ [acc9] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
     "[07:10:50]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-2 ...",
-    "[07:12:29]   ✅ [acc8] Xong ky-nang/06-1.mp4 (1424 KB — 960px chuẩn TV)"
+    "[07:12:29]   ✅ [acc8] Xong ky-nang/06-1.mp4 (1424 KB — 960px chuẩn TV)",
+    "[07:12:36]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: ky-nang/06-1.mp4",
+    "[07:12:37]   ☕ [acc8] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
+    "[07:13:04]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-3 ...",
+    "[07:13:35]   ✅ [acc9] Xong ky-nang/06-2.mp4 (1191 KB — 960px chuẩn TV)"
   ]
 }
