@@ -1,13 +1,10 @@
 {
-  "cap_nhat_luc": "08:42:07 07/12/2026",
-  "tai_khoan": "acc1",
-  "clip_moi_nhat": "ky-nang/09-3.mp4",
+  "cap_nhat_luc": "08:44:31 07/12/2026",
+  "tai_khoan": "acc3",
+  "clip_moi_nhat": "ky-nang/10-2.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 46,
+  "so_clip_ky_nang": 47,
   "logs": [
-    "[08:30:04] 🎬 Auto Gemini-Only V8 | Hàng đợi: 177 clip | Tài khoản: ['acc1', 'acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']",
-    "[08:30:04] \n=== 👤 Đang chạy tài khoản Gemini [acc1] ===",
-    "[08:30:07]   ▶ [acc1] Gemini đang tạo clip 1/177: ky-nang/03-2 ...",
     "[08:30:15]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[08:32:34]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/03-2.mp4 (1300 KB)",
     "[08:32:42] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: ky-nang/03-2.mp4",
@@ -34,6 +31,19 @@
     "[08:40:15] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[08:40:16]   ▶ [acc1] Gemini đang tạo clip 6/177: ky-nang/09-3 ...",
     "[08:40:28]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:42:07]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/09-3.mp4 (1492 KB)"
+    "[08:42:07]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/09-3.mp4 (1492 KB)",
+    "[08:42:13] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: ky-nang/09-3.mp4",
+    "[08:42:13] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[08:42:14]   ▶ [acc1] Gemini đang tạo clip 7/177: ky-nang/10-2 ...",
+    "[08:42:24]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:42:33]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
+    "[08:42:33] \n=== 👤 Đang chạy tài khoản Gemini [acc2] ===",
+    "[08:42:35]   ▶ [acc2] Gemini đang tạo clip 7/177: ky-nang/10-2 ...",
+    "[08:42:44]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:42:51]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
+    "[08:42:51] \n=== 👤 Đang chạy tài khoản Gemini [acc3] ===",
+    "[08:42:53]   ▶ [acc3] Gemini đang tạo clip 7/177: ky-nang/10-2 ...",
+    "[08:43:01]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:44:31]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/10-2.mp4 (842 KB)"
   ]
 }
