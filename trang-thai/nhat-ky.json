@@ -1,19 +1,10 @@
 {
-  "cap_nhat_luc": "07:19:19 07/12/2026",
+  "cap_nhat_luc": "07:22:02 07/12/2026",
   "tai_khoan": "acc10",
-  "clip_moi_nhat": "ky-nang/07-3.mp4",
+  "clip_moi_nhat": "ky-nang/07-4.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 24,
+  "so_clip_ky_nang": 25,
   "logs": [
-    "[07:05:44]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: ky-nang/05-2.mp4",
-    "[07:05:45]   ☕ [acc8] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
-    "[07:06:12]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: ky-nang/05-4 ...",
-    "[07:07:14]   ✅ [acc9] Xong ky-nang/05-3.mp4 (1036 KB — 960px chuẩn TV)",
-    "[07:07:20]   🚀 [acc9] ĐÃ UP THẲNG LÊN GAME: ky-nang/05-3.mp4",
-    "[07:07:20]   ☕ [acc9] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
-    "[07:07:40]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/05-5 ...",
-    "[07:09:10]   ✅ [acc8] Xong ky-nang/05-4.mp4 (1107 KB — 960px chuẩn TV)",
-    "[07:09:16]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: ky-nang/05-4.mp4",
     "[07:09:17]   ☕ [acc8] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
     "[07:09:51]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-1 ...",
     "[07:10:21]   ✅ [acc9] Xong ky-nang/05-5.mp4 (1048 KB — 960px chuẩn TV)",
@@ -44,6 +35,15 @@
     "[07:16:52]   ☕ [acc10] Nghỉ giãn nhịp 23s cho an toàn IP trước clip kế...",
     "[07:17:19]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-3 ...",
     "[07:17:27]   📌 [acc10] Đã khóa duy nhất 1 ô chat cố định: https://gemini.google.com/app/053f2e550b0558f2",
-    "[07:19:19]   ✅ [acc10] Xong ky-nang/07-3.mp4 (1027 KB — 960px chuẩn TV)"
+    "[07:19:19]   ✅ [acc10] Xong ky-nang/07-3.mp4 (1027 KB — 960px chuẩn TV)",
+    "[07:19:25]   🚀 [acc10] ĐÃ UP THẲNG LÊN GAME: ky-nang/07-3.mp4",
+    "[07:19:26]   ☕ [acc10] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
+    "[07:19:50]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-4 ...",
+    "[07:21:22]   ⚠️ [acc9] Chưa ra video cho ky-nang/06-5 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[07:21:22]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-5 ...",
+    "[07:22:01]   ℹ️ [acc9] Gemini đã trả lời xong nhưng không xuất video cho 07-5.",
+    "[07:22:01]   ⚠️ [acc9] Chưa ra video cho ky-nang/07-5 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
+    "[07:22:01]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: ky-nang/08-1 ...",
+    "[07:22:02]   ✅ [acc10] Xong ky-nang/07-4.mp4 (1107 KB — 960px chuẩn TV)"
   ]
 }
