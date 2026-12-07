@@ -1,9 +1,9 @@
 {
-  "cap_nhat_luc": "14:21:14 07/12/2026",
-  "tai_khoan": "acc3",
-  "clip_moi_nhat": "ky-nang/18-1.mp4",
+  "cap_nhat_luc": "14:21:54 07/12/2026",
+  "tai_khoan": "acc2",
+  "clip_moi_nhat": "ky-nang/18-2.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 86,
+  "so_clip_ky_nang": 87,
   "logs": [
     "[14:13:11] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
     "[14:13:11] ⏭️ Tự động bỏ qua 1 acc đã chạy/hết hạn mức hôm nay: acc1 (Đã tạo 1 clip hôm nay)",
@@ -23,6 +23,10 @@
     "[14:18:37]   🚀 [acc2] ĐÃ UP THẲNG LÊN GAME: ky-nang/17-4.mp4",
     "[14:18:39]   ☕ [acc2] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
     "[14:18:59]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/18-2 ...",
-    "[14:21:14]   ✅ [acc3] Xong ky-nang/18-1.mp4 (1391 KB — 960px chuẩn TV)"
+    "[14:21:14]   ✅ [acc3] Xong ky-nang/18-1.mp4 (1391 KB — 960px chuẩn TV)",
+    "[14:21:20]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: ky-nang/18-1.mp4",
+    "[14:21:21]   ☕ [acc3] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
+    "[14:21:41]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: ky-nang/18-3 ...",
+    "[14:21:54]   ✅ [acc2] Xong ky-nang/18-2.mp4 (957 KB — 960px chuẩn TV)"
   ]
 }
