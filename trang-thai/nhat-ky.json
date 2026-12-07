@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "09:27:59 07/12/2026",
+  "cap_nhat_luc": "09:29:55 07/12/2026",
   "tai_khoan": "acc8",
-  "clip_moi_nhat": "ky-nang/14-3.mp4",
+  "clip_moi_nhat": "ky-nang/14-4.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 68,
+  "so_clip_ky_nang": 69,
   "logs": [
-    "[09:13:23]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[09:14:55]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/13-2.mp4 (792 KB)",
-    "[09:15:00] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: ky-nang/13-2.mp4",
-    "[09:15:00] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[09:15:01]   ▶ [acc6] Gemini đang tạo clip 23/177: ky-nang/13-3 ...",
     "[09:15:13]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[09:17:00]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/13-3.mp4 (1160 KB)",
     "[09:17:07] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: ky-nang/13-3.mp4",
@@ -44,6 +39,11 @@
     "[09:26:04] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[09:26:05]   ▶ [acc8] Gemini đang tạo clip 28/177: ky-nang/14-3 ...",
     "[09:26:17]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[09:27:59]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/14-3.mp4 (895 KB)"
+    "[09:27:59]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/14-3.mp4 (895 KB)",
+    "[09:28:05] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: ky-nang/14-3.mp4",
+    "[09:28:05] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:28:06]   ▶ [acc8] Gemini đang tạo clip 29/177: ky-nang/14-4 ...",
+    "[09:28:18]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[09:29:55]   ✅ Đã lưu thẳng vào game: games/ky-nang/video/14-4.mp4 (834 KB)"
   ]
 }
