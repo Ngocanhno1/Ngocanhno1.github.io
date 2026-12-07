@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "15:19:36 07/12/2026",
+  "cap_nhat_luc": "15:23:13 07/12/2026",
   "tai_khoan": "acc6",
-  "clip_moi_nhat": "sach-truyen/tuan-07-6.mp4",
-  "so_clip_sach_truyen": 160,
+  "clip_moi_nhat": "sach-truyen/tuan-08-1.mp4",
+  "so_clip_sach_truyen": 161,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[14:54:33]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-3 ...",
-    "[14:55:14]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-3.",
-    "[14:55:14]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[14:55:14]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-4 ...",
-    "[14:55:16]   ⚠️ [acc4] Chưa ra video cho sach-truyen/tuan-06-bia (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[14:55:16]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
     "[14:55:54]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-4.",
     "[14:55:54]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-4 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
@@ -44,6 +39,11 @@
     "[15:15:12]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-07-6 ...",
     "[15:15:56]   ⚠️ [acc4] Chưa ra video cho sach-truyen/tuan-07-3 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[15:15:57]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-08-bia ...",
-    "[15:19:36]   ✅ [acc6] Xong sach-truyen/tuan-07-6.mp4 (726 KB — 960px chuẩn TV)"
+    "[15:19:36]   ✅ [acc6] Xong sach-truyen/tuan-07-6.mp4 (726 KB — 960px chuẩn TV)",
+    "[15:19:42]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-07-6.mp4",
+    "[15:19:43]   ☕ [acc6] Nghỉ giãn nhịp 29s cho an toàn IP trước clip kế...",
+    "[15:20:12]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-08-1 ...",
+    "[15:23:09]   ⏳ [acc4] Clip tuan-08-bia vẫn đang render sau 420s -> Tự gia hạn chờ tối đa 540s (không hủy ngang)...",
+    "[15:23:13]   ✅ [acc6] Xong sach-truyen/tuan-08-1.mp4 (950 KB — 960px chuẩn TV)"
   ]
 }
