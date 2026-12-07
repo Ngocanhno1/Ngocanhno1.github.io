@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "08:16:32 07/12/2026",
-  "tai_khoan": "acc1",
-  "clip_moi_nhat": "ky-nang/09-2.mp4",
+  "cap_nhat_luc": "08:18:35 07/12/2026",
+  "tai_khoan": "acc3",
+  "clip_moi_nhat": "ky-nang/09-5.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 38,
+  "so_clip_ky_nang": 39,
   "logs": [
-    "[07:54:39]   ☕ [acc2] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
-    "[07:55:02]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-4 ...",
-    "[07:55:09]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-5 ...",
-    "[07:57:32]   ✅ [acc1] Xong ky-nang/06-4.mp4 (1425 KB — 960px chuẩn TV)",
     "[07:57:39]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: ky-nang/06-4.mp4",
     "[07:57:40]   ☕ [acc1] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
     "[07:58:05]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-1 ...",
@@ -44,6 +40,10 @@
     "[08:15:46]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: ky-nang/09-4.mp4",
     "[08:15:48]   ☕ [acc3] Nghỉ giãn nhịp 23s cho an toàn IP trước clip kế...",
     "[08:16:11]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: ky-nang/09-5 ...",
-    "[08:16:32]   ✅ [acc1] Xong ky-nang/09-2.mp4 (1423 KB — 960px chuẩn TV)"
+    "[08:16:32]   ✅ [acc1] Xong ky-nang/09-2.mp4 (1423 KB — 960px chuẩn TV)",
+    "[08:16:39]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: ky-nang/09-2.mp4",
+    "[08:16:40]   ☕ [acc1] Nghỉ giãn nhịp 31s cho an toàn IP trước clip kế...",
+    "[08:17:15]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/10-1 ...",
+    "[08:18:35]   ✅ [acc3] Xong ky-nang/09-5.mp4 (1119 KB — 960px chuẩn TV)"
   ]
 }
