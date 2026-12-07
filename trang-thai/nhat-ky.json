@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "16:06:18 07/12/2026",
-  "tai_khoan": "acc9",
-  "clip_moi_nhat": "sach-truyen/tuan-12-4.mp4",
-  "so_clip_sach_truyen": 170,
+  "cap_nhat_luc": "16:09:08 07/12/2026",
+  "tai_khoan": "acc10",
+  "clip_moi_nhat": "sach-truyen/tuan-12-5.mp4",
+  "so_clip_sach_truyen": 171,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[15:58:23]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-11-1.mp4",
-    "[15:58:24]   ☕ [acc7] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
-    "[15:58:29]   ℹ️ [acc8] Gemini đã trả lời xong nhưng không xuất video cho tuan-11-bia.",
-    "[15:58:29]   ⚠️ [acc8] Chưa ra video cho sach-truyen/tuan-11-bia (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[15:58:29]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-11-2 ...",
     "[15:58:54]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-11-3 ...",
     "[15:59:35]   ℹ️ [acc7] Gemini đã trả lời xong nhưng không xuất video cho tuan-11-3.",
     "[15:59:35]   ⚠️ [acc7] Chưa ra video cho sach-truyen/tuan-11-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
@@ -44,6 +39,11 @@
     "[16:06:02]   ✅ [acc10] Xong sach-truyen/tuan-12-3.mp4 (1055 KB — 960px chuẩn TV)",
     "[16:06:13]   🚀 [acc10] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-12-3.mp4",
     "[16:06:14]   ☕ [acc10] Nghỉ giãn nhịp 31s cho an toàn IP trước clip kế...",
-    "[16:06:18]   ✅ [acc9] Xong sach-truyen/tuan-12-4.mp4 (904 KB — 960px chuẩn TV)"
+    "[16:06:18]   ✅ [acc9] Xong sach-truyen/tuan-12-4.mp4 (904 KB — 960px chuẩn TV)",
+    "[16:06:23]   🚀 [acc9] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-12-4.mp4",
+    "[16:06:24]   ☕ [acc9] Nghỉ giãn nhịp 31s cho an toàn IP trước clip kế...",
+    "[16:06:46]   ▶ [acc10] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-12-5 ...",
+    "[16:06:55]   ▶ [acc9] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-12-6 ...",
+    "[16:09:08]   ✅ [acc10] Xong sach-truyen/tuan-12-5.mp4 (1072 KB — 960px chuẩn TV)"
   ]
 }
