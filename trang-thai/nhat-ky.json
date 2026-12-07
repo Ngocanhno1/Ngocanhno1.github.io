@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "15:38:42 07/12/2026",
+  "cap_nhat_luc": "15:41:39 07/12/2026",
   "tai_khoan": "acc8",
-  "clip_moi_nhat": "sach-truyen/tuan-09-6.mp4",
-  "so_clip_sach_truyen": 165,
+  "clip_moi_nhat": "sach-truyen/tuan-10-1.mp4",
+  "so_clip_sach_truyen": 166,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[15:25:35] 👤 [acc7 (lucielucas2033@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/51f064d812d1dbe7",
-    "[15:25:46]   ⚠️ [acc7] Chưa chuyển được sang 'Tự động' (menu có thể đã đổi tên hoặc ẩn).",
-    "[15:25:51]   ⚠️ [acc7] Chưa chuyển được sang 'Tự động' (menu có thể đã đổi tên hoặc ẩn).",
-    "[15:25:51]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-08-6 ...",
     "[15:28:06]   ✅ [acc7] Xong sach-truyen/tuan-08-6.mp4 (822 KB — 960px chuẩn TV)",
     "[15:28:15]   🚀 [acc7] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-08-6.mp4",
     "[15:28:16]   ☕ [acc7] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
@@ -44,6 +40,10 @@
     "[15:36:26]   ⚠️ [acc7] Chưa ra video cho sach-truyen/tuan-09-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[15:36:42]   ⚠️ [acc7] Chưa chuyển được sang 'Tự động' (menu có thể đã đổi tên hoặc ẩn).",
     "[15:36:42]   ▶ [acc7] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-10-bia ...",
-    "[15:38:42]   ✅ [acc8] Xong sach-truyen/tuan-09-6.mp4 (673 KB — 960px chuẩn TV)"
+    "[15:38:42]   ✅ [acc8] Xong sach-truyen/tuan-09-6.mp4 (673 KB — 960px chuẩn TV)",
+    "[15:38:48]   🚀 [acc8] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-09-6.mp4",
+    "[15:38:49]   ☕ [acc8] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
+    "[15:39:08]   ▶ [acc8] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-10-1 ...",
+    "[15:41:39]   ✅ [acc8] Xong sach-truyen/tuan-10-1.mp4 (872 KB — 960px chuẩn TV)"
   ]
 }
