@@ -1,9 +1,9 @@
 {
-  "cap_nhat_luc": "07:57:32 07/12/2026",
+  "cap_nhat_luc": "08:00:35 07/12/2026",
   "tai_khoan": "acc1",
-  "clip_moi_nhat": "ky-nang/06-4.mp4",
+  "clip_moi_nhat": "ky-nang/07-1.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 32,
+  "so_clip_ky_nang": 33,
   "logs": [
     "[07:44:43] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
     "[07:44:43] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 190 clip).",
@@ -36,6 +36,13 @@
     "[07:54:39]   ☕ [acc2] Nghỉ giãn nhịp 30s cho an toàn IP trước clip kế...",
     "[07:55:02]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-4 ...",
     "[07:55:09]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/06-5 ...",
-    "[07:57:32]   ✅ [acc1] Xong ky-nang/06-4.mp4 (1425 KB — 960px chuẩn TV)"
+    "[07:57:32]   ✅ [acc1] Xong ky-nang/06-4.mp4 (1425 KB — 960px chuẩn TV)",
+    "[07:57:39]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: ky-nang/06-4.mp4",
+    "[07:57:40]   ☕ [acc1] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
+    "[07:58:05]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-1 ...",
+    "[07:58:19]   ℹ️ [acc2] Gemini đã trả lời xong nhưng không xuất video cho 06-5.",
+    "[07:58:19]   ⚠️ [acc2] Chưa ra video cho ky-nang/06-5 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
+    "[07:58:19]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/07-5 ...",
+    "[08:00:35]   ✅ [acc1] Xong ky-nang/07-1.mp4 (1011 KB — 960px chuẩn TV)"
   ]
 }
