@@ -1,16 +1,10 @@
 {
-  "cap_nhat_luc": "08:03:45 07/12/2026",
+  "cap_nhat_luc": "08:06:45 07/12/2026",
   "tai_khoan": "acc1",
-  "clip_moi_nhat": "ky-nang/08-1.mp4",
+  "clip_moi_nhat": "ky-nang/08-4.mp4",
   "so_clip_sach_truyen": 154,
-  "so_clip_ky_nang": 34,
+  "so_clip_ky_nang": 35,
   "logs": [
-    "[07:44:43] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
-    "[07:44:44] 👤 [acc1 (ngocanhbtg88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/d9ca97ccba76a29b",
-    "[07:44:57]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/02-5 ...",
-    "[07:45:09] 👤 [acc2 (lucielucas2025@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/253786e166cb7cb2",
-    "[07:45:15]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/03-2 ...",
-    "[07:48:19]   ℹ️ [acc2] Gemini đã trả lời xong nhưng không xuất video cho 03-2.",
     "[07:48:19]   ⚠️ [acc2] Chưa ra video cho ky-nang/03-2 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[07:48:19]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/03-3 ...",
     "[07:48:20]   ✅ [acc1] Xong ky-nang/02-5.mp4 (869 KB — 960px chuẩn TV)",
@@ -44,6 +38,12 @@
     "[08:00:41]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: ky-nang/07-1.mp4",
     "[08:00:42]   ☕ [acc1] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
     "[08:01:17]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/08-1 ...",
-    "[08:03:45]   ✅ [acc1] Xong ky-nang/08-1.mp4 (1176 KB — 960px chuẩn TV)"
+    "[08:03:45]   ✅ [acc1] Xong ky-nang/08-1.mp4 (1176 KB — 960px chuẩn TV)",
+    "[08:03:51]   🚀 [acc1] ĐÃ UP THẲNG LÊN GAME: ky-nang/08-1.mp4",
+    "[08:03:52]   ☕ [acc1] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
+    "[08:04:16]   ▶ [acc1] Đang tạo trong 1 ô chat duy nhất: ky-nang/08-4 ...",
+    "[08:05:28]   ⚠️ [acc2] Chưa ra video cho ky-nang/07-5 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[08:05:29]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: ky-nang/08-5 ...",
+    "[08:06:45]   ✅ [acc1] Xong ky-nang/08-4.mp4 (1030 KB — 960px chuẩn TV)"
   ]
 }
