@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "09:06:04 08/12/2026",
+  "cap_nhat_luc": "09:12:08 08/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-08-2.mp4",
-  "so_clip_sach_truyen": 190,
+  "clip_moi_nhat": "sach-truyen/tuan-08-5.mp4",
+  "so_clip_sach_truyen": 191,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[08:48:53]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-05-2.mp4 (1448 KB)",
-    "[08:48:59] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-05-2.mp4",
-    "[08:48:59] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:49:00]   ▶ [acc3] Gemini đang tạo clip 9/108: sach-truyen/tuan-05-3 ...",
-    "[08:49:09]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:51:04]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-05-3.mp4 (1409 KB)",
-    "[08:51:10] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-05-3.mp4",
-    "[08:51:10] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[08:51:11]   ▶ [acc3] Gemini đang tạo clip 10/108: sach-truyen/tuan-05-4 ...",
     "[08:51:19]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[08:52:57]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-05-4.mp4 (1048 KB)",
@@ -44,6 +36,14 @@
     "[09:04:02] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[09:04:03]   ▶ [acc4] Gemini đang tạo clip 15/108: sach-truyen/tuan-08-2 ...",
     "[09:04:12]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:06:04]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-08-2.mp4 (1131 KB)"
+    "[09:06:04]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-08-2.mp4 (1131 KB)",
+    "[09:06:10] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-08-2.mp4",
+    "[09:06:10] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:06:10]   ▶ [acc4] Gemini đang tạo clip 16/108: sach-truyen/tuan-08-4 ...",
+    "[09:06:20]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:10:22]   ⚠️ Chưa tạo được sach-truyen/tuan-08-4, chuyển sang clip kế tiếp.",
+    "[09:10:22]   ▶ [acc4] Gemini đang tạo clip 17/108: sach-truyen/tuan-08-5 ...",
+    "[09:10:31]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:12:08]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-08-5.mp4 (1126 KB)"
   ]
 }
