@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "17:44:34 08/12/2026",
+  "cap_nhat_luc": "17:48:11 08/12/2026",
   "tai_khoan": "acc3",
-  "clip_moi_nhat": "sach-truyen/tuan-09-bia.mp4",
-  "so_clip_sach_truyen": 194,
+  "clip_moi_nhat": "sach-truyen/tuan-09-1.mp4",
+  "so_clip_sach_truyen": 195,
   "so_clip_ky_nang": 88,
   "logs": [
     "[17:40:06] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -15,6 +15,10 @@
     "[17:40:37]   ⏳ [acc3] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
     "[17:41:43]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-09-bia ...",
     "[17:42:43]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-08-4 ...",
-    "[17:44:34]   ✅ [acc3] Xong sach-truyen/tuan-09-bia.mp4 (1128 KB — 960px chuẩn TV)"
+    "[17:44:34]   ✅ [acc3] Xong sach-truyen/tuan-09-bia.mp4 (1128 KB — 960px chuẩn TV)",
+    "[17:44:40]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-09-bia.mp4",
+    "[17:44:41]   ☕ [acc3] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
+    "[17:45:14]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-09-1 ...",
+    "[17:48:11]   ✅ [acc3] Xong sach-truyen/tuan-09-1.mp4 (1139 KB — 960px chuẩn TV)"
   ]
 }
