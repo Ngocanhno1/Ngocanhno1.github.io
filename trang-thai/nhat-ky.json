@@ -1,16 +1,10 @@
 {
-  "cap_nhat_luc": "18:04:52 08/12/2026",
+  "cap_nhat_luc": "18:07:48 08/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-11-4.mp4",
-  "so_clip_sach_truyen": 200,
+  "clip_moi_nhat": "sach-truyen/tuan-12-bia.mp4",
+  "so_clip_sach_truyen": 201,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[17:44:41]   ☕ [acc3] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
-    "[17:45:14]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-09-1 ...",
-    "[17:48:11]   ✅ [acc3] Xong sach-truyen/tuan-09-1.mp4 (1139 KB — 960px chuẩn TV)",
-    "[17:48:17]   🚀 [acc3] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-09-1.mp4",
-    "[17:48:18]   ☕ [acc3] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
-    "[17:48:40]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-09-3 ...",
     "[17:49:46]   ℹ️ [acc3] Gemini đã trả lời xong nhưng không xuất video cho tuan-09-3.",
     "[17:49:46]   ⚠️ [acc3] Chưa ra video cho sach-truyen/tuan-09-3 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[17:49:46]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-09-5 ...",
@@ -44,6 +38,12 @@
     "[18:02:12]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-11-3.mp4",
     "[18:02:13]   ☕ [acc4] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
     "[18:02:39]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-11-4 ...",
-    "[18:04:52]   ✅ [acc4] Xong sach-truyen/tuan-11-4.mp4 (1799 KB — 960px chuẩn TV)"
+    "[18:04:52]   ✅ [acc4] Xong sach-truyen/tuan-11-4.mp4 (1799 KB — 960px chuẩn TV)",
+    "[18:04:58]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-11-4.mp4",
+    "[18:04:59]   ☕ [acc4] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
+    "[18:05:01]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-11-2 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[18:05:01]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-11-5 ...",
+    "[18:05:25]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-12-bia ...",
+    "[18:07:47]   ✅ [acc4] Xong sach-truyen/tuan-12-bia.mp4 (1946 KB — 960px chuẩn TV)"
   ]
 }
