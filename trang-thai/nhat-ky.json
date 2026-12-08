@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "17:53:10 08/12/2026",
+  "cap_nhat_luc": "17:55:39 08/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-10-5.mp4",
-  "so_clip_sach_truyen": 196,
+  "clip_moi_nhat": "sach-truyen/tuan-10-6.mp4",
+  "so_clip_sach_truyen": 197,
   "so_clip_ky_nang": 88,
   "logs": [
     "[17:40:06] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -38,6 +38,10 @@
     "[17:50:46] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
     "[17:51:02] 👤 [acc4 (ciecas88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/0081b3d51d9121f7",
     "[17:51:08]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-10-5 ...",
-    "[17:53:10]   ✅ [acc4] Xong sach-truyen/tuan-10-5.mp4 (777 KB — 960px chuẩn TV)"
+    "[17:53:10]   ✅ [acc4] Xong sach-truyen/tuan-10-5.mp4 (777 KB — 960px chuẩn TV)",
+    "[17:53:16]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-10-5.mp4",
+    "[17:53:17]   ☕ [acc4] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
+    "[17:53:37]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-10-6 ...",
+    "[17:55:38]   ✅ [acc4] Xong sach-truyen/tuan-10-6.mp4 (640 KB — 960px chuẩn TV)"
   ]
 }
