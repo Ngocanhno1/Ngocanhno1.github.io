@@ -1,19 +1,10 @@
 {
-  "cap_nhat_luc": "08:58:22 08/12/2026",
-  "tai_khoan": "acc3",
-  "clip_moi_nhat": "sach-truyen/tuan-07-3.mp4",
-  "so_clip_sach_truyen": 187,
+  "cap_nhat_luc": "09:02:11 08/12/2026",
+  "tai_khoan": "acc4",
+  "clip_moi_nhat": "sach-truyen/tuan-07-5.mp4",
+  "so_clip_sach_truyen": 188,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[08:40:37]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-04-5.mp4 (733 KB)",
-    "[08:40:42] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-04-5.mp4",
-    "[08:40:42] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:40:43]   ▶ [acc2] Gemini đang tạo clip 6/108: sach-truyen/tuan-04-6 ...",
-    "[08:40:52]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:43:21]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-04-6.mp4 (775 KB)",
-    "[08:43:26] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-04-6.mp4",
-    "[08:43:26] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:43:28]   ▶ [acc2] Gemini đang tạo clip 7/108: sach-truyen/tuan-05-bia ...",
     "[08:43:37]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[08:43:47]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
     "[08:43:48] \n=== 👤 Đang chạy tài khoản Gemini [acc3] ===",
@@ -44,6 +35,15 @@
     "[08:55:14] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[08:55:15]   ▶ [acc3] Gemini đang tạo clip 12/108: sach-truyen/tuan-07-3 ...",
     "[08:55:23]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:58:22]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-07-3.mp4 (1008 KB)"
+    "[08:58:22]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-07-3.mp4 (1008 KB)",
+    "[08:58:27] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-07-3.mp4",
+    "[08:58:27] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[08:58:28]   ▶ [acc3] Gemini đang tạo clip 13/108: sach-truyen/tuan-07-5 ...",
+    "[08:58:36]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[08:58:48]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
+    "[08:58:48] \n=== 👤 Đang chạy tài khoản Gemini [acc4] ===",
+    "[08:58:50]   ▶ [acc4] Gemini đang tạo clip 13/108: sach-truyen/tuan-07-5 ...",
+    "[08:59:00]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:02:11]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-07-5.mp4 (1142 KB)"
   ]
 }
