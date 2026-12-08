@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "19:19:26 08/12/2026",
+  "cap_nhat_luc": "19:23:59 08/12/2026",
   "tai_khoan": "acc6",
-  "clip_moi_nhat": "sach-truyen/tuan-15-3.mp4",
-  "so_clip_sach_truyen": 208,
+  "clip_moi_nhat": "sach-truyen/tuan-15-5.mp4",
+  "so_clip_sach_truyen": 209,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[18:52:15]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-6 ...",
-    "[18:55:02]   ✅ [acc5] Xong sach-truyen/tuan-06-6.mp4 (786 KB — 960px chuẩn TV)",
-    "[18:55:08]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-06-6.mp4",
-    "[18:55:09]   ☕ [acc5] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
     "[18:55:18]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-06-5 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[18:55:18]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-13-bia ...",
     "[18:55:36]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-13-1 ...",
@@ -44,6 +40,10 @@
     "[19:14:23]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-15-3 ...",
     "[19:16:54]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-15-1 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[19:16:54]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-15-4 ...",
-    "[19:19:26]   ✅ [acc6] Xong sach-truyen/tuan-15-3.mp4 (1050 KB — 960px chuẩn TV)"
+    "[19:19:26]   ✅ [acc6] Xong sach-truyen/tuan-15-3.mp4 (1050 KB — 960px chuẩn TV)",
+    "[19:19:32]   🚀 [acc6] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-15-3.mp4",
+    "[19:19:32]   ☕ [acc6] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
+    "[19:19:57]   ▶ [acc6] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-15-5 ...",
+    "[19:23:59]   ✅ [acc6] Xong sach-truyen/tuan-15-5.mp4 (1189 KB — 960px chuẩn TV)"
   ]
 }
