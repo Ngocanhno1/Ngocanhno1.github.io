@@ -200,7 +200,7 @@
   if (window.__boMeTangThuongNap || document.querySelector('script[src*="bo-me-tang-thuong-ciecas.js"]')) return;
   window.__boMeTangThuongNap = true;
   var sc = document.createElement("script");
-  sc.src = "/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261208";
+  sc.src = "/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261208b";
   sc.defer = true;
   (document.head || document.documentElement).appendChild(sc);
 })();

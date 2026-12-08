@@ -1,10 +1,10 @@
-/* Bố Mẹ Tặng Thưởng Thêm CIECAS Cho Lucie & Lucas (V1 — 08/12/2026)
-   - Tự động gắn ngay vào khu vực "Duyệt quà / Phụ huynh" trong Cửa hàng CIECAS (và thêm nút trên Trang chủ).
-   - Dùng khi hai con được cô khen, đạt học bổng, làm việc tốt ở ngoài đời.
-   - Tương thích 100% Smart TV LG webOS & iPhone Safari (ES5 thuần, nút lớn dễ bấm bằng Remote & cảm ứng).
+/* Bố Mẹ Tặng Thưởng Thêm CIECAS Cho Lucie & Lucas (V2 — 08/12/2026)
+   - Tự động dò đúng ví CIECAS thật trên trình duyệt (ViSao / CIECAS API + mọi khóa localStorage dạng số hoặc JSON).
+   - Tự động gắn ngay trong khu vực Duyệt quà / Cửa hàng CIECAS, trên thanh Trang chủ và nút nổi nhanh ở trang Cửa hàng.
+   - Tương thích 100% Smart TV LG webOS & iPhone Safari (ES5 thuần).
 */
 (function (root) {
-  if (root.BoMeTangThuongCIECAS) return;
+  if (root.BoMeTangThuongCIECAS && root.BoMeTangThuongCIECAS.v === 2) return;
 
   var STORAGE_LOG = "ll_bo_me_tang_thuong";
   var LY_DO_NHANH = [
@@ -16,40 +16,142 @@
   ];
   var MUC_XU = [5, 10, 20, 50, 100];
 
+  function timApiVi() {
+    var cands = [root.ViSao, root.CIECAS, root.ViCiecas, root.viSao];
+    for (var i = 0; i < cands.length; i++) {
+      if (cands[i] && typeof cands[i] === "object") return cands[i];
+    }
+    return null;
+  }
+
   function docSoDu(be) {
-    try {
-      if (root.ViSao && typeof root.ViSao.soDu === "function") return Number(root.ViSao.soDu(be)) || 0;
-    } catch (e) {}
-    var keys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be];
+    var api = timApiVi();
+    if (api) {
+      var readFns = ["soDu", "lay", "get", "getBalance", "doc", "xem"];
+      for (var r = 0; r < readFns.length; r++) {
+        if (typeof api[readFns[r]] === "function") {
+          try {
+            var val = api[readFns[r]](be);
+            if (typeof val === "number" && !isNaN(val)) return val;
+            if (val && typeof val === "object") {
+              var n = Number(val.xu != null ? val.xu : (val.soDu != null ? val.soDu : val.sao));
+              if (!isNaN(n)) return n;
+            }
+          } catch (e) {}
+        }
+      }
+    }
+    // Quet cac khoa pho bien va JSON object trong localStorage
+    var keys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be, "sao_" + be];
     for (var i = 0; i < keys.length; i++) {
       var v = localStorage.getItem(keys[i]);
-      if (v !== null && !isNaN(Number(v))) return Number(v);
+      if (v !== null && v !== "" && !isNaN(Number(v))) return Number(v);
     }
+    try {
+      for (var kIdx = 0; kIdx < localStorage.length; kIdx++) {
+        var k = localStorage.key(kIdx);
+        if (!k || !/(visao|vi_sao|ciecas|vi_xu|sao_be|giadinh_vi)/i.test(k)) continue;
+        var raw = localStorage.getItem(k);
+        if (!raw || raw.charAt(0) !== "{") continue;
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj[be] === "number") return obj[be];
+        if (obj && obj[be] && typeof obj[be] === "object") {
+          var sub = obj[be];
+          var num = sub.xu != null ? sub.xu : (sub.soDu != null ? sub.soDu : (sub.sao != null ? sub.sao : sub.diem));
+          if (typeof num === "number" && !isNaN(num)) return num;
+        }
+      }
+    } catch (e) {}
     return 0;
   }
 
   function congXu(be, xu, lyDo) {
-    var daCongViSao = false;
-    try {
-      if (root.ViSao && typeof root.ViSao.cong === "function") {
-        root.ViSao.cong(be, xu, lyDo);
-        daCongViSao = true;
-      }
-    } catch (e) {}
-    if (!daCongViSao) {
-      var keys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be];
-      var updated = false;
-      for (var i = 0; i < keys.length; i++) {
-        var v = localStorage.getItem(keys[i]);
-        if (v !== null && !isNaN(Number(v))) {
-          localStorage.setItem(keys[i], String(Math.max(0, Number(v) + xu)));
-          updated = true;
+    var daCongQuaApi = false;
+    var api = timApiVi();
+    if (api) {
+      var addFns = ["cong", "them", "thuong", "add", "congXu", "themXu", "congDiem", "tangThuong"];
+      for (var f = 0; f < addFns.length; f++) {
+        if (typeof api[addFns[f]] === "function") {
+          try {
+            api[addFns[f]](be, xu, lyDo);
+            daCongQuaApi = true;
+            break;
+          } catch (e) {}
         }
       }
-      if (!updated) {
+    }
+
+    if (!daCongQuaApi) {
+      // 1. Cap nhat moi khoa dang so cua be da ton tai
+      var updatedAny = false;
+      var numKeys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be, "sao_" + be];
+      for (var i = 0; i < numKeys.length; i++) {
+        var v = localStorage.getItem(numKeys[i]);
+        if (v !== null && v !== "" && !isNaN(Number(v))) {
+          localStorage.setItem(numKeys[i], String(Math.max(0, Number(v) + xu)));
+          updatedAny = true;
+        }
+      }
+
+      // 2. Cap nhat moi khoa JSON object vi xu (VD: giaDinh_viSao, ciecas_data...)
+      try {
+        for (var kIdx = 0; kIdx < localStorage.length; kIdx++) {
+          var k = localStorage.key(kIdx);
+          if (!k || k === STORAGE_LOG || !/(visao|vi_sao|ciecas|vi_xu|sao_be|giadinh_vi)/i.test(k)) continue;
+          var raw = localStorage.getItem(k);
+          if (!raw || raw.charAt(0) !== "{") continue;
+          var obj = JSON.parse(raw);
+          var changed = false;
+          if (obj && typeof obj[be] === "number") {
+            obj[be] = Math.max(0, obj[be] + xu);
+            changed = true;
+          } else if (obj && obj[be] && typeof obj[be] === "object") {
+            var sub = obj[be];
+            var fields = ["xu", "soDu", "sao", "diem", "ciecas"];
+            for (var fi = 0; fi < fields.length; fi++) {
+              if (typeof sub[fields[fi]] === "number") {
+                sub[fields[fi]] = Math.max(0, sub[fields[fi]] + xu);
+                changed = true;
+                break;
+              }
+            }
+          }
+          if (changed) {
+            if (Array.isArray(obj.lichSu)) {
+              obj.lichSu.unshift({ t: Date.now(), be: be, delta: xu, lyDo: lyDo });
+            }
+            localStorage.setItem(k, JSON.stringify(obj));
+            updatedAny = true;
+          }
+        }
+      } catch (e) {}
+
+      if (!updatedAny) {
         localStorage.setItem("ll_ciecas_" + be, String(Math.max(0, docSoDu(be) + xu)));
       }
     }
+
+    // 3. Dong bo sang tien do 54 Cup (ll_tiendo_cup_<be>)
+    try {
+      var tk = "ll_tiendo_cup_" + be;
+      var td = JSON.parse(localStorage.getItem(tk) || "null");
+      if (td && typeof td === "object") {
+        td.tong_ciecas = (Number(td.tong_ciecas) || 0) + xu;
+        localStorage.setItem(tk, JSON.stringify(td));
+      }
+    } catch (e) {}
+
+    // 4. Dong bo nhat ky gia dinh (neu trang Bang thanh tich dung)
+    try {
+      var nkRaw = localStorage.getItem("giaDinh_nhatKy");
+      if (nkRaw && nkRaw.charAt(0) === "[") {
+        var nk = JSON.parse(nkRaw);
+        if (Array.isArray(nk)) {
+          nk.push({ t: Date.now(), g: "bo-me-thuong", c: be, s: xu, q: 1, ok: 1, lyDo: lyDo });
+          localStorage.setItem("giaDinh_nhatKy", JSON.stringify(nk));
+        }
+      }
+    } catch (e) {}
   }
 
   function docLichSu() {
@@ -176,31 +278,18 @@
 
       var beBtns = container.querySelectorAll(".ll-bm-be");
       for (var b = 0; b < beBtns.length; b++) {
-        beBtns[b].onclick = function () {
-          nguoiNhan = this.getAttribute("data-be");
-          render();
-        };
+        beBtns[b].onclick = function () { nguoiNhan = this.getAttribute("data-be"); render(); };
       }
       var xuBtns = container.querySelectorAll(".ll-bm-xu");
       for (var x = 0; x < xuBtns.length; x++) {
-        xuBtns[x].onclick = function () {
-          soXu = parseInt(this.getAttribute("data-xu"), 10) || 10;
-          render();
-        };
+        xuBtns[x].onclick = function () { soXu = parseInt(this.getAttribute("data-xu"), 10) || 10; render(); };
       }
       var inpXu = container.querySelector("#ll-bm-xu-nhap");
-      if (inpXu) {
-        inpXu.onchange = function () {
-          var v = parseInt(this.value, 10);
-          if (v > 0) soXu = v;
-        };
-      }
+      if (inpXu) inpXu.onchange = function () { var v = parseInt(this.value, 10); if (v > 0) soXu = v; };
       var ldBtns = container.querySelectorAll(".ll-bm-ld");
       var inpLd = container.querySelector("#ll-bm-lydo-nhap");
       for (var l = 0; l < ldBtns.length; l++) {
-        ldBtns[l].onclick = function () {
-          if (inpLd) inpLd.value = this.getAttribute("data-ld");
-        };
+        ldBtns[l].onclick = function () { if (inpLd) inpLd.value = this.getAttribute("data-ld"); };
       }
       var btnGui = container.querySelector("#ll-bm-gui");
       if (btnGui) {
@@ -221,6 +310,7 @@
           }
 
           phatNhacThuong();
+          try { root.dispatchEvent(new Event("storage")); } catch (e) {}
           try { root.dispatchEvent(new CustomEvent("ll-ciecas-updated", { detail: { be: nguoiNhan, xu: xuVal } })); } catch (e) {}
           render();
           var tb = container.querySelector("#ll-bm-thongbao");
@@ -261,9 +351,8 @@
   }
 
   function ganVaoDuyetQua() {
-    var laTrangQua = /(ciecas|cua-hang|duyet-qua|doi-qua|vi-sao|quan-ly)/i.test(location.href);
+    var laTrangQua = /(ciecas|cua-hang|duyet-qua|doi-qua|vi-sao|quan-ly|thanh-tich)/i.test(location.href);
     if (laTrangQua && !document.getElementById("ll-bm-duyet-qua-slot")) {
-      // Tim khu vuc Duyet qua / Phu huynh neu dang hien thi tren trang
       var candidates = document.querySelectorAll("section, div, main");
       var target = null;
       for (var i = 0; i < candidates.length; i++) {
@@ -284,7 +373,6 @@
       }
     }
 
-    // Gan them nut "Bố mẹ thưởng xu" tren thanh Trang chu (ben canh Phong 54 Cup)
     var dai = document.getElementById("ll-dai-nhiem-vu");
     if (dai && !document.getElementById("ll-btn-bo-me-thuong")) {
       var btn = document.createElement("button");
@@ -299,7 +387,7 @@
     }
   }
 
-  root.BoMeTangThuongCIECAS = { mo: moModalThuong, ganVaoDuyetQua: ganVaoDuyetQua };
+  root.BoMeTangThuongCIECAS = { v: 2, mo: moModalThuong, ganVaoDuyetQua: ganVaoDuyetQua, docSoDu: docSoDu, congXu: congXu };
 
   function khoiChay() {
     ganVaoDuyetQua();
