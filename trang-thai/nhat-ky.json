@@ -1,16 +1,18 @@
 {
-  "cap_nhat_luc": "22:41:17 08/12/2026",
-  "tai_khoan": "acc3",
-  "clip_moi_nhat": "sach-truyen/tuan-06-bia.mp4",
-  "so_clip_sach_truyen": 213,
+  "cap_nhat_luc": "22:47:58 08/12/2026",
+  "tai_khoan": "acc4",
+  "clip_moi_nhat": "sach-truyen/tuan-06-1.mp4",
+  "so_clip_sach_truyen": 214,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[22:40:52] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
-    "[22:40:52] ⏭️ Tự động bỏ qua 1 acc đã chạy/hết hạn mức hôm nay: acc2 (Đã tạo 1 clip hôm nay)",
-    "[22:40:52] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 70 clip).",
-    "[22:40:52] 🚀 CHẠY TIẾP 1 LUỒNG SONG SONG | 8 ACC CHƯA CHẠY HÔM NAY (['acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 70 clip",
-    "[22:40:53] 👤 [acc3 (lucielucas2027@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/ad4d08eeb8c308c8",
-    "[22:41:00]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-bia ...",
-    "[22:41:17]   ✅ [acc3] Xong sach-truyen/tuan-06-bia.mp4 (761 KB — 960px chuẩn TV)"
+    "[22:47:27] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
+    "[22:47:27] ⏭️ Tự động bỏ qua 2 acc đã chạy/hết hạn mức hôm nay: acc2 (Đã tạo 1 clip hôm nay), acc3 (Hết hạn mức hôm nay (đã tạo 1 clip))",
+    "[22:47:27] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 69 clip).",
+    "[22:47:27] 🚀 CHẠY TIẾP 2 LUỒNG SONG SONG | 7 ACC CHƯA CHẠY HÔM NAY (['acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 69 clip",
+    "[22:47:27] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
+    "[22:47:28] 👤 [acc4 (ciecas88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/0081b3d51d9121f7",
+    "[22:47:34]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-1 ...",
+    "[22:47:53] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/adbb6c13be181674",
+    "[22:47:58]   ✅ [acc4] Xong sach-truyen/tuan-06-1.mp4 (1865 KB — 960px chuẩn TV)"
   ]
 }
