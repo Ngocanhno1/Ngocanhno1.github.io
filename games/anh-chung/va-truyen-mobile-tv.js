@@ -9,6 +9,32 @@
 
   var laSachTruyen = /sach-truyen/i.test(location.href);
 
+  // 0. Dọn sạch các thẻ nổi (Giáp, Boss & Cúp, Thú Cưng) khỏi vùng phím di chuyển phía dưới trên điện thoại
+  (function chenCssDonPhimMobile() {
+    if (document.getElementById("ll-clean-mobile-hud")) return;
+    var st = document.createElement("style");
+    st.id = "ll-clean-mobile-hud";
+    st.textContent = [
+      "/* Không bao giờ để Thú cưng đè lên nút nhạc nền ở góc dưới phải */",
+      "#ll-pet-companion { bottom: 76px !important; right: 14px !important; }",
+      "@media (max-width: 900px) {",
+      "  /* Ẩn thẻ Thú cưng khi đang chơi game trên điện thoại cho thoáng màn hình & không đè nút nhạc */",
+      "  #ll-pet-companion { display: none !important; }",
+      "  /* Đẩy 2 nút Tủ Giáp & 10 Boss/54 Cúp thu gọn lên góc TRÊN PHẢI — trả 100% vùng dưới cho phím di chuyển */",
+      "  #ll-tho-mo-avatar-live {",
+      "    top: 8px !important; right: 8px !important; left: auto !important; bottom: auto !important;",
+      "    transform: scale(0.72) !important; transform-origin: top right !important; opacity: 0.92 !important;",
+      "  }",
+      "  #ll-btn-boss-thomo {",
+      "    top: 66px !important; right: 8px !important; left: auto !important; bottom: auto !important;",
+      "    padding: 5px 9px !important; font-size: 11px !important; border-radius: 10px !important; opacity: 0.92 !important;",
+      "  }",
+      "}"
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
+
   // 1. Mở khóa âm thanh iOS Safari trên lần chạm đầu tiên
   function moKhoaAmThanhIOS() {
     try {
