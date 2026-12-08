@@ -1,21 +1,10 @@
 {
-  "cap_nhat_luc": "09:12:08 08/12/2026",
+  "cap_nhat_luc": "09:23:38 08/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-08-5.mp4",
-  "so_clip_sach_truyen": 191,
+  "clip_moi_nhat": "sach-truyen/tuan-09-2.mp4",
+  "so_clip_sach_truyen": 192,
   "so_clip_ky_nang": 88,
   "logs": [
-    "[08:51:11]   ▶ [acc3] Gemini đang tạo clip 10/108: sach-truyen/tuan-05-4 ...",
-    "[08:51:19]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:52:57]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-05-4.mp4 (1048 KB)",
-    "[08:53:03] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-05-4.mp4",
-    "[08:53:03] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:53:04]   ▶ [acc3] Gemini đang tạo clip 11/108: sach-truyen/tuan-05-6 ...",
-    "[08:53:13]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[08:55:09]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-05-6.mp4 (856 KB)",
-    "[08:55:14] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-05-6.mp4",
-    "[08:55:14] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:55:15]   ▶ [acc3] Gemini đang tạo clip 12/108: sach-truyen/tuan-07-3 ...",
     "[08:55:23]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
     "[08:58:22]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-07-3.mp4 (1008 KB)",
     "[08:58:27] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-07-3.mp4",
@@ -44,6 +33,17 @@
     "[09:10:22]   ⚠️ Chưa tạo được sach-truyen/tuan-08-4, chuyển sang clip kế tiếp.",
     "[09:10:22]   ▶ [acc4] Gemini đang tạo clip 17/108: sach-truyen/tuan-08-5 ...",
     "[09:10:31]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:12:08]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-08-5.mp4 (1126 KB)"
+    "[09:12:08]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-08-5.mp4 (1126 KB)",
+    "[09:12:14] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-08-5.mp4",
+    "[09:12:14] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:12:15]   ▶ [acc4] Gemini đang tạo clip 18/108: sach-truyen/tuan-09-bia ...",
+    "[09:12:24]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:16:26]   ⚠️ Chưa tạo được sach-truyen/tuan-09-bia, chuyển sang clip kế tiếp.",
+    "[09:16:26]   ▶ [acc4] Gemini đang tạo clip 19/108: sach-truyen/tuan-09-1 ...",
+    "[09:16:36]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:20:38]   ⚠️ Chưa tạo được sach-truyen/tuan-09-1, chuyển sang clip kế tiếp.",
+    "[09:20:38]   ▶ [acc4] Gemini đang tạo clip 20/108: sach-truyen/tuan-09-2 ...",
+    "[09:20:47]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:23:38]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-09-2.mp4 (1255 KB)"
   ]
 }
