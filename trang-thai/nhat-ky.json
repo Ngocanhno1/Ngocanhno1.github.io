@@ -1,19 +1,10 @@
 {
-  "cap_nhat_luc": "18:46:12 08/12/2026",
+  "cap_nhat_luc": "18:55:02 08/12/2026",
   "tai_khoan": "acc5",
-  "clip_moi_nhat": "sach-truyen/tuan-06-3.mp4",
-  "so_clip_sach_truyen": 203,
+  "clip_moi_nhat": "sach-truyen/tuan-06-6.mp4",
+  "so_clip_sach_truyen": 204,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[18:08:51]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-12-6 ...",
-    "[18:09:27]   ℹ️ [acc4] Gemini đã trả lời xong nhưng không xuất video cho tuan-12-6.",
-    "[18:09:27]   ⚠️ [acc4] Chưa ra video cho sach-truyen/tuan-12-6 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[18:09:28]   ▶ [acc4] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-14-bia ...",
-    "[18:09:39]   ⏳ [acc4] Hết hạn mức tạo video hôm nay! Trả lại tuan-14-bia vào hàng đợi cho acc khác.",
-    "[18:09:39] 👋 [acc4] Đã hoàn tất ca chạy.",
-    "[18:09:39] ☕ Luồng #2 nghỉ 15s trước khi xoay sang tài khoản kế tiếp...",
-    "[18:09:55] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/adbb6c13be181674",
-    "[18:10:01]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-14-1 ...",
     "[18:12:12]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-11-5 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
     "[18:12:12]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-14-2 ...",
     "[18:12:58]   ✅ [acc5] Xong sach-truyen/tuan-14-1.mp4 (891 KB — 960px chuẩn TV)",
@@ -44,6 +35,15 @@
     "[18:41:35]   ℹ️ [acc5] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-1.",
     "[18:41:35]   ⚠️ [acc5] Chưa ra video cho sach-truyen/tuan-06-1 (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
     "[18:41:35]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-3 ...",
-    "[18:46:12]   ✅ [acc5] Xong sach-truyen/tuan-06-3.mp4 (641 KB — 960px chuẩn TV)"
+    "[18:46:12]   ✅ [acc5] Xong sach-truyen/tuan-06-3.mp4 (641 KB — 960px chuẩn TV)",
+    "[18:46:17]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-06-3.mp4",
+    "[18:46:18]   ☕ [acc5] Nghỉ giãn nhịp 19s cho an toàn IP trước clip kế...",
+    "[18:46:37]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-4 ...",
+    "[18:48:06]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-06-2 (TIMEOUT) -> Trả lại hàng đợi thử lại lần 2.",
+    "[18:48:06]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-5 ...",
+    "[18:50:34]   🚦 [acc5] Máy chủ Google đang quá tải tạo video! Trả lại tuan-06-4 vào hàng đợi (KHÔNG tính hết lượt acc).",
+    "[18:50:34]   ☕ [acc5] Google đang quá tải tạo video -> Nghỉ 101s rồi thử lại nhẹ nhàng...",
+    "[18:52:15]   ▶ [acc5] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-6 ...",
+    "[18:55:02]   ✅ [acc5] Xong sach-truyen/tuan-06-6.mp4 (786 KB — 960px chuẩn TV)"
   ]
 }
