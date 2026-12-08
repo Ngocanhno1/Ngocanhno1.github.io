@@ -1,20 +1,16 @@
 {
-  "cap_nhat_luc": "22:30:56 08/12/2026",
-  "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-06-2.mp4",
-  "so_clip_sach_truyen": 212,
+  "cap_nhat_luc": "22:41:17 08/12/2026",
+  "tai_khoan": "acc3",
+  "clip_moi_nhat": "sach-truyen/tuan-06-bia.mp4",
+  "so_clip_sach_truyen": 213,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[22:26:43] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
-    "[22:26:43] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 71 clip).",
-    "[22:26:43] 🚀 CHẠY TIẾP 1 LUỒNG SONG SONG | 9 ACC CHƯA CHẠY HÔM NAY (['acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 71 clip",
-    "[22:26:45] 👤 [acc2 (lucielucas2025@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/253786e166cb7cb2",
-    "[22:26:51]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-bia ...",
-    "[22:29:13]   ℹ️ [acc2] Gemini đã trả lời xong nhưng không xuất video cho tuan-06-bia.",
-    "[22:29:13]   ⚠️ [acc2] Chưa ra video cho sach-truyen/tuan-06-bia (NO_VIDEO) -> Trả lại hàng đợi thử lại lần 2.",
-    "[22:29:13]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-1 ...",
-    "[22:29:24]   ⚠️ [acc2] Ảnh sach-truyen/tuan-06-1 bị từ chối lần 1 -> Trả lại hàng đợi thử 1 lần nữa ở acc khác.",
-    "[22:29:24]   ▶ [acc2] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-2 ...",
-    "[22:30:56]   ✅ [acc2] Xong sach-truyen/tuan-06-2.mp4 (1083 KB — 960px chuẩn TV)"
+    "[22:40:52] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
+    "[22:40:52] ⏭️ Tự động bỏ qua 1 acc đã chạy/hết hạn mức hôm nay: acc2 (Đã tạo 1 clip hôm nay)",
+    "[22:40:52] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 70 clip).",
+    "[22:40:52] 🚀 CHẠY TIẾP 1 LUỒNG SONG SONG | 8 ACC CHƯA CHẠY HÔM NAY (['acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 70 clip",
+    "[22:40:53] 👤 [acc3 (lucielucas2027@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/ad4d08eeb8c308c8",
+    "[22:41:00]   ▶ [acc3] Đang tạo trong 1 ô chat duy nhất: sach-truyen/tuan-06-bia ...",
+    "[22:41:17]   ✅ [acc3] Xong sach-truyen/tuan-06-bia.mp4 (761 KB — 960px chuẩn TV)"
   ]
 }
