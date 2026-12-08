@@ -1,5 +1,5 @@
 /* Service Worker v2026-11-26 — Network-First & Tự động xả sạch cache cũ */
-const CACHE_NAME = "ngocanh-v20261208-ciecas";
+const CACHE_NAME = "ngocanh-v20261208-truyen";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

@@ -204,3 +204,14 @@
   sc.defer = true;
   (document.head || document.documentElement).appendChild(sc);
 })();
+
+
+/* V7: Vá hiển thị Sách Truyện trên iPhone Safari & TV LG (nút Home đè chữ, khôi phục ảnh, mở khóa âm thanh iOS) */
+(function () {
+  if (window.__vaTruyenMobileTvNap || document.querySelector('script[src*="va-truyen-mobile-tv.js"]')) return;
+  window.__vaTruyenMobileTvNap = true;
+  var sc = document.createElement("script");
+  sc.src = "/games/anh-chung/va-truyen-mobile-tv.js?v=20261208c";
+  sc.defer = true;
+  (document.head || document.documentElement).appendChild(sc);
+})();
