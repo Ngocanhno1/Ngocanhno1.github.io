@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Đấu Trường Ôn Thi Học Kì I — Ngôi Sao Chu Văn An</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="../anh-chung/thong-tin.js"></script>
+<script src="../anh-chung/mat-that.js"></script>
+<script src="../anh-chung/anh-that.js"></script>
+<script src="../anh-chung/giong-noi.js"></script>
+<script src="../anh-chung/nhac-nen.js"
+  data-ten="Ôn Thi Học Kì I"
+  data-bpm="116"
+  data-goc="C5"
+  data-kieu="vui"
+  data-not="C5 E5 G5 A5 G5 E5 D5 E5 G5 A5 C6 A5 G5 E5 D5 C5"
+  data-vitri="right:14px;bottom:14px"></script>
+<script src="../anh-chung/va-truyen-mobile-tv.js"></script>
+<script src="../anh-chung/trai-nghiem-chung.js"></script>
+<style>
+:root {
+  --bg1: #0f172a;
+  --bg2: #1e293b;
+  --card: rgba(30, 41, 59, 0.92);
+  --card-light: #ffffff;
+  --accent: #fbbf24;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #1e3a8a 0%, #0f172a 55%, #090d16 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+button {
+  font-family: inherit; cursor: pointer; border: none;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+button:focus-visible {
+  outline: 4px solid #fde047 !important;
+  outline-offset: 3px !important;
+  transform: scale(1.03);
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px));
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 14px;
+  padding-right: 52px; /* chừa góc trên phải cho nút nhạc trên mobile */
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-badge {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #1e1b4b; font-weight: 900; padding: 6px 12px; border-radius: 12px;
+  font-size: 13px; letter-spacing: 0.3px; box-shadow: 0 4px 12px rgba(245,158,11,0.35);
+}
+.brand h1 {
+  margin: 0; font-size: clamp(18px, 2.6vw, 28px); font-weight: 900;
+  background: linear-gradient(90deg, #fef08a, #ffffff, #7dd3fc);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-pill {
+  background: rgba(255,255,255,0.12); color: #fff; font-weight: 700;
+  padding: 9px 14px; border-radius: 999px; font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-pill:hover { background: rgba(255,255,255,0.22); }
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #facc15); color: #1e1b4b;
+  font-weight: 900; padding: 12px 20px; border-radius: 14px; font-size: 16px;
+  box-shadow: 0 6px 18px rgba(245,158,11,0.35);
+}
+.btn-gold:active { transform: scale(0.97); }
+
+/* Màn hình chọn bé */
+.pick-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  max-width: 820px; margin: 26px auto;
+}
+@media (max-width: 640px) { .pick-grid { grid-template-columns: 1fr; } }
+.pick-card {
+  background: linear-gradient(160deg, rgba(30,41,59,0.95), rgba(15,23,42,0.98));
+  border: 3px solid rgba(255,255,255,0.18); border-radius: 24px;
+  padding: 24px 18px; text-align: center; color: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+}
+.pick-card.lucie { border-color: #f472b6; }
+.pick-card.lucas { border-color: #38bdf8; }
+.pick-card:hover { transform: translateY(-4px); }
+.avatar-ring {
+  width: 112px; height: 112px; border-radius: 50%; overflow: hidden;
+  border: 4px solid #fde047; background: #1e293b;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+}
+.avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick-title { font-size: 24px; font-weight: 900; }
+.pick-sub { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.pick-stat {
+  background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: #fde047;
+}
+
+/* Màn hình Bản đồ môn học */
+.hero-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  background: linear-gradient(135deg, rgba(30,58,138,0.7), rgba(15,23,42,0.9));
+  border: 1px solid rgba(147,197,253,0.3); border-radius: 20px; padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.hero-user { display: flex; align-items: center; gap: 12px; }
+.hero-user img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid #fde047; }
+.quick-modes { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-redbook {
+  background: linear-gradient(135deg, #e11d48, #f43f5e); color: #fff;
+  font-weight: 800; padding: 10px 16px; border-radius: 14px; font-size: 14px;
+}
+.btn-exam {
+  background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff;
+  font-weight: 800; padding: 10px 16px; border-radius: 14px; font-size: 14px;
+}
+.btn-parent {
+  background: rgba(255,255,255,0.14); color: #fef08a;
+  font-weight: 800; padding: 10px 14px; border-radius: 14px; font-size: 14px;
+}
+
+.subject-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+}
+.sub-card {
+  background: var(--card); border-radius: 20px; padding: 16px;
+  border: 2px solid rgba(255,255,255,0.12);
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+  position: relative; overflow: hidden;
+}
+.sub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.sub-name { font-size: 18px; font-weight: 900; color: #fff; }
+.sub-countdown {
+  font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+  background: rgba(251,191,36,0.18); color: #fde047; white-space: nowrap;
+}
+.sub-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.prog-bar {
+  height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden;
+}
+.prog-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+.sub-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.btn-play {
+  flex: 1; background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+  font-weight: 800; padding: 10px 12px; border-radius: 12px; font-size: 14px;
+}
+.btn-extra {
+  background: rgba(255,255,255,0.14); color: #fff; font-weight: 700;
+  padding: 10px 12px; border-radius: 12px; font-size: 13px;
+}
+
+/* Checklist kỹ năng */
+.checklist-box {
+  margin-top: 16px; background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 14px 16px;
+}
+.checklist-box h3 { margin: 0 0 10px; font-size: 16px; color: #fde047; }
+.chk-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255,255,255,0.05); margin-bottom: 6px; font-size: 14px; cursor: pointer;
+}
+.chk-item.done { opacity: 0.65; text-decoration: line-through; color: #86efac; }
+
+/* Màn hình câu hỏi */
+.quiz-box {
+  max-width: 880px; margin: 0 auto;
+  background: rgba(15,23,42,0.95); border: 2px solid rgba(148,163,184,0.28);
+  border-radius: 24px; padding: 18px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+}
+.quiz-meta {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: #93c5fd;
+}
+.q-topic {
+  background: rgba(56,189,248,0.18); color: #7dd3fc; padding: 4px 10px; border-radius: 999px;
+}
+.q-text {
+  font-size: clamp(19px, 2.5vw, 26px); font-weight: 800; line-height: 1.45;
+  color: #ffffff; margin: 10px 0 14px;
+}
+.svg-stage {
+  background: #ffffff; border-radius: 16px; padding: 12px; margin: 0 auto 14px;
+  max-width: 440px; display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.svg-stage svg { max-width: 100%; height: auto; display: block; }
+.opts-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+@media (max-width: 640px) { .opts-grid { grid-template-columns: 1fr; } }
+.opt-btn {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  background: rgba(255,255,255,0.09); color: #fff;
+  border: 2px solid rgba(255,255,255,0.2); border-radius: 16px;
+  padding: 14px 16px; font-size: clamp(16px, 2vw, 20px); font-weight: 700;
+  min-height: 60px;
+}
+.opt-btn:hover:not(:disabled) { background: rgba(255,255,255,0.18); border-color: #fde047; }
+.opt-num {
+  width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(251,191,36,0.25); color: #fde047;
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px;
+}
+.opt-btn.correct { background: rgba(34,197,94,0.28); border-color: #22c55e; }
+.opt-btn.wrong { background: rgba(239,68,68,0.28); border-color: #ef4444; }
+.fb-box {
+  margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+  font-size: 16px; font-weight: 700; line-height: 1.45;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.fb-box.ok { background: rgba(34,197,94,0.18); border: 1px solid #22c55e; color: #bbf7d0; }
+.fb-box.bad { background: rgba(239,68,68,0.18); border: 1px solid #ef4444; color: #fecaca; }
+
+/* Trạm Luyện nói / Đọc tiếng / Tập làm văn */
+.station-card {
+  background: rgba(30,41,59,0.92); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 18px; padding: 16px; margin-bottom: 12px;
+}
+.station-card h4 { margin: 0 0 8px; font-size: 18px; color: #fde047; }
+.sample-box {
+  background: rgba(15,23,42,0.75); border-left: 4px solid #38bdf8;
+  padding: 12px 14px; border-radius: 10px; font-size: 16px; line-height: 1.6; color: #f8fafc;
+}
+.tlv-choice {
+  display: block; width: 100%; text-align: left; margin-bottom: 8px;
+  padding: 11px 14px; border-radius: 12px; font-size: 15px; line-height: 1.45;
+  background: rgba(255,255,255,0.08); color: #fff; border: 2px solid transparent;
+}
+.tlv-choice.picked { background: rgba(34,197,94,0.22); border-color: #22c55e; }
+.hide { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CHU VĂN AN • HKI 2026</span>
+      <h1>Đấu Trường Ôn Thi Học Kì I</h1>
+    </div>
+    <div class="top-actions">
+      <button class="btn-pill" id="btnBack" onclick="goBack()">⬅ Quay lại</button>
+      <button class="btn-pill" onclick="location.href='/index.html'">🏠 Trang chủ</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: CHỌN BÉ -->
+  <div id="viewPick">
+    <div style="text-align:center;color:#cbd5e1;font-size:16px;max-width:720px;margin:0 auto 10px;">
+      Bám sát 100% đề cương ôn tập Học kì I Trường TH & THCS Chu Văn An. Chọn nhân vật để bắt đầu chinh phục ngôi sao!
+    </div>
+    <div class="pick-grid">
+      <button class="pick-card lucie" onclick="selectKid('lucie')">
+        <div class="avatar-ring"><img id="imgLucie" src="/img/lucie.webp" alt="Lucie"></div>
+        <div class="pick-title">Lucie — Lớp 3</div>
+        <div class="pick-sub">Toán (7 chuyên đề) • Tiếng Việt (6 bài đọc, LTVC, 2 đề TLV) • Tin học • Công nghệ</div>
+        <div class="pick-stat" id="statLucie">Đang tải tiến độ...</div>
+      </button>
+      <button class="pick-card lucas" onclick="selectKid('lucas')">
+        <div class="avatar-ring"><img id="imgLucas" src="/img/lucas.webp" alt="Lucas"></div>
+        <div class="pick-title">Lucas — Lớp 1</div>
+        <div class="pick-sub">Toán phạm vi 10 • Tiếng Việt (Bài 1–77 + 5 chủ đề Nói) • Đạo đức • TN-XH • HĐTN • Global Success 1</div>
+        <div class="pick-stat" id="statLucas">Đang tải tiến độ...</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: BẢN ĐỒ MÔN HỌC -->
+  <div id="viewMap" class="hide">
+    <div class="hero-bar">
+      <div class="hero-user">
+        <img id="heroAvatar" src="/img/lucie.webp" alt="">
+        <div>
+          <div style="font-size:20px;font-weight:900;" id="heroName">Lucie — Lớp 3</div>
+          <div style="font-size:13px;color:#fde047;" id="heroSummary">Thành thạo: 0% • Xu CIECAS kiếm được: 0</div>
+        </div>
+      </div>
+      <div class="quick-modes">
+        <button class="btn-redbook" id="btnRedBook" onclick="startRedBook()">📕 Quét Sổ Tay Đỏ (0)</button>
+        <button class="btn-exam" onclick="startMockExam()">⏱️ Thi Thử Tốc Độ (12 câu)</button>
+        <button class="btn-parent" onclick="showParentView()">👨‍👩‍👧‍👦 Góc Bố Mẹ</button>
+      </div>
+    </div>
+    <div class="subject-grid" id="subjectGrid"></div>
+    <div class="checklist-box">
+      <h3>✅ Nhắc bài Kỹ năng (Âm nhạc • Mỹ thuật • Thể dục • Viết)</h3>
+      <div id="skillList"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: LÀM BÀI -->
+  <div id="viewQuiz" class="hide">
+    <div class="quiz-box">
+      <div class="quiz-meta">
+        <span id="qHeader">Môn học</span>
+        <span class="q-topic" id="qTopic">Chuyên đề</span>
+        <span id="qTimer" style="color:#fde047;"></span>
+        <button class="btn-pill" onclick="readCurrentQ()">🔊 Đọc câu hỏi</button>
+      </div>
+      <div class="prog-bar" style="margin-bottom:14px;"><div class="prog-fill" id="qProg" style="width:0%;background:#38bdf8;"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="svg-stage hide" id="svgStage"></div>
+      <div class="opts-grid" id="optsGrid"></div>
+      <div class="fb-box hide" id="fbBox">
+        <div id="fbText"></div>
+        <button class="btn-gold" id="btnNext" onclick="nextQ()">Câu tiếp theo ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: KẾT QUẢ -->
+  <div id="viewResult" class="hide">
+    <div class="quiz-box" style="text-align:center;padding:28px 20px;">
+      <div style="font-size:58px;" id="resEmoji">🏆</div>
+      <h2 style="margin:8px 0;font-size:28px;color:#fde047;" id="resTitle">Tuyệt vời quá!</h2>
+      <div style="font-size:18px;margin-bottom:14px;" id="resScore"></div>
+      <div style="font-size:15px;color:#86efac;margin-bottom:20px;" id="resReward"></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="showMap()">🗺️ Về Bản Đồ Môn Học</button>
+        <button class="btn-redbook" id="resRedBtn" onclick="startRedBook()">📕 Ôn ngay câu vừa sai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: TRẠM ĐỌC / NÓI / TẬP LÀM VĂN / GÓC BỐ MẸ -->
+  <div id="viewStation" class="hide">
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;color:#fde047;font-size:22px;" id="stationTitle">Trạm thực hành</h2>
+        <button class="btn-pill" onclick="showMap()">⬅ Về Bản Đồ</button>
+      </div>
+      <div id="stationBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAME_DATA = {"lucas": {"meta": {"be": "lucas", "ten": "Lucas", "lop": "Lớp 1", "truong": "TH & THCS Chu Văn An", "autoRead": true}, "subjects": [{"id": "ta", "name": "Tiếng Anh (Global Success 1)", "short": "Tiếng Anh", "examDate": "2026-12-18", "examLabel": "Tuần 16 theo TKB", "color": "#0ea5e9", "icon": "🌍", "desc": "Từ vựng & mẫu câu Unit 1 đến Unit 7 (Bb, Cc, Aa, Dd, Ii, Ee, Gg)", "questions": [{"q": "Unit 1: Quả bóng trong tiếng Anh là gì?", "a": "ball", "w": ["book", "bike", "bag"], "e": "Ball là quả bóng (bắt đầu bằng chữ B).", "t": "Unit 1 - Playground", "s": "ball", "lv": 1}, {"q": "Unit 1: Chiếc xe đạp trong tiếng Anh là gì?", "a": "bike", "w": ["ball", "bill", "bell"], "e": "Bike là xe đạp.", "t": "Unit 1 - Playground", "s": "", "lv": 1}, {"q": "Unit 1: Quyển sách trong tiếng Anh là gì?", "a": "book", "w": ["bag", "box", "bed"], "e": "Book là quyển sách.", "t": "Unit 1 - Playground", "s": "", "lv": 1}, {"q": "Unit 1: Khi chào bạn Bill, con nói thế nào?", "a": "Hi, I'm Bill.", "w": ["Bye, book.", "It's a cat.", "I like fish."], "e": "Hi, I'm ... dùng để chào và giới thiệu tên.", "t": "Unit 1 - Playground", "s": "", "lv": 1}, {"q": "Unit 2: Chiếc bánh kem trong tiếng Anh là gì?", "a": "cake", "w": ["cup", "cat", "car"], "e": "Cake là bánh ngọt / bánh kem.", "t": "Unit 2 - Dining room", "s": "", "lv": 1}, {"q": "Unit 2: Chiếc cốc uống nước là từ nào?", "a": "cup", "w": ["car", "cake", "can"], "e": "Cup là chiếc cốc.", "t": "Unit 2 - Dining room", "s": "", "lv": 1}, {"q": "Unit 2: 'I have a cat' có nghĩa là gì?", "a": "Con có một con mèo.", "w": ["Con có một chiếc ô tô.", "Con thích ăn bánh.", "Đây là cái cốc."], "e": "I have a cat = Con có một con mèo.", "t": "Unit 2 - Dining room", "s": "", "lv": 2}, {"q": "Unit 3: Quả táo trong tiếng Anh là gì?", "a": "apple", "w": ["hat", "bag", "can"], "e": "Apple là quả táo (chữ A).", "t": "Unit 3 - Market", "s": "", "lv": 1}, {"q": "Unit 3: Chiếc mũ trong tiếng Anh là từ nào?", "a": "hat", "w": ["bag", "cat", "car"], "e": "Hat là chiếc mũ.", "t": "Unit 3 - Market", "s": "", "lv": 1}, {"q": "Unit 3: Điền từ đúng: 'This is my ___.' (cái cặp/túi)", "a": "bag", "w": ["dog", "milk", "gate"], "e": "Bag là cái túi / cặp sách.", "t": "Unit 3 - Market", "s": "", "lv": 2}, {"q": "Unit 4: Con vịt trong tiếng Anh là gì?", "a": "duck", "w": ["dog", "desk", "door"], "e": "Duck là con vịt (chữ D).", "t": "Unit 4 - Bedroom", "s": "", "lv": 1}, {"q": "Unit 4: Cái bàn học trong tiếng Anh là gì?", "a": "desk", "w": ["door", "duck", "bell"], "e": "Desk là bàn học.", "t": "Unit 4 - Bedroom", "s": "", "lv": 1}, {"q": "Unit 4: 'This is a door' nghĩa là gì?", "a": "Đây là một cánh cửa.", "w": ["Đây là một con chó.", "Đây là cái bàn.", "Con thích con vịt."], "e": "Door là cánh cửa.", "t": "Unit 4 - Bedroom", "s": "", "lv": 2}, {"q": "Unit 5: Con cá / món cá trong tiếng Anh là gì?", "a": "fish", "w": ["milk", "chips", "chicken"], "e": "Fish là cá.", "t": "Unit 5 - Food", "s": "", "lv": 1}, {"q": "Unit 5: Ly sữa trong tiếng Anh là từ nào?", "a": "milk", "w": ["fish", "cake", "cup"], "e": "Milk là sữa.", "t": "Unit 5 - Food", "s": "", "lv": 1}, {"q": "Unit 5: Để nói 'Con thích thịt gà', con nói câu nào?", "a": "I like chicken.", "w": ["I have a duck.", "This is a fish.", "It's a red pen."], "e": "I like chicken = Con thích thịt gà.", "t": "Unit 5 - Food", "s": "", "lv": 2}, {"q": "Unit 6: Cây bút chì trong tiếng Anh là gì?", "a": "pencil", "w": ["pen", "bell", "desk"], "e": "Pencil là bút chì.", "t": "Unit 6 - Classroom", "s": "", "lv": 1}, {"q": "Unit 6: 'It's a red pen' nghĩa là gì?", "a": "Đó là một cây bút mực màu đỏ.", "w": ["Đó là một cái chuông.", "Con có một quyển sách.", "Đây là khu vườn."], "e": "Red = màu đỏ, pen = bút mực.", "t": "Unit 6 - Classroom", "s": "", "lv": 2}, {"q": "Unit 7: Khu vườn trong tiếng Anh là gì?", "a": "garden", "w": ["gate", "girl", "goat"], "e": "Garden là khu vườn (chữ G).", "t": "Unit 7 - Garden", "s": "", "lv": 1}, {"q": "Unit 7: Con dê trong tiếng Anh là từ nào?", "a": "goat", "w": ["girl", "dog", "duck"], "e": "Goat là con dê.", "t": "Unit 7 - Garden", "s": "", "lv": 1}, {"q": "Unit 7: 'There's a gate' nghĩa là gì?", "a": "Có một cái cổng.", "w": ["Có một bé gái.", "Có một con dê.", "Có một quả táo."], "e": "Gate là cái cổng.", "t": "Unit 7 - Garden", "s": "", "lv": 2}]}, {"id": "dd", "name": "Đạo đức", "short": "Đạo đức", "examDate": "2026-12-22", "examLabel": "Thứ Ba 22/12/2026", "color": "#f43f5e", "icon": "💖", "desc": "Tự chăm sóc bản thân, yêu thương gia đình, nội quy trường lớp", "questions": [{"q": "Mỗi buổi sáng thức dậy, việc đầu tiên con nên tự làm là gì?", "a": "Đánh răng, rửa mặt sạch sẽ", "w": ["Chơi đồ chơi ngay không rửa mặt", "Đợi bố mẹ đánh răng hộ", "Xem tivi ngay trên giường"], "e": "Tự đánh răng rửa mặt giúp sạch sẽ và khỏe mạnh.", "t": "Tự chăm sóc bản thân", "s": "", "lv": 1}, {"q": "Trước khi ăn cơm và sau khi đi vệ sinh, con cần làm gì?", "a": "Rửa tay sạch bằng xà phòng", "w": ["Lau tay vào quần áo", "Chỉ rửa bằng nước lã qua loa", "Không cần rửa tay"], "e": "Rửa tay bằng xà phòng giúp diệt vi khuẩn.", "t": "Tự chăm sóc bản thân", "s": "", "lv": 1}, {"q": "Khi trời lạnh, để tự chăm sóc bản thân con nên làm gì?", "a": "Mặc áo ấm, đi tất đầy đủ", "w": ["Mặc áo cộc tay cho mát", "Uống thật nhiều nước đá", "Đi chân đất ngoài sân"], "e": "Giữ ấm cơ thể giúp con không bị cảm lạnh.", "t": "Tự chăm sóc bản thân", "s": "", "lv": 1}, {"q": "Để giữ góc học tập gọn gàng, sau khi học xong con làm gì?", "a": "Cất sách vở, bút gọn vào cặp", "w": ["Để sách vở bày bừa trên bàn", "Nhờ ông bà dọn giúp", "Vứt bút xuống gầm bàn"], "e": "Tự cất đồ dùng rèn tính ngăn nắp, tự lập.", "t": "Tự chăm sóc bản thân", "s": "", "lv": 1}, {"q": "Khi đi học về gặp ông bà, bố mẹ ở nhà, con nên làm gì?", "a": "Khoanh tay lễ phép chào hỏi", "w": ["Chạy thẳng vào phòng không nói gì", "Đòi ăn bánh kẹo ngay", "Nằm lăn ra sàn nhà"], "e": "Chào hỏi lễ phép thể hiện lòng yêu thương, kính trọng.", "t": "Yêu thương gia đình", "s": "", "lv": 1}, {"q": "Việc làm nào thể hiện con biết yêu thương chị/em trong nhà?", "a": "Chia sẻ đồ chơi và nhường nhịn nhau", "w": ["Giành hết đồ chơi đẹp về mình", "Trêu chọc làm chị/em khóc", "Không cho ai động vào đồ của mình"], "e": "Chia sẻ và nhường nhịn giúp gia đình vui vẻ.", "t": "Yêu thương gia đình", "s": "", "lv": 1}, {"q": "Khi bố mẹ đi làm về mệt, con có thể làm gì để quan tâm?", "a": "Rót nước mời bố mẹ và đấm lưng nhẹ", "w": ["Bật tivi thật to", "Quấy khóc đòi đi chơi ngay", "Vứt đồ chơi khắp phòng"], "e": "Rót nước mời bố mẹ là hành động rất hiếu thảo.", "t": "Quan tâm người thân", "s": "", "lv": 1}, {"q": "Khi bà bị ốm nằm nghỉ, con nên làm gì?", "a": "Đi nhẹ, nói khẽ và hỏi thăm bà", "w": ["Chạy nhảy hò hét cạnh giường bà", "Bật nhạc thật to", "Kéo tay bà bắt chơi cùng"], "e": "Đi nhẹ nói khẽ để bà được nghỉ ngơi mau khỏe.", "t": "Quan tâm người thân", "s": "", "lv": 1}, {"q": "Khi nhận quà hoặc được người lớn giúp đỡ, con cần nói gì?", "a": "Con cảm ơn ạ!", "w": ["Đưa đây cho con!", "Không nói gì cả", "Thế thôi à?"], "e": "Luôn nói lời cảm ơn bằng hai tay lễ phép.", "t": "Yêu thương gia đình", "s": "", "lv": 1}, {"q": "Khi làm sai hoặc lỡ làm vỡ đồ, con nên cư xử thế nào?", "a": "Thật thà nhận lỗi và xin lỗi", "w": ["Đổ lỗi cho người khác", "Giấu đi không nói gì", "Khóc ăn vạ"], "e": "Thật thà nhận lỗi là đức tính rất đáng khen.", "t": "Yêu thương gia đình", "s": "", "lv": 2}, {"q": "Trong giờ học, muốn phát biểu ý kiến con cần làm gì?", "a": "Giơ tay ngay ngắn chờ cô gọi", "w": ["Nói leo thật to luôn", "Đứng dậy chạy lên bục giảng", "Nói chuyện riêng với bạn"], "e": "Giơ tay phát biểu là thực hiện đúng nội quy lớp.", "t": "Nội quy trường lớp", "s": "", "lv": 1}, {"q": "Khi nghe tiếng trống báo vào lớp, con làm gì?", "a": "Nhanh chóng xếp hàng vào lớp ngay ngắn", "w": ["Chơi thêm một lúc nữa", "Chạy ra ngoài cổng trường", "Ngồi lại sân trường nói chuyện"], "e": "Vào lớp đúng giờ là thực hiện tốt nội quy.", "t": "Nội quy trường lớp", "s": "", "lv": 1}, {"q": "Để giữ lớp học sạch đẹp, con nên bỏ giấy vụn vào đâu?", "a": "Bỏ đúng vào thùng rác của lớp", "w": ["Nhét vào ngăn bàn", "Thả xuống gầm ghế", "Ném ra hành lang"], "e": "Bỏ rác đúng nơi quy định giúp lớp sạch sẽ.", "t": "Nội quy trường lớp", "s": "", "lv": 1}, {"q": "Khi cô giáo đang giảng bài, con cần làm gì?", "a": "Ngồi ngay ngắn, chăm chú lắng nghe", "w": ["Lấy đồ chơi ra nghịch", "Quay xuống nói chuyện với bạn", "Gục đầu xuống bàn ngủ"], "e": "Chăm chú nghe giảng giúp con hiểu bài nhanh.", "t": "Nội quy trường lớp", "s": "", "lv": 1}, {"q": "Giờ ra chơi ở sân trường, hành động nào đúng nội quy?", "a": "Chơi trò chơi an toàn, không xô đẩy", "w": ["Leo trèo lên lan can cầu thang", "Ném sỏi đá vào bạn", "Bẻ cành hoa trong bồn cây"], "e": "Chơi an toàn và giữ gìn cây xanh là học sinh ngoan.", "t": "Nội quy trường lớp", "s": "", "lv": 2}]}, {"id": "tnxh", "name": "Tự nhiên & Xã hội", "short": "TN-XH", "examDate": "2026-12-23", "examLabel": "Thứ Tư 23/12/2026", "color": "#10b981", "icon": "🌿", "desc": "Gia đình, Trường học và Cộng đồng địa phương", "questions": [{"q": "Gia đình có ông bà, bố mẹ và các con cùng chung sống gọi là gia đình mấy thế hệ?", "a": "3 thế hệ", "w": ["1 thế hệ", "2 thế hệ", "4 thế hệ"], "e": "Ông bà (1), bố mẹ (2), các con (3) là 3 thế hệ.", "t": "Gia đình", "s": "", "lv": 2}, {"q": "Trong nhà, căn phòng dùng để cả nhà quây quần tiếp khách thường là phòng nào?", "a": "Phòng khách", "w": ["Phòng tắm", "Nhà kho", "Ban công"], "e": "Phòng khách là nơi sinh hoạt chung và tiếp khách.", "t": "Gia đình", "s": "", "lv": 1}, {"q": "Đồ dùng nào trong nhà cần cẩn thận vì dùng điện, không được sờ tay ướt?", "a": "Ổ cắm điện và quạt điện", "w": ["Gối ôm và chăn bông", "Quyển truyện tranh", "Búp bê nhựa"], "e": "Không chạm tay ướt vào đồ điện để tránh bị giật.", "t": "Gia đình", "s": "", "lv": 1}, {"q": "Khi dùng dao, kéo thủ công ở nhà, con cần lưu ý điều gì?", "a": "Cầm phần cán, không đùa nghịch hay chĩa mũi nhọn", "w": ["Chạy quanh nhà khi đang cầm kéo", "Tự lấy dao lớn trong bếp nghịch", "Ném kéo cho bạn bắt"], "e": "Cầm phần cán và cẩn thận để không bị đứt tay.", "t": "Gia đình", "s": "", "lv": 1}, {"q": "Vào ngày nghỉ cuối tuần, hoạt động nào giúp gia đình thêm gắn kết?", "a": "Cùng nhau dọn dẹp nhà cửa và đi công viên", "w": ["Mỗi người ngồi một góc xem điện thoại", "Cãi nhau giành đồ chơi", "Bày bừa đồ đạc ra khắp nhà"], "e": "Cùng làm việc nhà và vui chơi giúp cả nhà hạnh phúc.", "t": "Gia đình", "s": "", "lv": 1}, {"q": "Ai là người trực tiếp giảng dạy con hằng ngày trong lớp học?", "a": "Cô giáo / Thầy giáo", "w": ["Bác bảo vệ cổng trường", "Chú lái xe buýt", "Bác bán hàng ngoài chợ"], "e": "Thầy cô giáo là người dạy học và chăm lo cho con ở lớp.", "t": "Trường học", "s": "", "lv": 1}, {"q": "Phòng nào ở trường có rất nhiều sách truyện để học sinh đến đọc?", "a": "Thư viện", "w": ["Nhà bếp", "Phòng bảo vệ", "Bãi gửi xe"], "e": "Thư viện là nơi lưu giữ và đọc sách truyện.", "t": "Trường học", "s": "", "lv": 1}, {"q": "Khi bị đau bụng hoặc trầy xước nhẹ ở trường, con đến phòng nào?", "a": "Phòng y tế học đường", "w": ["Phòng âm nhạc", "Sân bóng rổ", "Nhà để xe"], "e": "Cô y tế ở phòng y tế sẽ chăm sóc sức khỏe cho con.", "t": "Trường học", "s": "", "lv": 1}, {"q": "Ở trường học, bác bảo vệ làm công việc gì?", "a": "Giữ gìn an ninh, bảo vệ an toàn cho trường học", "w": ["Dạy môn Toán trong lớp", "Khám bệnh cho học sinh", "Nấu cơm trưa"], "e": "Bác bảo vệ trông coi cổng trường và giữ an toàn.", "t": "Trường học", "s": "", "lv": 1}, {"q": "Để giữ gìn đồ dùng chung của lớp học, con nên làm gì?", "a": "Không vẽ bậy lên bàn ghế, tường lớp", "w": ["Lấy bút tô màu lên mặt bàn", "Đứng lên ghế nhảy nhót", "Xé tranh trang trí của lớp"], "e": "Giữ bàn ghế sạch đẹp để lớp học luôn khang trang.", "t": "Trường học", "s": "", "lv": 1}, {"q": "Nơi có bác sĩ và y tá khám chữa bệnh cho mọi người là ở đâu?", "a": "Bệnh viện / Trạm y tế", "w": ["Siêu thị", "Rạp chiếu phim", "Công viên"], "e": "Bệnh viện là nơi khám chữa bệnh.", "t": "Cộng đồng địa phương", "s": "", "lv": 1}, {"q": "Khi đi bộ qua đường có vạch kẻ dành cho người đi bộ, con đi khi đèn nào bật sáng?", "a": "Đèn tín hiệu người đi bộ màu xanh", "w": ["Đèn màu đỏ", "Khi xe đang lao tới nhanh", "Chạy bất kỳ lúc nào"], "e": "Chỉ sang đường khi đèn xanh và có người lớn dắt tay.", "t": "Cộng đồng địa phương", "s": "", "lv": 1}, {"q": "Khi ngồi trên xe máy cùng bố mẹ, con bắt buộc phải làm gì?", "a": "Đội mũ bảo hiểm cài quai đúng cách", "w": ["Đứng lên yên xe", "Không cần đội mũ", "Thò chân ra ngoài nghịch"], "e": "Đội mũ bảo hiểm giúp bảo vệ đầu an toàn.", "t": "Cộng đồng địa phương", "s": "", "lv": 1}, {"q": "Ai là người quét dọn, thu gom rác giúp đường phố luôn sạch đẹp?", "a": "Cô chú công nhân vệ sinh môi trường", "w": ["Bác sĩ nha khoa", "Phi công lái máy bay", "Đầu bếp nhà hàng"], "e": "Chúng ta cần biết ơn các cô chú vệ sinh môi trường.", "t": "Cộng đồng địa phương", "s": "", "lv": 1}, {"q": "Hành động nào góp phần bảo vệ môi trường nơi con sinh sống?", "a": "Bỏ rác đúng nơi quy định và trồng cây xanh", "w": ["Vứt vỏ bánh kẹo ra đường", "Bẻ hoa ở công viên", "Xả rác xuống hồ nước"], "e": "Bỏ rác đúng nơi giúp khu phố xanh - sạch - đẹp.", "t": "Cộng đồng địa phương", "s": "", "lv": 1}]}, {"id": "hdtn", "name": "Hoạt động trải nghiệm", "short": "HĐTN", "examDate": "2026-12-24", "examLabel": "Thứ Năm 24/12/2026", "color": "#f59e0b", "icon": "🌟", "desc": "Em biết yêu thương, Truyền thống trường em, An toàn cho em", "questions": [{"q": "Khi thấy bạn trong lớp bị ngã ở sân trường, con nên làm gì?", "a": "Chạy lại đỡ bạn dậy và hỏi thăm bạn", "w": ["Đứng cười trêu chọc bạn", "Bỏ đi coi như không thấy", "Chạy đi chơi tiếp"], "e": "Giúp đỡ bạn khi ngã là biểu hiện của lòng yêu thương.", "t": "Em biết yêu thương", "s": "", "lv": 1}, {"q": "Ngày 20/11 hằng năm là ngày lễ gì để tri ân thầy cô?", "a": "Ngày Nhà giáo Việt Nam", "w": ["Ngày Quốc tế Thiếu nhi", "Ngày Tết Trung thu", "Ngày Tết Nguyên đán"], "e": "20/11 là Ngày Nhà giáo Việt Nam.", "t": "Truyền thống trường em", "s": "", "lv": 1}, {"q": "Con đang học tại ngôi trường nào?", "a": "Trường Tiểu học & THCS Chu Văn An", "w": ["Trường Mầm non Hoa Hồng", "Trường Đại học Bách Khoa", "Trường THPT Chuyên"], "e": "Lucas đang học lớp 1 tại Trường TH & THCS Chu Văn An.", "t": "Truyền thống trường em", "s": "", "lv": 1}, {"q": "Để tỏ lòng biết ơn thầy cô giáo, con nên làm gì?", "a": "Chăm ngoan, lễ phép và cố gắng học tập tốt", "w": ["Nói chuyện riêng trong giờ", "Không làm bài tập", "Đi học muộn thường xuyên"], "e": "Chăm ngoan học giỏi là món quà đẹp nhất tặng thầy cô.", "t": "Truyền thống trường em", "s": "", "lv": 1}, {"q": "Khi người lạ cho bánh kẹo và rủ con đi theo, con làm gì?", "a": "Từ chối ngay, không đi theo và chạy về phía người lớn tin cậy", "w": ["Nhận kẹo rồi đi theo luôn", "Lên xe của người lạ ngồi chơi", "Đứng im nói chuyện lâu với người lạ"], "e": "Tuyệt đối không nhận quà hay đi theo người lạ.", "t": "An toàn cho em", "s": "", "lv": 1}, {"q": "Nếu chẳng may bị lạc bố mẹ ở siêu thị hoặc công viên, con nên nhờ ai giúp?", "a": "Chú bảo vệ hoặc nhân viên mặc đồng phục của siêu thị", "w": ["Đi theo một người lạ ngoài cổng", "Chạy ra giữa đường lớn", "Trốn vào góc tối một mình"], "e": "Nhờ chú bảo vệ hoặc nhân viên siêu thị gọi loa tìm bố mẹ.", "t": "An toàn cho em", "s": "", "lv": 2}, {"q": "Khi ở nhà một mình có người lạ gõ cửa, con làm gì?", "a": "Không mở cửa và gọi điện báo cho bố mẹ", "w": ["Mở cửa mời vào nhà chơi", "Nói to là cháu đang ở nhà một mình", "Ra ngoài sân mở cổng"], "e": "Không mở cửa cho người lạ khi không có bố mẹ ở nhà.", "t": "An toàn cho em", "s": "", "lv": 1}, {"q": "Số điện thoại khẩn cấp gọi Công an khi gặp nguy hiểm là số nào?", "a": "113", "w": ["114", "115", "100"], "e": "113: Công an, 114: Cứu hỏa, 115: Cấp cứu.", "t": "An toàn cho em", "s": "", "lv": 2}, {"q": "Số điện thoại gọi Cứu hỏa khi phát hiện cháy là số nào?", "a": "114", "w": ["113", "115", "111"], "e": "114 là số điện thoại khẩn cấp cứu hỏa.", "t": "An toàn cho em", "s": "", "lv": 2}, {"q": "Việc làm nào KHÔNG an toàn cho em ở nhà?", "a": "Cắm ngón tay hoặc que sắt vào ổ điện", "w": ["Ngồi học ngay ngắn dưới đèn bàn", "Uống nước đun sôi để nguội", "Xếp đồ chơi gọn vào hộp"], "e": "Ổ điện rất nguy hiểm, tuyệt đối không nghịch.", "t": "An toàn cho em", "s": "", "lv": 1}, {"q": "Khi sang đường cùng bố mẹ, con cần làm gì?", "a": "Nắm chặt tay bố mẹ và quan sát hai bên", "w": ["Tự chạy vụt qua đường trước", "Vừa đi vừa cúi đầu xem đồ chơi", "Đứng lại giữa lòng đường"], "e": "Nắm tay người lớn và quan sát kỹ giúp an toàn.", "t": "An toàn cho em", "s": "", "lv": 1}, {"q": "Lời nói nào thể hiện con biết yêu thương ông bà, bố mẹ?", "a": "Con yêu bố mẹ nhiều lắm ạ!", "w": ["Con không thích nghe lời đâu!", "Bố mẹ phải mua đồ chơi cho con!", "Con mặc kệ!"], "e": "Lời nói ngọt ngào làm ông bà, bố mẹ rất vui.", "t": "Em biết yêu thương", "s": "", "lv": 1}, {"q": "Khi bạn quên mang bút chì đến lớp, con nên làm gì?", "a": "Cho bạn mượn bút chì dùng chung", "w": ["Cười nhạo bạn", "Giấu hết bút của mình đi", "Mách cô để bạn bị phạt"], "e": "Chia sẻ đồ dùng học tập là người bạn tốt.", "t": "Em biết yêu thương", "s": "", "lv": 1}, {"q": "Khi tham gia lễ chào cờ thứ Hai đầu tuần, con cần làm gì?", "a": "Đứng nghiêm trang, mắt hướng về lá cờ Tổ quốc và hát Quốc ca", "w": ["Nói chuyện cười đùa với bạn", "Ngồi xuống đất nghịch sỏi", "Chạy quanh sân trường"], "e": "Đứng nghiêm trang thể hiện lòng yêu nước và truyền thống trường.", "t": "Truyền thống trường em", "s": "", "lv": 1}, {"q": "Khi phát hiện dây điện bị hở vỏ nhựa, con làm gì?", "a": "Tránh xa ngay và báo cho bố mẹ hoặc thầy cô", "w": ["Cầm tay vào xem thử", "Lấy nước đổ lên", "Lấy kéo cắt dây điện"], "e": "Tránh xa và báo người lớn xử lý ngay.", "t": "An toàn cho em", "s": "", "lv": 2}]}, {"id": "tv", "name": "Tiếng Việt (Bài 1–77)", "short": "Tiếng Việt", "examDate": "2026-12-28", "examLabel": "Đọc 28–29/12 • Viết 30/12", "color": "#8b5cf6", "icon": "📖", "desc": "Điền âm/vần, nối câu, đọc hiểu & 5 chủ đề Luyện Nói", "questions": [{"q": "Điền âm 'c' hay 'k': 'con ___iến chăm chỉ'", "a": "k", "w": ["c", "q", "g"], "e": "Trước i, e, ê ta viết chữ k (con kiến).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền âm 'c' hay 'k': 'quả ___am ngọt lịm'", "a": "c", "w": ["k", "q", "gh"], "e": "Trước a, o, ô, ơ, u, ư ta viết chữ c (quả cam).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền âm 'g' hay 'gh': 'cái ___ế gỗ'", "a": "gh", "w": ["g", "ng", "c"], "e": "Trước i, e, ê ta viết gh (cái ghế).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền âm 'g' hay 'gh': 'con ___à trống'", "a": "g", "w": ["gh", "ngh", "k"], "e": "Trước a ta viết g (con gà).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền âm 'ng' hay 'ngh': 'lắng ___e cô giảng bài'", "a": "ngh", "w": ["ng", "g", "gh"], "e": "Trước e, ê, i ta viết ngh (lắng nghe).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền âm 'ng' hay 'ngh': 'bắp ___ô luộc'", "a": "ng", "w": ["ngh", "gh", "k"], "e": "Trước ô ta viết ng (bắp ngô).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền vần thích hợp: 'con b___m bay lượn trên hoa'", "a": "ươ", "w": ["ưa", "uô", "ua"], "e": "Con bướm (vần ươm).", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Điền vần thích hợp: 'cây ph___ng nở hoa đỏ rực'", "a": "ươ", "w": ["ưa", "iê", "uô"], "e": "Cây phượng (vần ương).", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Điền vần 'an' hay 'ang': 'cái b___ học'", "a": "àn", "w": ["àng", "an", "ang"], "e": "Cái bàn học (vần an + dấu huyền).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền vần 'ao' hay 'au': 'ngôi s___ sáng lấp lánh'", "a": "ao", "w": ["au", "âu", "eo"], "e": "Ngôi sao (vần ao).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Điền vần 'ai' hay 'ay': 'đôi b___ tay khéo léo'", "a": "àn", "w": ["ài", "ay", "ai"], "e": "Đôi bàn tay (nhưng từ 'bàn' là vần an).", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Từ nào viết ĐÚNG chính tả?", "a": "ngôi trường", "w": ["ngôi chường", "nghôi trường", "ngôi tườn"], "e": "Ngôi trường viết với âm tr và ng.", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Từ nào viết ĐÚNG chính tả?", "a": "quyển vở", "w": ["cuển vở", "kuyển vở", "quyển vỡ"], "e": "Quyển vở viết với âm qu và thanh hỏi.", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Từ nào viết ĐÚNG chính tả?", "a": "cánh diều", "w": ["cánh riều", "cánh dìu", "kánh diều"], "e": "Cánh diều viết với vần iêu và chữ d.", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Tiếng nào có chứa vần 'ông'?", "a": "bông hoa", "w": ["con ong", "cái bàn", "quả cam"], "e": "Bông có âm đầu b và vần ông.", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Tiếng nào có chứa vần 'ươi'?", "a": "tươi cười", "w": ["cái chổi", "mặt trời", "bầu trời"], "e": "Tươi và cười đều có vần ươi.", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Tiếng nào có chứa vần 'uôn'?", "a": "chuồn chuồn", "w": ["con chim", "cánh buồm", "bông hoa"], "e": "Chuồn có vần uôn.", "t": "Điền âm/vần", "s": "", "lv": 2}, {"q": "Chọn vần đúng điền vào chỗ trống: 'quả ch___i chín vàng'", "a": "uô", "w": ["ua", "ươ", "iê"], "e": "Quả chuối (vần uôi).", "t": "Điền âm/vần", "s": "", "lv": 1}, {"q": "Nối đúng thành câu hoàn chỉnh: 'Bé Nam ...'", "a": "đá bóng rất giỏi ở sân trường.", "w": ["màu xanh da trời.", "trên cành cây cao.", "bay vút lên bầu trời."], "e": "Bé Nam đá bóng rất giỏi ở sân trường.", "t": "Nối cụm từ", "s": "", "lv": 1}, {"q": "Nối đúng thành câu hoàn chỉnh: 'Đàn cá nhỏ ...'", "a": "bơi lội tung tăng dưới lòng biển.", "w": ["đang ngồi học bài trong lớp.", "nở hoa đỏ rực sân trường.", "gáy vang gọi ông mặt trời."], "e": "Đàn cá nhỏ bơi lội dưới lòng biển.", "t": "Nối cụm từ", "s": "", "lv": 1}, {"q": "Nối đúng thành câu hoàn chỉnh: 'Bà nội em ...'", "a": "kể cho em nghe nhiều chuyện cổ tích hay.", "w": ["đang hót líu lo trên cành.", "trôi bồng bềnh trên bầu trời.", "chạy rất nhanh trên đường ray."], "e": "Bà nội em kể chuyện cổ tích rất hay.", "t": "Nối cụm từ", "s": "", "lv": 1}, {"q": "Nối đúng thành câu hoàn chỉnh: 'Lớp học của em ...'", "a": "rất sạch đẹp và chan hòa ánh nắng.", "w": ["đang bơi dưới đáy đại dương.", "sủa gâu gâu ngoài cổng.", "chín vàng ươm trên cành."], "e": "Lớp học của em rất sạch đẹp.", "t": "Nối cụm từ", "s": "", "lv": 1}, {"q": "Sắp xếp thành câu đúng: 'em / yêu / bà / rất / của / em'", "a": "Em rất yêu bà của em.", "w": ["Yêu bà em rất của em.", "Của em bà rất yêu em.", "Rất em yêu của bà em."], "e": "Câu đúng: Em rất yêu bà của em.", "t": "Nối cụm từ", "s": "", "lv": 2}, {"q": "Sắp xếp thành câu đúng: 'bé / mơ / làm / bác sĩ / ước'", "a": "Bé ước mơ làm bác sĩ.", "w": ["Ước mơ bác sĩ làm bé.", "Làm bé ước mơ bác sĩ.", "Bác sĩ bé làm ước mơ."], "e": "Câu đúng: Bé ước mơ làm bác sĩ.", "t": "Nối cụm từ", "s": "", "lv": 2}, {"q": "Đọc đoạn văn: 'Sáng Chủ nhật, bố đưa Minh ra công viên đá bóng. Minh sút quả bóng tròn lăn vào khung thành và reo lên vui sướng.' — Bố đưa Minh đi đâu?", "a": "Ra công viên đá bóng", "w": ["Đi siêu thị mua sách", "Đi tắm biển", "Đến trường học bài"], "e": "Đoạn văn nói: bố đưa Minh ra công viên đá bóng.", "t": "Đọc hiểu", "s": "", "lv": 1}, {"q": "Trong đoạn văn trên, Minh cảm thấy thế nào khi sút bóng vào khung thành?", "a": "Reo lên vui sướng", "w": ["Buồn bã ngồi khóc", "Sợ hãi chạy về", "Tức giận với bạn"], "e": "Minh reo lên vui sướng.", "t": "Đọc hiểu", "s": "", "lv": 1}, {"q": "Đọc đoạn văn: 'Bà em có mái tóc bạc trắng như mây. Chiều nào bà cũng đón em tan học và nấu món canh cua thật ngon.' — Tóc bà có màu gì?", "a": "Bạc trắng như mây", "w": ["Đen nhánh", "Vàng óng", "Nâu đỏ"], "e": "Bà có mái tóc bạc trắng như mây.", "t": "Đọc hiểu", "s": "", "lv": 1}, {"q": "Trong đoạn văn trên, chiều nào bà cũng làm gì cho em?", "a": "Đón em tan học và nấu canh cua ngon", "w": ["Đưa em đi xem phim", "Cùng em đi bơi", "Dạy em lái ô tô"], "e": "Bà đón em tan học và nấu món canh cua ngon.", "t": "Đọc hiểu", "s": "", "lv": 2}, {"q": "Đọc đoạn văn: 'Dưới lòng biển xanh có đàn cá đủ màu sắc, chú rùa biển hiền lành và những rặng san hô rực rỡ.' — Dưới lòng biển có những gì?", "a": "Đàn cá đủ màu, rùa biển và san hô", "w": ["Con gà, con vịt và trâu bò", "Bàn ghế và bảng đen", "Ô tô và tàu hỏa"], "e": "Dưới lòng biển có cá, rùa biển và san hô.", "t": "Đọc hiểu", "s": "", "lv": 1}, {"q": "Đọc đoạn văn: 'Lớp 1 của em có bảng chống lóa, bàn ghế gỗ thơm và góc thư viện nhỏ xinh. Bạn nào cũng chăm chỉ học bài.' — Lớp học có góc gì nhỏ xinh?", "a": "Góc thư viện nhỏ xinh", "w": ["Góc bếp nấu ăn", "Góc bể bơi", "Góc sân bóng"], "e": "Lớp có góc thư viện nhỏ xinh.", "t": "Đọc hiểu", "s": "", "lv": 1}, {"q": "Khi đọc thành tiếng gặp dấu phẩy (,), con cần làm gì?", "a": "Ngắt hơi nghỉ ngắn một nhịp", "w": ["Dừng lại không đọc nữa", "Đọc lướt thật nhanh", "Hét thật to"], "e": "Gặp dấu phẩy ngắt hơi ngắn, dấu chấm nghỉ hơi dài hơn.", "t": "Đọc thành tiếng", "s": "", "lv": 1}, {"q": "Khi đọc thành tiếng gặp dấu chấm (.), con cần làm gì?", "a": "Nghỉ hơi dài hơn dấu phẩy một chút", "w": ["Đọc liền sang câu sau không nghỉ", "Bỏ qua câu tiếp theo", "Đọc thật nhỏ không ai nghe"], "e": "Gặp dấu chấm nghỉ hơi rõ để câu văn lưu loát.", "t": "Đọc thành tiếng", "s": "", "lv": 1}], "speakingCards": [{"title": "Chủ đề 1: Đá bóng", "emoji": "⚽", "keywords": "sân cỏ, quả bóng, chạy nhanh, sút vào lưới, khỏe mạnh", "sample": "Chiều nào em cũng thích chơi đá bóng cùng bố và các bạn. Em chạy thật nhanh trên sân cỏ và sút bóng vào khung thành. Chơi đá bóng giúp em rất vui và khỏe mạnh."}, {"title": "Chủ đề 2: Lớp học của em", "emoji": "🏫", "keywords": "sạch đẹp, cô giáo hiền, bàn ghế gọn gàng, bạn bè vui vẻ", "sample": "Lớp học của em rất rộng rãi, sáng sủa và sạch đẹp. Trong lớp có cô giáo hiền hậu và nhiều bạn nhỏ chăm ngoan. Em rất yêu quý lớp học của mình."}, {"title": "Chủ đề 3: Bà em", "emoji": "👵", "keywords": "tóc bạc trắng, hiền hậu, kể chuyện cổ tích, yêu thương bà", "sample": "Bà của em có mái tóc bạc trắng và nụ cười rất hiền. Tối nào bà cũng ôm em và kể những câu chuyện cổ tích thật hay. Em rất yêu thương và mong bà luôn mạnh khỏe."}, {"title": "Chủ đề 4: Thế giới trong lòng biển", "emoji": "🐠", "keywords": "biển xanh, cá đủ màu, rùa biển, san hô rực rỡ, kỳ diệu", "sample": "Thế giới trong lòng biển thật rộng lớn và kỳ diệu. Dưới làn nước xanh trong có đàn cá đủ màu sắc, rùa biển và những rặng san hô rực rỡ. Em rất muốn giữ gìn biển luôn sạch đẹp."}, {"title": "Chủ đề 5: Ước mơ của em", "emoji": "🚀", "keywords": "lớn lên, phi hành gia / bác sĩ / kỹ sư, chăm chỉ học tập", "sample": "Lớn lên em ước mơ sẽ trở thành một bác sĩ giỏi để chữa bệnh cho mọi người. Em sẽ chăm chỉ học tập thật tốt từ hôm nay để thực hiện ước mơ của mình."}]}, {"id": "toan", "name": "Toán Lớp 1 (Phạm vi 10 & Hình học)", "short": "Toán", "examDate": "2026-12-31", "examLabel": "Thứ Năm 31/12/2026", "color": "#ef4444", "icon": "🧮", "desc": "Số đến 10, so sánh, liền trước/sau, đếm hình/khối, cộng trừ phạm vi 10", "questions": [{"q": "Số liền sau của số 7 là số nào?", "a": "8", "w": ["6", "9", "5"], "e": "Số liền sau của 7 là 7 + 1 = 8.", "t": "Số đến 10", "s": "", "lv": 1}, {"q": "Số liền trước của số 9 là số nào?", "a": "8", "w": ["10", "7", "6"], "e": "Số liền trước của 9 là 9 - 1 = 8.", "t": "Số đến 10", "s": "", "lv": 1}, {"q": "Số liền trước của số 1 là số nào?", "a": "0", "w": ["2", "3", "10"], "e": "Trước số 1 là số 0.", "t": "Số đến 10", "s": "", "lv": 1}, {"q": "Trong các số: 4, 9, 2, 7 — số LỚN NHẤT là số nào?", "a": "9", "w": ["7", "4", "2"], "e": "Trong 4 số đã cho, 9 là số lớn nhất.", "t": "So sánh số", "s": "", "lv": 1}, {"q": "Trong các số: 8, 3, 10, 5 — số BÉ NHẤT là số nào?", "a": "3", "w": ["5", "8", "10"], "e": "Trong 4 số đã cho, 3 là số bé nhất.", "t": "So sánh số", "s": "", "lv": 1}, {"q": "Điền dấu thích hợp: 6 ___ 9", "a": "<", "w": [">", "=", "+"], "e": "6 bé hơn 9 nên điền dấu <.", "t": "So sánh số", "s": "", "lv": 1}, {"q": "Điền dấu thích hợp: 10 ___ 8", "a": ">", "w": ["<", "=", "-"], "e": "10 lớn hơn 8 nên điền dấu >.", "t": "So sánh số", "s": "", "lv": 1}, {"q": "Dãy số nào được xếp theo thứ tự TỪ BÉ ĐẾN LỚN?", "a": "2, 5, 7, 10", "w": ["10, 7, 5, 2", "5, 2, 10, 7", "2, 7, 5, 10"], "e": "2 < 5 < 7 < 10 là từ bé đến lớn.", "t": "Thứ tự dãy số", "s": "", "lv": 2}, {"q": "Dãy số nào được xếp theo thứ tự TỪ LỚN ĐẾN BÉ?", "a": "9, 6, 4, 1", "w": ["1, 4, 6, 9", "9, 4, 6, 1", "6, 9, 4, 1"], "e": "9 > 6 > 4 > 1 là từ lớn đến bé.", "t": "Thứ tự dãy số", "s": "", "lv": 2}, {"q": "Số nào vừa lớn hơn 6 vừa bé hơn 8?", "a": "7", "w": ["5", "9", "6"], "e": "Giữa 6 và 8 là số 7.", "t": "Số đến 10", "s": "", "lv": 1}, {"q": "Nhìn hình vẽ bên dưới: Có bao nhiêu HÌNH TAM GIÁC?", "a": "3", "w": ["2", "4", "1"], "e": "Có 2 tam giác nhỏ và 1 tam giác lớn ghép lại = 3 hình.", "t": "Đếm hình", "s": "l1_tri3", "lv": 2}, {"q": "Nhìn hình vẽ bên dưới: Có bao nhiêu HÌNH CHỮ NHẬT?", "a": "3", "w": ["2", "1", "4"], "e": "Có 2 hình chữ nhật nhỏ ghép thành 1 hình lớn = 3 hình.", "t": "Đếm hình", "s": "l1_rect3", "lv": 2}, {"q": "Nhìn hình vẽ bên dưới: Có bao nhiêu HÌNH TRÒN?", "a": "5", "w": ["4", "6", "3"], "e": "Đếm từng hình tròn màu sắc trong hình: có đúng 5 hình tròn.", "t": "Đếm hình", "s": "l1_cir5", "lv": 1}, {"q": "Viên xúc xắc có dạng khối hình gì?", "a": "Khối lập phương", "w": ["Khối hộp chữ nhật", "Hình tròn", "Hình tam giác"], "e": "Xúc xắc có 6 mặt vuông bằng nhau là khối lập phương.", "t": "Nhận biết khối", "s": "l1_cube", "lv": 1}, {"q": "Hộp sữa giấy hoặc hộp bút hình chữ nhật có dạng khối gì?", "a": "Khối hộp chữ nhật", "w": ["Khối lập phương", "Hình tròn", "Hình tam giác"], "e": "Hộp sữa có các mặt hình chữ nhật là khối hộp chữ nhật.", "t": "Nhận biết khối", "s": "l1_box", "lv": 1}, {"q": "Đếm số KHỐI LẬP PHƯƠNG trong hình xếp bên dưới:", "a": "4", "w": ["3", "5", "6"], "e": "Hàng dưới có 3 khối, tầng trên có 1 khối = 4 khối.", "t": "Đếm khối", "s": "l1_cubes4", "lv": 2}, {"q": "Tính nhẩm: 4 + 5 = ?", "a": "9", "w": ["8", "10", "7"], "e": "4 cộng 5 bằng 9.", "t": "Cộng phạm vi 10", "s": "", "lv": 1}, {"q": "Tính nhẩm: 3 + 7 = ?", "a": "10", "w": ["9", "8", "11"], "e": "3 cộng 7 bằng 10.", "t": "Cộng phạm vi 10", "s": "", "lv": 1}, {"q": "Tính nhẩm: 6 + 0 = ?", "a": "6", "w": ["0", "7", "5"], "e": "Số nào cộng với 0 cũng bằng chính số đó.", "t": "Cộng phạm vi 10", "s": "", "lv": 1}, {"q": "Tính nhẩm: 9 - 4 = ?", "a": "5", "w": ["4", "6", "3"], "e": "9 trừ 4 bằng 5.", "t": "Trừ phạm vi 10", "s": "", "lv": 1}, {"q": "Tính nhẩm: 10 - 6 = ?", "a": "4", "w": ["3", "5", "6"], "e": "10 trừ 6 bằng 4.", "t": "Trừ phạm vi 10", "s": "", "lv": 1}, {"q": "Tính nhẩm: 8 - 8 = ?", "a": "0", "w": ["1", "8", "2"], "e": "Hai số giống nhau trừ cho nhau bằng 0.", "t": "Trừ phạm vi 10", "s": "", "lv": 1}, {"q": "Tính: 2 + 3 + 4 = ?", "a": "9", "w": ["8", "10", "7"], "e": "2 + 3 = 5; 5 + 4 = 9.", "t": "Tính liên tiếp", "s": "", "lv": 2}, {"q": "Tính: 10 - 3 - 2 = ?", "a": "5", "w": ["4", "6", "7"], "e": "10 - 3 = 7; 7 - 2 = 5.", "t": "Tính liên tiếp", "s": "", "lv": 2}, {"q": "Tính: 7 + 2 - 4 = ?", "a": "5", "w": ["4", "6", "3"], "e": "7 + 2 = 9; 9 - 4 = 5.", "t": "Tính liên tiếp", "s": "", "lv": 2}, {"q": "Điền số thích hợp: 4 + ___ = 10", "a": "6", "w": ["5", "7", "4"], "e": "Vì 4 + 6 = 10.", "t": "Điền số", "s": "", "lv": 2}, {"q": "Điền số thích hợp: 9 - ___ = 3", "a": "6", "w": ["5", "7", "4"], "e": "Vì 9 - 6 = 3.", "t": "Điền số", "s": "", "lv": 2}, {"q": "Điền số thích hợp: ___ + 3 = 8", "a": "5", "w": ["4", "6", "3"], "e": "Vì 5 + 3 = 8.", "t": "Điền số", "s": "", "lv": 2}, {"q": "Điền dấu (<, >, =): 4 + 3 ___ 8", "a": "<", "w": [">", "=", "+"], "e": "4 + 3 = 7, mà 7 < 8 nên điền dấu <.", "t": "So sánh phép tính", "s": "", "lv": 2}, {"q": "Điền dấu (<, >, =): 5 + 4 ___ 10 - 1", "a": "=", "w": [">", "<", "-"], "e": "5 + 4 = 9 và 10 - 1 = 9 nên hai vế bằng nhau.", "t": "So sánh phép tính", "s": "", "lv": 3}, {"q": "Điền dấu (<, >, =): 9 - 2 ___ 3 + 3", "a": ">", "w": ["<", "=", "+"], "e": "9 - 2 = 7, còn 3 + 3 = 6; 7 > 6.", "t": "So sánh phép tính", "s": "", "lv": 3}, {"q": "Lucas có 5 viên bi, chị Lucie cho thêm 4 viên bi. Phép tính tìm tổng số bi của Lucas là:", "a": "5 + 4 = 9", "w": ["5 - 4 = 1", "9 - 5 = 4", "4 + 4 = 8"], "e": "Cho thêm làm phép cộng: 5 + 4 = 9.", "t": "Viết phép tính", "s": "", "lv": 2}, {"q": "Trên cành có 8 con chim, bay đi 3 con chim. Còn lại mấy con chim?", "a": "8 - 3 = 5 (con)", "w": ["8 + 3 = 11 (con)", "8 - 4 = 4 (con)", "5 + 3 = 8 (con)"], "e": "Bay đi làm phép trừ: 8 - 3 = 5 con.", "t": "Viết phép tính", "s": "", "lv": 2}, {"q": "Trong giỏ có 10 quả táo, cả nhà đã ăn 4 quả. Trong giỏ còn mấy quả táo?", "a": "6 quả", "w": ["5 quả", "7 quả", "4 quả"], "e": "10 - 4 = 6 quả táo.", "t": "Viết phép tính", "s": "", "lv": 2}, {"q": "Đặt tính rồi tính: 7 + 3 = ?", "a": "10", "w": ["9", "8", "11"], "e": "7 cộng 3 bằng 10.", "t": "Đặt tính", "s": "", "lv": 1}, {"q": "Đặt tính rồi tính: 9 - 5 = ?", "a": "4", "w": ["3", "5", "6"], "e": "9 trừ 5 bằng 4.", "t": "Đặt tính", "s": "", "lv": 1}]}], "skillChecklist": ["Âm nhạc: Hát + múa phụ họa bài 'Chào người bạn mới đến'", "Âm nhạc: Đọc đúng 3 nốt nhạc Đô - Rê - Mi", "Mỹ thuật: Sáng tạo từ chấm màu, nét vẽ, hình cơ bản & thuộc 3 màu cơ bản (đỏ, vàng, xanh lam)", "Thể dục: Tập thuộc 7 động tác bài thể dục Phát triển chung", "Tiếng Việt Viết (30/12): Luyện viết sạch đẹp cỡ chữ nhỏ, đều nét"]}, "lucie": {"meta": {"be": "lucie", "ten": "Lucie", "lop": "Lớp 3", "truong": "TH & THCS Chu Văn An", "autoRead": false}, "subjects": [{"id": "tinhoc", "name": "Tin học (Chương 1 & 2)", "short": "Tin học", "examDate": "2026-12-18", "examLabel": "Tuần 16 theo TKB", "color": "#0ea5e9", "icon": "💻", "desc": "Chương 1: Máy tính và em • Chương 2: Lưu trữ, tìm kiếm & trao đổi thông tin", "questions": [{"q": "Chương 1: Khi thấy đèn giao thông chuyển sang màu đỏ, người đi đường dừng lại. Đâu là THÔNG TIN?", "a": "Đèn giao thông bật màu đỏ", "w": ["Hành động dừng xe lại", "Chiếc xe máy", "Con đường nhựa"], "e": "Đèn đỏ là thông tin; dừng xe là quyết định.", "t": "Thông tin & quyết định", "s": "", "lv": 1}, {"q": "Chương 1: Bộ phận nào của cơ thể con người trực tiếp xử lý thông tin và đưa ra quyết định?", "a": "Bộ não", "w": ["Đôi mắt", "Đôi tai", "Đôi tay"], "e": "Các giác quan thu nhận thông tin, bộ não xử lý và ra quyết định.", "t": "Xử lý thông tin", "s": "", "lv": 1}, {"q": "Chương 1: Máy tính để bàn gồm 4 bộ phận cơ bản nào?", "a": "Thân máy, màn hình, bàn phím, chuột", "w": ["Màn hình, loa, máy in, tai nghe", "Bàn phím, chuột, USB, điện thoại", "Thân máy, máy chiếu, loa, bàn phím"], "e": "4 bộ phận cơ bản: Thân máy, màn hình, bàn phím, chuột.", "t": "Bộ phận máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Bộ phận nào của máy tính được ví như 'bộ não' xử lý thông tin?", "a": "Thân máy (chứa bộ xử lý CPU)", "w": ["Màn hình", "Con chuột", "Bàn phím"], "e": "Thân máy chứa bộ xử lý trung tâm giúp xử lý thông tin.", "t": "Bộ phận máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Bộ phận nào giúp hiển thị kết quả làm việc của máy tính?", "a": "Màn hình", "w": ["Chuột máy tính", "Bàn phím", "Ổ cắm điện"], "e": "Màn hình hiển thị chữ, hình ảnh, video.", "t": "Bộ phận máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Khoảng cách an toàn từ mắt tới màn hình máy tính là bao nhiêu?", "a": "Từ 50 cm đến 80 cm", "w": ["Dưới 15 cm", "Cách xa 5 mét", "Sát mặt vào màn hình"], "e": "Giữ khoảng cách 50–80 cm để bảo vệ mắt.", "t": "An toàn máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Tư thế ngồi làm việc với máy tính đúng là thế nào?", "a": "Lưng thẳng, vai thả lỏng, mắt ngang tầm màn hình", "w": ["Nằm sấp trên giường dùng máy", "Cúi gập lưng sát bàn phím", "Ngồi nghiêng vẹo một bên"], "e": "Ngồi thẳng lưng giúp không bị cong vẹo cột sống và cận thị.", "t": "An toàn máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Trên bàn phím máy tính, hai phím nào có gai nổi để đặt hai ngón trỏ?", "a": "Phím F và phím J", "w": ["Phím A và phím L", "Phím G và phím H", "Phím Q và phím P"], "e": "F và J là hai phím có gai trên hàng phím cơ sở.", "t": "Bàn phím", "s": "", "lv": 1}, {"q": "Chương 1: Hàng phím cơ sở chứa các phím nào sau đây?", "a": "A, S, D, F, G, H, J, K, L", "w": ["Q, W, E, R, T, Y, U, I, O, P", "Z, X, C, V, B, N, M", "1, 2, 3, 4, 5, 6, 7, 8, 9, 0"], "e": "Hàng phím cơ sở bắt đầu từ A, S, D, F...", "t": "Bàn phím", "s": "", "lv": 2}, {"q": "Chương 1: Phím dài nhất nằm ở hàng dưới cùng dùng để tạo khoảng trắng là phím nào?", "a": "Phím Space (phím cách)", "w": ["Phím Enter", "Phím Shift", "Phím Caps Lock"], "e": "Phím Space (cách) nằm ở hàng dưới cùng.", "t": "Bàn phím", "s": "", "lv": 1}, {"q": "Chương 1: Khi dùng máy tính, để tránh điện giật con tuyệt đối không làm gì?", "a": "Chạm tay ướt vào ổ điện, dây điện hoặc tự tháo thân máy", "w": ["Nhấn nhẹ các phím trên bàn phím", "Di chuyển chuột trên tấm lót", "Tắt máy đúng cách bằng nút Shut down"], "e": "Không chạm tay ướt vào thiết bị điện.", "t": "An toàn máy tính", "s": "", "lv": 1}, {"q": "Chương 1: Trên máy tính bảng hoặc điện thoại thông minh, bộ phận nào thay thế chuột và bàn phím?", "a": "Màn hình cảm ứng", "w": ["Dây sạc pin", "Vỏ ốp lưng", "Nút tăng âm lượng"], "e": "Màn hình cảm ứng vừa hiển thị vừa tiếp nhận thao tác chạm.", "t": "Máy tính", "s": "", "lv": 2}, {"q": "Chương 2: Việc sắp xếp sách vở, đồ dùng theo từng loại hợp lý mang lại lợi ích gì?", "a": "Tìm kiếm nhanh chóng và dễ dàng hơn", "w": ["Làm mất nhiều thời gian tìm hơn", "Làm căn phòng bừa bộn hơn", "Không có tác dụng gì"], "e": "Sắp xếp phân loại hợp lý giúp tìm kiếm rất nhanh.", "t": "Tổ chức lưu trữ", "s": "", "lv": 1}, {"q": "Chương 2: Trong máy tính, các tệp (ảnh, văn bản, nhạc) thường được sắp xếp gọn vào đâu?", "a": "Các thư mục (Folder)", "w": ["Bàn phím", "Dây mạng", "Con chuột"], "e": "Thư mục dùng để chứa tệp và thư mục con.", "t": "Cây thư mục", "s": "", "lv": 1}, {"q": "Chương 2: Thư mục nằm bên trong một thư mục khác gọi là gì?", "a": "Thư mục con", "w": ["Thư mục gốc", "Tệp văn bản", "Ổ đĩa"], "e": "Thư mục nằm trong thư mục cha gọi là thư mục con.", "t": "Cây thư mục", "s": "", "lv": 1}, {"q": "Chương 2: Cách tổ chức thư mục trong máy tính có hình dạng giống mô hình nào?", "a": "Sơ đồ hình cây (cây thư mục)", "w": ["Hình tròn khép kín", "Đường thẳng song song", "Hình tam giác ngược"], "e": "Thư mục mẹ chia nhánh ra thư mục con như sơ đồ hình cây.", "t": "Cây thư mục", "s": "", "lv": 2}, {"q": "Chương 2: Nếu em muốn lưu ảnh gia đình đi biển, nên đặt tên thư mục thế nào cho dễ tìm?", "a": "Anh_Gia_Dinh_Di_Bien", "w": ["123456", "aaa_bbb", "Khong_Biet"], "e": "Đặt tên thư mục rõ nghĩa giúp tìm lại nhanh chóng.", "t": "Cây thư mục", "s": "", "lv": 1}, {"q": "Chương 2: Trang web cung cấp các bài viết, hình ảnh, video để con tìm kiếm thông tin trên mạng là gì?", "a": "Website (trang thông tin trên Internet)", "w": ["Quyển vở ô li", "Chiếc thước kẻ", "Cái cặp sách"], "e": "Internet kết nối hàng triệu trang web cung cấp thông tin.", "t": "Internet", "s": "", "lv": 1}, {"q": "Chương 2: Khi đang xem thông tin trên Internet mà thấy hình ảnh đáng sợ hoặc không phù hợp lứa tuổi, con làm gì?", "a": "Đóng ngay trang đó và báo cho bố mẹ hoặc thầy cô", "w": ["Bấm tiếp vào xem thêm", "Chia sẻ cho các bạn khác xem", "Giấu kín không nói với ai"], "e": "Luôn đóng trang không phù hợp và báo người lớn.", "t": "An toàn Internet", "s": "", "lv": 1}, {"q": "Chương 2: Thông tin cá nhân nào con KHÔNG được tự ý đăng công khai cho người lạ trên mạng?", "a": "Địa chỉ nhà, số điện thoại của bố mẹ, mật khẩu", "w": ["Tên một cuốn truyện cổ tích hay", "Màu sắc con yêu thích", "Tên một loài hoa đẹp"], "e": "Bảo mật địa chỉ nhà, số điện thoại và mật khẩu.", "t": "An toàn Internet", "s": "", "lv": 2}]}, {"id": "congnghe", "name": "Công nghệ (Phần 1)", "short": "Công nghệ", "examDate": "2026-12-29", "examLabel": "Thứ Ba 29/12/2026", "color": "#10b981", "icon": "⚙️", "desc": "Phần 1: Công nghệ và đời sống (Đèn học, quạt điện, radio, tivi, an toàn)", "questions": [{"q": "Vật nào sau đây là ĐỐI TƯỢNG TỰ NHIÊN (không do con người tạo ra)?", "a": "Mặt trời, cây xanh, dòng sông", "w": ["Chiếc đèn học, quạt điện", "Ô tô, máy bay", "Tivi, điện thoại"], "e": "Đối tượng tự nhiên có sẵn trong thiên nhiên.", "t": "Tự nhiên & Công nghệ", "s": "", "lv": 1}, {"q": "Vật nào sau đây là SẢN PHẨM CÔNG NGHỆ do con người tạo ra?", "a": "Quạt điện, tủ lạnh, đèn học", "w": ["Ngọn núi, đám mây", "Con suối, viên đá cuội", "Mặt trăng, ngôi sao"], "e": "Sản phẩm công nghệ do con người chế tạo phục vụ đời sống.", "t": "Tự nhiên & Công nghệ", "s": "", "lv": 1}, {"q": "Khi học bài, với học sinh thuận tay phải nên đặt ĐÈN HỌC ở phía nào để không bị bóng tay che chữ?", "a": "Phía bên trái", "w": ["Phía bên phải", "Ngay phía sau lưng", "Dưới gầm bàn"], "e": "Đặt đèn bên trái để tay phải viết không tạo bóng che vở.", "t": "Sử dụng đèn học", "s": "", "lv": 1}, {"q": "Bộ phận nào của đèn học giúp tập trung ánh sáng và bảo vệ mắt khỏi bị chói?", "a": "Chụp đèn", "w": ["Đế đèn", "Dây nguồn", "Công tắc"], "e": "Chụp đèn hướng ánh sáng xuống vở và tránh chói mắt.", "t": "Sử dụng đèn học", "s": "", "lv": 2}, {"q": "Khi rời khỏi bàn học không dùng đèn học nữa, con cần làm gì?", "a": "Tắt công tắc đèn để tiết kiệm điện và an toàn", "w": ["Cứ để đèn sáng suốt đêm", "Dùng vải trùm kín bóng đèn đang nóng", "Giật mạnh dây điện ra khỏi ổ"], "e": "Tắt đèn khi không dùng giúp tiết kiệm điện và bền bóng.", "t": "Sử dụng đèn học", "s": "", "lv": 1}, {"q": "Bộ phận nào của QUẠT ĐIỆN giúp tạo ra luồng gió làm mát?", "a": "Cánh quạt", "w": ["Đế quạt", "Dây nguồn", "Nút hẹn giờ"], "e": "Động cơ làm quay cánh quạt tạo ra gió.", "t": "Sử dụng quạt điện", "s": "", "lv": 1}, {"q": "Bộ phận nào của quạt điện giúp bảo vệ người dùng không chạm tay vào cánh quạt đang quay?", "a": "Lồng quạt", "w": ["Thân quạt", "Nút tốc độ", "Phích cắm"], "e": "Lồng quạt bao bọc bên ngoài bảo vệ an toàn.", "t": "Sử dụng quạt điện", "s": "", "lv": 1}, {"q": "Để sử dụng quạt điện an toàn, việc nào TUYỆT ĐỐI KHÔNG làm?", "a": "Thò ngón tay hoặc que vào lồng quạt khi quạt đang quay", "w": ["Bật số gió vừa phải phù hợp thời tiết", "Đặt quạt trên mặt phẳng vững chắc", "Tắt quạt khi ra khỏi phòng"], "e": "Không thò tay hay vật cứng vào lồng quạt đang quay.", "t": "Sử dụng quạt điện", "s": "", "lv": 1}, {"q": "MÁY THU THANH (Radio) dùng để thu nhận loại thông tin nào?", "a": "Âm thanh (tin tức, âm nhạc, kể chuyện)", "w": ["Hình ảnh chuyển động", "Văn bản in trên giấy", "Mùi hương"], "e": "Máy thu thanh (radio) phát ra âm thanh.", "t": "Máy thu thanh", "s": "", "lv": 1}, {"q": "Trong quy trình phát thanh, đài phát thanh phát tín hiệu đến máy thu thanh qua gì?", "a": "Sóng vô tuyến trong không gian", "w": ["Đường ống nước", "Dây thừng", "Thư tay"], "e": "Đài phát thanh phát tín hiệu qua sóng vô tuyến.", "t": "Máy thu thanh", "s": "", "lv": 2}, {"q": "Khoảng cách ngồi xem TIVI (máy thu hình) hợp lý để bảo vệ mắt là khoảng bao nhiêu?", "a": "Khoảng 2 đến 3 mét (tùy kích thước màn hình)", "w": ["Ngồi sát màn hình cách 30 cm", "Nằm ngửa nhìn ngược màn hình", "Tắt hết đèn phòng tối om rồi ngồi sát tivi"], "e": "Ngồi cách tivi đủ xa và có ánh sáng dịu giúp bảo vệ mắt.", "t": "Máy thu hình", "s": "", "lv": 1}, {"q": "Thời gian mỗi lần xem tivi của học sinh tiểu học nên như thế nào?", "a": "Xem vừa phải (khoảng 30–45 phút), chọn chương trình phù hợp lứa tuổi", "w": ["Xem liên tục 5–6 tiếng không nghỉ", "Xem khuya đến nửa đêm", "Xem bất cứ kênh nào kể cả kênh bạo lực"], "e": "Xem điều độ giúp bảo vệ mắt và sức khỏe.", "t": "Máy thu hình", "s": "", "lv": 1}, {"q": "Bộ phận nào giúp điều khiển tivi từ xa (bật/tắt, chuyển kênh, chỉnh âm lượng)?", "a": "Điều khiển từ xa (Remote)", "w": ["Cục sạc điện thoại", "Chụp đèn học", "Cánh quạt"], "e": "Điều khiển từ xa giúp thao tác tiện lợi.", "t": "Máy thu hình", "s": "", "lv": 1}, {"q": "Khi phát hiện dây điện trong nhà bị bong vỏ nhựa hở lõi đồng, con xử lý thế nào?", "a": "Tránh xa ngay và báo cho bố mẹ xử lý", "w": ["Lấy băng dính tự quấn lại khi đang cắm điện", "Cầm tay vào kiểm tra xem có nóng không", "Lờ đi không nói với ai"], "e": "Tránh xa và báo ngay cho người lớn.", "t": "An toàn công nghệ", "s": "", "lv": 1}, {"q": "Khi rút phích cắm điện ra khỏi ổ cắm, cách cầm nào đúng và an toàn?", "a": "Tay khô ráo, cầm chắc vào phần thân nhựa của phích cắm", "w": ["Cầm vào dây điện giật mạnh ra", "Tay còn ướt nước rút phích cắm", "Dùng kéo kim loại cạy phích cắm"], "e": "Tay khô cầm phần nhựa phích cắm tránh điện giật và đứt dây.", "t": "An toàn công nghệ", "s": "", "lv": 2}, {"q": "Tình huống nào dễ gây BỎNG trong gia đình cần phòng tránh?", "a": "Chạm vào ấm siêu tốc vừa đun sôi hoặc bàn là đang nóng", "w": ["Cầm quyển sách giáo khoa", "Ngồi trên ghế gỗ", "Bật quạt số 1"], "e": "Ấm đun nước, bếp nóng, bàn là rất dễ gây bỏng.", "t": "An toàn công nghệ", "s": "", "lv": 1}]}, {"id": "tv", "name": "Tiếng Việt (6 bài đọc, LTVC, TLV)", "short": "Tiếng Việt", "examDate": "2026-12-30", "examLabel": "Thứ Tư 30/12/2026", "color": "#8b5cf6", "icon": "📚", "desc": "6 bài đọc tiếng trọng tâm, Luyện từ và câu, 2 đề Tập làm văn", "questions": [{"q": "Bài đọc 'Mùa hè lấp lánh' (tr. 34): Mùa hè mang đến cảm giác nổi bật nào?", "a": "Tươi vui, rực rỡ nắng vàng và đầy ắp trải nghiệm thú vị", "w": ["Lạnh buốt và u ám", "Chỉ có mưa bão suốt ngày", "Buồn chán không có gì chơi"], "e": "Mùa hè rực rỡ nắng vàng và nhiều trải nghiệm vui.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 1}, {"q": "Bài đọc 'Bàn tay cô giáo' (tr. 59): Đôi bàn tay cô giáo trong bài thơ đã gấp những gì từ tờ giấy trắng?", "a": "Chiếc thuyền xinh, mặt trời tỏa nắng và những vì sao", "w": ["Cái bàn và cái ghế gỗ", "Chiếc ô tô thật", "Ngôi nhà bằng gạch"], "e": "Từ tờ giấy, cô giáo khéo léo gấp thuyền, mặt trời, bức tranh biển.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 2}, {"q": "Bài đọc 'Ngưỡng cửa' (tr. 82): Nơi nào gắn bó với những bước đi đầu tiên của bạn nhỏ từ lúc mới tập đi đến khi đi học?", "a": "Ngưỡng cửa thân quen của ngôi nhà", "w": ["Sân bay quốc tế", "Bến tàu hỏa", "Cổng công viên"], "e": "Ngưỡng cửa là nơi quen thuộc gắn liền với tuổi thơ.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 1}, {"q": "Bài đọc 'Tia nắng bé nhỏ' (tr. 97): Bạn Na đã nghĩ ra cách gì để mang nắng vào phòng cho bà nội?", "a": "Hứng nắng vào vạt áo mang về tặng bà", "w": ["Bật thật nhiều bóng đèn", "Vẽ một bức tranh mặt trời", "Mở quạt thổi gió vào phòng"], "e": "Na ngây thơ hứng nắng vào vạt áo vì rất yêu thương bà.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 2}, {"q": "Bài đọc 'Bạn nhỏ trong nhà' (tr. 107): Bài đọc nói về tình cảm gắn bó giữa bạn nhỏ với ai?", "a": "Chú vật nuôi thân thiết trong gia đình", "w": ["Người bạn ở nước ngoài", "Một siêu anh hùng trên phim", "Người lạ đi ngang qua ngõ"], "e": "Bài đọc kể về chú vật nuôi đáng yêu sống cùng gia đình.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 1}, {"q": "Bài đọc 'Những chiếc áo ấm' (tr. 120): Việc quyên góp, gửi tặng những chiếc áo ấm thể hiện điều gì?", "a": "Tinh thần sẻ chia, yêu thương, gắn bó với cộng đồng", "w": ["Sự lãng phí quần áo", "Muốn khoe khoang áo mới", "Sự ích kỷ chỉ nghĩ cho mình"], "e": "Những chiếc áo ấm mang hơi ấm tình người đến bạn vùng cao.", "t": "6 bài đọc trọng tâm", "s": "", "lv": 1}, {"q": "Nhóm từ nào sau đây toàn là TỪ CHỈ SỰ VẬT?", "a": "bút chì, cô giáo, sân trường, chiếc lá", "w": ["chạy nhảy, viết bài, đọc sách, quét nhà", "xinh đẹp, hiền hậu, rực rỡ, cao lớn", "nhanh nhẹn, chăm chỉ, cười đùa, bàn ghế"], "e": "Từ chỉ sự vật gọi tên người, vật, cây cối, đồ vật.", "t": "Từ loại", "s": "", "lv": 1}, {"q": "Nhóm từ nào sau đây toàn là TỪ CHỈ HOẠT ĐỘNG?", "a": "đọc sách, tưới cây, ca hát, vẽ tranh", "w": ["cái cặp, quyển vở, bông hoa, bầu trời", "trắng muốt, dịu dàng, ấm áp, tròn xoe", "cô giáo, giảng bài, phấn trắng, bảng đen"], "e": "Từ chỉ hoạt động nêu việc làm, cử động.", "t": "Từ loại", "s": "", "lv": 1}, {"q": "Nhóm từ nào sau đây toàn là TỪ CHỈ ĐẶC ĐIỂM?", "a": "lấp lánh, dịu dàng, chăm chỉ, thơm ngát", "w": ["cây phượng, tiếng trống, học sinh, lớp học", "bơi lội, chạy bộ, học tập, lắng nghe", "ngôi nhà, cửa sổ, mở cửa, rộng rãi"], "e": "Từ chỉ đặc điểm miêu tả tính chất, màu sắc, hình dáng, tính nết.", "t": "Từ loại", "s": "", "lv": 1}, {"q": "Tìm cặp TỪ CÓ NGHĨA TRÁI NGƯỢC NHAU:", "a": "chăm chỉ — lười biếng", "w": ["hiền hậu — dịu dàng", "rực rỡ — lung linh", "vui vẻ — phấn khởi"], "e": "Chăm chỉ trái nghĩa với lười biếng.", "t": "Từ trái nghĩa", "s": "", "lv": 1}, {"q": "Từ nào trái nghĩa với từ 'rộng lớn'?", "a": "chật hẹp", "w": ["mênh mông", "bao la", "to đùng"], "e": "Rộng lớn trái nghĩa với chật hẹp / nhỏ bé.", "t": "Từ trái nghĩa", "s": "", "lv": 1}, {"q": "Từ nào trái nghĩa với từ 'dũng cảm'?", "a": "nhút nhát", "w": ["gan dạ", "anh dũng", "kiên cường"], "e": "Dũng cảm trái nghĩa với nhút nhát / hèn nhát.", "t": "Từ trái nghĩa", "s": "", "lv": 1}, {"q": "Từ nào thuộc chủ điểm 'Cổng trường rộng mở'?", "a": "thầy cô, bảng đen, trống trường, sách vở", "w": ["bếp lửa, ông bà, mái ấm, bữa cơm", "sóng biển, du lịch, cắm trại, thả diều", "hàng xóm, phố phường, tình làng nghĩa xóm"], "e": "Thầy cô, bảng đen, trống trường thuộc chủ điểm nhà trường.", "t": "4 chủ điểm", "s": "", "lv": 1}, {"q": "Từ nào thuộc chủ điểm 'Mái nhà yêu thương'?", "a": "ông bà, cha mẹ, sum vầy, hiếu thảo", "w": ["lớp học, phấn trắng, hiệu trưởng", "công viên, siêu thị, rạp xiếc", "máy tính, bàn phím, chuột"], "e": "Chủ điểm Mái nhà yêu thương nói về gia đình.", "t": "4 chủ điểm", "s": "", "lv": 1}, {"q": "Chọn dấu câu đúng điền vào cuối câu: 'Hôm nay bạn có đi học không___'", "a": "Dấu chấm hỏi (?)", "w": ["Dấu chấm (.)", "Dấu chấm than (!)", "Dấu phẩy (,)"], "e": "Câu dùng để hỏi kết thúc bằng dấu chấm hỏi (?).", "t": "5 dấu câu", "s": "", "lv": 1}, {"q": "Chọn dấu câu đúng điền vào cuối câu: 'Ôi, bông hoa hồng này đẹp quá___'", "a": "Dấu chấm than (!)", "w": ["Dấu chấm hỏi (?)", "Dấu hai chấm (:)", "Dấu phẩy (,)"], "e": "Câu bộc lộ cảm xúc kết thúc bằng dấu chấm than (!).", "t": "5 dấu câu", "s": "", "lv": 1}, {"q": "Trong câu: 'Hộp bút của em gồm có___ bút chì, tẩy, thước kẻ và bút mực.' — Điền dấu gì vào chỗ trống?", "a": "Dấu hai chấm (:)", "w": ["Dấu chấm hỏi (?)", "Dấu chấm than (!)", "Dấu chấm (.)"], "e": "Dấu hai chấm báo hiệu bộ phận liệt kê đứng sau.", "t": "5 dấu câu", "s": "", "lv": 2}, {"q": "Trong câu: 'Sáng nay___ trời trong xanh và mát mẻ.' — Điền dấu gì vào chỗ trống?", "a": "Dấu phẩy (,)", "w": ["Dấu chấm hỏi (?)", "Dấu hai chấm (:)", "Dấu chấm than (!)"], "e": "Dấu phẩy ngăn cách bộ phận chỉ thời gian với nòng cốt câu.", "t": "5 dấu câu", "s": "", "lv": 2}, {"q": "Dấu hai chấm trong câu: 'Mẹ dặn em: Con nhớ mang áo ấm nhé!' có tác dụng gì?", "a": "Báo hiệu lời nói trực tiếp của nhân vật", "w": ["Kết thúc một câu hỏi", "Ngăn cách các từ cùng loại", "Kết thúc đoạn văn"], "e": "Dấu hai chấm báo hiệu lời nói trực tiếp của mẹ.", "t": "5 dấu câu", "s": "", "lv": 2}, {"q": "Câu 'Lucie đang ôn bài rất chăm chỉ.' thuộc kiểu câu nào?", "a": "Câu kể", "w": ["Câu hỏi", "Câu cảm", "Câu khiến"], "e": "Câu kể dùng để kể, tả hoặc giới thiệu sự việc.", "t": "4 kiểu câu", "s": "", "lv": 1}, {"q": "Câu 'Cậu thích đọc quyển truyện nào nhất?' thuộc kiểu câu nào?", "a": "Câu hỏi", "w": ["Câu kể", "Câu cảm", "Câu khiến"], "e": "Câu hỏi dùng để hỏi điều chưa biết, cuối câu có dấu (?).", "t": "4 kiểu câu", "s": "", "lv": 1}, {"q": "Câu 'Chao ôi, bầu trời mùa thu thật trong xanh!' thuộc kiểu câu nào?", "a": "Câu cảm", "w": ["Câu kể", "Câu hỏi", "Câu khiến"], "e": "Câu cảm bộc lộ cảm xúc, có từ 'Chao ôi', 'thật' và dấu (!).", "t": "4 kiểu câu", "s": "", "lv": 1}, {"q": "Câu 'Con hãy sắp xếp sách vở thật gọn gàng nhé!' thuộc kiểu câu nào?", "a": "Câu khiến", "w": ["Câu kể", "Câu hỏi", "Câu cảm"], "e": "Câu khiến dùng để nêu yêu cầu, đề nghị, mong muốn (có 'hãy', 'nhé').", "t": "4 kiểu câu", "s": "", "lv": 1}, {"q": "Câu nào dưới đây là CÂU KHIẾN?", "a": "Em đóng giúp chị cánh cửa sổ với!", "w": ["Cánh cửa sổ sơn màu xanh.", "Ai vừa đóng cửa sổ thế?", "Ôi, gió thổi mát quá!"], "e": "Câu khiến dùng để nhờ vả, đề nghị lịch sự.", "t": "4 kiểu câu", "s": "", "lv": 2}, {"q": "Câu nào dưới đây là CÂU CẢM?", "a": "Bức tranh cậu vẽ đẹp tuyệt vời!", "w": ["Cậu vẽ bức tranh này mất bao lâu?", "Hãy vẽ thêm ông mặt trời đi!", "Cậu ấy vẽ một bức tranh phong cảnh."], "e": "Câu cảm bộc lộ cảm xúc khen ngợi.", "t": "4 kiểu câu", "s": "", "lv": 2}, {"q": "Khi viết đoạn văn TẢ ĐỒ VẬT EM YÊU THÍCH, phần mở đầu nên viết gì?", "a": "Giới thiệu tên đồ vật và ai tặng / mua cho em", "w": ["Tả ngay kích thước của cái khóa kéo", "Kể chuyện hôm qua đi công viên", "Chép lại bảng cửu chương"], "e": "Mở đoạn giới thiệu đồ vật là gì và nguồn gốc của nó.", "t": "Tập làm văn", "s": "", "lv": 1}, {"q": "Khi viết đoạn văn NÊU TÌNH CẢM VỚI NGƯỜI EM YÊU QUÝ, phần cuối đoạn nên viết gì?", "a": "Nêu tình cảm yêu thương, lời chúc hoặc lời hứa dành cho người đó", "w": ["Liệt kê các món đồ chơi của em", "Kể lại thời khóa biểu cả tuần", "Chỉ ghi đúng 1 chữ 'Hết'"], "e": "Kết đoạn khẳng định tình cảm sâu sắc và lời hứa/lời chúc.", "t": "Tập làm văn", "s": "", "lv": 1}], "readingCards": [{"title": "1. Mùa hè lấp lánh (tr. 34)", "excerpt": "Sớm nay / em thức dậy / Trời sáng tự bao giờ / Mùa hè / kỳ lạ chưa / Mặt trời ưa dậy sớm!", "tip": "Đọc giọng vui tươi, háo hức; nhấn giọng ở 'lấp lánh', 'kỳ lạ chưa'."}, {"title": "2. Bàn tay cô giáo (tr. 59)", "excerpt": "Một tờ giấy trắng / Cô gấp cong cong / Thoắt cái đã xong / Chiếc thuyền xinh quá!", "tip": "Đọc giọng dịu dàng, ngạc nhiên thích thú; ngắt nhịp 2/2 nhẹ nhàng."}, {"title": "3. Ngưỡng cửa (tr. 82)", "excerpt": "Nơi này / ai cũng quen / Ngay từ thời tấm bé / Khi tay bà, / tay mẹ / Còn dắt vòng đi men.", "tip": "Đọc giọng ấm áp, chậm rãi, tình cảm sâu lắng."}, {"title": "4. Tia nắng bé nhỏ (tr. 97)", "excerpt": "Na chạy ùa ra vườn, / mở rộng vạt áo, / cố hứng thật nhiều nắng vàng / mang vào phòng tặng bà nội.", "tip": "Đọc rõ lời kể trìu mến, nhấn mạnh sự ngây thơ và hiếu thảo của bé Na."}, {"title": "5. Bạn nhỏ trong nhà (tr. 107)", "excerpt": "Mỗi khi em đi học về, / chú cún con lại vẫy đuôi rối rít, / chạy ra tận cổng đón em.", "tip": "Đọc giọng vui vẻ, thân thương, ngắt đúng dấu phẩy."}, {"title": "6. Những chiếc áo ấm (tr. 120)", "excerpt": "Các bạn nhỏ cùng nhau / gấp gọn những chiếc áo ấm, / gửi lên tặng các bạn vùng cao / đón mùa đông không còn giá rét.", "tip": "Đọc giọng ấm áp, truyền cảm, thể hiện tình yêu thương sẻ chia."}], "tlvWorkshops": [{"id": "tlv1", "title": "Đề 1: Viết đoạn văn tả đồ vật em yêu thích", "steps": [{"label": "Bước 1 — Mở đoạn (Giới thiệu đồ vật)", "choices": ["Đầu năm học lớp 3, bố mẹ tặng cho em một chiếc cặp sách màu hồng phấn rất xinh xắn.", "Nhân dịp sinh nhật, bà ngoại tặng em một chiếc đồng hồ báo thức hình chú mèo dễ thương.", "Trên góc học tập của em có một cây đèn học màu trắng sữa mà em vô cùng yêu thích."]}, {"label": "Bước 2 — Tả hình dáng, màu sắc, bộ phận nổi bật", "choices": ["Chiếc cặp hình chữ nhật gọn gàng, bên ngoài in hình ngôi sao lấp lánh, có hai ngăn lớn và hai quai đeo êm ái.", "Chiếc đồng hồ tròn xoe như cái bánh nhỏ, mặt kính trong suốt có ba kim chạy tích tắc đều đặn.", "Cây đèn có đế tròn chắc chắn, thân đèn uốn cong linh hoạt và chụp đèn tỏa ra ánh sáng vàng dịu nhẹ."]}, {"label": "Bước 3 — Công dụng & Kỷ niệm gắn bó", "choices": ["Mỗi ngày đến trường, nó giúp em đựng sách vở, hộp bút ngay ngắn và không bao giờ bị ướt khi trời mưa.", "Sáng nào tiếng chuông reng reng vui tai cũng đánh thức em dậy đúng giờ để không bao giờ đi học muộn.", "Tối nào đèn cũng tỏa sáng giúp em đọc sách, làm toán rõ ràng mà không bị mỏi mắt."]}, {"label": "Bước 4 — Kết đoạn (Tình cảm & Cách giữ gìn)", "choices": ["Em rất yêu quý người bạn nhỏ này và luôn giữ gìn, lau chùi cẩn thận để nó mãi bền đẹp bên em.", "Nhờ có món quà ý nghĩa ấy, em càng thêm hào hứng học tập tốt hơn mỗi ngày."]}]}, {"id": "tlv2", "title": "Đề 2: Viết đoạn văn nêu tình cảm, cảm xúc với người em yêu quý", "steps": [{"label": "Bước 1 — Mở đoạn (Giới thiệu người em yêu quý)", "choices": ["Trong gia đình, người mà em yêu quý và kính trọng nhất chính là mẹ của em.", "Ở trường học, người luôn để lại trong lòng em nhiều tình cảm ấm áp nhất là cô giáo chủ nhiệm.", "Bà nội hiền hậu là người luôn yêu thương và gắn bó thân thiết với tuổi thơ của em."]}, {"label": "Bước 2 — Nêu nét đẹp, tính cách đáng quý", "choices": ["Mẹ có đôi mắt dịu hiền, nụ cười ấm áp và luôn tận tụy chăm sóc cho cả gia đình từng bữa ăn, giấc ngủ.", "Cô giáo có giọng giảng bài truyền cảm, ánh mắt trìu mến và luôn kiên nhẫn chỉ bảo khi em gặp bài toán khó.", "Bà có mái tóc bạc trắng, đôi bàn tay ấm áp và luôn dịu dàng kể cho em nghe bao câu chuyện cổ tích hay."]}, {"label": "Bước 3 — Kỷ niệm đáng nhớ khiến em xúc động", "choices": ["Em nhớ nhất lần em bị sốt, mẹ đã thức suốt đêm chườm khăn ấm và vỗ về cho đến khi em khỏe lại.", "Mỗi khi em đạt điểm tốt hay tiến bộ, cô đều mỉm cười khen ngợi làm em vui sướng và tự tin hơn hẳn.", "Chiều nào tan học về, bà cũng đón em ở cổng với nụ cười rạng rỡ và món ăn ngon em thích nhất."]}, {"label": "Bước 4 — Kết đoạn (Tình cảm & Lời hứa)", "choices": ["Em yêu thương và biết ơn vô cùng! Em hứa sẽ chăm ngoan, học giỏi để người luôn vui lòng và tự hào về em.", "Em luôn mong người thật nhiều sức khỏe để mãi ở bên che chở và đồng hành cùng em khôn lớn."]}]}]}, {"id": "toan", "name": "Toán Lớp 3 (Đủ 7 chuyên đề)", "short": "Toán", "examDate": "2026-12-31", "examLabel": "Thứ Năm 31/12/2026", "color": "#ef4444", "icon": "📐", "desc": "Cộng trừ 3 chữ số, nhân chia, tìm x, biểu thức, hình học, toán lời văn, đại lượng", "questions": [{"q": "Tính: 345 + 234 = ?", "a": "579", "w": ["569", "589", "578"], "e": "5+4=9, 4+3=7, 3+2=5 => 579.", "t": "Cộng trừ 3 chữ số", "s": "", "lv": 1}, {"q": "Tính: 468 + 257 = ?", "a": "725", "w": ["715", "625", "735"], "e": "8+7=15 viết 5 nhớ 1; 6+5+1=12 viết 2 nhớ 1; 4+2+1=7 => 725.", "t": "Cộng trừ 3 chữ số", "s": "", "lv": 2}, {"q": "Tính: 785 - 342 = ?", "a": "443", "w": ["433", "453", "343"], "e": "5-2=3, 8-4=4, 7-3=4 => 443.", "t": "Cộng trừ 3 chữ số", "s": "", "lv": 1}, {"q": "Tính: 604 - 258 = ?", "a": "346", "w": ["356", "446", "344"], "e": "14-8=6 nhớ 1; 10-6=4 nhớ 1; 6-3=3 => 346.", "t": "Cộng trừ 3 chữ số", "s": "", "lv": 2}, {"q": "Tính: 529 + 386 = ?", "a": "915", "w": ["905", "815", "925"], "e": "9+6=15; 2+8+1=11; 5+3+1=9 => 915.", "t": "Cộng trừ 3 chữ số", "s": "", "lv": 2}, {"q": "Tính: 24 × 3 = ?", "a": "72", "w": ["62", "74", "82"], "e": "3×4=12 viết 2 nhớ 1; 3×2+1=7 => 72.", "t": "Nhân chia", "s": "", "lv": 1}, {"q": "Tính: 125 × 4 = ?", "a": "500", "w": ["480", "520", "400"], "e": "125 × 4 = 500.", "t": "Nhân chia", "s": "", "lv": 2}, {"q": "Tính: 216 × 3 = ?", "a": "648", "w": ["638", "646", "658"], "e": "3×6=18; 3×1+1=4; 3×2=6 => 648.", "t": "Nhân chia", "s": "", "lv": 2}, {"q": "Tính: 84 : 4 = ?", "a": "21", "w": ["22", "24", "12"], "e": "8:4=2, 4:4=1 => 21.", "t": "Nhân chia", "s": "", "lv": 1}, {"q": "Tính: 369 : 3 = ?", "a": "123", "w": ["132", "126", "113"], "e": "3:3=1, 6:3=2, 9:3=3 => 123.", "t": "Nhân chia", "s": "", "lv": 1}, {"q": "Tính: 168 : 6 = ?", "a": "28", "w": ["26", "24", "38"], "e": "16:6=2 dư 4; 48:6=8 => 28.", "t": "Nhân chia", "s": "", "lv": 2}, {"q": "Phép chia 35 : 4 có thương và số dư là bao nhiêu?", "a": "Thương là 8, dư 3", "w": ["Thương là 8, dư 2", "Thương là 7, dư 7", "Thương là 9, dư 1"], "e": "4 × 8 = 32; 35 - 32 = 3 (dư 3 < 4).", "t": "Chia có dư", "s": "", "lv": 2}, {"q": "Tìm số chưa biết: ? + 125 = 350", "a": "225", "w": ["475", "235", "215"], "e": "Muốn tìm số hạng lấy tổng trừ số hạng kia: 350 - 125 = 225.", "t": "Tìm thành phần", "s": "", "lv": 1}, {"q": "Tìm số chưa biết: ? - 140 = 260", "a": "400", "w": ["120", "300", "410"], "e": "Muốn tìm số bị trừ lấy hiệu cộng số trừ: 260 + 140 = 400.", "t": "Tìm thành phần", "s": "", "lv": 2}, {"q": "Tìm số chưa biết: 500 - ? = 185", "a": "315", "w": ["685", "325", "415"], "e": "Muốn tìm số trừ lấy số bị trừ trừ hiệu: 500 - 185 = 315.", "t": "Tìm thành phần", "s": "", "lv": 2}, {"q": "Tìm số chưa biết: ? × 6 = 72", "a": "12", "w": ["14", "11", "432"], "e": "Muốn tìm thừa số lấy tích chia thừa số kia: 72 : 6 = 12.", "t": "Tìm thành phần", "s": "", "lv": 2}, {"q": "Tìm số chưa biết: ? : 5 = 18", "a": "90", "w": ["80", "23", "85"], "e": "Muốn tìm số bị chia lấy thương nhân số chia: 18 × 5 = 90.", "t": "Tìm thành phần", "s": "", "lv": 2}, {"q": "Tìm số chưa biết: 84 : ? = 7", "a": "12", "w": ["14", "11", "77"], "e": "Muốn tìm số chia lấy số bị chia chia thương: 84 : 7 = 12.", "t": "Tìm thành phần", "s": "", "lv": 3}, {"q": "Tính giá trị biểu thức: 25 + 15 × 4 = ?", "a": "85", "w": ["160", "75", "95"], "e": "Nhân trước cộng sau: 15 × 4 = 60; 25 + 60 = 85.", "t": "Biểu thức", "s": "", "lv": 2}, {"q": "Tính giá trị biểu thức: 120 - 60 : 3 = ?", "a": "100", "w": ["20", "90", "80"], "e": "Chia trước trừ sau: 60 : 3 = 20; 120 - 20 = 100.", "t": "Biểu thức", "s": "", "lv": 2}, {"q": "Tính giá trị biểu thức: (45 + 15) × 5 = ?", "a": "300", "w": ["120", "250", "325"], "e": "Trong ngoặc trước: 45 + 15 = 60; 60 × 5 = 300.", "t": "Biểu thức", "s": "", "lv": 2}, {"q": "Tính giá trị biểu thức: 400 : (2 × 4) = ?", "a": "50", "w": ["800", "100", "40"], "e": "Trong ngoặc trước: 2 × 4 = 8; 400 : 8 = 50.", "t": "Biểu thức", "s": "", "lv": 2}, {"q": "Tính giá trị biểu thức: 84 : 2 + 18 × 3 = ?", "a": "96", "w": ["86", "106", "78"], "e": "84:2 = 42; 18×3 = 54; 42 + 54 = 96.", "t": "Biểu thức", "s": "", "lv": 3}, {"q": "Quan sát hình vẽ: Góc nào là GÓC VUÔNG (khớp đúng góc vuông của ê-ke)?", "a": "Góc đỉnh B", "w": ["Góc đỉnh A", "Góc đỉnh C", "Cả 3 góc đều không vuông"], "e": "Góc đỉnh B có hai cạnh vuông góc khớp ê-ke.", "t": "Hình học", "s": "l3_angle", "lv": 1}, {"q": "Cho hình tròn tâm O có bán kính OA = 6 cm. Đường kính AB dài bao nhiêu?", "a": "12 cm", "w": ["3 cm", "6 cm", "18 cm"], "e": "Đường kính gấp đôi bán kính: 6 × 2 = 12 cm.", "t": "Hình tròn", "s": "l3_circle", "lv": 1}, {"q": "Cho hình tròn tâm O có đường kính AB = 16 cm. Bán kính OB dài bao nhiêu?", "a": "8 cm", "w": ["32 cm", "4 cm", "10 cm"], "e": "Bán kính bằng một nửa đường kính: 16 : 2 = 8 cm.", "t": "Hình tròn", "s": "l3_circle", "lv": 1}, {"q": "Điểm M là TRUNG ĐIỂM của đoạn thẳng AB dài 18 cm. Đoạn AM dài bao nhiêu?", "a": "9 cm", "w": ["36 cm", "6 cm", "8 cm"], "e": "Trung điểm chia đôi đoạn thẳng: 18 : 2 = 9 cm.", "t": "Trung điểm", "s": "l3_mid", "lv": 2}, {"q": "Khối lập phương và khối hộp chữ nhật đều có bao nhiêu mặt, đỉnh, cạnh?", "a": "6 mặt, 8 đỉnh, 12 cạnh", "w": ["4 mặt, 6 đỉnh, 8 cạnh", "6 mặt, 12 đỉnh, 8 cạnh", "8 mặt, 6 đỉnh, 12 cạnh"], "e": "Cả hai khối đều có 6 mặt, 8 đỉnh và 12 cạnh.", "t": "Khối hình", "s": "l1_cube", "lv": 2}, {"q": "Mặt của khối lập phương là hình gì?", "a": "Hình vuông", "w": ["Hình tròn", "Hình tam giác", "Hình bình hành"], "e": "6 mặt của khối lập phương đều là hình vuông bằng nhau.", "t": "Khối hình", "s": "l1_cube", "lv": 1}, {"q": "Một giỏ có 42 quả cam. Mẹ biếu bà 1/6 số cam đó. Mẹ đã biếu bà bao nhiêu quả cam?", "a": "7 quả", "w": ["6 quả", "8 quả", "36 quả"], "e": "Tìm 1/6 của 42: 42 : 6 = 7 quả.", "t": "Phần bằng nhau", "s": "", "lv": 1}, {"q": "Lucie đọc một quyển truyện dày 64 trang, đã đọc được 1/4 số trang. Lucie đã đọc bao nhiêu trang?", "a": "16 trang", "w": ["14 trang", "18 trang", "60 trang"], "e": "Tìm 1/4 của 64: 64 : 4 = 16 trang.", "t": "Phần bằng nhau", "s": "", "lv": 2}, {"q": "Con gà cân nặng 3 kg, con ngỗng nặng gấp 3 lần con gà. Con ngỗng nặng mấy kg?", "a": "9 kg", "w": ["6 kg", "12 kg", "1 kg"], "e": "Gấp lên 3 lần: 3 × 3 = 9 kg.", "t": "Gấp một số lên nhiều lần", "s": "", "lv": 1}, {"q": "Tổ Một trồng được 15 cây xanh. Tổ Hai trồng được gấp 4 lần Tổ Một. Tổ Hai trồng được mấy cây?", "a": "60 cây", "w": ["19 cây", "50 cây", "45 cây"], "e": "15 × 4 = 60 cây.", "t": "Gấp một số lên nhiều lần", "s": "", "lv": 2}, {"q": "Đoạn dây dài 48 cm, giảm đi 4 lần thì còn dài bao nhiêu cm?", "a": "12 cm", "w": ["44 cm", "16 cm", "192 cm"], "e": "Giảm đi 4 lần làm phép chia: 48 : 4 = 12 cm.", "t": "Giảm một số đi nhiều lần", "s": "", "lv": 1}, {"q": "Buổi sáng cửa hàng bán 75 kg gạo, buổi chiều bán giảm đi 5 lần. Buổi chiều bán bao nhiêu kg?", "a": "15 kg", "w": ["70 kg", "25 kg", "12 kg"], "e": "75 : 5 = 15 kg.", "t": "Giảm một số đi nhiều lần", "s": "", "lv": 2}, {"q": "Bút mực giá 24 nghìn đồng, bút chì giá 6 nghìn đồng. Giá bút mực gấp mấy lần giá bút chì?", "a": "4 lần", "w": ["18 lần", "3 lần", "6 lần"], "e": "So sánh gấp mấy lần lấy số lớn chia số bé: 24 : 6 = 4 lần.", "t": "So sánh gấp mấy lần", "s": "", "lv": 2}, {"q": "Bao gạo lớn nặng 45 kg, bao gạo nhỏ nặng 9 kg. Bao lớn nặng gấp mấy lần bao nhỏ?", "a": "5 lần", "w": ["36 lần", "4 lần", "6 lần"], "e": "45 : 9 = 5 lần.", "t": "So sánh gấp mấy lần", "s": "", "lv": 2}, {"q": "Hộp thứ nhất có 12 cái bánh. Hộp thứ hai có gấp 3 lần hộp thứ nhất. Cả hai hộp có bao nhiêu cái bánh?", "a": "48 cái bánh", "w": ["36 cái bánh", "24 cái bánh", "15 cái bánh"], "e": "Hộp 2: 12×3 = 36; Cả hai hộp: 12 + 36 = 48 cái.", "t": "Toán 2 bước", "s": "", "lv": 3}, {"q": "Đổi đơn vị: 4 cm = ___ mm?", "a": "40 mm", "w": ["400 mm", "4 mm", "14 mm"], "e": "1 cm = 10 mm nên 4 cm = 40 mm.", "t": "Đại lượng mm", "s": "l3_mm", "lv": 1}, {"q": "Đổi đơn vị: 70 mm = ___ cm?", "a": "7 cm", "w": ["700 cm", "17 cm", "70 cm"], "e": "10 mm = 1 cm nên 70 mm = 7 cm.", "t": "Đại lượng mm", "s": "l3_mm", "lv": 1}, {"q": "1 kg bằng bao nhiêu gam (g)?", "a": "1000 g", "w": ["100 g", "10 g", "500 g"], "e": "1 kg = 1000 g.", "t": "Đại lượng g", "s": "l3_g", "lv": 1}, {"q": "Tính: 350 g + 650 g = ?", "a": "1000 g (hay 1 kg)", "w": ["900 g", "1100 g", "950 g"], "e": "350 + 650 = 1000 g = 1 kg.", "t": "Đại lượng g", "s": "l3_g", "lv": 2}, {"q": "1 lít (l) bằng bao nhiêu mi-li-lít (ml)?", "a": "1000 ml", "w": ["100 ml", "500 ml", "10 ml"], "e": "1 l = 1000 ml.", "t": "Đại lượng ml", "s": "l3_ml", "lv": 1}, {"q": "Cốc nước có 300 ml, đổ thêm 250 ml nữa thì trong cốc có bao nhiêu ml nước?", "a": "550 ml", "w": ["450 ml", "650 ml", "50 ml"], "e": "300 + 250 = 550 ml.", "t": "Đại lượng ml", "s": "l3_ml", "lv": 1}, {"q": "Nhiệt độ cơ thể người bình thường khoảng bao nhiêu độ C?", "a": "Khoảng 37°C", "w": ["Khoảng 0°C", "Khoảng 100°C", "Khoảng 15°C"], "e": "Thân nhiệt bình thường khoảng 36,5°C – 37°C.", "t": "Đại lượng °C", "s": "l3_temp", "lv": 1}, {"q": "Nhìn nhiệt kế bên dưới chỉ 28°C. Nếu nhiệt độ tăng thêm 5°C nữa thì là bao nhiêu?", "a": "33°C", "w": ["23°C", "32°C", "35°C"], "e": "28 + 5 = 33°C.", "t": "Đại lượng °C", "s": "l3_temp", "lv": 1}]}], "skillChecklist": ["Mỹ thuật (7/12 – 18/12): Chuẩn bị giấy A4, bút chì, tẩy, màu vẽ — chủ đề Thiết kế hoa văn cho đồ dùng của em", "Âm nhạc (Tuần 15–16): Hát kết hợp vận động bài 'Khúc nhạc trên nương xa' + gõ đệm + đọc nhạc số 2", "Giáo dục thể chất (Tuần 16–18): Ôn thuộc các động tác bài thể dục phát triển chung", "Tiếng Việt Đọc tiếng (30/12): Đọc lưu loát 6 bài trọng tâm (tr. 34, 59, 82, 97, 107, 120)"]}};
+
+const SVG_BANK = {
+  l1_tri3: `<svg viewBox="0 0 260 150" width="260" height="150"><polygon points="130,15 30,135 230,135" fill="#fef08a" stroke="#1e293b" stroke-width="4"/><line x1="130" y1="15" x2="130" y2="135" stroke="#1e293b" stroke-width="4"/></svg>`,
+  l1_rect3: `<svg viewBox="0 0 280 120" width="280" height="120"><rect x="20" y="20" width="240" height="80" fill="#bae6fd" stroke="#0f172a" stroke-width="4"/><line x1="140" y1="20" x2="140" y2="100" stroke="#0f172a" stroke-width="4"/></svg>`,
+  l1_cir5: `<svg viewBox="0 0 300 120" width="300" height="120"><circle cx="45" cy="60" r="24" fill="#f472b6" stroke="#1e293b" stroke-width="3"/><circle cx="105" cy="40" r="22" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/><circle cx="155" cy="75" r="25" fill="#4ade80" stroke="#1e293b" stroke-width="3"/><circle cx="215" cy="42" r="20" fill="#fbbf24" stroke="#1e293b" stroke-width="3"/><circle cx="260" cy="78" r="22" fill="#c084fc" stroke="#1e293b" stroke-width="3"/></svg>`,
+  l1_cube: `<svg viewBox="0 0 200 150" width="200" height="150"><polygon points="60,45 140,45 140,125 60,125" fill="#60a5fa" stroke="#0f172a" stroke-width="3"/><polygon points="60,45 95,20 175,20 140,45" fill="#93c5fd" stroke="#0f172a" stroke-width="3"/><polygon points="140,45 175,20 175,100 140,125" fill="#2563eb" stroke="#0f172a" stroke-width="3"/></svg>`,
+  l1_box: `<svg viewBox="0 0 240 140" width="240" height="140"><polygon points="30,50 170,50 170,120 30,120" fill="#fb923c" stroke="#0f172a" stroke-width="3"/><polygon points="30,50 70,22 210,22 170,50" fill="#fdba74" stroke="#0f172a" stroke-width="3"/><polygon points="170,50 210,22 210,92 170,120" fill="#ea580c" stroke="#0f172a" stroke-width="3"/></svg>`,
+  l1_cubes4: `<svg viewBox="0 0 260 150" width="260" height="150">
+    <g stroke="#0f172a" stroke-width="2.5">
+      <rect x="40" y="85" width="48" height="48" fill="#4ade80"/><polygon points="40,85 58,70 106,70 88,85" fill="#86efac"/>
+      <rect x="88" y="85" width="48" height="48" fill="#4ade80"/><polygon points="88,85 106,70 154,70 136,85" fill="#86efac"/>
+      <rect x="136" y="85" width="48" height="48" fill="#4ade80"/><polygon points="136,85 154,70 202,70 184,85" fill="#86efac"/><polygon points="184,85 202,70 202,118 184,133" fill="#16a34a"/>
+      <rect x="88" y="37" width="48" height="48" fill="#fbbf24"/><polygon points="88,37 106,22 154,22 136,37" fill="#fde047"/><polygon points="136,37 154,22 154,70 136,85" fill="#d97706"/>
+    </g></svg>`,
+  l3_angle: `<svg viewBox="0 0 340 130" width="340" height="130">
+    <g stroke="#0f172a" stroke-width="3.5" fill="none">
+      <polyline points="20,100 50,30 88,100"/><text x="42" y="122" fill="#0f172a" font-size="16" font-weight="bold">Góc A</text>
+      <polyline points="140,30 140,100 210,100"/><rect x="140" y="84" width="16" height="16" stroke="#ef4444" stroke-width="2.5"/><text x="150" y="122" fill="#ef4444" font-size="16" font-weight="bold">Góc B</text>
+      <polyline points="250,45 275,100 330,100"/><text x="268" y="122" fill="#0f172a" font-size="16" font-weight="bold">Góc C</text>
+    </g></svg>`,
+  l3_circle: `<svg viewBox="0 0 220 150" width="220" height="150">
+    <circle cx="110" cy="75" r="56" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
+    <line x1="54" y1="75" x2="166" y2="75" stroke="#ef4444" stroke-width="3"/>
+    <circle cx="110" cy="75" r="4.5" fill="#0f172a"/>
+    <text x="104" y="65" fill="#0f172a" font-size="15" font-weight="bold">O</text>
+    <text x="36" y="80" fill="#0f172a" font-size="15" font-weight="bold">A</text>
+    <text x="172" y="80" fill="#0f172a" font-size="15" font-weight="bold">B</text></svg>`,
+  l3_mid: `<svg viewBox="0 0 300 90" width="300" height="90">
+    <line x1="30" y1="50" x2="270" y2="50" stroke="#0284c7" stroke-width="4"/>
+    <circle cx="30" cy="50" r="5" fill="#0f172a"/><circle cx="150" cy="50" r="6" fill="#ef4444"/><circle cx="270" cy="50" r="5" fill="#0f172a"/>
+    <text x="24" y="34" fill="#0f172a" font-size="16" font-weight="bold">A</text>
+    <text x="142" y="34" fill="#ef4444" font-size="16" font-weight="bold">M</text>
+    <text x="264" y="34" fill="#0f172a" font-size="16" font-weight="bold">B</text>
+    <text x="115" y="78" fill="#0f172a" font-size="14" font-weight="bold">AB = 18 cm</text></svg>`,
+  l3_mm: `<svg viewBox="0 0 300 85" width="300" height="85">
+    <rect x="20" y="20" width="260" height="45" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+    <line x1="40" y1="20" x2="40" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="35" y="58" font-size="13" fill="#0f172a">0</text>
+    <line x1="90" y1="20" x2="90" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="85" y="58" font-size="13" fill="#0f172a">1</text>
+    <line x1="140" y1="20" x2="140" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="135" y="58" font-size="13" fill="#0f172a">2</text>
+    <line x1="190" y1="20" x2="190" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="185" y="58" font-size="13" fill="#0f172a">3</text>
+    <line x1="240" y1="20" x2="240" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="235" y="58" font-size="13" fill="#0f172a">4 cm</text></svg>`,
+  l3_g: `<svg viewBox="0 0 220 120" width="220" height="120">
+    <rect x="55" y="45" width="110" height="60" rx="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="110" cy="75" r="24" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="110" y1="75" x2="124" y2="62" stroke="#ef4444" stroke-width="3"/>
+    <rect x="65" y="25" width="90" height="14" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="88" y="20" font-size="14" font-weight="bold" fill="#0f172a">1 kg = 1000 g</text></svg>`,
+  l3_ml: `<svg viewBox="0 0 180 130" width="180" height="130">
+    <rect x="50" y="20" width="80" height="95" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+    <rect x="53" y="58" width="74" height="54" rx="5" fill="#38bdf8"/>
+    <line x1="50" y1="45" x2="72" y2="45" stroke="#0f172a" stroke-width="2"/><text x="76" y="49" font-size="12" fill="#0f172a">500ml</text>
+    <line x1="50" y1="75" x2="72" y2="75" stroke="#0f172a" stroke-width="2"/><text x="76" y="79" font-size="12" fill="#0f172a">250ml</text></svg>`,
+  l3_temp: `<svg viewBox="0 0 180 130" width="180" height="130">
+    <rect x="78" y="15" width="24" height="82" rx="12" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="90" cy="102" r="18" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+    <rect x="85" y="42" width="10" height="56" fill="#ef4444"/>
+    <text x="114" y="55" font-size="18" font-weight="bold" fill="#ef4444">28°C</text></svg>`,
+  ball: `<svg viewBox="0 0 120 120" width="100" height="100"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#0f172a" stroke-width="4"/><polygon points="60,34 80,48 72,72 48,72 40,48" fill="#0f172a"/></svg>`
+};
+
+const STORE_KEY = "on_thi_hk1_cva_v1";
+let state = loadState();
+let curKid = null;
+let session = null;
+let timerId = null;
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {};
+  } catch (e) { return {}; }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function getKidStore(be) {
+  if (!state[be]) state[be] = { mastered: {}, wrong: {}, checklist: {}, coins: 0, topicWrong: {} };
+  return state[be];
+}
+
+function speakText(txt, lang) {
+  try {
+    if (window.GiongNoi && window.GiongNoi.doc) {
+      window.GiongNoi.doc(txt, lang || "vi-VN");
+      return;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang || "vi-VN";
+      u.rate = lang === "en-US" ? 0.9 : 0.96;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
+
+let audioCtx = null;
+function playBeep(ok) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.frequency.value = ok ? 660 : 220;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (ok ? 0.25 : 0.3));
+    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function hideAllViews() {
+  ["viewPick", "viewMap", "viewQuiz", "viewResult", "viewStation"].forEach(id => {
+    document.getElementById(id).classList.add("hide");
+  });
+  if (timerId) { clearInterval(timerId); timerId = null; }
+}
+
+function goBack() {
+  if (!document.getElementById("viewQuiz").classList.contains("hide") ||
+      !document.getElementById("viewResult").classList.contains("hide") ||
+      !document.getElementById("viewStation").classList.contains("hide")) {
+    showMap();
+  } else if (!document.getElementById("viewMap").classList.contains("hide")) {
+    showPick();
+  } else {
+    location.href = "/index.html";
+  }
+}
+
+function calcKidMastery(be) {
+  const d = GAME_DATA[be];
+  const ks = getKidStore(be);
+  let total = 0, done = 0;
+  d.subjects.forEach(s => {
+    total += s.questions.length;
+    s.questions.forEach((qq, i) => {
+      if (ks.mastered[s.id + "_" + i]) done++;
+    });
+  });
+  return { done, total, pct: total ? Math.round(done * 100 / total) : 0, wrongCnt: Object.keys(ks.wrong).length };
+}
+
+function showPick() {
+  hideAllViews();
+  document.getElementById("viewPick").classList.remove("hide");
+  if (window.MatThat && window.MatThat.url) {
+    document.getElementById("imgLucie").src = window.MatThat.url("lucie");
+    document.getElementById("imgLucas").src = window.MatThat.url("lucas");
+  }
+  const m1 = calcKidMastery("lucie");
+  const m2 = calcKidMastery("lucas");
+  document.getElementById("statLucie").textContent = `Đã thành thạo: ${m1.done}/${m1.total} câu (${m1.pct}%)`;
+  document.getElementById("statLucas").textContent = `Đã thành thạo: ${m2.done}/${m2.total} câu (${m2.pct}%)`;
+}
+
+function selectKid(be) {
+  curKid = be;
+  showMap();
+  const ten = be === "lucie" ? "Lucie" : "Lucas";
+  speakText(`Chào mừng con ${ten} đến với Đấu Trường Ôn Thi Học Kì Một Trường Chu Văn An! Mình cùng chinh phục các ngôi sao nhé!`);
+}
+
+function daysUntil(dateStr) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const parts = dateStr.split("-").map(Number);
+  const target = new Date(parts[0], parts[1] - 1, parts[2]);
+  const diff = Math.round((target - today) / 86400000);
+  if (diff < 0) return "Đã qua ngày thi";
+  if (diff === 0) return "HÔM NAY THI!";
+  return `Còn ${diff} ngày`;
+}
+
+function showMap() {
+  if (!curKid) return showPick();
+  hideAllViews();
+  document.getElementById("viewMap").classList.remove("hide");
+  const d = GAME_DATA[curKid];
+  const ks = getKidStore(curKid);
+  const m = calcKidMastery(curKid);
+
+  document.getElementById("heroAvatar").src = (window.MatThat && window.MatThat.url) ? window.MatThat.url(curKid) : `/img/${curKid}.webp`;
+  document.getElementById("heroName").textContent = `${d.meta.ten} — ${d.meta.lop} (${d.meta.truong})`;
+  document.getElementById("heroSummary").textContent = `Thành thạo toàn bộ: ${m.done}/${m.total} câu (${m.pct}%) • Xu CIECAS: +${ks.coins || 0}`;
+  document.getElementById("btnRedBook").textContent = `📕 Quét Sổ Tay Đỏ (${m.wrongCnt})`;
+
+  const grid = document.getElementById("subjectGrid");
+  grid.innerHTML = "";
+  d.subjects.forEach(s => {
+    let sDone = 0;
+    s.questions.forEach((qq, idx) => { if (ks.mastered[s.id + "_" + idx]) sDone++; });
+    const spct = Math.round(sDone * 100 / s.questions.length);
+    const card = document.createElement("div");
+    card.className = "sub-card";
+    card.style.borderColor = s.color;
+    let extraBtns = "";
+    if (s.speakingCards) {
+      extraBtns += `<button class="btn-extra" onclick="openSpeaking()">🎤 5 Chủ đề Nói</button>`;
+    }
+    if (s.readingCards) {
+      extraBtns += `<button class="btn-extra" onclick="openReading()">🗣️ 6 Bài Đọc</button>`;
+    }
+    if (s.tlvWorkshops) {
+      extraBtns += `<button class="btn-extra" onclick="openTLV()">✍️ Xưởng TLV</button>`;
+    }
+    card.innerHTML = `
+      <div class="sub-head">
+        <div class="sub-name">${s.icon} ${s.name}</div>
+        <div class="sub-countdown">${daysUntil(s.examDate)}</div>
+      </div>
+      <div style="font-size:12px;color:#93c5fd;font-weight:700;">Lịch thi: ${s.examLabel}</div>
+      <div class="sub-desc">${s.desc}</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+        <span>Tiến độ: ${sDone}/${s.questions.length} câu</span>
+        <span style="color:#fde047;">${spct}%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${spct}%;background:${s.color};"></div></div>
+      <div class="sub-actions">
+        <button class="btn-play" onclick="startSubject('${s.id}')">▶ Luyện 10 câu nhanh</button>
+        ${extraBtns}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Checklist kỹ năng
+  const skEl = document.getElementById("skillList");
+  skEl.innerHTML = "";
+  d.skillChecklist.forEach((txt, i) => {
+    const done = !!ks.checklist[i];
+    const div = document.createElement("div");
+    div.className = "chk-item" + (done ? " done" : "");
+    div.innerHTML = `<span>${done ? "✅" : "⬜"}</span><span>${txt}</span>`;
+    div.onclick = () => {
+      ks.checklist[i] = !ks.checklist[i];
+      saveState();
+      showMap();
+    };
+    skEl.appendChild(div);
+  });
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startSubject(subId) {
+  const d = GAME_DATA[curKid];
+  const ks = getKidStore(curKid);
+  const sub = d.subjects.find(x => x.id === subId);
+  if (!sub) return;
+  // Ưu tiên câu chưa thành thạo trước để ôn nhanh nhất!
+  const unmastered = [];
+  const mastered = [];
+  sub.questions.forEach((qq, i) => {
+    const item = { ...qq, qid: sub.id + "_" + i, subName: sub.short, subId: sub.id };
+    if (ks.mastered[item.qid]) mastered.push(item);
+    else unmastered.push(item);
+  });
+  const pool = shuffle(unmastered).concat(shuffle(mastered)).slice(0, Math.min(10, sub.questions.length));
+  beginQuiz(pool, `Ôn môn ${sub.name}`, false);
+}
+
+function startRedBook() {
+  const d = GAME_DATA[curKid];
+  const ks = getKidStore(curKid);
+  const wrongIds = Object.keys(ks.wrong);
+  if (!wrongIds.length) {
+    alert("Tuyệt vời! Sổ Tay Đỏ của con đang trống, không còn câu sai nào cần sửa!");
+    return;
+  }
+  const pool = [];
+  d.subjects.forEach(s => {
+    s.questions.forEach((qq, i) => {
+      const qid = s.id + "_" + i;
+      if (ks.wrong[qid]) pool.push({ ...qq, qid, subName: s.short, subId: s.id });
+    });
+  });
+  beginQuiz(shuffle(pool).slice(0, 15), "📕 Quét Sạch Sổ Tay Đỏ", false);
+}
+
+function startMockExam() {
+  const d = GAME_DATA[curKid];
+  const all = [];
+  d.subjects.forEach(s => {
+    s.questions.forEach((qq, i) => all.push({ ...qq, qid: s.id + "_" + i, subName: s.short, subId: s.id }));
+  });
+  beginQuiz(shuffle(all).slice(0, 12), "⏱️ Thi Thử Tốc Độ Học Kì I", true);
+}
+
+function beginQuiz(list, title, timed) {
+  hideAllViews();
+  document.getElementById("viewQuiz").classList.remove("hide");
+  session = { list, title, idx: 0, ok: 0, locked: false, timed, secLeft: timed ? 600 : 0 };
+  if (timed) {
+    updateTimerText();
+    timerId = setInterval(() => {
+      session.secLeft--;
+      updateTimerText();
+      if (session.secLeft <= 0) finishQuiz();
+    }, 1000);
+  } else {
+    document.getElementById("qTimer").textContent = "";
+  }
+  renderQuestion();
+}
+
+function updateTimerText() {
+  if (!session || !session.timed) return;
+  const m = Math.floor(session.secLeft / 60);
+  const s = session.secLeft % 60;
+  document.getElementById("qTimer").textContent = `⏱ ${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function renderQuestion() {
+  const cur = session.list[session.idx];
+  session.locked = false;
+  document.getElementById("qHeader").textContent = `${session.title} • Câu ${session.idx + 1}/${session.list.length}`;
+  document.getElementById("qTopic").textContent = `${cur.subName} • ${cur.t || "Tổng hợp"}`;
+  document.getElementById("qProg").style.width = `${Math.round((session.idx / session.list.length) * 100)}%`;
+  document.getElementById("qText").textContent = cur.q;
+
+  const svgStage = document.getElementById("svgStage");
+  if (cur.s && SVG_BANK[cur.s]) {
+    svgStage.innerHTML = SVG_BANK[cur.s];
+    svgStage.classList.remove("hide");
+  } else {
+    svgStage.innerHTML = "";
+    svgStage.classList.add("hide");
+  }
+
+  const opts = shuffle([cur.a, ...cur.w]);
+  session.curOpts = opts;
+  const grid = document.getElementById("optsGrid");
+  grid.innerHTML = "";
+  opts.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn opt";
+    b.dataset.idx = i;
+    b.innerHTML = `<span class="opt-num">${i + 1}</span><span>${opt}</span>`;
+    b.onclick = () => chooseAnswer(i, b);
+    grid.appendChild(b);
+  });
+
+  document.getElementById("fbBox").classList.add("hide");
+  if (GAME_DATA[curKid].meta.autoRead) {
+    readCurrentQ();
+  }
+}
+
+function readCurrentQ() {
+  if (!session) return;
+  const cur = session.list[session.idx];
+  speakText(cur.q, "vi-VN");
+}
+
+const PRAISE = ["Xuất sắc quá con ơi!", "Chính xác tuyệt đối!", "Siêu sao Chu Văn An đây rồi!", "Giỏi quá, tiếp tục phát huy nhé!", "Quá đỉnh luôn!"];
+const ENCOURAGE = ["Gần đúng rồi, con xem lời giải nhé!", "Không sao, câu này đã lưu vào Sổ Tay Đỏ để ôn lại!", "Cố lên con, sai một lần nhớ mãi!", "Hơi tiếc một chút, lần sau chắc chắn đúng!", "Con đọc kỹ giải thích nhé!"];
+
+function chooseAnswer(i, btnEl) {
+  if (!session || session.locked) return;
+  session.locked = true;
+  const cur = session.list[session.idx];
+  const picked = session.curOpts[i];
+  const isOk = picked === cur.a;
+  const ks = getKidStore(curKid);
+
+  const btns = document.querySelectorAll("#optsGrid .opt-btn");
+  btns.forEach((b, idx) => {
+    b.disabled = true;
+    if (session.curOpts[idx] === cur.a) b.classList.add("correct");
+  });
+  if (!isOk) btnEl.classList.add("wrong");
+
+  playBeep(isOk);
+  if (isOk) {
+    session.ok++;
+    ks.mastered[cur.qid] = 1;
+    delete ks.wrong[cur.qid];
+  } else {
+    ks.wrong[cur.qid] = 1;
+    const tk = `${cur.subName}: ${cur.t || "Chung"}`;
+    ks.topicWrong[tk] = (ks.topicWrong[tk] || 0) + 1;
+  }
+  saveState();
+
+  const fb = document.getElementById("fbBox");
+  fb.className = "fb-box " + (isOk ? "ok" : "bad");
+  const msg = isOk
+    ? `✅ ${PRAISE[session.idx % PRAISE.length]} ${cur.e}`
+    : `❌ ${ENCOURAGE[session.idx % ENCOURAGE.length]} Đáp án đúng: "${cur.a}". ${cur.e}`;
+  document.getElementById("fbText").textContent = msg;
+  document.getElementById("btnNext").textContent = (session.idx + 1 >= session.list.length) ? "Xem kết quả 🏆" : "Câu tiếp theo ➡";
+  fb.classList.remove("hide");
+  document.getElementById("btnNext").focus();
+}
+
+function nextQ() {
+  if (!session) return;
+  session.idx++;
+  if (session.idx >= session.list.length) finishQuiz();
+  else renderQuestion();
+}
+
+function finishQuiz() {
+  hideAllViews();
+  document.getElementById("viewResult").classList.remove("hide");
+  const total = session.list.length;
+  const ok = session.ok;
+  const pct = Math.round((ok * 100) / total);
+  const coins = ok * 2 + (pct >= 80 ? 10 : 0);
+
+  const ks = getKidStore(curKid);
+  ks.coins = (ks.coins || 0) + coins;
+  saveState();
+
+  // Ghi vào giaDinh_nhatKy & cúp hệ thống
+  try {
+    const log = JSON.parse(localStorage.getItem("giaDinh_nhatKy") || "[]") || [];
+    log.push({ t: Date.now(), g: "on-thi-hk1", c: curKid, s: ok * 10, q: total, ok });
+    localStorage.setItem("giaDinh_nhatKy", JSON.stringify(log.slice(-300)));
+    if (pct >= 80) localStorage.setItem("on-thi-hk1_" + curKid, "1");
+  } catch (e) {}
+
+  document.getElementById("resEmoji").textContent = pct >= 80 ? "🏆" : (pct >= 50 ? "🌟" : "💪");
+  document.getElementById("resTitle").textContent = pct >= 80 ? "Tuyệt vời! Sẵn sàng thi điểm 10!" : "Cố gắng rất tốt, con ôn thêm chút nữa nhé!";
+  document.getElementById("resScore").textContent = `Đúng ${ok}/${total} câu (${pct}%)`;
+  document.getElementById("resReward").textContent = `🪙 Thưởng +${coins} xu CIECAS cho ${GAME_DATA[curKid].meta.ten}!`;
+  const wrongCnt = Object.keys(ks.wrong).length;
+  document.getElementById("resRedBtn").classList.toggle("hide", wrongCnt === 0);
+  speakText(`Hoàn thành! Con trả lời đúng ${ok} trên ${total} câu và nhận được ${coins} xu!`);
+}
+
+/* Trạm Luyện Nói Lucas */
+function openSpeaking() {
+  hideAllViews();
+  document.getElementById("viewStation").classList.remove("hide");
+  document.getElementById("stationTitle").textContent = "🎤 5 Chủ Đề Luyện Nói Tiếng Việt Lớp 1";
+  const cards = GAME_DATA.lucas.subjects.find(s => s.id === "tv").speakingCards;
+  document.getElementById("stationBody").innerHTML = cards.map((c, idx) => `
+    <div class="station-card">
+      <h4>${c.emoji} ${c.title}</h4>
+      <div style="font-size:13px;color:#93c5fd;margin-bottom:8px;"><b>Từ khóa gợi ý:</b> ${c.keywords}</div>
+      <div class="sample-box">${c.sample}</div>
+      <div style="margin-top:10px;">
+        <button class="btn-gold" style="padding:8px 14px;font-size:14px;" onclick="speakText(GAME_DATA.lucas.subjects.find(s=>s.id==='tv').speakingCards[${idx}].sample)">🔊 Nghe mẫu & Con nói theo</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* Trạm 6 Bài Đọc Tiếng Lucie */
+function openReading() {
+  hideAllViews();
+  document.getElementById("viewStation").classList.remove("hide");
+  document.getElementById("stationTitle").textContent = "🗣️ 6 Bài Đọc Tiếng Trọng Tâm Lớp 3";
+  const cards = GAME_DATA.lucie.subjects.find(s => s.id === "tv").readingCards;
+  document.getElementById("stationBody").innerHTML = cards.map((c, idx) => `
+    <div class="station-card">
+      <h4>📖 ${c.title}</h4>
+      <div class="sample-box">${c.excerpt}</div>
+      <div style="font-size:13px;color:#86efac;margin-top:8px;">💡 <b>Mẹo đọc điểm cao:</b> ${c.tip}</div>
+      <div style="margin-top:10px;">
+        <button class="btn-gold" style="padding:8px 14px;font-size:14px;" onclick="speakText(GAME_DATA.lucie.subjects.find(s=>s.id==='tv').readingCards[${idx}].excerpt.replace(/\\//g, ','))">🔊 Nghe đọc mẫu</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* Xưởng Tập Làm Văn Lucie */
+let tlvPicked = {};
+function openTLV() {
+  hideAllViews();
+  document.getElementById("viewStation").classList.remove("hide");
+  document.getElementById("stationTitle").textContent = "✍️ Xưởng Ghép Đoạn Văn — 2 Đề Trọng Tâm HKI";
+  const ws = GAME_DATA.lucie.subjects.find(s => s.id === "tv").tlvWorkshops;
+  tlvPicked = {};
+  document.getElementById("stationBody").innerHTML = ws.map(w => {
+    tlvPicked[w.id] = w.steps.map(() => 0);
+    return `
+      <div class="station-card">
+        <h4>📝 ${w.title}</h4>
+        ${w.steps.map((st, si) => `
+          <div style="margin:10px 0 6px;font-size:14px;font-weight:800;color:#7dd3fc;">${st.label}</div>
+          ${st.choices.map((ch, ci) => `
+            <button class="tlv-choice ${ci === 0 ? "picked" : ""}" id="tlv_${w.id}_${si}_${ci}" onclick="pickTLV('${w.id}', ${si}, ${ci})">${ch}</button>
+          `).join("")}
+        `).join("")}
+        <div style="margin-top:12px;font-size:14px;font-weight:800;color:#fde047;">✨ Đoạn văn hoàn chỉnh của Lucie:</div>
+        <div class="sample-box" id="tlvOut_${w.id}" style="margin-top:6px;"></div>
+        <div style="margin-top:10px;">
+          <button class="btn-gold" style="padding:8px 14px;font-size:14px;" onclick="speakText(document.getElementById('tlvOut_${w.id}').textContent)">🔊 Nghe đọc cả đoạn văn</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  ws.forEach(w => renderTLVOut(w.id));
+}
+
+function pickTLV(wid, si, ci) {
+  tlvPicked[wid][si] = ci;
+  const w = GAME_DATA.lucie.subjects.find(s => s.id === "tv").tlvWorkshops.find(x => x.id === wid);
+  w.steps[si].choices.forEach((_, idx) => {
+    const el = document.getElementById(`tlv_${wid}_${si}_${idx}`);
+    if (el) el.classList.toggle("picked", idx === ci);
+  });
+  renderTLVOut(wid);
+}
+
+function renderTLVOut(wid) {
+  const w = GAME_DATA.lucie.subjects.find(s => s.id === "tv").tlvWorkshops.find(x => x.id === wid);
+  const full = w.steps.map((st, si) => st.choices[tlvPicked[wid][si] || 0]).join(" ");
+  document.getElementById("tlvOut_" + wid).textContent = full;
+}
+
+/* Góc Phụ Huynh */
+function showParentView() {
+  hideAllViews();
+  document.getElementById("viewStation").classList.remove("hide");
+  const d = GAME_DATA[curKid];
+  const ks = getKidStore(curKid);
+  document.getElementById("stationTitle").textContent = `👨‍👩‍👧‍👦 Góc Bố Mẹ — Tiến độ ôn thi của ${d.meta.ten}`;
+  const rows = d.subjects.map(s => {
+    let done = 0;
+    s.questions.forEach((_, i) => { if (ks.mastered[s.id + "_" + i]) done++; });
+    const pct = Math.round(done * 100 / s.questions.length);
+    return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1);">
+      <span>${s.icon} <b>${s.name}</b> (${s.examLabel})</span>
+      <span style="color:#fde047;font-weight:800;">${done}/${s.questions.length} câu (${pct}%)</span>
+    </div>`;
+  }).join("");
+
+  const weak = Object.entries(ks.topicWrong || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const weakHtml = weak.length
+    ? weak.map(([k, v]) => `<li>${k} — <b>sai ${v} lần</b></li>`).join("")
+    : "<li>Chưa ghi nhận dạng bài hay sai nào.</li>";
+
+  document.getElementById("stationBody").innerHTML = `
+    <div class="station-card">
+      <h4>📊 Tiến độ từng môn</h4>
+      ${rows}
+    </div>
+    <div class="station-card">
+      <h4>⚠️ Dạng bài con hay nhầm nhất (nên kèm thêm)</h4>
+      <ul style="margin:6px 0 0 18px;line-height:1.7;">${weakHtml}</ul>
+    </div>
+    <div style="text-align:right;">
+      <button class="btn-pill" onclick="if(confirm('Xóa tiến độ ôn thi của ${d.meta.ten} để làm lại từ đầu?')){ delete state['${curKid}']; saveState(); showMap(); }">🔄 Làm mới tiến độ ${d.meta.ten}</button>
+    </div>
+  `;
+}
+
+// Phím tắt Remote TV (1-4 chọn đáp án, Enter chuyển câu tiếp)
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("viewQuiz").classList.contains("hide")) return;
+  if (["1", "2", "3", "4"].includes(e.key) && !session.locked) {
+    const idx = parseInt(e.key, 10) - 1;
+    const btn = document.querySelectorAll("#optsGrid .opt-btn")[idx];
+    if (btn) { e.preventDefault(); btn.click(); }
+  } else if (e.key === "Enter" && session && session.locked) {
+    e.preventDefault(); nextQ();
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+showPick();
+</script>
+</body>
+</html>

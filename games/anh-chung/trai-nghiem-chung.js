@@ -112,4 +112,21 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // Ghim thẻ nổi bật "Đấu Trường Ôn Thi Học Kì I — Chu Văn An" ngay đầu Trang chủ (không ghi đè index.html)
+  if (location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) {
+    function chenTheOnThiHK1() {
+      if (document.getElementById("ll-banner-onthi-hk1")) return;
+      var a = document.createElement("a");
+      a.id = "ll-banner-onthi-hk1";
+      a.href = "/games/on-thi-hk1/index.html";
+      a.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1160px;margin:12px auto 14px;padding:14px 20px;border-radius:20px;background:linear-gradient(135deg,#b91c1c 0%,#d97706 55%,#f59e0b 100%);color:#fff;text-decoration:none;border:3px solid #fde047;box-shadow:0 10px 28px rgba(245,158,11,0.38);font-family:system-ui,sans-serif;";
+      a.innerHTML = '<div style="display:flex;align-items:center;gap:12px;"><span style="font-size:34px;">🏆</span><div><div style="font-size:19px;font-weight:900;letter-spacing:0.2px;">ĐẤU TRƯỜNG ÔN THI HỌC KÌ I — CHU VĂN AN <span style="background:#fef08a;color:#991b1b;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;">MỚI</span></div><div style="font-size:13px;opacity:0.95;margin-top:2px;">Trọn bộ đề cương Lucie (Lớp 3) & Lucas (Lớp 1 - Global Success) • Sổ Tay Đỏ • Thi Thử Tốc Độ</div></div></div><span style="background:#fef08a;color:#1e1b4b;font-weight:900;padding:10px 18px;border-radius:14px;font-size:15px;">Vào ôn ngay ➡</span>';
+      var anchor = document.querySelector("main, .grid, .games, #games, section") || document.body.firstElementChild;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(a, anchor);
+      else if (document.body) document.body.insertBefore(a, document.body.firstChild);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chenTheOnThiHK1);
+    else chenTheOnThiHK1();
+  }
 })();

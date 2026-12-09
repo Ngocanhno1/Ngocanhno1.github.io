@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261209-clean-ingame-v48";
+const CACHE = "ngocanh-v20261209-onthi-hk1-v49";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
