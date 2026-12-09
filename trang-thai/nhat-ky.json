@@ -1,20 +1,10 @@
 {
-  "cap_nhat_luc": "09:22:15 09/12/2026",
-  "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-15-6.mp4",
-  "so_clip_sach_truyen": 236,
+  "cap_nhat_luc": "09:25:02 09/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "sach-truyen/tuan-19-bia.mp4",
+  "so_clip_sach_truyen": 237,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[08:55:06]   ▶ [acc4] Gemini đang tạo clip 13/64: sach-truyen/tuan-13-5 ...",
-    "[08:55:17]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[08:56:59]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-13-5.mp4 (1569 KB)",
-    "[08:57:13] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-13-5.mp4",
-    "[08:57:13] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:57:14]   ▶ [acc4] Gemini đang tạo clip 14/64: sach-truyen/tuan-14-bia ...",
-    "[08:57:23]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[08:58:49]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-14-bia.mp4 (1104 KB)",
-    "[08:58:55] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-14-bia.mp4",
-    "[08:58:55] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[08:58:56]   ▶ [acc4] Gemini đang tạo clip 15/64: sach-truyen/tuan-14-2 ...",
     "[08:59:05]   🖼️ Đã đính kèm ảnh gốc qua input file.",
     "[09:03:07]   ⚠️ Chưa tạo được sach-truyen/tuan-14-2, chuyển sang clip kế tiếp.",
@@ -44,6 +34,16 @@
     "[09:20:43] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[09:20:44]   ▶ [acc4] Gemini đang tạo clip 22/64: sach-truyen/tuan-15-6 ...",
     "[09:20:53]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:22:15]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-15-6.mp4 (814 KB)"
+    "[09:22:15]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-15-6.mp4 (814 KB)",
+    "[09:22:21] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-15-6.mp4",
+    "[09:22:21] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:22:21]   ▶ [acc4] Gemini đang tạo clip 23/64: sach-truyen/tuan-19-bia ...",
+    "[09:22:30]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:22:37]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
+    "[09:22:37] \n=== 👤 Đang chạy tài khoản Gemini [acc5] ===",
+    "[09:22:39]   ▶ [acc5] Gemini đang tạo clip 23/64: sach-truyen/tuan-19-bia ...",
+    "[09:23:14]   ℹ️ Chuyển sang cách dán ảnh trực tiếp (Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"button[aria-label*='Tải']\").first\n    - locator resolved to <button maticonbutton=\"\" aria-haspopup=\"menu\" aria-disabled=\"false\" aria-expanded=\"false\" matbadgeposition=\"after\" _ngcontent-ng-c591470499=\"\" mat-ripple-loader-centered=\"\" mat-ripple-loader-uninitialized=\"\" aria-label=\"Lựa chọn khác cho Lỗi Quá Tải\" jslog=\"305704;track:generic_click,impression\" mat-ripple-loader-class-name=\"mat-mdc-button-ripple\" class=\"mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-mdc-menu-trigger mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after…>…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a theme=\"lm\" tabindex=\"0\" mat-list-item=\"\" aria-disabled=\"false\" aria-label=\"Lỗi Quá Tải\" gemtooltipposition=\"right\" _ngcontent-ng-c3840469737=\"\" href=\"/app/a59ac3c1bceea75a\" jslog=\"186014;track:generic_click,impression;BardVeMetadataKey:W251bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWyJjX2E1OWFjM2MxYmNlZWE3NWEiLG51bGwsMCw5LDBdXQ==;mutable:true\" class=\"mat-mdc-list-item mdc-list-item mat-mdc-tooltip-trigger gem-nav-list-item gmat-override mat-mdc-list-item-interactive mdc-list-item--with-leadin…>…</a> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a theme=\"lm\" tabindex=\"0\" mat-list-item=\"\" aria-disabled=\"false\" aria-label=\"Lỗi Quá Tải\" gemtooltipposition=\"right\" _ngcontent-ng-c3840469737=\"\" href=\"/app/a59ac3c1bceea75a\" jslog=\"186014;track:generic_click,impression;BardVeMetadataKey:W251bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWyJjX2E1OWFjM2MxYmNlZWE3NWEiLG51bGwsMCw5LDBdXQ==;mutable:true\" class=\"mat-mdc-list-item mdc-list-item mat-mdc-tooltip-trigger gem-nav-list-item gmat-override mat-mdc-list-item-interactive mdc-list-item--with-leadin…>…</a> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    55 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a theme=\"lm\" tabindex=\"0\" mat-list-item=\"\" aria-disabled=\"false\" aria-label=\"Lỗi Quá Tải\" gemtooltipposition=\"right\" _ngcontent-ng-c3840469737=\"\" href=\"/app/a59ac3c1bceea75a\" jslog=\"186014;track:generic_click,impression;BardVeMetadataKey:W251bGwsbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGwsWyJjX2E1OWFjM2MxYmNlZWE3NWEiLG51bGwsMCw5LDBdXQ==;mutable:true\" class=\"mat-mdc-list-item mdc-list-item mat-mdc-tooltip-trigger gem-nav-list-item gmat-override mat-mdc-list-item-interactive mdc-list-item--with-leadin…>…</a> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n)",
+    "[09:23:18]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
+    "[09:25:02]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-19-bia.mp4 (1219 KB)"
   ]
 }
