@@ -1,13 +1,10 @@
 {
-  "cap_nhat_luc": "22:06:44 09/12/2026",
-  "tai_khoan": "acc5",
-  "clip_moi_nhat": "sach-truyen/tuan-20-bia.mp4",
-  "so_clip_sach_truyen": 252,
+  "cap_nhat_luc": "22:06:52 09/12/2026",
+  "tai_khoan": "acc4",
+  "clip_moi_nhat": "sach-truyen/tuan-20-2.mp4",
+  "so_clip_sach_truyen": 253,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[21:54:58] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
-    "[21:54:58] ⏭️ Tự động bỏ qua 2 acc đã chạy/hết hạn mức hôm nay: acc2 (Hết hạn mức hôm nay), acc3 (Hết hạn mức hôm nay)",
-    "[21:54:58] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 34 clip).",
     "[21:54:58] 🚀 CHẠY TIẾP 2 LUỒNG SONG SONG | 7 ACC CHƯA CHẠY HÔM NAY (['acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 34 clip",
     "[21:54:58] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
     "[21:55:00] 👤 [acc4 (ciecas88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/cee26f82b2bf1a5e",
@@ -44,6 +41,9 @@
     "[22:04:19]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-20-1.mp4",
     "[22:04:20]   ☕ [acc4] Nghỉ giãn nhịp 20s cho an toàn IP trước clip kế...",
     "[22:04:40]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-20-2 ...",
-    "[22:06:44]   ✅ [acc5] Xong sach-truyen/tuan-20-bia.mp4 (1065 KB — 960px chuẩn TV)"
+    "[22:06:44]   ✅ [acc5] Xong sach-truyen/tuan-20-bia.mp4 (1065 KB — 960px chuẩn TV)",
+    "[22:06:51]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-20-bia.mp4",
+    "[22:06:52]   ☕ [acc5] Nghỉ giãn nhịp 21s cho an toàn IP trước clip kế...",
+    "[22:06:52]   ✅ [acc4] Xong sach-truyen/tuan-20-2.mp4 (1208 KB — 960px chuẩn TV)"
   ]
 }
