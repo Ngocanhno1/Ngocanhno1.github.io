@@ -1,24 +1,22 @@
-/* Service Worker v2026-11-26 — Network-First & Tự động xả sạch cache cũ */
-const CACHE_NAME = "ngocanh-v20261209-clean-tv";
-
-self.addEventListener("install", (event) => {
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+const CACHE = "ngocanh-v20261209-thomo-iphone";
+self.addEventListener("install", (e) => { self.skipWaiting(); });
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
-
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  // Luôn lấy bản mới nhất từ GitHub Pages trước để TV & điện thoại cập nhật ngay lập tức
-  event.respondWith(
-    fetch(event.request, { cache: "no-store" })
-      .then((res) => res)
-      .catch(() => caches.match(event.request))
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  const u = new URL(e.request.url);
+  if (u.origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200 && /\.(js|css|json|html|webp|png|svg)$/i.test(u.pathname)) {
+        const clone = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
   );
 });
