@@ -1,14 +1,10 @@
 {
-  "cap_nhat_luc": "22:07:37 09/12/2026",
-  "tai_khoan": "acc5",
-  "clip_moi_nhat": "sach-truyen/tuan-20-3.mp4",
-  "so_clip_sach_truyen": 254,
+  "cap_nhat_luc": "22:09:31 09/12/2026",
+  "tai_khoan": "acc4",
+  "clip_moi_nhat": "sach-truyen/tuan-20-4.mp4",
+  "so_clip_sach_truyen": 255,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[21:55:25] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/adbb6c13be181674",
-    "[21:55:36]   🔀 [acc5] Đã tự chuyển chế độ sang 'Tự động' để tạo video!",
-    "[21:55:36]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-14-4 ...",
-    "[21:56:45]   ✅ [acc5] Xong sach-truyen/tuan-14-4.mp4 (786 KB — 960px chuẩn TV)",
     "[21:56:51]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-14-4.mp4",
     "[21:56:53]   ☕ [acc5] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
     "[21:57:04]   🚦 [acc4] Máy chủ Google đang quá tải tạo video! Trả lại tuan-14-3 vào hàng đợi (KHÔNG tính hết lượt acc).",
@@ -44,6 +40,10 @@
     "[22:06:59]   ☕ [acc4] Nghỉ giãn nhịp 24s cho an toàn IP trước clip kế...",
     "[22:07:16]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-20-3 ...",
     "[22:07:24]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-20-4 ...",
-    "[22:07:37]   ✅ [acc5] Xong sach-truyen/tuan-20-3.mp4 (1065 KB — 960px chuẩn TV)"
+    "[22:07:37]   ✅ [acc5] Xong sach-truyen/tuan-20-3.mp4 (1065 KB — 960px chuẩn TV)",
+    "[22:07:42]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-20-3.mp4",
+    "[22:07:43]   ☕ [acc5] Nghỉ giãn nhịp 22s cho an toàn IP trước clip kế...",
+    "[22:08:05]   ⏳ [acc5] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
+    "[22:09:31]   ✅ [acc4] Xong sach-truyen/tuan-20-4.mp4 (1303 KB — 960px chuẩn TV)"
   ]
 }
