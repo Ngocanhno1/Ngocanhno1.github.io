@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261209-thomo-iphone";
+const CACHE = "ngocanh-v20261209-clean-ingame-v48";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(

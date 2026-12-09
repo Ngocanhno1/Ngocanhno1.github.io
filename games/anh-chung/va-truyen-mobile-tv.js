@@ -1,13 +1,16 @@
-/* Bảo vệ hiển thị & điều khiển cảm ứng cho Sách Truyện & Game trên iPhone Safari + Smart TV LG (V4 — 09/12/2026)
-   - KHÔNG dùng setInterval quét DOM liên tục (tối ưu tuyệt đối tốc độ Smart TV LG webOS).
-   - Mở khóa âm thanh iOS Safari ngay từ cú chạm đầu tiên.
-   - Vá triệt để Thợ Mỏ Nhí trên iPhone: nâng D-pad lên trên thanh safe-area, chống chặn chạm bởi #hint,
-     bổ sung vuốt trực tiếp trên màn hình để di chuyển/đào, tách nút Trang chủ khỏi nút Nhạc.
-   - Tách nút chồng chéo trên Rung Chuông Vàng & Đua Thuyền.
-   - Riêng Sách Truyện trên điện thoại: ẩn nút ngôi nhà tròn nổi đè chữ và tự khôi phục ảnh gốc nếu <video> lỗi.
+/* Bảo vệ hiển thị & điều khiển cảm ứng toàn hệ thống cho iPhone Safari + Smart TV LG (V5 — 09/12/2026)
+   - QUY TẮC CHUNG TRÊN MỌI GAME (/games/...):
+     + KHÔNG thả nút ngôi nhà tròn (#nutVeNha) lơ lửng giữa màn hình chơi trên điện thoại.
+     + KHÔNG để nút nhạc nền (🎵) đè lên nút Trang chủ / D-pad / nút chức năng ở góc dưới.
+     + KHÔNG dùng setInterval quét DOM liên tục (giữ Smart TV LG webOS chạy siêu nhẹ).
+   - RIÊNG THỢ MỎ NHÍ trên iPhone:
+     + Ẩn hoàn toàn hộp chữ #hint ("Đào tiếp từ chỗ cũ nhé!") đè lên phím ▼ và ► của D-pad.
+     + Giải phóng 100% cụm 4 phím D-pad (▲ ◄ ▼ ►) to rõ + bổ sung vuốt trực tiếp trên nền đất (#cv) để đào.
+     + Đưa nút Trang chủ & Nhạc lên gọn góc trên phải, tách xa hoàn toàn khỏi vùng chơi.
 */
 (function () {
-  if (window.__vaTruyenMobileTvV4) return;
+  if (window.__vaTruyenMobileTvV5) return;
+  window.__vaTruyenMobileTvV5 = true;
   window.__vaTruyenMobileTvV4 = true;
   window.__vaTruyenMobileTvV3 = true;
 
@@ -37,17 +40,40 @@
   document.addEventListener("click", moKhoaAmThanhIOS, true);
 
   var href = location.href || "";
+  var isInGame = location.pathname.indexOf("/games/") !== -1;
 
-  // 2. Vá triệt để THỢ MỎ NHÍ trên iPhone / màn hình cảm ứng
+  // 2. Quy tắc CSS chung cho MỌI game (/games/...) trên điện thoại (iPhone)
+  if (isInGame) {
+    var stAll = document.createElement("style");
+    stAll.id = "ll-clean-all-games-mobile";
+    stAll.textContent = [
+      "@media (max-width: 900px) {",
+      "  /* Không bao giờ thả nút ngôi nhà tròn lơ lửng giữa cạnh trái trong game */",
+      "  #nutVeNha { top: max(8px, env(safe-area-inset-top, 0px)) !important; left: 8px !important; bottom: auto !important; transform: none !important; width: 38px !important; height: 38px !important; opacity: 0.85 !important; z-index: 88 !important; }",
+      "  /* Đẩy nút nhạc nền lên góc trên phải gọn gàng để không bao giờ đè nút góc dưới (D-pad / Trang chủ / Tủ sách) */",
+      "  button[aria-label*='nhạc'], button[title*='nhạc'], #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 8px !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 89 !important; }",
+      "}"
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(stAll);
+  }
+
+  // 3. Vá triệt để THỢ MỎ NHÍ trên iPhone / màn hình cảm ứng
   if (/tho-mo-nhi/i.test(href)) {
     var stTM = document.createElement("style");
-    stTM.id = "ll-fix-thomo-iphone";
+    stTM.id = "ll-fix-thomo-iphone-v5";
     stTM.textContent = [
       "@media (max-width: 900px), (pointer: coarse) {",
-      "  #pad { position: fixed !important; left: 14px !important; bottom: max(74px, calc(env(safe-area-inset-bottom, 0px) + 60px)) !important; z-index: 95 !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }",
-      "  #pad button, #pad .btn { min-width: 54px !important; min-height: 54px !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; opacity: 0.92 !important; }",
-      "  #hint { pointer-events: none !important; bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important; z-index: 10 !important; max-width: 92vw !important; font-size: 13px !important; }",
-      "  #homeBtn { top: 10px !important; right: 10px !important; bottom: auto !important; left: auto !important; z-index: 90 !important; }",
+      "  /* ẨN HẲN hộp chữ #hint ('Đào tiếp từ chỗ cũ nhé!') từng đè kín phím ▼ và ► của D-pad */",
+      "  #hint { display: none !important; pointer-events: none !important; }",
+      "  /* Ẩn nút ngôi nhà tròn nổi giữa màn hình vì Thợ Mỏ đã có nút Trang chủ riêng */",
+      "  #nutVeNha { display: none !important; }",
+      "  /* Giải phóng 100% cụm phím D-pad to rõ ở góc dưới trái */",
+      "  #pad { position: fixed !important; left: 16px !important; bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important; z-index: 95 !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }",
+      "  #pad button, #pad .btn { min-width: 56px !important; min-height: 56px !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; opacity: 0.94 !important; }",
+      "  /* Nút Trang chủ đưa lên góc trên phải, tách hẳn nút nhạc nền (right: 8px) */",
+      "  #homeBtn { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 54px !important; bottom: auto !important; left: auto !important; padding: 6px 12px !important; font-size: 13px !important; min-height: 38px !important; z-index: 90 !important; }",
+      "  /* Nút nhạc nền gọn ở góc trên phải */",
+      "  button[aria-label*='nhạc'], button[title*='nhạc'], #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 8px !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 91 !important; }",
       "  canvas#cv { touch-action: none !important; }",
       "}"
     ].join("\n");
@@ -60,11 +86,12 @@
         pad.classList.remove("hide");
       }
 
+      // Ẩn nút Trang chủ khi đang đào đất nếu cần gọn tối đa, hoặc giữ gọn góc trên phải (không đè bất kỳ thứ gì)
       // Bổ sung vuốt trực tiếp trên canvas #cv để di chuyển & đào cực nhạy trên iPhone
       var cv = document.getElementById("cv");
       if (cv && !cv.dataset.llSwipeReady) {
         cv.dataset.llSwipeReady = "1";
-        var sx = 0, sy = 0, swiped = false;
+        var sx = 0, sy = 0;
         function banPhim(k) {
           try {
             window.dispatchEvent(new KeyboardEvent("keydown", { key: k, code: k, bubbles: true }));
@@ -79,7 +106,6 @@
           if (!e.touches || !e.touches.length) return;
           sx = e.touches[0].clientX;
           sy = e.touches[0].clientY;
-          swiped = false;
         }, { passive: true });
         cv.addEventListener("touchmove", function (e) {
           if (!e.touches || !e.touches.length) return;
@@ -92,7 +118,6 @@
           banPhim(k);
           sx = e.touches[0].clientX;
           sy = e.touches[0].clientY;
-          swiped = true;
         }, { passive: true });
       }
     }
@@ -103,15 +128,15 @@
     return;
   }
 
-  // 3. Tách nút chồng chéo trên Rung Chuông Vàng (iPhone)
+  // 4. Tách nút âm thanh trên Rung Chuông Vàng (iPhone)
   if (/rung-chuong-vang/i.test(href)) {
     var stRCV = document.createElement("style");
-    stRCV.textContent = "@media (max-width: 760px) { #nutAmThanh { right: 64px !important; } }";
+    stRCV.textContent = "@media (max-width: 760px) { #nutAmThanh { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 54px !important; bottom: auto !important; } }";
     (document.head || document.documentElement).appendChild(stRCV);
     return;
   }
 
-  // 4. Tách nút về nhà khỏi khung trên Đua Thuyền (TV & iPhone)
+  // 5. Đua Thuyền: dời nút về nhà lên góc trên trái (TV & iPhone)
   if (/dua-thuyen/i.test(href)) {
     var stDT = document.createElement("style");
     stDT.textContent = "#nutVeNha { top: 10px !important; left: 10px !important; bottom: auto !important; z-index: 90 !important; }";
@@ -119,8 +144,12 @@
     return;
   }
 
-  // 5. Bảo vệ Sách Truyện trên điện thoại (ẩn nút Home đè chữ + tự fallback ảnh khi video lỗi)
+  // 6. Bảo vệ Sách Truyện trên điện thoại (ẩn hẳn nút Home tròn đè chữ + tự fallback ảnh khi video lỗi)
   if (!/sach-truyen/i.test(href)) return;
+
+  var stST = document.createElement("style");
+  stST.textContent = "@media (max-width: 900px) { #nutVeNha { display: none !important; } }";
+  (document.head || document.documentElement).appendChild(stST);
 
   function xuLyNutHomeDeChu() {
     try {
