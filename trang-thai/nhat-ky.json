@@ -1,16 +1,10 @@
 {
-  "cap_nhat_luc": "22:12:06 09/12/2026",
+  "cap_nhat_luc": "22:14:24 09/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-21-bia.mp4",
-  "so_clip_sach_truyen": 257,
+  "clip_moi_nhat": "sach-truyen/tuan-21-2.mp4",
+  "so_clip_sach_truyen": 258,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[21:59:52]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-15-bia ...",
-    "[22:02:15]   ✅ [acc5] Xong sach-truyen/tuan-15-bia.mp4 (1215 KB — 960px chuẩn TV)",
-    "[22:02:19]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-18-6 ...",
-    "[22:02:21]   🚀 [acc5] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-15-bia.mp4",
-    "[22:02:22]   ☕ [acc5] Nghỉ giãn nhịp 32s cho an toàn IP trước clip kế...",
-    "[22:02:36]   ✅ [acc4] Xong sach-truyen/tuan-18-6.mp4 (1028 KB — 960px chuẩn TV)",
     "[22:02:40]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-18-6.mp4",
     "[22:02:41]   ☕ [acc4] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
     "[22:02:57]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-20-bia ...",
@@ -44,6 +38,12 @@
     "[22:10:47]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
     "[22:10:47]   ⏳ [acc5] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
     "[22:11:49]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-21-bia ...",
-    "[22:12:06]   ✅ [acc4] Xong sach-truyen/tuan-21-bia.mp4 (817 KB — 960px chuẩn TV)"
+    "[22:12:06]   ✅ [acc4] Xong sach-truyen/tuan-21-bia.mp4 (817 KB — 960px chuẩn TV)",
+    "[22:12:07]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-21-1 ...",
+    "[22:12:12]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-21-bia.mp4",
+    "[22:12:12]   ☕ [acc4] Nghỉ giãn nhịp 26s cho an toàn IP trước clip kế...",
+    "[22:12:38]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
+    "[22:14:08]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-21-2 ...",
+    "[22:14:24]   ✅ [acc4] Xong sach-truyen/tuan-21-2.mp4 (961 KB — 960px chuẩn TV)"
   ]
 }
