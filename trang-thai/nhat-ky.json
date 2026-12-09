@@ -1,15 +1,10 @@
 {
-  "cap_nhat_luc": "09:47:41 09/12/2026",
+  "cap_nhat_luc": "09:49:34 09/12/2026",
   "tai_khoan": "acc7",
-  "clip_moi_nhat": "sach-truyen/tuan-18-2.mp4",
-  "so_clip_sach_truyen": 244,
+  "clip_moi_nhat": "sach-truyen/tuan-18-3.mp4",
+  "so_clip_sach_truyen": 245,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[09:33:47]   🖼️ Đã dán trực tiếp ảnh gốc vào khung Hỏi Gemini.",
-    "[09:33:58]   ⏳ Hết lượt tạo video ở tài khoản này ('giới hạn của bạn được đặt lại') -> Chuyển sang tài khoản kế tiếp!",
-    "[09:33:58] \n=== 👤 Đang chạy tài khoản Gemini [acc6] ===",
-    "[09:34:00]   ▶ [acc6] Gemini đang tạo clip 26/64: sach-truyen/tuan-19-5 ...",
-    "[09:34:09]   🖼️ Đã đính kèm ảnh gốc qua input file.",
     "[09:35:59]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-19-5.mp4 (1021 KB)",
     "[09:36:06] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-19-5.mp4",
     "[09:36:06] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
@@ -44,6 +39,11 @@
     "[09:46:10] \n=== 👤 Đang chạy tài khoản Gemini [acc7] ===",
     "[09:46:12]   ▶ [acc7] Gemini đang tạo clip 32/64: sach-truyen/tuan-18-2 ...",
     "[09:46:23]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:47:41]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-18-2.mp4 (534 KB)"
+    "[09:47:41]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-18-2.mp4 (534 KB)",
+    "[09:47:47] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-18-2.mp4",
+    "[09:47:47] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:47:48]   ▶ [acc7] Gemini đang tạo clip 33/64: sach-truyen/tuan-18-3 ...",
+    "[09:47:57]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:49:34]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-18-3.mp4 (708 KB)"
   ]
 }
