@@ -1,5 +1,5 @@
 /* Service Worker v2026-11-26 — Network-First & Tự động xả sạch cache cũ */
-const CACHE_NAME = "ngocanh-v20261208-iphone-clean";
+const CACHE_NAME = "ngocanh-v20261209-clean-tv";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

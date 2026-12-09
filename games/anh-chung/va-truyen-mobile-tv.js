@@ -1,39 +1,11 @@
-/* Vá hiển thị Sách Truyện trên iPhone Safari & Smart TV LG (V1 — 08/12/2026)
-   1. Gỡ/dời nút ngôi nhà (Home) nổi đang đè lên chữ truyện trên điện thoại (vì đã có nút '< Trang chủ' góc trên).
-   2. Bảo vệ khung tranh/video: nếu <video> lỗi hoặc không nạp được hình sau 4 giây trên iPhone, tự khôi phục <img> gốc.
-   3. Mở khóa âm thanh iOS Safari ngay từ cú chạm đầu tiên.
+/* Bảo vệ hiển thị siêu nhẹ cho Sách Truyện & Game trên iPhone Safari + Smart TV LG (V3 — 09/12/2026)
+   - KHÔNG dùng setInterval quét DOM liên tục (tối ưu tuyệt đối tốc độ Smart TV LG webOS).
+   - Mở khóa âm thanh iOS Safari ngay từ cú chạm đầu tiên.
+   - Riêng Sách Truyện trên điện thoại: ẩn nút ngôi nhà tròn nổi đè chữ và tự khôi phục ảnh gốc nếu <video> lỗi.
 */
 (function () {
-  if (window.__vaTruyenMobileTvV1) return;
-  window.__vaTruyenMobileTvV1 = true;
-
-  var laSachTruyen = /sach-truyen/i.test(location.href);
-
-  // 0. Dọn sạch các thẻ nổi (Giáp, Boss & Cúp, Thú Cưng) khỏi vùng phím di chuyển phía dưới trên điện thoại
-  (function chenCssDonPhimMobile() {
-    if (document.getElementById("ll-clean-mobile-hud")) return;
-    var st = document.createElement("style");
-    st.id = "ll-clean-mobile-hud";
-    st.textContent = [
-      "/* Không bao giờ để Thú cưng đè lên nút nhạc nền ở góc dưới phải */",
-      "#ll-pet-companion { bottom: 76px !important; right: 14px !important; }",
-      "@media (max-width: 900px) {",
-      "  /* Ẩn thẻ Thú cưng khi đang chơi game trên điện thoại cho thoáng màn hình & không đè nút nhạc */",
-      "  #ll-pet-companion { display: none !important; }",
-      "  /* Đẩy 2 nút Tủ Giáp & 10 Boss/54 Cúp thu gọn lên góc TRÊN PHẢI — trả 100% vùng dưới cho phím di chuyển */",
-      "  #ll-tho-mo-avatar-live {",
-      "    top: 8px !important; right: 8px !important; left: auto !important; bottom: auto !important;",
-      "    transform: scale(0.72) !important; transform-origin: top right !important; opacity: 0.92 !important;",
-      "  }",
-      "  #ll-btn-boss-thomo {",
-      "    top: 66px !important; right: 8px !important; left: auto !important; bottom: auto !important;",
-      "    padding: 5px 9px !important; font-size: 11px !important; border-radius: 10px !important; opacity: 0.92 !important;",
-      "  }",
-      "}"
-    ].join("\n");
-    (document.head || document.documentElement).appendChild(st);
-  })();
-
+  if (window.__vaTruyenMobileTvV3) return;
+  window.__vaTruyenMobileTvV3 = true;
 
   // 1. Mở khóa âm thanh iOS Safari trên lần chạm đầu tiên
   function moKhoaAmThanhIOS() {
@@ -60,9 +32,8 @@
   document.addEventListener("touchstart", moKhoaAmThanhIOS, true);
   document.addEventListener("click", moKhoaAmThanhIOS, true);
 
-  if (!laSachTruyen) return;
+  if (!/sach-truyen/i.test(location.href)) return;
 
-  // 2. Xử lý nút ngôi nhà tròn nổi bị đè lên chữ trên màn hình dọc điện thoại
   function xuLyNutHomeDeChu() {
     try {
       if (window.innerWidth > 900) return;
@@ -71,14 +42,12 @@
         var el = els[i];
         if (!el.offsetParent) continue;
         var rect = el.getBoundingClientRect();
-        // Nút tròn nhỏ (<65px) nằm sát mép trái ở khoảng giữa màn hình (y từ 150px đến 75% chiều cao)
         if (rect.width > 24 && rect.width <= 68 && rect.height > 24 && rect.height <= 68 &&
             rect.left <= 32 && rect.top >= 140 && rect.top <= window.innerHeight * 0.78) {
           var href = (el.getAttribute("href") || "").toLowerCase();
-          var txt = (el.innerText || "").trim();
           var al = (el.getAttribute("aria-label") || el.getAttribute("title") || "").toLowerCase();
           var hasHomeImg = !!el.querySelector("img[src*='home'], img[src*='nha'], svg");
-          if (href === "/" || href.indexOf("index.html") !== -1 || al.indexOf("trang chủ") !== -1 || al.indexOf("home") !== -1 || txt === "🏠" || hasHomeImg) {
+          if (href === "/" || href.indexOf("index.html") !== -1 || al.indexOf("trang chủ") !== -1 || al.indexOf("home") !== -1 || hasHomeImg) {
             el.style.setProperty("display", "none", "important");
           }
         }
@@ -86,10 +55,9 @@
     } catch (e) {}
   }
 
-  // 3. Bảo vệ khung tranh/video: nếu <video> bị lỗi hoặc không lên hình -> khôi phục ngay <img> gốc
   function baoVeKhungTranh() {
     try {
-      var vids = document.querySelectorAll("video.ll-auto-video, video");
+      var vids = document.querySelectorAll("video");
       for (var i = 0; i < vids.length; i++) {
         var v = vids[i];
         if (v.dataset.llGuard) continue;
@@ -106,24 +74,27 @@
           }
           vid.addEventListener("error", khoiPhucAnh);
           setTimeout(function () {
-            if (vid.parentNode && vid.readyState < 2 && vid.videoWidth === 0) {
-              khoiPhucAnh();
-            }
+            if (vid.parentNode && vid.readyState < 2 && vid.videoWidth === 0) khoiPhucAnh();
           }, 5000);
         })(v);
       }
     } catch (e) {}
   }
 
-  function chayBaoVe() {
-    xuLyNutHomeDeChu();
-    baoVeKhungTranh();
+  var timer = null;
+  function chayDebounced() {
+    if (timer) return;
+    timer = setTimeout(function () {
+      timer = null;
+      xuLyNutHomeDeChu();
+      baoVeKhungTranh();
+    }, 250);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chayBaoVe);
-  else chayBaoVe();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chayDebounced);
+  else chayDebounced();
 
-  var mo = new MutationObserver(chayBaoVe);
-  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
-  setInterval(chayBaoVe, 1500);
+  if (document.body) {
+    new MutationObserver(chayDebounced).observe(document.body, { childList: true, subtree: true });
+  }
 })();
