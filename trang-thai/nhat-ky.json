@@ -1,14 +1,21 @@
 {
-  "cap_nhat_luc": "14:01:45 09/12/2026",
-  "tai_khoan": "acc2",
-  "clip_moi_nhat": "sach-truyen/tuan-14-2.mp4",
-  "so_clip_sach_truyen": 246,
+  "cap_nhat_luc": "21:56:45 09/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "sach-truyen/tuan-14-4.mp4",
+  "so_clip_sach_truyen": 247,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[14:00:07] 🎬 Auto Gemini-Only V8 | Hàng đợi: 35 clip | Tài khoản: ['acc2', 'acc3', 'acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']",
-    "[14:00:08] \n=== 👤 Đang chạy tài khoản Gemini [acc2] ===",
-    "[14:00:11]   ▶ [acc2] Gemini đang tạo clip 1/35: sach-truyen/tuan-14-2 ...",
-    "[14:00:22]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[14:01:45]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-14-2.mp4 (726 KB)"
+    "[21:54:58] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
+    "[21:54:58] ⏭️ Tự động bỏ qua 2 acc đã chạy/hết hạn mức hôm nay: acc2 (Hết hạn mức hôm nay), acc3 (Hết hạn mức hôm nay)",
+    "[21:54:58] 📋 Đang dùng đúng thứ tự ưu tiên từ kho GitHub (truyện dở dang & sắp phát trước: 34 clip).",
+    "[21:54:58] 🚀 CHẠY TIẾP 2 LUỒNG SONG SONG | 7 ACC CHƯA CHẠY HÔM NAY (['acc4', 'acc5', 'acc6', 'acc7', 'acc8', 'acc9', 'acc10']) | 1 Ô CHAT/ACC | Hàng đợi: 34 clip",
+    "[21:54:58] ⏳ Luồng #2 đợi giãn cách 25s để tránh trùng nhịp IP...",
+    "[21:55:00] 👤 [acc4 (ciecas88@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/cee26f82b2bf1a5e",
+    "[21:55:12]   ⚠️ [acc4] Chưa chuyển được sang 'Tự động' (menu có thể đã đổi tên hoặc ẩn).",
+    "[21:55:12]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-14-3 ...",
+    "[21:55:25] 👤 [acc5 (haluchailo@gmail.com)] Khởi động song song | Ô chat cố định: https://gemini.google.com/app/adbb6c13be181674",
+    "[21:55:36]   🔀 [acc5] Đã tự chuyển chế độ sang 'Tự động' để tạo video!",
+    "[21:55:36]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-14-4 ...",
+    "[21:56:45]   ✅ [acc5] Xong sach-truyen/tuan-14-4.mp4 (786 KB — 960px chuẩn TV)"
   ]
 }
