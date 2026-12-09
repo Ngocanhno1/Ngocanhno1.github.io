@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "22:10:13 09/12/2026",
+  "cap_nhat_luc": "22:12:06 09/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-20-6.mp4",
-  "so_clip_sach_truyen": 256,
+  "clip_moi_nhat": "sach-truyen/tuan-21-bia.mp4",
+  "so_clip_sach_truyen": 257,
   "so_clip_ky_nang": 91,
   "logs": [
-    "[21:57:19]   ⏳ [acc5] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
-    "[21:58:43]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-18-4 ...",
-    "[21:58:59]   🔄 [acc4] Ảnh sach-truyen/tuan-18-4 bị từ chối (lần 1) -> Tự đổi sang Prompt #3/5 để thử lại!",
-    "[21:58:59]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-18-5 ...",
-    "[21:59:16]   ✅ [acc4] Xong sach-truyen/tuan-18-5.mp4 (1028 KB — 960px chuẩn TV)",
-    "[21:59:21]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-18-5.mp4",
-    "[21:59:22]   ☕ [acc4] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
-    "[21:59:49]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
     "[21:59:52]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-15-bia ...",
     "[22:02:15]   ✅ [acc5] Xong sach-truyen/tuan-15-bia.mp4 (1215 KB — 960px chuẩn TV)",
     "[22:02:19]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-18-6 ...",
@@ -44,6 +36,14 @@
     "[22:09:37]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-20-4.mp4",
     "[22:09:38]   ☕ [acc4] Nghỉ giãn nhịp 18s cho an toàn IP trước clip kế...",
     "[22:09:56]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-20-6 ...",
-    "[22:10:13]   ✅ [acc4] Xong sach-truyen/tuan-20-6.mp4 (1303 KB — 960px chuẩn TV)"
+    "[22:10:13]   ✅ [acc4] Xong sach-truyen/tuan-20-6.mp4 (1303 KB — 960px chuẩn TV)",
+    "[22:10:18]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-20-6.mp4",
+    "[22:10:19]   ☕ [acc4] Nghỉ giãn nhịp 28s cho an toàn IP trước clip kế...",
+    "[22:10:38]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-20-5 ...",
+    "[22:10:42]   ⚠️ [acc5] Không thấy nút Gửi an toàn (đang có tiến trình chạy).",
+    "[22:10:47]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
+    "[22:10:47]   ⏳ [acc5] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
+    "[22:11:49]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-21-bia ...",
+    "[22:12:06]   ✅ [acc4] Xong sach-truyen/tuan-21-bia.mp4 (817 KB — 960px chuẩn TV)"
   ]
 }
