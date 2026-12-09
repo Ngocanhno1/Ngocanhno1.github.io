@@ -1,18 +1,10 @@
 {
-  "cap_nhat_luc": "09:12:59 09/12/2026",
+  "cap_nhat_luc": "09:18:52 09/12/2026",
   "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-14-6.mp4",
-  "so_clip_sach_truyen": 233,
+  "clip_moi_nhat": "sach-truyen/tuan-15-1.mp4",
+  "so_clip_sach_truyen": 234,
   "so_clip_ky_nang": 89,
   "logs": [
-    "[08:47:08]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[08:50:23]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-13-1.mp4 (1305 KB)",
-    "[08:50:29] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-13-1.mp4",
-    "[08:50:29] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
-    "[08:50:30]   ▶ [acc3] Gemini đang tạo clip 11/64: sach-truyen/tuan-13-2 ...",
-    "[08:50:38]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[08:52:14]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-13-2.mp4 (1317 KB)",
-    "[08:52:19] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-13-2.mp4",
     "[08:52:19] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
     "[08:52:20]   ▶ [acc3] Gemini đang tạo clip 12/64: sach-truyen/tuan-13-3 ...",
     "[08:52:28]   🖼️ Đã đính kèm ảnh gốc qua input file.",
@@ -44,6 +36,14 @@
     "[09:11:29]   ⚠️ Chưa tạo được sach-truyen/tuan-14-4, chuyển sang clip kế tiếp.",
     "[09:11:29]   ▶ [acc4] Gemini đang tạo clip 18/64: sach-truyen/tuan-14-6 ...",
     "[09:11:38]   🖼️ Đã đính kèm ảnh gốc qua input file.",
-    "[09:12:59]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-14-6.mp4 (732 KB)"
+    "[09:12:59]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-14-6.mp4 (732 KB)",
+    "[09:13:05] 🚀 ĐÃ UP THẲNG LÊN GAME: Gemini Video AI: sach-truyen/tuan-14-6.mp4",
+    "[09:13:05] ℹ️ Telegram: chưa có chat_id — nhắn /start cho bot (scripts/bot_telegram.py tự lưu).",
+    "[09:13:06]   ▶ [acc4] Gemini đang tạo clip 19/64: sach-truyen/tuan-15-bia ...",
+    "[09:13:15]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:17:17]   ⚠️ Chưa tạo được sach-truyen/tuan-15-bia, chuyển sang clip kế tiếp.",
+    "[09:17:17]   ▶ [acc4] Gemini đang tạo clip 20/64: sach-truyen/tuan-15-1 ...",
+    "[09:17:26]   🖼️ Đã đính kèm ảnh gốc qua input file.",
+    "[09:18:52]   ✅ Đã lưu thẳng vào game: games/sach-truyen/video/tuan-15-1.mp4 (1014 KB)"
   ]
 }
