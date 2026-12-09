@@ -1,8 +1,8 @@
 {
-  "cap_nhat_luc": "21:59:16 09/12/2026",
-  "tai_khoan": "acc4",
-  "clip_moi_nhat": "sach-truyen/tuan-18-5.mp4",
-  "so_clip_sach_truyen": 248,
+  "cap_nhat_luc": "22:02:15 09/12/2026",
+  "tai_khoan": "acc5",
+  "clip_moi_nhat": "sach-truyen/tuan-15-bia.mp4",
+  "so_clip_sach_truyen": 249,
   "so_clip_ky_nang": 91,
   "logs": [
     "[21:54:58] 🔗 Đã liên kết trực tiếp bản mới nhất của kho GitHub (compress_for_tv, thu_tu_uu_tien, build_queue, git_sync_push)!",
@@ -25,6 +25,11 @@
     "[21:58:43]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-18-4 ...",
     "[21:58:59]   🔄 [acc4] Ảnh sach-truyen/tuan-18-4 bị từ chối (lần 1) -> Tự đổi sang Prompt #3/5 để thử lại!",
     "[21:58:59]   ▶ [acc4] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #2/5]: sach-truyen/tuan-18-5 ...",
-    "[21:59:16]   ✅ [acc4] Xong sach-truyen/tuan-18-5.mp4 (1028 KB — 960px chuẩn TV)"
+    "[21:59:16]   ✅ [acc4] Xong sach-truyen/tuan-18-5.mp4 (1028 KB — 960px chuẩn TV)",
+    "[21:59:21]   🚀 [acc4] ĐÃ UP THẲNG LÊN GAME: sach-truyen/tuan-18-5.mp4",
+    "[21:59:22]   ☕ [acc4] Nghỉ giãn nhịp 27s cho an toàn IP trước clip kế...",
+    "[21:59:49]   ⏳ [acc4] Gemini đang xử lý phản hồi trước đó, chờ xong hẳn rồi mới gửi clip kế...",
+    "[21:59:52]   ▶ [acc5] [1. Chọn Video -> 2. Dán ảnh -> 3. Prompt #1/5]: sach-truyen/tuan-15-bia ...",
+    "[22:02:15]   ✅ [acc5] Xong sach-truyen/tuan-15-bia.mp4 (1215 KB — 960px chuẩn TV)"
   ]
 }
