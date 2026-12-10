@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261210-sua-demso-rcv-v51";
+const CACHE = "ngocanh-v20261210-am-thanh-tv-ios-v2";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(

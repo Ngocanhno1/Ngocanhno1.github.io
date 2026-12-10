@@ -1,50 +1,105 @@
-/* Giọng đọc đồng bộ cho mọi game & Sách Truyện Lucie & Lucas (Bản vá V24 — tương thích 100% TV LG webOS & iOS).
-   - Không dùng regex lookbehind (tương thích tuyệt đối trình duyệt TV & Safari).
-   - Ưu tiên tuyệt đối 100% giọng Hoài My (danh-sach.json); chỉ dự phòng cố định sang giong.json nếu câu chưa kịp sinh MP3 Hoài My để tuyệt đối không mất tiếng.
-   - Có watchdog chống treo speechSynthesis trên TV/iPhone khi thiếu MP3.
+/* Giọng đọc đồng bộ cho mọi game & Sách Truyện Lucie & Lucas (Bản vá V25 — Tối ưu tuyệt đối TV LG webOS & iPhone/iPad Safari).
+   - 100% ES5, không regex lookbehind.
+   - Dùng DUY NHẤT 1 thẻ <audio> tái sử dụng (sharedAu) đã mở khóa ở chạm đầu tiên để iPhone/iPad/TV LG KHÔNG BAO GIỜ bị NotAllowedError giữa các câu hay khi tự lật trang truyện.
+   - Tự cứu toàn bộ AudioContext trên iOS/iPadOS khi bị Safari chuyển sang trạng thái "interrupted" hoặc "suspended" (hết mất tiếng khi khóa màn hình / chuyển app / chồng thành phần).
+   - Có watchdog chống treo MP3 & chống treo speechSynthesis để không bao giờ kẹt trạng thái đang đọc.
+   - Ưu tiên tuyệt đối giọng Hoài My (danh-sach.json); dự phòng giong.json nếu câu chưa kịp sinh MP3 Hoài My.
 */
 (function () {
   var me = document.currentScript;
   var ROOT_AC = me ? me.src.replace(/giong-noi\.js.*$/, "") : "/games/anh-chung/";
   var BASE = ROOT_AC + "giong/";
+  var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
-  // Tự nạp CSS/JS tối ưu TV & Mobile
+  // 0. Bộ cứu AudioContext toàn cục (vá triệt để lỗi "interrupted" trên iPhone/iPad Safari & LG TV cho mọi game)
+  (function caiBoCuuAudioContext() {
+    if (window.__llAudioGuard) return;
+    window.__llAudioGuard = true;
+    var ctxList = [];
+
+    function dangKyCtx(c) {
+      if (!c) return c;
+      if (ctxList.indexOf(c) === -1) {
+        ctxList.push(c);
+        if (ctxList.length > 16) ctxList.shift();
+      }
+      return c;
+    }
+
+    function bocAC(name) {
+      var Orig = window[name];
+      if (!Orig || Orig.__llWrapped) return;
+      function WrappedAC(opts) {
+        var inst = arguments.length ? new Orig(opts) : new Orig();
+        return dangKyCtx(inst);
+      }
+      WrappedAC.prototype = Orig.prototype;
+      WrappedAC.__llWrapped = true;
+      try { window[name] = WrappedAC; } catch (e) {}
+    }
+    bocAC("AudioContext");
+    bocAC("webkitAudioContext");
+
+    function khoiPhucTatCaCtx() {
+      if (document.hidden) return;
+      for (var i = ctxList.length - 1; i >= 0; i--) {
+        var c = ctxList[i];
+        if (!c || c.state === "closed") { ctxList.splice(i, 1); continue; }
+        if (c.state !== "running" && typeof c.resume === "function") {
+          try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+        }
+      }
+    }
+
+    window.__llKhoiPhucAmThanh = khoiPhucTatCaCtx;
+    ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
+      document.addEventListener(ev, khoiPhucTatCaCtx, { capture: true, passive: true });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) setTimeout(khoiPhucTatCaCtx, 120);
+    });
+    window.addEventListener("pageshow", function () {
+      setTimeout(khoiPhucTatCaCtx, 120);
+    });
+  })();
+
+  // Tự nạp CSS/JS tối ưu TV & Mobile (không nạp hoat-hinh-truyen.js ngoài Sách Truyện / Trường Kỹ Năng để tránh 404)
   (function napBoToiUu() {
     try {
       var head = document.head || document.documentElement;
       if (head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
         var lk = document.createElement("link");
         lk.rel = "stylesheet";
-        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261127";
+        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261210";
         head.appendChild(lk);
       }
       if (head && !window.__toiUuTvMuot && !document.querySelector('script[src*="toi-uu-tv-muot.js"]')) {
         var sc1 = document.createElement("script");
-        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261127";
+        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261210";
         sc1.defer = true;
         head.appendChild(sc1);
       }
       if (head && !window.AmThanhChung && !document.querySelector('script[src*="am-thanh-chung.js"]')) {
         var sc2 = document.createElement("script");
-        sc2.src = ROOT_AC + "am-thanh-chung.js?v=20261127";
+        sc2.src = ROOT_AC + "am-thanh-chung.js?v=20261210";
         sc2.defer = true;
         head.appendChild(sc2);
       }
       if (head && /sach-truyen/i.test(location.href) && !window.__danhDauTruyenDaDoc && !document.querySelector('script[src*="danh-dau-truyen-da-doc.js"]')) {
         var sc3 = document.createElement("script");
-        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20261127";
+        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20261210";
         sc3.defer = true;
         head.appendChild(sc3);
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261205";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261210";
         scUx.defer = true;
         head.appendChild(scUx);
       }
-      if (head && /\/games\//i.test(location.href) && !window.__hoatHinhTruyenV6 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
+      if (head && /(sach-truyen|ky-nang)/i.test(location.href) && !window.__hoatHinhTruyenV6 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
         var scHH = document.createElement("script");
-        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261205b";
+        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261210";
         scHH.defer = true;
         head.appendChild(scHH);
       }
@@ -90,6 +145,63 @@
   var CO = null, PHU = [], goc = { speak: ss.speak.bind(ss), cancel: ss.cancel.bind(ss) };
   var VN = /[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
   var CAT = /[.!?…;\n]+\s|\s[—–]\s/;
+
+  // 1 thẻ Audio dùng chung duy nhất (tránh lỗi NotAllowedError trên iPhone/iPad Safari & giới hạn kênh TV LG)
+  var sharedAu = window.__llSharedAudio || new Audio();
+  try {
+    sharedAu.preload = "auto";
+    sharedAu.playsInline = true;
+    sharedAu.setAttribute("playsinline", "");
+    sharedAu.setAttribute("webkit-playsinline", "");
+  } catch (e) {}
+  window.__llSharedAudio = sharedAu;
+
+  var daMoKhoaAudio = false;
+  var dangMoKhoa = false;
+  var choMoKhoa = null; // Lưu job bị chặn autoplay trước lần chạm đầu để tự phát ngay khi chạm
+
+  function moKhoaSharedAudio() {
+    if (window.__llKhoiPhucAmThanh) window.__llKhoiPhucAmThanh();
+    if (choMoKhoa) {
+      var pending = choMoKhoa;
+      choMoKhoa = null;
+      daMoKhoaAudio = true;
+      if (hang === pending.job) {
+        phatAudio(pending.job, pending.p, 1);
+        return;
+      }
+    }
+    if (daMoKhoaAudio || dangMoKhoa || dangDoc) return;
+    dangMoKhoa = true;
+    try {
+      sharedAu.muted = true;
+      sharedAu.src = SILENT_WAV;
+      var pr = sharedAu.play();
+      if (pr && pr.then) {
+        pr.then(function () {
+          try { if (!dangDoc) sharedAu.pause(); } catch (e) {}
+          sharedAu.muted = false;
+          daMoKhoaAudio = true;
+          dangMoKhoa = false;
+        }).catch(function () {
+          sharedAu.muted = false;
+          dangMoKhoa = false;
+        });
+      } else {
+        sharedAu.muted = false;
+        daMoKhoaAudio = true;
+        dangMoKhoa = false;
+      }
+    } catch (e) {
+      sharedAu.muted = false;
+      dangMoKhoa = false;
+    }
+  }
+  window.__llMoKhoaAmThanh = moKhoaSharedAudio;
+
+  ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, moKhoaSharedAudio, { capture: true, passive: true });
+  });
 
   // Ưu tiên 100% Hoài My (danh-sach.json); dự phòng cố định giong.json nếu câu chưa kịp sinh MP3 Hoài My
   var sanSang = Promise.all([
@@ -141,13 +253,25 @@
     return null;
   }
 
-  var hang = null, dangDoc = false, dangPhat = null, luotCho = 0, henGio = null;
+  var hang = null, dangDoc = false, dangPhat = null, luotCho = 0, henGio = null, henTre = null;
   function xoaHenGio() {
     if (henGio) { clearTimeout(henGio); henGio = null; }
+    if (henTre) { clearTimeout(henTre); henTre = null; }
+  }
+  function goSuKienAudio() {
+    try {
+      sharedAu.onended = null;
+      sharedAu.onerror = null;
+      sharedAu.onplaying = null;
+      sharedAu.ontimeupdate = null;
+      sharedAu.onstalled = null;
+    } catch (e) {}
   }
   function xong(job) {
     if (hang !== job) return;
     xoaHenGio();
+    goSuKienAudio();
+    choMoKhoa = null;
     hang = null; dangDoc = false; dangPhat = null;
     try { job.u.dispatchEvent(new Event("end")); } catch (e) {}
   }
@@ -155,33 +279,88 @@
   function phatAudio(job, p, thuLai) {
     if (hang !== job) return;
     xoaHenGio();
-    var au = p.au;
+    goSuKienAudio();
+
+    var au = sharedAu;
     dangPhat = au;
-    au.volume = job.u.volume == null ? 1 : job.u.volume;
-    // (Claude 05/12/2026) bỏ lệnh load() câu kế: lệnh này xóa phần đã tải sẵn, làm hở khoảng lặng giữa các câu trên TV
     var daXong = false;
-    au.onended = function () { if (daXong) return; daXong = true; tiep(job); };
+
+    function datWatchdog(ms) {
+      if (henGio) clearTimeout(henGio);
+      henGio = setTimeout(function () {
+        if (daXong || hang !== job) return;
+        daXong = true;
+        goSuKienAudio();
+        try { au.pause(); } catch (e) {}
+        if (thuLai > 0) {
+          henTre = setTimeout(function () { phatAudio(job, p, thuLai - 1); }, 180);
+        } else {
+          doiMay(job, p.text);
+        }
+      }, ms);
+    }
+
+    au.muted = false;
+    au.volume = job.u.volume == null ? 1 : job.u.volume;
+    try { au.pause(); } catch (e) {}
+    au.src = p.src;
+    try { au.currentTime = 0; } catch (e) {}
+
+    // Watchdog thông minh: 8 giây chờ bắt đầu phát, tự gia hạn mỗi khi tiến độ phát chạy
+    datWatchdog(8000);
+
+    au.onplaying = function () {
+      if (daXong || hang !== job) return;
+      daMoKhoaAudio = true;
+      datWatchdog(10000);
+    };
+    au.ontimeupdate = function () {
+      if (daXong || hang !== job) return;
+      datWatchdog(8000);
+    };
+    au.onended = function () {
+      if (daXong || hang !== job) return;
+      daXong = true;
+      goSuKienAudio();
+      tiep(job);
+    };
     au.onerror = function () {
-      if (daXong) return; daXong = true;
+      if (daXong || hang !== job) return;
+      daXong = true;
+      goSuKienAudio();
       if (thuLai > 0 && hang === job) {
-        setTimeout(function () {
-          p.au = new Audio(au.src);
-          p.au.preload = "auto";
-          phatAudio(job, p, thuLai - 1);
-        }, 200);
+        henTre = setTimeout(function () { phatAudio(job, p, thuLai - 1); }, 220);
       } else {
         doiMay(job, p.text);
       }
     };
-    var pr = au.play();
-    if (pr && pr.catch) {
-      pr.catch(function (err) {
-        if (daXong) return;
+
+    var pr;
+    try { pr = au.play(); } catch (errSync) { pr = Promise.reject(errSync); }
+    if (pr && pr.then) {
+      pr.then(function () {
+        daMoKhoaAudio = true;
+      }).catch(function (err) {
+        if (daXong || hang !== job) return;
+        // Nếu trình duyệt chặn autoplay do người dùng chưa chạm màn hình lần nào: chờ cú chạm đầu tiên để phát giọng Hoài My
+        if (err && err.name === "NotAllowedError" && !daMoKhoaAudio) {
+          xoaHenGio();
+          goSuKienAudio();
+          choMoKhoa = { job: job, p: p };
+          // Tự bỏ chờ sau 12s nếu không có thao tác để không kẹt trạng thái dangDoc
+          henGio = setTimeout(function () {
+            if (choMoKhoa && choMoKhoa.job === job) {
+              choMoKhoa = null;
+              xong(job);
+            }
+          }, 12000);
+          return;
+        }
+        daXong = true;
+        goSuKienAudio();
         if (thuLai > 0 && hang === job && (!err || err.name !== "NotAllowedError")) {
-          daXong = true;
-          setTimeout(function () { phatAudio(job, p, thuLai - 1); }, 200);
+          henTre = setTimeout(function () { phatAudio(job, p, thuLai - 1); }, 220);
         } else {
-          daXong = true;
           doiMay(job, p.text);
         }
       });
@@ -193,8 +372,7 @@
     xoaHenGio();
     if (!job.ds.length) return xong(job);
     var p = job.ds.shift();
-    if (p.src && !p.au) { p.au = new Audio(p.src); p.au.preload = "auto"; }
-    if (p.au) phatAudio(job, p, 2);
+    if (p.src) phatAudio(job, p, 2);
     else doiMay(job, p.text);
   }
 
@@ -269,8 +447,11 @@
   ss.cancel = function () {
     luotCho++;
     xoaHenGio();
+    choMoKhoa = null;
     var j = hang; hang = null; dangDoc = false;
-    try { if (dangPhat) { dangPhat.pause(); dangPhat.removeAttribute("src"); dangPhat.load(); } } catch (e) {}
+    goSuKienAudio();
+    // Không xóa src + load() để giữ nguyên trạng thái đã mở khóa của sharedAu trên iPhone/iPad Safari
+    try { if (dangPhat) { dangPhat.pause(); } } catch (e) {}
     dangPhat = null; goc.cancel();
     if (j) try { j.u.dispatchEvent(new Event("end")); } catch (e) {}
   };
@@ -280,4 +461,14 @@
       get: function () { return dangDoc || Object.getPrototypeOf(ss).__lookupGetter__("speaking").call(ss); }
     });
   } catch (e) {}
+
+  // Khi quay lại tab từ màn hình khóa iPhone/iPad: nếu không còn phát thì giải phóng cờ dangDoc tránh kẹt
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && dangDoc && dangPhat && dangPhat.paused && !choMoKhoa) {
+      try {
+        var pr = dangPhat.play();
+        if (pr && pr.catch) pr.catch(function () { if (hang) xong(hang); });
+      } catch (e) { if (hang) xong(hang); }
+    }
+  });
 })();

@@ -25,58 +25,49 @@
   }
 
   function docSoDu(be) {
+    if (root.ViSao && typeof root.ViSao.soDu === "function") {
+      try {
+        var s = typeof root.ViSao.doc === "function" ? root.ViSao.doc() : null;
+        var val = s ? root.ViSao.soDu(s, be) : root.ViSao.soDu(be);
+        if (typeof val === "number" && !isNaN(val)) return val;
+      } catch (e) {}
+    }
     var api = timApiVi();
     if (api) {
       var readFns = ["soDu", "lay", "get", "getBalance", "doc", "xem"];
       for (var r = 0; r < readFns.length; r++) {
         if (typeof api[readFns[r]] === "function") {
           try {
-            var val = api[readFns[r]](be);
-            if (typeof val === "number" && !isNaN(val)) return val;
-            if (val && typeof val === "object") {
-              var n = Number(val.xu != null ? val.xu : (val.soDu != null ? val.soDu : val.sao));
-              if (!isNaN(n)) return n;
-            }
+            var val2 = api[readFns[r]](be);
+            if (typeof val2 === "number" && !isNaN(val2)) return val2;
           } catch (e) {}
         }
       }
     }
-    // Quet cac khoa pho bien va JSON object trong localStorage
     var keys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be, "sao_" + be];
     for (var i = 0; i < keys.length; i++) {
       var v = localStorage.getItem(keys[i]);
       if (v !== null && v !== "" && !isNaN(Number(v))) return Number(v);
     }
-    try {
-      for (var kIdx = 0; kIdx < localStorage.length; kIdx++) {
-        var k = localStorage.key(kIdx);
-        if (!k || !/(visao|vi_sao|ciecas|vi_xu|sao_be|giadinh_vi)/i.test(k)) continue;
-        var raw = localStorage.getItem(k);
-        if (!raw || raw.charAt(0) !== "{") continue;
-        var obj = JSON.parse(raw);
-        if (obj && typeof obj[be] === "number") return obj[be];
-        if (obj && obj[be] && typeof obj[be] === "object") {
-          var sub = obj[be];
-          var num = sub.xu != null ? sub.xu : (sub.soDu != null ? sub.soDu : (sub.sao != null ? sub.sao : sub.diem));
-          if (typeof num === "number" && !isNaN(num)) return num;
-        }
-      }
-    } catch (e) {}
     return 0;
   }
 
   function congXu(be, xu, lyDo) {
     var daCongQuaApi = false;
-    var api = timApiVi();
-    if (api) {
-      var addFns = ["cong", "them", "thuong", "add", "congXu", "themXu", "congDiem", "tangThuong"];
-      for (var f = 0; f < addFns.length; f++) {
-        if (typeof api[addFns[f]] === "function") {
-          try {
-            api[addFns[f]](be, xu, lyDo);
-            daCongQuaApi = true;
-            break;
-          } catch (e) {}
+    if (root.ViSao && typeof root.ViSao.dieuChinhXu === "function") {
+      try {
+        root.ViSao.dieuChinhXu(be, xu, lyDo);
+        daCongQuaApi = true;
+      } catch (e) {}
+    }
+    if (!daCongQuaApi) {
+      var api = timApiVi();
+      if (api) {
+        var addFns = ["cong", "them", "thuong", "add", "congXu", "themXu", "congDiem", "tangThuong"];
+        for (var f = 0; f < addFns.length; f++) {
+          if (typeof api[addFns[f]] === "function") {
+            try { api[addFns[f]](be, xu, lyDo); daCongQuaApi = true; break; } catch (e) {}
+          }
         }
       }
     }
@@ -170,20 +161,9 @@
 
   function phatNhacThuong() {
     try {
-      var AC = root.AudioContext || root.webkitAudioContext;
-      if (!AC) return;
-      var c = new AC();
-      [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = "triangle";
-        o.frequency.value = freq;
-        g.gain.setValueAtTime(0.12, c.currentTime + idx * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + idx * 0.08 + 0.25);
-        o.connect(g);
-        g.connect(c.destination);
-        o.start(c.currentTime + idx * 0.08);
-        o.stop(c.currentTime + idx * 0.08 + 0.28);
-      });
+      if (root.AmThanhChung && typeof root.AmThanhChung.thang === "function") {
+        root.AmThanhChung.thang();
+      }
     } catch (e) {}
   }
 
@@ -347,23 +327,52 @@
     wrap.appendChild(box);
     wrap.addEventListener("click", function (e) { if (e.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     document.body.appendChild(wrap);
-    taoFormThuong(inner);
+
+    // Khóa phụ huynh đơn giản (giống đồng hồ giờ chơi) để bé không tự bấm cộng xu
+    var daMoPhuHuynh = false;
+    try { daMoPhuHuynh = sessionStorage.getItem("ll_bm_ok") === "1"; } catch (e) {}
+    if (daMoPhuHuynh) {
+      taoFormThuong(inner);
+      return;
+    }
+    var a = 12 + Math.floor(Math.random() * 18);
+    var b = 6 + Math.floor(Math.random() * 12);
+    inner.innerHTML =
+      '<div style="background:linear-gradient(145deg,#1e1b4b,#312e81);color:#f8fafc;border:2px solid #fbbf24;border-radius:18px;padding:22px;font-family:system-ui,-apple-system,sans-serif;text-align:center;">' +
+        '<div style="font-size:18px;font-weight:800;color:#fde047;margin-bottom:6px;">🔒 Xác nhận Bố Mẹ</div>' +
+        '<div style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">Giải phép tính nhỏ để mở bảng thưởng xu CIECAS:</div>' +
+        '<div style="font-size:24px;font-weight:900;color:#fff;margin-bottom:12px;">' + a + ' × ' + b + ' = ?</div>' +
+        '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+          '<input type="number" inputmode="numeric" id="ll-bm-gate-inp" placeholder="Kết quả" style="width:130px;padding:10px 12px;border-radius:12px;border:2px solid #fde047;background:#0f172a;color:#fde047;font-size:18px;font-weight:800;text-align:center;" />' +
+          '<button type="button" id="ll-bm-gate-ok" style="border:none;background:#22c55e;color:#fff;font-weight:800;font-size:15px;padding:10px 20px;border-radius:12px;cursor:pointer;">Mở khóa</button>' +
+        '</div>' +
+        '<div id="ll-bm-gate-err" style="min-height:18px;margin-top:8px;font-size:13px;color:#fda4af;font-weight:700;"></div>' +
+      '</div>';
+    var inp = inner.querySelector("#ll-bm-gate-inp");
+    var okBtn = inner.querySelector("#ll-bm-gate-ok");
+    var errEl = inner.querySelector("#ll-bm-gate-err");
+    function kiemTra() {
+      if (parseInt(inp.value, 10) === a * b) {
+        try { sessionStorage.setItem("ll_bm_ok", "1"); } catch (e) {}
+        taoFormThuong(inner);
+      } else {
+        errEl.textContent = "Chưa đúng, bố mẹ nhập lại nhé!";
+        inp.value = "";
+        inp.focus();
+      }
+    }
+    if (okBtn) okBtn.onclick = kiemTra;
+    if (inp) {
+      inp.onkeydown = function (e) { if (e.key === "Enter") kiemTra(); };
+      setTimeout(function () { inp.focus(); }, 60);
+    }
   }
 
   function ganVaoDuyetQua() {
-    var laTrangQua = /(ciecas|cua-hang|duyet-qua|doi-qua|vi-sao|quan-ly|thanh-tich)/i.test(location.href);
-    if (laTrangQua && !document.getElementById("ll-bm-duyet-qua-slot")) {
-      var candidates = document.querySelectorAll("section, div, main");
-      var target = null;
-      for (var i = 0; i < candidates.length; i++) {
-        var el = candidates[i];
-        if (!el.offsetParent) continue;
-        var txt = (el.innerText || "").trim();
-        if (txt.length > 20 && txt.length < 3000 && /duyệt quà|phê duyệt|yêu cầu đổi quà|phụ huynh/i.test(txt)) {
-          target = el;
-        }
-      }
-      if (!target) target = document.querySelector("main") || document.body;
+    // Chỉ nhúng thẳng form vào trang DÀNH RIÊNG CHO BỐ MẸ (bo-me / thanh-tich), KHÔNG nhúng vào trang Cửa hàng của các bé
+    var laTrangBoMe = /(\/bo-me\/|duyet-qua|thanh-tich)/i.test(location.href);
+    if (laTrangBoMe && !document.getElementById("ll-bm-duyet-qua-slot")) {
+      var target = document.querySelector("main") || document.querySelector(".wrap") || document.body;
       if (target) {
         var slot = document.createElement("div");
         slot.id = "ll-bm-duyet-qua-slot";
@@ -378,7 +387,7 @@
       var btn = document.createElement("button");
       btn.id = "ll-btn-bo-me-thuong";
       btn.type = "button";
-      btn.textContent = "Bố mẹ thưởng xu";
+      btn.textContent = "🔒 Bố mẹ thưởng xu";
       btn.style.cssText = "border:none;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font-weight:800;border-radius:12px;padding:6px 12px;cursor:pointer;";
       btn.onclick = moModalThuong;
       var cupBtn = document.getElementById("ll-btn-phong-cup");
@@ -391,10 +400,7 @@
 
   function khoiChay() {
     ganVaoDuyetQua();
-    var mo = new MutationObserver(function () { ganVaoDuyetQua(); });
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(ganVaoDuyetQua, 800);
-    setTimeout(ganVaoDuyetQua, 2200);
+    setTimeout(ganVaoDuyetQua, 700);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", khoiChay);

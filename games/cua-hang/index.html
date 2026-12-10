@@ -157,7 +157,7 @@ let S = ViSao.dongBo();
 let AC = null;
 function tieng(notes, dur = .13, kieu = "triangle") {
   try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== "running") AC.resume();
     let t = AC.currentTime;
     notes.forEach(f => { const o = AC.createOscillator(), g = AC.createGain(); o.type = kieu; o.frequency.value = f;
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur * 1.8);
@@ -294,6 +294,7 @@ document.addEventListener("keydown", e => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { S = ViSao.dongBo(); ve(); baoTin(); } });
 // Kho chung: bố mẹ duyệt trên điện thoại thì TV thấy ngay (kiểm tra 12 giây/lần)
 ViSao.khiDoi(() => { S = ViSao.dongBo(); ve(); if (!$("#modal").classList.contains("on")) baoTin(); });
+window.addEventListener("dongbo", () => { S = ViSao.dongBo(); ve(); });
 ViSao.tuDong(12);
 
 ve();

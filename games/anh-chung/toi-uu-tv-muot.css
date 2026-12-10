@@ -67,6 +67,10 @@ a.game:active,
     max-width: 100%;
     height: auto;
   }
+  .anh-icon img {
+    width: 100% !important;
+    height: 100% !important;
+  }
 }
 
 /* 8. Tối ưu riêng cho MÀN HÌNH LỚN / SMART TV (1280px - 4K) */
@@ -84,18 +88,12 @@ a.game:active,
   }
 }
 
-/* 9. Tránh nút nổi (🏠 về nhà & 🎵 nhạc nền) đè chữ trên màn hình điện thoại hẹp */
+/* 9. Giữ nút nhạc & đồng hồ không đè nhau trên màn hình điện thoại hẹp */
 @media (max-width: 600px) {
   .nut-nha, #nutNha, a[title*="Trang chủ"][style*="fixed"], button[title*="Trang chủ"][style*="fixed"] {
-    top: 10px !important;
-    left: 10px !important;
-    transform: scale(0.82) !important;
+    top: max(8px, env(safe-area-inset-top, 0px)) !important;
+    left: 8px !important;
+    transform: scale(0.86) !important;
     transform-origin: top left !important;
-  }
-  .nut-nhac, #nutNhac, button[aria-label*="nhạc"][style*="fixed"] {
-    bottom: 72px !important;
-    right: 10px !important;
-    transform: scale(0.84) !important;
-    transform-origin: bottom right !important;
   }
 }

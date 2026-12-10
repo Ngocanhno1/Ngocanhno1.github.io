@@ -31,13 +31,7 @@
       "@keyframes llKbSoftB { 0% { transform: scale(1.028) translate3d(0.6%,0,0); } 50% { transform: scale(1.00) translate3d(-0.5%,0.3%,0); } 100% { transform: scale(1.028) translate3d(0.6%,0,0); } }",
       ".ll-kb-wrap { overflow: hidden !important; }",
       ".ll-kb-0 { animation: llKbSoftA 22s ease-in-out infinite; will-change: transform; }",
-      ".ll-kb-1 { animation: llKbSoftB 24s ease-in-out infinite; will-change: transform; }",
-      "@media (max-width: 768px) {",
-      "  a[href$='index.html'].home-btn, a[href='/'].home-btn, .nut-trang-chu, #btnHome, a.back-home {",
-      "    position: fixed !important; top: auto !important; bottom: 12px !important; left: 12px !important; z-index: 9990 !important;",
-      "    padding: 8px 12px !important; font-size: 13px !important; opacity: 0.92 !important;",
-      "  }",
-      "}"
+      ".ll-kb-1 { animation: llKbSoftB 24s ease-in-out infinite; will-change: transform; }"
     ].join("\n");
     (document.head || document.documentElement).appendChild(st);
   }
@@ -135,6 +129,8 @@
   }
 
   function khoiChay() {
+    // Chỉ chạy trên Sách Truyện & Trường Kỹ Năng (tránh gọi video/veo-done.json gây 404 ở các game khác)
+    if (!LA_TRUYEN_HOAC_KY_NANG) return;
     fetch("video/veo-done.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (arr) {

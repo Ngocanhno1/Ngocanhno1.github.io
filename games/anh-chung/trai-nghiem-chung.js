@@ -38,7 +38,7 @@
   function damBaoCupJs(cb) {
     if (window.TienDoVaCup && window.TienDoVaCup.moPhongCupModal) return cb();
     var sc = document.createElement("script");
-    sc.src = "/games/anh-chung/huy-chuong-va-tien-do.js?v=20261209";
+    sc.src = "/games/anh-chung/huy-chuong-va-tien-do.js?v=20261210";
     sc.onload = cb;
     (document.head || document.documentElement).appendChild(sc);
   }
@@ -81,7 +81,7 @@
     }
     var bar = document.createElement("div");
     bar.id = "ll-dai-nhiem-vu";
-    bar.style.cssText = "max-width:960px;margin:10px auto 14px;padding:10px 16px;background:#fff;border-radius:16px;border:2px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:700 14px/1.4 system-ui,-apple-system,sans-serif;color:#1e293b;";
+    bar.style.cssText = "max-width:1280px;margin:10px auto 12px;padding:10px 16px;background:#fff;border-radius:16px;border:2px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:700 14px/1.4 system-ui,-apple-system,sans-serif;color:#1e293b;";
     bar.innerHTML =
       "<span><b>Mục tiêu hôm nay:</b> Chơi 1 màn (+5 CIECAS) · Đúng 5 câu (+5) · Nghe 1 truyện (+10)</span>" +
       "<span style='display:flex;align-items:center;gap:8px;flex-wrap:wrap;'><span style='color:#d97706'>Chuỗi: Lucie " + docStreak("lucie") + " ngày · Lucas " + docStreak("lucas") + " ngày</span>" +
@@ -102,12 +102,12 @@
   function init() {
     ganDaiTrangChu();
     var laTrangChu = (location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) && location.pathname.indexOf("/games/") === -1;
-    var laTrangQua = /(ciecas|cua-hang|duyet-qua|doi-qua|vi-sao|quan-ly|thanh-tich)/i.test(location.href);
-    // Chỉ nạp Thú cưng & Vòng quay trên Trang chủ; chỉ nạp Bố mẹ thưởng xu trên Trang chủ / Cửa hàng
-    if (laTrangChu) napScriptPhu("/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261209");
-    if (laTrangChu || laTrangQua) napScriptPhu("/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261209");
-    // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/TV (không setInterval)
-    napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261209");
+    var laTrangBoMe = /(\/bo-me\/|duyet-qua|thanh-tich)/i.test(location.href);
+    // Chỉ nạp Thú cưng & Vòng quay trên Trang chủ; chỉ nạp Bố mẹ thưởng xu trên Trang chủ & trang Dành cho bố mẹ
+    if (laTrangChu) napScriptPhu("/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261210");
+    if (laTrangChu || laTrangBoMe) napScriptPhu("/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261210");
+    // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/iPad/TV (không setInterval)
+    napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261210");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

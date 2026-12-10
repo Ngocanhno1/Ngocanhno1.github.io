@@ -26,8 +26,8 @@
       var AC = root.AudioContext || root.webkitAudioContext;
       if (AC) ctx = new AC();
     }
-    if (ctx && ctx.state === "suspended") {
-      try { ctx.resume(); } catch (e) {}
+    if (ctx && ctx.state !== "running" && ctx.state !== "closed") {
+      try { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
     }
     return ctx;
   }
@@ -58,12 +58,14 @@
   }
 
   function moKhoaAmThanh() {
-    layCtx();
+    if (ctx && ctx.state !== "running" && ctx.state !== "closed") {
+      try { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
     if (!daMoKhoa && bgm && batNhac) thuPhatNhac();
   }
 
-  // Bắt mọi thao tác trên TV remote (keydown), điện thoại (touchstart/pointerdown), chuột (click)
-  ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
+  // Bắt mọi thao tác trên TV remote (keydown), iPhone/iPad (touchstart/touchend/click), chuột (pointerdown)
+  ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
     document.addEventListener(ev, moKhoaAmThanh, { passive: true, capture: true });
   });
 

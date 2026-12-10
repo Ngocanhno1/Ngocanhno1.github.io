@@ -33,18 +33,18 @@
       if (head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
         var lk = document.createElement("link");
         lk.rel = "stylesheet";
-        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261126b";
+        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261210";
         head.appendChild(lk);
       }
       if (head && !window.__toiUuTvMuot && !document.querySelector('script[src*="toi-uu-tv-muot.js"]')) {
         var sc = document.createElement("script");
-        sc.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261126b";
+        sc.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261210";
         sc.defer = true;
         head.appendChild(sc);
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261127";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261210";
         scUx.defer = true;
         head.appendChild(scUx);
       }

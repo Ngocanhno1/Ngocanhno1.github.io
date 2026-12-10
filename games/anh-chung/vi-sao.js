@@ -81,11 +81,29 @@
   }
 
   function soDu(s, c) {
+    if (typeof s === "string") { c = s; s = doc(); }
+    if (!s || !s.vi || !s.vi[c]) return 0;
     var v = s.vi[c], tieu = 0, cong = 0, may = s.mayKhac || {};
     Object.keys(may).forEach(function (k) { cong += (may[k] && +may[k][c]) || 0; });
-    s.don.forEach(function (d) { if (d.c === c && d.tt !== "tuchoi") tieu += d.gia; });
-    s.dieuChinh.forEach(function (d) { if (d.c === c) cong += d.n; });
+    (s.don || []).forEach(function (d) { if (d.c === c && d.tt !== "tuchoi") tieu += d.gia; });
+    (s.dieuChinh || []).forEach(function (d) { if (d.c === c) cong += d.n; });
     return v.kiem + cong - tieu;
+  }
+  function dieuChinhXu(be, delta, lyDo) {
+    var n = Number(delta) || 0;
+    if (!n || (be !== "lucie" && be !== "lucas")) return 0;
+    var s = doc();
+    var item = {
+      id: "dc" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      t: Date.now(),
+      c: be,
+      n: n,
+      lyDo: String(lyDo || "")
+    };
+    s.dieuChinh.push(item);
+    luuVaGui(s);
+    nghe.forEach(function (f) { try { f(s); } catch (e) {} });
+    return soDu(s, be);
   }
   function homNay(s, c) { return s.vi[c].ngay[dayKey(Date.now())] || 0; }
   function quaCua(s, c) { return s.qua.filter(function (q) { return q.cho === "ca" || q.cho === c; }); }
@@ -159,5 +177,7 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) dongBoMay(); }); }
 
   window.ViSao = { KEY: KEY, KIDS: KIDS, MAY: MAY, doc: doc, luu: luuVaGui, dongBo: dongBo, dongBoMay: dongBoMay, khiDoi: khiDoi, tuDong: tuDong,
-    soDu: soDu, homNay: homNay, quaCua: quaCua, mucTieu: mucTieu, dayKey: dayKey };
+    soDu: soDu, dieuChinhXu: dieuChinhXu, cong: function (c, n, l) { return dieuChinhXu(c, Math.abs(Number(n) || 0), l); },
+    tru: function (c, n, l) { return dieuChinhXu(c, -Math.abs(Number(n) || 0), l); },
+    homNay: homNay, quaCua: quaCua, mucTieu: mucTieu, dayKey: dayKey };
 })();

@@ -41,24 +41,33 @@
       "@keyframes llPetHop { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.04); } }",
       ".ll-pet-anim { animation: llPetHop 2.2s ease-in-out infinite; }",
       "button, a, [role='button'] { touch-action: manipulation; }",
-      "button:focus-visible, a:focus-visible, [role='button']:focus-visible { outline: 4px solid #fde047 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px rgba(245,158,11,.45) !important; }"
+      "button:focus-visible, a:focus-visible, [role='button']:focus-visible { outline: 4px solid #fde047 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px rgba(245,158,11,.45) !important; }",
+      "@media (max-width: 720px) { #ll-pet-companion { display: none !important; } }"
     ].join("\n");
     (document.head || document.documentElement).appendChild(st);
   }
 
   function docXu(be) {
-    try { if (root.ViSao && typeof root.ViSao.soDu === "function") return Number(root.ViSao.soDu(be)) || 0; } catch (e) {}
+    try {
+      if (root.ViSao && typeof root.ViSao.soDu === "function") {
+        var s = typeof root.ViSao.doc === "function" ? root.ViSao.doc() : null;
+        return Number(s ? root.ViSao.soDu(s, be) : root.ViSao.soDu(be)) || 0;
+      }
+    } catch (e) {}
     var keys = ["viSao_" + be, "ciecas_" + be, "ll_ciecas_" + be, "xu_ciecas_" + be];
     for (var i = 0; i < keys.length; i++) {
       var v = localStorage.getItem(keys[i]);
       if (v !== null && !isNaN(Number(v))) return Number(v);
     }
-    localStorage.setItem("ll_ciecas_" + be, "35");
-    return 35;
+    return 0;
   }
 
   function doiXu(be, delta, lyDo) {
     try {
+      if (root.ViSao && typeof root.ViSao.dieuChinhXu === "function") {
+        root.ViSao.dieuChinhXu(be, delta, lyDo || (delta > 0 ? "Thưởng" : "Mua"));
+        return;
+      }
       if (root.ViSao) {
         if (delta > 0 && typeof root.ViSao.cong === "function") { root.ViSao.cong(be, delta, lyDo || "Thưởng"); return; }
         if (delta < 0 && typeof root.ViSao.tru === "function") { root.ViSao.tru(be, -delta, lyDo || "Mua"); return; }
@@ -94,18 +103,9 @@
 
   function phatTiengVui() {
     try {
-      var AC = root.AudioContext || root.webkitAudioContext;
-      if (!AC) return;
-      var c = new AC();
-      [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = "triangle"; o.frequency.value = freq;
-        g.gain.setValueAtTime(0.12, c.currentTime + idx * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + idx * 0.08 + 0.25);
-        o.connect(g); g.connect(c.destination);
-        o.start(c.currentTime + idx * 0.08);
-        o.stop(c.currentTime + idx * 0.08 + 0.28);
-      });
+      if (root.AmThanhChung && typeof root.AmThanhChung.thang === "function") {
+        root.AmThanhChung.thang();
+      }
     } catch (e) {}
   }
 
@@ -316,8 +316,10 @@
   }
 
   function capNhatPetMini() {
-    // Hiện bé thú cưng đồng hành gọn ở góc phải trên (không che nút nhạc dưới phải, không che giáp dưới trái)
-    if (/(sach-truyen)/i.test(location.pathname)) return; // Giữ màn đọc truyện thoáng sạch
+    // Chỉ hiện thú cưng gọn ở góc dưới phải trên Trang chủ màn hình lớn (ẩn trên màn hẹp iPhone để không che thẻ game)
+    var laTrangChu = (location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) && location.pathname.indexOf("/games/") === -1;
+    if (!laTrangChu || window.innerWidth < 680) return;
+    try { if (sessionStorage.getItem("ll_an_pet_mini") === "1") return; } catch (e) {}
     var st = docPetState(BE);
     var pet = timPet(st.dang_chon);
     var cap = st.cap[pet.id] || 1;
@@ -325,12 +327,21 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "ll-pet-companion";
-      box.style.cssText = "position:fixed;right:12px;bottom:64px;z-index:9970;display:flex;align-items:center;gap:6px;background:rgba(15,23,42,.82);color:#fff;padding:5px 10px 5px 5px;border-radius:20px;border:2px solid #fde047;cursor:pointer;font:700 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.28);";
-      box.onclick = moTuThuCungModal;
+      box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9960;display:flex;align-items:center;gap:6px;background:rgba(15,23,42,.82);color:#fff;padding:4px 8px 4px 4px;border-radius:20px;border:2px solid #fde047;cursor:pointer;font:700 12px/1.2 system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.22);";
+      box.onclick = function (e) {
+        if (e.target && e.target.id === "ll-pet-hide") {
+          e.stopPropagation();
+          try { sessionStorage.setItem("ll_an_pet_mini", "1"); } catch (x) {}
+          if (box.parentNode) box.parentNode.removeChild(box);
+          return;
+        }
+        moTuThuCungModal();
+      };
       document.body.appendChild(box);
     }
     var cau = pet.cau[Math.floor(Date.now() / 15000) % pet.cau.length];
-    box.innerHTML = vePetSvg(pet, cap, 38) + '<div><div style="color:#fde047;">' + pet.ten + ' • Lv.' + cap + '</div><div style="font-size:10px;color:#e2e8f0;">' + cau + '</div></div>';
+    box.innerHTML = vePetSvg(pet, cap, 34) + '<div><div style="color:#fde047;">' + pet.ten + ' • Lv.' + cap + '</div><div style="font-size:10px;color:#e2e8f0;">' + cau + '</div></div>' +
+      '<button id="ll-pet-hide" type="button" title="Ẩn tạm" style="border:0;background:transparent;color:#94a3b8;font-weight:800;font-size:13px;padding:2px 4px;cursor:pointer;">✕</button>';
   }
 
   function ganNutTrangChu() {

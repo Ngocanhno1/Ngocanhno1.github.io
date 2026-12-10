@@ -72,8 +72,13 @@
   h1 { margin: 6px 0 0; font-size: clamp(30px, 4.8vw, 56px); font-weight: 800; line-height: 1.1; text-wrap: balance;
     color: #fff; text-shadow: 0 4px 0 #6c4bd6, 0 8px 18px rgba(80, 40, 160, .35); letter-spacing: .5px; }
   .sub { margin: 6px 0 0; font-size: clamp(16px, 2vw, 22px); font-weight: 600; color: #4a3f6b; }
-  .grid { position: relative; z-index: 1; max-width: 1280px; margin: 26px auto 0;
+  .grid { position: relative; z-index: 1; max-width: 1280px; margin: 16px auto 0;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .filter-bar { position: relative; z-index: 1; max-width: 1280px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter-bar button { font: 800 14px/1.2 "Baloo 2", system-ui, sans-serif; border: 2px solid rgba(95,61,196,.22); background: rgba(255,255,255,.88); color: #3b2d66; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: transform .12s, background .12s, border-color .12s; }
+  .filter-bar button.on { background: #7c4dff; color: #fff; border-color: #5f3dc4; box-shadow: 0 3px 0 #5b21b6; }
+  .filter-bar button:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 640px) { .filter-bar { gap: 6px; } .filter-bar button { font-size: 13px; padding: 6px 11px; } }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   a.game { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card);
@@ -245,10 +250,6 @@
 <script src="games/anh-chung/vi-sao.js"></script>
 </head>
 <body>
-<div class="bay b1" title="Bấm để làm vỡ bong bóng!"><img src="img/lucie.webp" alt=""></div>
-<div class="bay b2" title="Bấm để làm vỡ bong bóng!"><img src="img/lucas.webp" alt=""></div>
-<div class="bay b3" title="Bấm để làm vỡ bong bóng!"><img src="img/lucas.webp" alt=""></div>
-<div class="bay b4" title="Bấm để làm vỡ bong bóng!"><img src="img/lucie.webp" alt=""></div>
 <header>
   <div class="kids" aria-hidden="true"><img class="hface pink" src="img/lucie.webp" alt=""><span>🎮</span><img class="hface blue" src="img/lucas.webp" alt=""></div>
   <div class="header-text">
@@ -259,6 +260,7 @@
 </header>
 
 <section id="hero" aria-live="polite"></section>
+<nav class="filter-bar" id="filterBar" aria-label="Lọc nhanh trò chơi"></nav>
 <main class="grid" id="grid"></main>
 <footer>Bố mẹ làm tặng Lucie &amp; Lucas 💛</footer>
 
@@ -292,8 +294,8 @@ const CUPS = {
     return { n, icons: Array(Math.min(n, 12)).fill("🏆"), note: n + " cúp đồng đội · về nhất " + (o.nhat || 0) + " lần" }; },
   duaxe: c => { const o = readJSON("duaXe_" + c) || {}, n = o.vang || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("🏆"), note: n + " cúp vàng · 🥈" + (o.bac || 0) + " · 🥉" + (o.dong || 0) + (o.diemCao ? " · kỷ lục ⭐" + o.diemCao : "") }; },
-  duoihinh: c => { const o = readJSON("dhbc_" + c) || {}, g = (o.giai || []).length, n = Math.floor(g / 10);
-    return { n, icons: Array(Math.min(n, 12)).fill("🖼️"), note: g + "/50 câu · ⭐" + (o.stars || 0) }; }
+  duoihinh: c => { const o = readJSON("dhbc_" + c) || {}, g = (o.giai || []).length, n = Math.floor(g / 10), tot = g > 50 ? 100 : 50;
+    return { n, icons: Array(Math.min(n, 12)).fill("🖼️"), note: g + "/" + tot + " câu · ⭐" + (o.stars || 0) }; }
 };
 // Ví sao (Cửa hàng đổi quà): số sao và mục tiêu của từng bé
 let VI = window.ViSao ? ViSao.dongBo() : null;
@@ -403,15 +405,43 @@ const GAMES = [
           <span class="em" style="font-size:38px;left:44%;top:150px">🎁</span>` },
 ];
 const grid = document.getElementById("grid");
-GAMES.forEach((g, i) => {
-  const a = document.createElement("a");
-  a.className = "game" + (g.cls ? " " + g.cls : ""); a.href = g.href; a.tabIndex = 0;
-  a.innerHTML = `<div class="art" style="background:${g.bg}">${g.isNew ? '<span class="badge" style="z-index:4">MỚI</span>' : ""}${g.art}</div>
-    <div class="body"><h2>${g.name}</h2><p>${g.desc}</p>
-    <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>${g.cups ? cupsHTML(g.cups) : ""}
-    <span class="play">Chơi ngay ▶</span></div>`;
-  grid.appendChild(a);
-  if (i === 0) setTimeout(() => a.focus({ preventScroll: true }), 300);  // điều khiển TV: ô đầu tiên được chọn sẵn
+const filterBar = document.getElementById("filterBar");
+const FILTERS = [
+  { id: "all", label: "Tất cả" },
+  { id: "lucie", label: "Lucie lớp 3", fn: g => g.tags.some(t => /lucie|3a6|tường san/i.test(t)) },
+  { id: "lucas", label: "Lucas lớp 1", fn: g => g.tags.some(t => /lucas|1a5|tường minh/i.test(t)) },
+  { id: "toan", label: "Toán", fn: g => g.tags.some(t => /^toán$/i.test(t)) },
+  { id: "tv", label: "Tiếng Việt & Truyện", fn: g => g.tags.some(t => /tiếng việt|đọc truyện/i.test(t)) },
+  { id: "ta", label: "Tiếng Anh", fn: g => g.tags.some(t => /tiếng anh/i.test(t)) },
+  { id: "chung", label: "Chơi chung & Kỹ năng", fn: g => g.tags.some(t => /chơi cùng lúc|kỹ năng|đố vui|đổi quà/i.test(t)) }
+];
+let curFilter = "all";
+function renderFilters() {
+  if (!filterBar) return;
+  filterBar.innerHTML = FILTERS.map(f => `<button type="button" data-giu-icon="" class="${f.id === curFilter ? "on" : ""}" data-f="${f.id}">${f.label}</button>`).join("");
+  filterBar.querySelectorAll("button").forEach(b => b.onclick = () => { curFilter = b.dataset.f; renderFilters(); renderGrid(false); });
+}
+function renderGrid(autoFocusFirst) {
+  const f = FILTERS.find(x => x.id === curFilter);
+  const list = (f && f.fn) ? GAMES.filter(f.fn) : GAMES;
+  grid.innerHTML = "";
+  list.forEach((g, i) => {
+    const a = document.createElement("a");
+    a.className = "game" + (g.cls ? " " + g.cls : ""); a.href = g.href; a.tabIndex = 0;
+    a.innerHTML = `<div class="art" style="background:${g.bg}">${g.isNew ? '<span class="badge" style="z-index:4">MỚI</span>' : ""}${g.art}</div>
+      <div class="body"><h2>${g.name}</h2><p>${g.desc}</p>
+      <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>${g.cups ? cupsHTML(g.cups) : ""}
+      <span class="play">Chơi ngay ▶</span></div>`;
+    grid.appendChild(a);
+    if (autoFocusFirst && i === 0) setTimeout(() => a.focus({ preventScroll: true }), 300);
+  });
+}
+renderFilters();
+renderGrid(true);
+// Khi đồng bộ âm thầm từ máy khác xong, tự cập nhật lại tủ cúp & số dư trên trang chủ (không tải lại trang)
+window.addEventListener("dongbo", () => {
+  if (window.ViSao) VI = ViSao.dongBo();
+  renderGrid(false);
 });
 
 // Khung lớn (TV): hiện trò đang được chọn ở 2 hàng thẻ nhỏ phía dưới
@@ -458,57 +488,7 @@ grid.addEventListener("wheel", e => {
   e.preventDefault(); grid.scrollBy({ left: e.deltaY * 1.4, behavior: "auto" });
 }, { passive: false });
 
-// Bấm vào bong bóng mặt Lucie & Lucas đang bay để làm vỡ vui nhộn (kèm tiếng "bộp!" + pháo hoa)
-(function () {
-  let audioCtx = null;
-  function tiengBop() {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, t);
-      osc.frequency.exponentialRampToValueAtTime(160, t + 0.11);
-      gain.gain.setValueAtTime(0.28, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(t); osc.stop(t + 0.13);
-    } catch (e) {}
-  }
-  const ICONS = ["✨", "💥", "⭐", "💖", "🎉", "🫧"];
-  document.querySelectorAll(".bay").forEach(el => {
-    el.addEventListener("click", e => {
-      if (el.classList.contains("popping")) return;
-      e.stopPropagation();
-      tiengBop();
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-      for (let k = 0; k < 7; k++) {
-        const p = document.createElement("span");
-        p.className = "pop-hat";
-        p.textContent = ICONS[k % ICONS.length];
-        const ang = (Math.PI * 2 * k) / 7 + (Math.random() - 0.5) * 0.4;
-        const dist = 42 + Math.random() * 44;
-        p.style.left = cx + "px"; p.style.top = cy + "px";
-        p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
-        p.style.setProperty("--dy", Math.sin(ang) * dist + "px");
-        p.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 90) + "deg");
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 680);
-      }
-      el.classList.add("popping");
-      setTimeout(() => {
-        el.style.animation = "none";
-        el.offsetHeight;
-        el.style.animation = "";
-        el.classList.remove("popping");
-      }, 2200);
-    });
-  });
-})();
+// Đồng bộ âm thầm đã tự làm mới giao diện mà không cần hiệu ứng bóng bay thừa trên TV/iPhone
 </script>
 <script src="games/anh-chung/anh-that.js" defer=""></script>
 <script src="games/anh-chung/nen-hat.js"></script>
