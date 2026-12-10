@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261209-onthi-hk1-v49";
+const CACHE = "ngocanh-v20261210-onthi-tv-v50";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
