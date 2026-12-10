@@ -638,7 +638,7 @@ function tronMang(mang) {
 }
 function cho(ms) { return new Promise(function (xong) { setTimeout(xong, ms); }); }
 function eMuot(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
-function eRa(p) { return 1 - Math.pow(1 - p, 3); }
+function eRa(p) { const t = Math.max(0, Math.min(1, p)); return 1 - Math.pow(1 - t, 3); }
 function $(id) { return document.getElementById(id); }
 function hien(id, kieu) { const el = $(id); el.classList.remove('an'); if (kieu) el.style.display = kieu; }
 function anDi(id) { const el = $(id); el.classList.add('an'); el.style.display = ''; }
@@ -2179,13 +2179,25 @@ function thongBao(noiDung, ms) {
   maHenThongBao = setTimeout(function () { el.classList.add('an'); }, ms || 1800);
 }
 function demSo(el, tu, den, ms) {
+  if (!el) return;
   if (el._demRaf) cancelAnimationFrame(el._demRaf);
-  const batDau = performance.now();
-  function buoc(bayGio) {
-    const p = Math.min(1, (bayGio - batDau) / ms);
-    el.textContent = Math.round(tu + (den - tu) * eRa(p));
+  const a = Number.isFinite(Number(tu)) ? Number(tu) : 0;
+  const b = Number.isFinite(Number(den)) ? Number(den) : 0;
+  const thoiLuong = Math.max(1, Number(ms) || 1);
+  if (a === b) {
+    el.textContent = Math.round(b);
+    el._demRaf = 0;
+    return;
+  }
+  el.textContent = Math.round(a);
+  const batDau = Date.now();
+  const minV = Math.min(a, b), maxV = Math.max(a, b);
+  function buoc() {
+    const p = Math.max(0, Math.min(1, (Date.now() - batDau) / thoiLuong));
+    const val = Math.round(a + (b - a) * eRa(p));
+    el.textContent = Math.max(minV, Math.min(maxV, val));
     if (p < 1) el._demRaf = requestAnimationFrame(buoc);
-    else el._demRaf = 0;
+    else { el.textContent = Math.round(b); el._demRaf = 0; }
   }
   el._demRaf = requestAnimationFrame(buoc);
 }
