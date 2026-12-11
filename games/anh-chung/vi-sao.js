@@ -44,7 +44,7 @@
   function moi() {
     var vi = {};
     KIDS.forEach(function (c) { vi[c] = { mocT: 0, du: 0, kiem: 0, cupMax: {}, ngay: {}, mucTieu: null }; });
-    return { phienBan: 1, cauHinh: { cauMoiSao: 5, saoMoiCup: 2, pin: null }, qua: QUA_MAC_DINH.slice(), vi: vi, don: [], dieuChinh: [] };
+    return { phienBan: 1, cauHinh: { cauMoiSao: 5, saoMoiCup: 2, pin: "0112" }, qua: QUA_MAC_DINH.slice(), vi: vi, don: [], dieuChinh: [] };
   }
   function doc() {
     var s = rd(KEY);

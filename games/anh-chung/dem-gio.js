@@ -2,7 +2,7 @@
    - Chỉ đếm khi con đang thật sự chơi (trang đang mở trước mặt và có chạm/bấm trong 2 phút gần nhất).
    - Biết bé nào đang chơi nhờ nhật ký câu trả lời (giaDinh_nhatKy); trước câu đầu tiên thì tạm giữ, có tên rồi mới cộng.
    - Mỗi máy ghi riêng "gioChoi_<mã máy>", dong-bo.js gửi lên mạng, nên cộng được giờ chơi trên mọi máy mà không đè nhau.
-   - Còn 5 phút: nhắc nhẹ. Hết giờ: màn "Nghỉ mắt", bố mẹ giải một phép nhân để cho thêm 15 phút.
+   - Còn 5 phút: nhắc nhẹ. Hết giờ: màn "Nghỉ mắt", bố mẹ nhập mật mã 0112 để cho thêm 15 phút.
    Giới hạn mặc định ở GIOI_HAN; bố mẹ đổi được trên trang Bảng thành tích (khóa "gioiHanChoi"). */
 (function () {
   if (window.DemGio) return;
@@ -91,20 +91,26 @@
     try { speechSynthesis.cancel(); } catch (e) {}
     document.querySelectorAll("audio,video").forEach(function (m) { try { m.pause(); } catch (e) {} });
     try { if (window.AudioContext && window.__nhacCtx) window.__nhacCtx.suspend(); } catch (e) {}
-    var a = 10 + Math.floor(Math.random() * 40), b = 12 + Math.floor(Math.random() * 40);
     man = document.createElement("div"); man.id = "dgMan"; man.setAttribute("data-giu-icon", "");
     var anh = window.MatThat ? MatThat.url(c) : "/img/" + c + ".webp";
     man.innerHTML = '<img src="' + anh + '" alt=""><h1>🌙 Giờ nghỉ mắt rồi!</h1>' +
       "<p>Hôm nay " + TEN[c] + " đã chơi đủ " + (gioiHan(c) + themGio(c)) + " phút. Con giỏi lắm! Mình nhìn ra xa, uống nước, vận động một chút nhé. Mai mình chơi tiếp, game đã lưu sẵn rồi.</p>" +
       '<a href="/">🏠 Về trang chủ</a>' +
-      '<div class="bm">👨‍👩‍👧 Bố mẹ cho thêm 15 phút: ' + a + " × " + b + ' = <input inputmode="numeric" id="dgDap"><button id="dgOk">Đồng ý</button></div>';
+      '<div class="bm">👨‍👩‍👧 Bố mẹ cho thêm 15 phút — mật mã: <input type="password" inputmode="numeric" maxlength="4" placeholder="••••" id="dgDap"><button id="dgOk">Đồng ý</button></div>';
     document.body.appendChild(man);
     noi("Giờ nghỉ mắt rồi! Hôm nay " + TEN[c] + " đã chơi đủ rồi. Mai mình chơi tiếp nhé!");
-    man.querySelector("#dgOk").onclick = function () {
-      var ip = man.querySelector("#dgDap");
-      if (Number(ip.value) === a * b) { var k = ngay(), x = {}; x[k] = rd("gioThem", {})[k] || {}; x[k][c] = (x[k][c] || 0) + 15; LS.setItem("gioThem", JSON.stringify(x)); moKhoa(); veDongHo(c); }
-      else { ip.value = ""; ip.placeholder = "Chưa đúng"; }
-    };
+    var ip = man.querySelector("#dgDap");
+    function duyetThemGio() {
+      if (String(ip.value || "").trim() === "0112") {
+        var k = ngay(), x = {}; x[k] = rd("gioThem", {})[k] || {}; x[k][c] = (x[k][c] || 0) + 15; LS.setItem("gioThem", JSON.stringify(x));
+        moKhoa(); veDongHo(c);
+      } else {
+        ip.value = ""; ip.placeholder = "Sai mã";
+      }
+    }
+    man.querySelector("#dgOk").onclick = duyetThemGio;
+    ip.oninput = function () { if (String(ip.value || "").trim() === "0112") duyetThemGio(); };
+    ip.onkeydown = function (e) { if (e.key === "Enter") duyetThemGio(); };
     man.addEventListener("keydown", function (e) { e.stopPropagation(); }, true);
   }
   function moKhoa() { daKhoa = false; if (man) { man.remove(); man = null; } try { if (window.__nhacCtx) window.__nhacCtx.resume(); } catch (e) {} }

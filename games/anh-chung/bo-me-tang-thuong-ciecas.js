@@ -328,44 +328,63 @@
     wrap.addEventListener("click", function (e) { if (e.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); });
     document.body.appendChild(wrap);
 
-    // Khóa phụ huynh đơn giản (giống đồng hồ giờ chơi) để bé không tự bấm cộng xu
+    // Khóa phụ huynh bằng mật mã thống nhất 0112 (hỗ trợ cả bàn phím số cho TV LG & iPhone/iPad)
+    var MA_BO_ME = "0112";
     var daMoPhuHuynh = false;
-    try { daMoPhuHuynh = sessionStorage.getItem("ll_bm_ok") === "1"; } catch (e) {}
+    try { daMoPhuHuynh = sessionStorage.getItem("ll_bm_ok") === "1" || sessionStorage.getItem("cuaHang_mo") === "1"; } catch (e) {}
     if (daMoPhuHuynh) {
       taoFormThuong(inner);
       return;
     }
-    var a = 12 + Math.floor(Math.random() * 18);
-    var b = 6 + Math.floor(Math.random() * 12);
-    inner.innerHTML =
-      '<div style="background:linear-gradient(145deg,#1e1b4b,#312e81);color:#f8fafc;border:2px solid #fbbf24;border-radius:18px;padding:22px;font-family:system-ui,-apple-system,sans-serif;text-align:center;">' +
-        '<div style="font-size:18px;font-weight:800;color:#fde047;margin-bottom:6px;">🔒 Xác nhận Bố Mẹ</div>' +
-        '<div style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">Giải phép tính nhỏ để mở bảng thưởng xu CIECAS:</div>' +
-        '<div style="font-size:24px;font-weight:900;color:#fff;margin-bottom:12px;">' + a + ' × ' + b + ' = ?</div>' +
-        '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
-          '<input type="number" inputmode="numeric" id="ll-bm-gate-inp" placeholder="Kết quả" style="width:130px;padding:10px 12px;border-radius:12px;border:2px solid #fde047;background:#0f172a;color:#fde047;font-size:18px;font-weight:800;text-align:center;" />' +
-          '<button type="button" id="ll-bm-gate-ok" style="border:none;background:#22c55e;color:#fff;font-weight:800;font-size:15px;padding:10px 20px;border-radius:12px;cursor:pointer;">Mở khóa</button>' +
-        '</div>' +
-        '<div id="ll-bm-gate-err" style="min-height:18px;margin-top:8px;font-size:13px;color:#fda4af;font-weight:700;"></div>' +
-      '</div>';
-    var inp = inner.querySelector("#ll-bm-gate-inp");
-    var okBtn = inner.querySelector("#ll-bm-gate-ok");
-    var errEl = inner.querySelector("#ll-bm-gate-err");
-    function kiemTra() {
-      if (parseInt(inp.value, 10) === a * b) {
-        try { sessionStorage.setItem("ll_bm_ok", "1"); } catch (e) {}
-        taoFormThuong(inner);
-      } else {
-        errEl.textContent = "Chưa đúng, bố mẹ nhập lại nhé!";
-        inp.value = "";
-        inp.focus();
+    var nhapMa = "";
+    function veKhoaMa(loi) {
+      var dots = "";
+      for (var d = 0; d < 4; d++) {
+        dots += '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;margin:0 6px;border:2px solid #fde047;background:' + (d < nhapMa.length ? '#fde047' : 'transparent') + ';"></span>';
+      }
+      var phimHtml = "";
+      var dsPhim = ["1","2","3","4","5","6","7","8","9","⌫","0","✔"];
+      for (var p = 0; p < dsPhim.length; p++) {
+        phimHtml += '<button type="button" data-bm-k="' + dsPhim[p] + '" style="height:48px;border:2px solid #475569;border-radius:12px;background:#0f172a;color:#fff;font-size:20px;font-weight:800;cursor:pointer;">' + dsPhim[p] + '</button>';
+      }
+      inner.innerHTML =
+        '<div style="background:linear-gradient(145deg,#1e1b4b,#312e81);color:#f8fafc;border:2px solid #fbbf24;border-radius:18px;padding:22px;font-family:system-ui,-apple-system,sans-serif;text-align:center;">' +
+          '<div style="font-size:18px;font-weight:800;color:#fde047;margin-bottom:6px;">🔒 Mật mã Bố Mẹ</div>' +
+          '<div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">Nhập mật mã 4 chữ số của bố mẹ để mở bảng thưởng xu</div>' +
+          '<div style="margin-bottom:12px;">' + dots + '</div>' +
+          '<div style="min-height:18px;margin-bottom:10px;font-size:13px;color:#fda4af;font-weight:700;">' + (loi || "") + '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto;">' + phimHtml + '</div>' +
+        '</div>';
+      var btns = inner.querySelectorAll("[data-bm-k]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].onclick = function () { bamPhim(this.getAttribute("data-bm-k")); };
       }
     }
-    if (okBtn) okBtn.onclick = kiemTra;
-    if (inp) {
-      inp.onkeydown = function (e) { if (e.key === "Enter") kiemTra(); };
-      setTimeout(function () { inp.focus(); }, 60);
+    function kiemTraMa() {
+      if (nhapMa === MA_BO_ME) {
+        try { sessionStorage.setItem("ll_bm_ok", "1"); sessionStorage.setItem("cuaHang_mo", "1"); } catch (e) {}
+        document.removeEventListener("keydown", onKeyMa, true);
+        taoFormThuong(inner);
+      } else {
+        nhapMa = "";
+        veKhoaMa("Mật mã chưa đúng, bố mẹ nhập lại nhé!");
+      }
     }
+    function bamPhim(k) {
+      if (k === "⌫") { nhapMa = nhapMa.slice(0, -1); veKhoaMa(""); return; }
+      if (k === "✔") { if (nhapMa.length === 4) kiemTraMa(); return; }
+      if (nhapMa.length < 4) nhapMa += k;
+      if (nhapMa.length === 4) kiemTraMa();
+      else veKhoaMa("");
+    }
+    function onKeyMa(e) {
+      if (!document.getElementById("ll-bm-modal")) { document.removeEventListener("keydown", onKeyMa, true); return; }
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); bamPhim(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); e.stopPropagation(); bamPhim("⌫"); }
+      else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); bamPhim("✔"); }
+    }
+    document.addEventListener("keydown", onKeyMa, true);
+    veKhoaMa("");
   }
 
   function ganVaoDuyetQua() {

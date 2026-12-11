@@ -108,18 +108,18 @@ const ngay = t => new Date(t).toLocaleString("vi-VN", { hour: "2-digit", minute:
 let S = ViSao.dongBo();
 const save = () => ViSao.luu(S);
 
-/* ---------- mã số bố mẹ ---------- */
-let nhap = "", buoc = S.cauHinh.pin ? "mo" : "dat1", tam = "";
+/* ---------- mã số bố mẹ (thống nhất mật mã 0112) ---------- */
+const PIN_BO_ME = "0112";
+let nhap = "", buoc = "mo", tam = "";
 function veKhoa(loi) {
-  const tieuDe = { mo: "Nhập mã số của bố mẹ", dat1: "Đặt mã số 4 chữ số cho bố mẹ", dat2: "Nhập lại mã số để xác nhận" }[buoc];
+  const tieuDe = { mo: "Nhập mật mã của bố mẹ", dat1: "Đặt mã số 4 chữ số cho bố mẹ", dat2: "Nhập lại mã số để xác nhận" }[buoc];
   $("#app").innerHTML = `<div class="card lock" id="lock"><h2>🔐 ${tieuDe}</h2>
     <p class="muted">${buoc === "mo" ? "Trang này để bố mẹ duyệt quà, các con nhờ bố mẹ nhé!" : "Mã này giữ bí mật với các con. Máy này sẽ nhớ mã."}</p>
     <div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < nhap.length ? "f" : ""}"></i>`).join("")}</div>
     <div class="err">${loi || ""}</div>
     <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "✔"].map(k => `<button data-k="${k}">${k}</button>`).join("")}</div>
-    ${buoc === "mo" ? `<p class="muted" style="margin-top:14px"><button class="b soft" id="quen">Quên mã số?</button></p>` : ""}</div>`;
+    </div>`;
   document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => phim(String(b.dataset.k)));
-  const q = $("#quen"); if (q) q.onclick = quenMa;
   if (loi) $("#lock").classList.add("shake");
   setTimeout(() => { const f = document.querySelector('[data-k="5"]'); f && f.focus({ preventScroll: true }); }, 50);
 }
@@ -131,21 +131,18 @@ function phim(k) {
   veKhoa();
 }
 function xong() {
-  if (buoc === "mo") { if (nhap === S.cauHinh.pin) { nhap = ""; return moKhoa(); } nhap = ""; return veKhoa("Mã chưa đúng, bố mẹ thử lại nhé"); }
+  if (buoc === "mo") {
+    if (nhap === PIN_BO_ME || (S.cauHinh.pin && nhap === S.cauHinh.pin)) { nhap = ""; return moKhoa(); }
+    nhap = ""; return veKhoa("Mật mã chưa đúng, bố mẹ thử lại nhé");
+  }
   if (buoc === "dat1") { tam = nhap; nhap = ""; buoc = "dat2"; return veKhoa(); }
   if (buoc === "dat2") { if (nhap === tam) { S = ViSao.doc(); S.cauHinh.pin = nhap; S.suaCH = Date.now(); save(); nhap = ""; return moKhoa(); }
     nhap = ""; buoc = "dat1"; return veKhoa("Hai lần nhập không khớp, đặt lại nhé"); }
 }
-function quenMa() {
-  const a = 23 + Math.floor(Math.random() * 60), b = 17 + Math.floor(Math.random() * 30);
-  const tl = prompt(`Để đặt lại mã, bố mẹ tính giúp: ${a} × ${b} = ?`);
-  if (tl !== null && +tl === a * b) { S = ViSao.doc(); S.cauHinh.pin = null; S.suaCH = Date.now(); save(); buoc = "dat1"; nhap = ""; veKhoa(); }
-  else if (tl !== null) veKhoa("Chưa đúng phép tính");
-}
 document.addEventListener("keydown", e => { if (!$("#lock")) return;
   if (/^[0-9]$/.test(e.key)) { e.preventDefault(); phim(e.key); } else if (e.key === "Backspace") { e.preventDefault(); phim("⌫"); } });
-function moKhoa() { sessionStorage.setItem("cuaHang_mo", "1"); $("#khoaLai").style.display = ""; ve(); }
-$("#khoaLai").onclick = () => { sessionStorage.removeItem("cuaHang_mo"); $("#khoaLai").style.display = "none"; buoc = "mo"; veKhoa(); };
+function moKhoa() { sessionStorage.setItem("cuaHang_mo", "1"); sessionStorage.setItem("ll_bm_ok", "1"); $("#khoaLai").style.display = ""; ve(); }
+$("#khoaLai").onclick = () => { sessionStorage.removeItem("cuaHang_mo"); sessionStorage.removeItem("ll_bm_ok"); $("#khoaLai").style.display = "none"; buoc = "mo"; veKhoa(); };
 
 /* ---------- trang quản lý ---------- */
 function ve() {
@@ -226,8 +223,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 // Chờ lấy dữ liệu từ kho chung (mã số bố mẹ dùng chung mọi máy) rồi mới hiện màn khoá
 $("#app").innerHTML = `<div class="card lock"><h2>⏳ Đang kết nối…</h2></div>`;
 let batDau = false;
-function vao() { if (batDau) return; batDau = true; S = ViSao.doc(); buoc = S.cauHinh.pin ? "mo" : "dat1";
-  if (S.cauHinh.pin && sessionStorage.getItem("cuaHang_mo") === "1") moKhoa(); else veKhoa(); }
+function vao() { if (batDau) return; batDau = true; S = ViSao.doc(); buoc = "mo";
+  if (sessionStorage.getItem("cuaHang_mo") === "1" || sessionStorage.getItem("ll_bm_ok") === "1") moKhoa(); else veKhoa(); }
 ViSao.dongBoMay().then(vao); setTimeout(vao, 5000);
 ViSao.khiDoi(() => { if (!batDau) return; if ($("#lock")) { S = ViSao.doc(); if (buoc === "dat1" && S.cauHinh.pin && !nhap) { buoc = "mo"; veKhoa(); } return; }
   if (!document.activeElement || !document.activeElement.matches("input, select")) ve(); });
