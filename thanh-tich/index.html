@@ -90,8 +90,8 @@ function minutes(evts) {                     // ước tính thời gian chơi: 
   for (let i = 1; i < ts.length; i++) s += Math.min(120, (ts[i] - ts[i - 1]) / 1000);
   return Math.round(s / 60);
 }
-const GH_MD = { lucie: 45, lucas: 30 };          // giống games/anh-chung/dem-gio.js
-function gioiHan(c) { return (readJSON("gioiHanChoi") || {})[c] || GH_MD[c]; }
+const GH_MD = { lucie: 60, lucas: 60 };          // 1 giờ/bé hàng ngày (giống games/anh-chung/dem-gio.js)
+function gioiHan(c) { const g = readJSON("gioiHanChoi") || {}; return g._v2 ? (g[c] || GH_MD[c]) : GH_MD[c]; }
 function phutThat(c, evts) {                  // giờ chơi thật (đồng hồ trong game, cộng mọi máy); chưa có thì ước tính
   let s = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf("gioChoi_") === 0) s += ((readJSON(k) || {})[dayKey(now)] || {})[c] || 0; }
   return s ? Math.round(s / 60) : minutes(evts);
@@ -150,13 +150,21 @@ function render() {
         <div class="cg"><b>Rung Chuông Vàng:</b> ${rc.thang || 0} lần rung chuông · chơi ${rc.luot || 0} lượt${rc.xaNhat ? " · xa nhất câu " + rc.xaNhat + "/10" : ""}<div class="ic">${"🔔".repeat(Math.min(rc.thang || 0, 30)) || "<span class='empty'>Chưa rung chuông lần nào</span>"}</div></div>
       </div>
       <div class="tip">${tip}</div>
-      <label class="han">⏱ Giới hạn chơi mỗi ngày của ${K.name}: <select data-c="${c}">${[20,30,45,60,90,120].map(m => `<option value="${m}"${m === gioiHan(c) ? " selected" : ""}>${m} phút</option>`).join("")}</select></label>`;
-    el.querySelector(".han select").onchange = e => { const g = readJSON("gioiHanChoi") || {}; g[c] = Number(e.target.value); localStorage.setItem("gioiHanChoi", JSON.stringify(g)); render(); };
+      <label class="han">🔒 Giới hạn chơi mỗi ngày của ${K.name}: <select data-c="${c}">${[30,45,60,75,90,120].map(m => `<option value="${m}"${m === gioiHan(c) ? " selected" : ""}>${m} phút</option>`).join("")}</select></label>`;
+    el.querySelector(".han select").onchange = e => {
+      const moi = Number(e.target.value), cu = gioiHan(c);
+      const apDung = () => { const g = readJSON("gioiHanChoi") || {}; g._v2 = 1; g[c] = moi; localStorage.setItem("gioiHanChoi", JSON.stringify(g)); render(); };
+      if (window.KhoaBoMe) {
+        e.target.value = String(cu);
+        window.KhoaBoMe.yeuCau("Nhập mật mã bố mẹ để đổi giới hạn giờ chơi", apDung);
+      } else apDung();
+    };
     box.appendChild(el);
   });
 }
 render();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
+window.addEventListener("dongbo", () => render());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 </script>
 <script src="../games/anh-chung/anh-that.js" defer></script>
 </body>

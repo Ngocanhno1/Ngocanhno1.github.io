@@ -308,7 +308,11 @@ $("#kqLai").onclick = () => batDau(lv);
 
 // ---------- HŨ TIẾT KIỆM (bố mẹ) ----------
 let huBe = "lucie";
-function moHu() { huBe = be || "lucie"; veHu(); $("#mHu").classList.add("on"); setTimeout(() => $("#mHu button").focus(), 30); }
+function moHu() {
+  const mo = () => { huBe = be || "lucie"; veHu(); $("#mHu").classList.add("on"); setTimeout(() => $("#mHu button").focus(), 30); };
+  if (window.KhoaBoMe) window.KhoaBoMe.yeuCau("Nhập mật mã bố mẹ để mở Hũ Tiết Kiệm", mo);
+  else mo();
+}
 $("#bHu").onclick = moHu; $("#bHu2").onclick = moHu; $("#huDong").onclick = () => { xacNhanDoi = null; $("#mHu").classList.remove("on"); if (be && $("#sMap").classList.contains("on")) veMap(); };
 function veHu(msg) {
   const o = doc(huBe);

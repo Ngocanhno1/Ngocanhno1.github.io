@@ -6,7 +6,7 @@
    Giới hạn mặc định ở GIOI_HAN; bố mẹ đổi được trên trang Bảng thành tích (khóa "gioiHanChoi"). */
 (function () {
   if (window.DemGio) return;
-  var GIOI_HAN = { lucie: 45, lucas: 30 };                // phút mỗi ngày
+  var GIOI_HAN = { lucie: 60, lucas: 60 };                // 1 giờ (60 phút) mỗi bé hàng ngày
   var NGHI = 120, BUOC = 5;                             // không chạm quá 120 giây thì thôi đếm
   var TEN = { lucie: "Tường San", lucas: "Tường Minh" };
   var LS = localStorage;
@@ -15,7 +15,12 @@
   var may = LS.getItem("_db_may"); if (!may) { may = Math.random().toString(36).slice(2, 10); LS.setItem("_db_may", may); }
   var KHOA = "gioChoi_" + may;
 
-  function gioiHan(c) { var g = rd("gioiHanChoi", {}); return (g[c] || GIOI_HAN[c] || 45); }
+  function gioiHan(c) {
+    var g = rd("gioiHanChoi", {});
+    // Nếu chưa nâng cấp mốc mới (_v2), áp dụng mặc định mới 60 phút/bé
+    if (!g._v2) return GIOI_HAN[c] || 60;
+    return (g[c] || GIOI_HAN[c] || 60);
+  }
   function themGio(c) { var x = rd("gioThem", {}); return (x[ngay()] || {})[c] || 0; }
   // Tổng giây hôm nay của bé c trên mọi máy
   function giayHomNay(c, t) {
@@ -93,23 +98,53 @@
     try { if (window.AudioContext && window.__nhacCtx) window.__nhacCtx.suspend(); } catch (e) {}
     man = document.createElement("div"); man.id = "dgMan"; man.setAttribute("data-giu-icon", "");
     var anh = window.MatThat ? MatThat.url(c) : "/img/" + c + ".webp";
+    var phutThem = 15;
     man.innerHTML = '<img src="' + anh + '" alt=""><h1>🌙 Giờ nghỉ mắt rồi!</h1>' +
-      "<p>Hôm nay " + TEN[c] + " đã chơi đủ " + (gioiHan(c) + themGio(c)) + " phút. Con giỏi lắm! Mình nhìn ra xa, uống nước, vận động một chút nhé. Mai mình chơi tiếp, game đã lưu sẵn rồi.</p>" +
+      "<p>Hôm nay " + TEN[c] + " đã chơi đủ " + (gioiHan(c) + themGio(c)) + " phút. Con giỏi lắm! Nếu muốn chơi thêm thì nhờ bố mẹ nhập mật mã nhé.</p>" +
       '<a href="/">🏠 Về trang chủ</a>' +
-      '<div class="bm">👨‍👩‍👧 Bố mẹ cho thêm 15 phút — mật mã: <input type="password" inputmode="numeric" maxlength="4" placeholder="••••" id="dgDap"><button id="dgOk">Đồng ý</button></div>';
+      '<div class="bm" style="flex-direction:column;gap:10px;max-width:340px;width:100%">' +
+        '<div style="font-weight:800;color:#4c1d95;">🔒 Bố mẹ cho chơi thêm:</div>' +
+        '<div style="display:flex;gap:8px;justify-content:center;">' +
+          '<button type="button" class="dg-p" data-m="15" style="background:#7c4dff;color:#fff;padding:6px 14px;font-size:15px;">+15 phút</button>' +
+          '<button type="button" class="dg-p" data-m="30" style="background:#e2e8f0;color:#334155;padding:6px 14px;font-size:15px;">+30 phút</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;justify-content:center;">' +
+          '<input type="password" inputmode="numeric" maxlength="4" placeholder="Mã 4 số" id="dgDap" style="text-align:center;letter-spacing:4px;">' +
+          '<button type="button" id="dgOk">Đồng ý</button>' +
+        '</div>' +
+        '<div id="dgPad" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;">' +
+          ["1","2","3","4","5","6","7","8","9","0"].map(function (k) { return '<button type="button" data-dk="' + k + '" style="background:#ede9fe;color:#3b0764;padding:8px 0;border-radius:10px;font-size:17px;">' + k + "</button>"; }).join("") +
+        '</div>' +
+      '</div>';
     document.body.appendChild(man);
-    noi("Giờ nghỉ mắt rồi! Hôm nay " + TEN[c] + " đã chơi đủ rồi. Mai mình chơi tiếp nhé!");
+    noi("Giờ nghỉ mắt rồi! Hôm nay " + TEN[c] + " đã chơi đủ rồi. Muốn chơi thêm thì xin bố mẹ nhé!");
     var ip = man.querySelector("#dgDap");
+    man.querySelectorAll(".dg-p").forEach(function (b) {
+      b.onclick = function () {
+        phutThem = Number(b.getAttribute("data-m")) || 15;
+        man.querySelectorAll(".dg-p").forEach(function (x) {
+          var on = x === b;
+          x.style.background = on ? "#7c4dff" : "#e2e8f0";
+          x.style.color = on ? "#fff" : "#334155";
+        });
+      };
+    });
     function duyetThemGio() {
       if (String(ip.value || "").trim() === "0112") {
-        var k = ngay(), x = {}; x[k] = rd("gioThem", {})[k] || {}; x[k][c] = (x[k][c] || 0) + 15; LS.setItem("gioThem", JSON.stringify(x));
+        var k = ngay(), x = {}; x[k] = rd("gioThem", {})[k] || {}; x[k][c] = (x[k][c] || 0) + phutThem; LS.setItem("gioThem", JSON.stringify(x));
         moKhoa(); veDongHo(c);
       } else {
         ip.value = ""; ip.placeholder = "Sai mã";
       }
     }
+    man.querySelectorAll("[data-dk]").forEach(function (b) {
+      b.onclick = function () {
+        if (ip.value.length < 4) ip.value += b.getAttribute("data-dk");
+        if (ip.value.length === 4) duyetThemGio();
+      };
+    });
     man.querySelector("#dgOk").onclick = duyetThemGio;
-    ip.oninput = function () { if (String(ip.value || "").trim() === "0112") duyetThemGio(); };
+    ip.oninput = function () { if (String(ip.value || "").trim().length === 4) duyetThemGio(); };
     ip.onkeydown = function (e) { if (e.key === "Enter") duyetThemGio(); };
     man.addEventListener("keydown", function (e) { e.stopPropagation(); }, true);
   }

@@ -1,8 +1,8 @@
-/* Đồng bộ bản lưu game giữa các máy (TV LG, iPhone, iPad, máy tính) — V2 Âm thầm & Gọn sạch.
-   - Mọi game vẫn lưu vào localStorage như cũ; tự đẩy lên Google Apps Script và tự kéo bản mới nhất về âm thầm.
-   - KHÔNG hiện thanh thông báo tím gây chướng mắt trên Trang chủ / Cửa hàng / Bảng thành tích hoặc khi chỉ đổi dữ liệu của game khác.
-   - Chỉ hiện nhắc siêu gọn (tự tắt sau 5 giây, có nút ✕) khi ĐANG CHƠI dở đúng game đó mà máy khác có bản lưu mới hơn.
-   - Nút 🏠 về trang chủ chỉ tự thêm khi trang chưa có nút Trang chủ riêng, đặt gọn góc trên trái (không lơ lửng giữa màn hình).
+/* Đồng bộ hồ sơ game TỰ ĐỘNG & ÂM THẦM 100% giữa mọi máy (TV LG, iPhone, iPad, máy tính) — V3.
+   - Tự đẩy bản lưu lên Google Apps Script và tự kéo bản mới nhất về âm thầm khi mở trang / quay lại tab.
+   - KHÔNG BAO GIỜ hiện bảng thông báo / thanh nhắc đồng bộ gây chướng mắt ở bất kỳ trang nào.
+   - Cung cấp cổng mật mã bố mẹ dùng chung duy nhất (0112) qua window.KhoaBoMe.
+   - Nút 🏠 về trang chủ chỉ tự thêm khi trang chưa có nút Trang chủ riêng, đặt gọn góc trên trái.
 */
 (function () {
   var URL_DB = "https://script.google.com/macros/s/AKfycbxO0r_6HU7VIa6H-KXi-3c1o3I3wQ0V-KgmEenxY-xfz0n4wZpUzdgacRBIhKzIdd77XA/exec";
@@ -18,7 +18,7 @@
   for (var i = 0; i < LS.length; i++) { var k0 = LS.key(i); if (dongBoDuoc(k0) && !tg[k0]) { tg[k0] = 1000; cho[k0] = 1; } }
   ghiMeta();
 
-  var keoXong = false, daCham = false;
+  var keoXong = false, daCham = false, lanKeoCuoi = 0;
   function danhDau(k) { tg[k] = (keoXong || daCham) ? Date.now() : 1001; cho[k] = 1; ghiMeta(); henGui(); }
   Storage.prototype.setItem = function (k, v) {
     goc.set.call(this, k, v);
@@ -78,10 +78,17 @@
     try { navigator.sendBeacon(URL_DB, new Blob([JSON.stringify({ muc: muc })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
   }
   addEventListener("pagehide", guiGap);
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { if (hen) { clearTimeout(hen); hen = null; } gui(); } });
-  addEventListener("online", function () { gui(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      if (hen) { clearTimeout(hen); hen = null; }
+      gui();
+    } else if (Date.now() - lanKeoCuoi > 20000) {
+      keo();
+    }
+  });
+  addEventListener("online", function () { gui(); keo(); });
 
-  // Xác định khóa nào thực sự ảnh hưởng trực tiếp tới màn game hiện tại
+  // Xác định khóa lưu riêng của game hiện tại (chỉ dùng để tự nạp mới khi chưa kịp chạm vào game)
   var GAME_KEY_MAP = {
     "tho-mo-nhi": /^thomo/i,
     "pho-cho-nhi": /^phocho/i,
@@ -108,6 +115,7 @@
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, function () { daCham = true; }, { capture: true, once: true }); });
 
   function keo() {
+    lanKeoCuoi = Date.now();
     return fetch(URL_DB, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) return;
       var xa = j.luu || {}, viec = [];
@@ -126,41 +134,22 @@
       return Promise.all(viec).then(function (doi) {
         doi = doi.filter(Boolean); ghiMeta(); gui();
         if (!doi.length) return;
+        // Phát sự kiện để trang chủ / cửa hàng / bảng thành tích tự cập nhật âm thầm
         window.dispatchEvent(new CustomEvent("dongbo", { detail: doi }));
 
-        // Chỉ xử lý làm mới nếu ĐANG Ở TRONG GAME và bản lưu của CHÍNH GAME ĐÓ thay đổi từ máy khác
+        // Nếu đang mở game mà chưa chạm vào màn hình (vừa mở < 6s) và chính game đó có bản lưu mới -> nạp lại 1 lần âm thầm
         var mauGame = timMauKhoaGameHienTai();
-        if (!mauGame) return; // Trang chủ, Bảng thành tích, Cửa hàng tự cập nhật âm thầm không hiện thông báo
-        var coDoiGameNay = doi.some(function (k) { return mauGame.test(k); });
-        if (!coDoiGameNay) return;
-
+        if (!mauGame) return;
+        if (!doi.some(function (k) { return mauGame.test(k); })) return;
         var daTai = false; try { daTai = sessionStorage.getItem("_db_tai") === "1"; } catch (e) {}
-        if (!daCham && !daTai && Date.now() - t0 < 8000) {
+        if (!daCham && !daTai && Date.now() - t0 < 6000) {
           try { sessionStorage.setItem("_db_tai", "1"); } catch (e) {}
           window.__dangTaiLai = true;
           location.reload();
-        } else {
-          baoGon();
         }
+        // Không hiện bất kỳ thông báo/thanh nhắc nào trên màn hình
       });
     }).catch(function () {}).then(function () { keoXong = true; });
-  }
-
-  function baoGon() {
-    if (!document.body || document.getElementById("ll-sync-toast")) return;
-    var d = document.createElement("div");
-    d.id = "ll-sync-toast";
-    d.setAttribute("data-giu-icon", "");
-    d.style.cssText = "position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9990;display:flex;align-items:center;gap:8px;background:rgba(30,41,59,.92);color:#f8fafc;border:1.5px solid rgba(167,139,250,.7);font:700 13px/1.2 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);max-width:92vw;";
-    d.innerHTML = '<span>☁️ Có tiến độ mới từ máy khác</span>' +
-      '<button type="button" id="ll-sync-reload" style="border:0;background:#7c4dff;color:#fff;font:800 12px system-ui,sans-serif;padding:4px 10px;border-radius:999px;cursor:pointer;">Chơi tiếp</button>' +
-      '<button type="button" id="ll-sync-close" aria-label="Đóng" style="border:0;background:transparent;color:#cbd5e1;font:800 14px system-ui,sans-serif;padding:2px 6px;cursor:pointer;">✕</button>';
-    document.body.appendChild(d);
-    var bOk = document.getElementById("ll-sync-reload");
-    var bNo = document.getElementById("ll-sync-close");
-    if (bOk) bOk.onclick = function () { location.reload(); };
-    if (bNo) bNo.onclick = function () { if (d.parentNode) d.parentNode.removeChild(d); };
-    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 5500);
   }
 
   try { if (sessionStorage.getItem("_db_tai") === "1") setTimeout(function () { sessionStorage.removeItem("_db_tai"); }, 20000); } catch (e) {}
@@ -168,7 +157,88 @@
   window.DongBo = { gui: gui, keo: keo, san: san };
 })();
 
-/* Nút 🏠 về trang chủ — chỉ gắn khi trang CHƯA có nút Trang chủ riêng, đặt gọn góc trên trái (không lơ lửng giữa màn hình) */
+/* Cổng mật mã Bố Mẹ thống nhất toàn hệ thống: duy nhất 0112 */
+(function () {
+  var MA = "0112";
+  function daMo() {
+    try { return sessionStorage.getItem("ll_bm_ok") === "1" || sessionStorage.getItem("cuaHang_mo") === "1"; } catch (e) { return false; }
+  }
+  function danhDauMo() {
+    try { sessionStorage.setItem("ll_bm_ok", "1"); sessionStorage.setItem("cuaHang_mo", "1"); } catch (e) {}
+  }
+  function yeuCau(tieuDe, onOk, luonHoi) {
+    if (!luonHoi && daMo()) { if (typeof onOk === "function") onOk(); return; }
+    if (!document.body) return;
+    var old = document.getElementById("ll-pin-global");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement("div");
+    wrap.id = "ll-pin-global";
+    wrap.setAttribute("data-giu-icon", "");
+    wrap.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;padding:14px;";
+    var nhap = "";
+    function dong() {
+      document.removeEventListener("keydown", onKey, true);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    function ve(loi) {
+      var dots = "";
+      for (var d = 0; d < 4; d++) {
+        dots += '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;margin:0 6px;border:2px solid #fde047;background:' + (d < nhap.length ? "#fde047" : "transparent") + ';"></span>';
+      }
+      var keys = ["1","2","3","4","5","6","7","8","9","⌫","0","✔"];
+      var pad = "";
+      for (var i = 0; i < keys.length; i++) {
+        pad += '<button type="button" data-pk="' + keys[i] + '" style="height:48px;border:2px solid #475569;border-radius:12px;background:#0f172a;color:#fff;font-size:20px;font-weight:800;cursor:pointer;">' + keys[i] + "</button>";
+      }
+      wrap.innerHTML =
+        '<div style="background:linear-gradient(145deg,#1e1b4b,#312e81);color:#f8fafc;border:2px solid #fbbf24;border-radius:20px;padding:22px;max-width:340px;width:100%;font-family:system-ui,-apple-system,sans-serif;text-align:center;position:relative;">' +
+          '<button type="button" id="ll-pin-close" style="position:absolute;top:10px;right:10px;border:0;background:#ef4444;color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:10px;cursor:pointer;">Đóng</button>' +
+          '<div style="font-size:18px;font-weight:800;color:#fde047;margin-bottom:6px;">🔒 Mật mã Bố Mẹ</div>' +
+          '<div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">' + (tieuDe || "Nhập mật mã 4 chữ số của bố mẹ") + "</div>" +
+          '<div style="margin-bottom:12px;">' + dots + "</div>" +
+          '<div style="min-height:18px;margin-bottom:10px;font-size:13px;color:#fda4af;font-weight:700;">' + (loi || "") + "</div>" +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto;">' + pad + "</div>" +
+        "</div>";
+      var btnClose = wrap.querySelector("#ll-pin-close");
+      if (btnClose) btnClose.onclick = dong;
+      var btns = wrap.querySelectorAll("[data-pk]");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].onclick = function () { bam(this.getAttribute("data-pk")); };
+      }
+    }
+    function kiemTra() {
+      if (nhap === MA) {
+        if (!luonHoi) danhDauMo();
+        dong();
+        if (typeof onOk === "function") onOk();
+      } else {
+        nhap = "";
+        ve("Mật mã chưa đúng, bố mẹ nhập lại nhé!");
+      }
+    }
+    function bam(k) {
+      if (k === "⌫") { nhap = nhap.slice(0, -1); ve(""); return; }
+      if (k === "✔") { if (nhap.length === 4) kiemTra(); return; }
+      if (nhap.length < 4) nhap += k;
+      if (nhap.length === 4) kiemTra();
+      else ve("");
+    }
+    function onKey(e) {
+      if (!document.getElementById("ll-pin-global")) { document.removeEventListener("keydown", onKey, true); return; }
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); dong(); return; }
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); bam(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); e.stopPropagation(); bam("⌫"); }
+      else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); bam("✔"); }
+    }
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) dong(); });
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(wrap);
+    ve("");
+  }
+  window.KhoaBoMe = { MA: MA, daMo: daMo, danhDauMo: danhDauMo, yeuCau: yeuCau };
+})();
+
+/* Nút 🏠 về trang chủ — chỉ gắn khi trang CHƯA có nút Trang chủ riêng, đặt gọn góc trên trái */
 (function () {
   var p = location.pathname.replace(/index\.html$/, "");
   if (p === "/" || p === "" || /\/tc\/$|\/bo-me\/$|\/trang-thai\/$|\/theo-doi-gemini\/$/i.test(p)) return;

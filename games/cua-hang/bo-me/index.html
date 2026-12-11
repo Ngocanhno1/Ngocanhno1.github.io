@@ -132,12 +132,9 @@ function phim(k) {
 }
 function xong() {
   if (buoc === "mo") {
-    if (nhap === PIN_BO_ME || (S.cauHinh.pin && nhap === S.cauHinh.pin)) { nhap = ""; return moKhoa(); }
+    if (nhap === PIN_BO_ME) { nhap = ""; return moKhoa(); }
     nhap = ""; return veKhoa("Mật mã chưa đúng, bố mẹ thử lại nhé");
   }
-  if (buoc === "dat1") { tam = nhap; nhap = ""; buoc = "dat2"; return veKhoa(); }
-  if (buoc === "dat2") { if (nhap === tam) { S = ViSao.doc(); S.cauHinh.pin = nhap; S.suaCH = Date.now(); save(); nhap = ""; return moKhoa(); }
-    nhap = ""; buoc = "dat1"; return veKhoa("Hai lần nhập không khớp, đặt lại nhé"); }
 }
 document.addEventListener("keydown", e => { if (!$("#lock")) return;
   if (/^[0-9]$/.test(e.key)) { e.preventDefault(); phim(e.key); } else if (e.key === "Backspace") { e.preventDefault(); phim("⌫"); } });
@@ -183,7 +180,7 @@ function ve() {
   <div class="card"><h2>⚙️ Cách tính CIECAS</h2><div class="set">
     <span>Bao nhiêu câu trả lời đúng thì được 1 CIECAS?</span><input type="number" min="1" max="50" id="cauMoiSao" value="${S.cauHinh.cauMoiSao}">
     <span>Mỗi cúp giành được trong game được mấy CIECAS?</span><input type="number" min="0" max="100" id="saoMoiCup" value="${S.cauHinh.saoMoiCup}">
-    <span>Đổi mã số bố mẹ</span><button class="b soft" id="doiMa">Đổi mã</button></div>
+    <span>Mật mã quản lý bố mẹ</span><span style="font-weight:800;color:#5f3dc4;">Thống nhất toàn bộ trang: 0112</span></div>
     <p class="muted">Áp dụng cho CIECAS kiếm từ bây giờ, CIECAS con đã có giữ nguyên. CIECAS được cộng từ mọi máy các con chơi (TV, điện thoại, máy tính) và dùng chung một ví: bố mẹ duyệt trên điện thoại được. ${ViSao.daNoi === false ? "<b style=\"color:#e03131\">Máy này đang mất mạng, sẽ tự gửi khi có mạng lại.</b>" : ""}</p></div>
 
   <div class="card"><h2>📜 Quà đã duyệt</h2>
@@ -216,7 +213,6 @@ function gan() {
   $("#them").onclick = () => { S = ViSao.doc(); S.qua.push({ id: "q" + Date.now(), icon: "🎁", ten: "Quà mới", gia: 30, cho: "ca" }); S.suaQua = Date.now(); save(); ve();
     const ins = document.querySelectorAll(".gift .nameI"); const last = ins[ins.length - 1]; last.focus(); last.select(); };
   ["cauMoiSao", "saoMoiCup"].forEach(k => $("#" + k).onchange = e => { S = ViSao.doc(); S.cauHinh[k] = Math.max(k === "cauMoiSao" ? 1 : 0, Math.round(+e.target.value) || 0); S.suaCH = Date.now(); save(); });
-  $("#doiMa").onclick = () => { buoc = "dat1"; nhap = ""; veKhoa(); };
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#lock") && !document.activeElement.matches("input")) { S = ViSao.dongBo(); ve(); } });
 
