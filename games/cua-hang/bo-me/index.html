@@ -159,7 +159,7 @@ function ve() {
     const v = S.vi[c], tieu = S.don.filter(d => d.c === c && d.tt !== "tuchoi").reduce((a, d) => a + d.gia, 0);
     const dc = S.dieuChinh.filter(d => d.c === c), cong = dc.reduce((a, d) => a + d.n, 0);
     return `<div class="kid"><div class="hd"><img class="face ${c}" src="${BE[c].img}" alt=""><b>${BE[c].ten}</b><span class="bal">${XU} ${ViSao.soDu(S, c)}</span></div>
-      <div class="sum">Kiếm từ trò chơi: ${v.kiem + Object.values(S.mayKhac || {}).reduce((t, m) => t + (+m[c] || 0), 0)} · Bố mẹ thưởng/bớt: ${cong >= 0 ? "+" : ""}${cong} · Đã đổi quà: ${tieu}</div>
+      <div class="sum">Kiếm từ trò chơi: ${((S.goc && +S.goc[c]) || 0) + v.kiem + Object.values(S.mayKhac || {}).reduce((t, m) => t + (+m[c] || 0), 0)} · Bố mẹ thưởng/bớt: ${cong >= 0 ? "+" : ""}${cong} · Đã đổi quà: ${tieu}</div>
       <div class="chips">${DIEM.map(([ly, n]) => `<button class="chip ${n > 0 ? "cong" : "tru"}" data-cong="${c}" data-n="${n}" data-ly="${ly}">${n > 0 ? "+" : "−"}${Math.abs(n)} ${ly}</button>`).join("")}</div>
       <div class="adj"><input type="text" id="lyDo_${c}" placeholder="Lý do khác, vd: con ngoan">
         ${[5, 10].map(n => `<button class="b soft" data-cong="${c}" data-n="${n}">+${n}</button>`).join("")}

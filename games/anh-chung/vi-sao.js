@@ -98,7 +98,7 @@
   function soDu(s, c) {
     if (typeof s === "string") { c = s; s = doc(); }
     if (!s || !s.vi || !s.vi[c]) return 0;
-    var v = s.vi[c], tieu = 0, cong = 0, may = s.mayKhac || {};
+    var v = s.vi[c], tieu = 0, cong = (s.goc && +s.goc[c]) || 0, may = s.mayKhac || {};
     Object.keys(may).forEach(function (k) { cong += (may[k] && +may[k][c]) || 0; });
     (s.don || []).forEach(function (d) { if (d.c === c && d.tt !== "tuchoi") tieu += d.gia; });
     (s.dieuChinh || []).forEach(function (d) { if (d.c === c) cong += d.n; });
@@ -167,17 +167,37 @@
         if (mt && (mt.sua || 0) > (v.suaMt || 0)) { v.mucTieu = mt.id || null; v.suaMt = mt.sua; doi = true; }
         else if ((v.suaMt || 0) > ((mt && mt.sua) || 0)) vua["mucTieu/" + c] = { id: v.mucTieu || null, sua: v.suaMt };
       });
-      // CIECAS các máy khác đếm được
-      var tb = C.thietBi || {}, khac = {};
-      Object.keys(tb).forEach(function (k) { if (k !== MAY && tb[k]) khac[k] = { lucie: +tb[k].lucie || 0, lucas: +tb[k].lucas || 0 }; });
+      // CHỐT SỔ 12/12/2026: trước đây ví bị chép nguyên giữa các máy nên mỗi máy đều mang gần đủ số CIECAS của cả nhà,
+      // cộng các máy lại thành bị nhân đôi/nhân ba. Chốt một lần: CIECAS đã kiếm = máy cao nhất (nếu thấy bị cộng trùng),
+      // từ đó mỗi máy chỉ đếm phần kiếm thêm sau mốc chốt.
+      var tb = C.thietBi || {}, khac = {}, CS = C.chotSo;
+      if (!CS || !CS.luc) {
+        var tb2 = {}; Object.keys(tb).forEach(function (k) { tb2[k] = tb[k]; });
+        tb2[MAY] = { lucie: s.vi.lucie.kiem, lucas: s.vi.lucas.kiem };
+        CS = { luc: Date.now(), may: MAY };
+        KIDS.forEach(function (c) {
+          var tong = 0, max = 0;
+          Object.keys(tb2).forEach(function (k) { var n = +(tb2[k] && tb2[k][c]) || 0; tong += n; if (n > max) max = n; });
+          CS[c] = tong > max * 1.3 ? max : tong; CS["truoc_" + c] = tong;
+        });
+        vua.chotSo = CS;
+      }
+      if (s.chot !== CS.luc) {
+        s.chot = CS.luc; s.goc = { lucie: +CS.lucie || 0, lucas: +CS.lucas || 0 };
+        KIDS.forEach(function (c) { s.vi[c].kiem = 0; });
+        doi = true;
+      }
+      Object.keys(tb).forEach(function (k) {
+        if (k !== MAY && tb[k] && tb[k].chot === CS.luc) khac[k] = { lucie: +tb[k].lucie || 0, lucas: +tb[k].lucas || 0 };
+      });
       if (JSON.stringify(khac) !== JSON.stringify(s.mayKhac || {})) doi = true;
       s.mayKhac = khac;
       var cua = tb[MAY] || {};
-      if (cua.lucie !== s.vi.lucie.kiem || cua.lucas !== s.vi.lucas.kiem)
-        vua["thietBi/" + MAY] = { lucie: s.vi.lucie.kiem, lucas: s.vi.lucas.kiem, t: Date.now(), ua: (navigator.userAgent || "").slice(0, 60) };
+      if (cua.lucie !== s.vi.lucie.kiem || cua.lucas !== s.vi.lucas.kiem || cua.chot !== CS.luc)
+        vua["thietBi/" + MAY] = { lucie: s.vi.lucie.kiem, lucas: s.vi.lucas.kiem, chot: CS.luc, t: Date.now(), ua: (navigator.userAgent || "").slice(0, 60) };
       luuTho(s);
       var gui = Object.keys(vua).length ? fetch(MAY_CHU + ".json", { method: "PATCH", body: JSON.stringify(vua) }) : null;
-      var dau = JSON.stringify([s.don, s.dieuChinh, s.qua, s.cauHinh, s.mayKhac, s.vi.lucie.mucTieu, s.vi.lucas.mucTieu]);
+      var dau = JSON.stringify([s.goc, s.don, s.dieuChinh, s.qua, s.cauHinh, s.mayKhac, s.vi.lucie.mucTieu, s.vi.lucas.mucTieu]);
       if (doi || dau !== lanCuoi) { lanCuoi = dau; nghe.forEach(function (f) { try { f(s); } catch (e) {} }); }
       window.ViSao.daNoi = true;
       return gui;
