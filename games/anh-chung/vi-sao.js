@@ -24,7 +24,9 @@
     { id: "q10", icon: "🍨", ten: "Một cây kem", gia: 200, cho: "ca" },
     { id: "q11", icon: "🥛", ten: "Một hộp sữa con thích", gia: 200, cho: "ca" }
   ];
-  function rd(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  var daDoc = null;                      // ghi lại các khóa đã đọc khi đếm cúp (để biết cúp đến từ máy khác)
+  function rd(k) { if (daDoc) daDoc.push(k); try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function tuMayKhac(ks) { var D = window.DongBo; return !!(D && D.tuXa && ks.length && ks.every(function (k) { return D.tuXa(k); })); }
   function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 
   // Số cúp hiện có của từng bé trong mỗi game (giống bảng CUPS ở trang chủ)
@@ -60,19 +62,32 @@
   // Đếm câu đúng và cúp mới kể từ lần trước, quy ra sao
   function dongBo() {
     var s = doc(), ch = s.cauHinh, log = rd("giaDinh_nhatKy") || [], now = Date.now();
+    var may = localStorage.getItem("cuaHang_may") || "";
+    // 12/12/2026: nhật ký nay được gộp giữa các máy -> mỗi máy chỉ đếm câu do CHÍNH MÁY MÌNH ghi (mã máy e.m),
+    // câu của máy khác đã được máy đó đếm và gửi lên Firebase (thietBi). Lần đầu: coi như đã đếm hết nhật ký cũ.
+    if (!s.moc2) {
+      KIDS.forEach(function (c) {
+        var v = s.vi[c];
+        log.forEach(function (e) { if (e && e.c === c && e.t > (v.mocT || 0)) v.mocT = e.t; });
+      });
+      s.moc2 = 1;
+    }
     KIDS.forEach(function (c) {
       var v = s.vi[c], moc = v.mocT || 0, maxT = moc;
       log.forEach(function (e) {
         if (!e || e.c !== c || !e.t || e.t <= moc) return;
+        if (e.m && e.m !== may) return;
         if (e.t > maxT) maxT = e.t;
-        if (!e.ok) return;
+        if (!e.ok || e.g === "bo-me-thuong") return;
         v.du += 1;
         if (v.du >= ch.cauMoiSao) { var n = Math.floor(v.du / ch.cauMoiSao); v.du -= n * ch.cauMoiSao; v.kiem += n; congNgay(v, e.t, n); }
       });
       v.mocT = maxT;
       Object.keys(CUP).forEach(function (g) {
-        var n = 0; try { n = CUP[g](c) || 0; } catch (e) {}
+        var n = 0; daDoc = []; try { n = CUP[g](c) || 0; } catch (e) {}
+        var ks = daDoc; daDoc = null;
         var cu = v.cupMax[g] || 0;
+        if (n > cu && tuMayKhac(ks)) { v.cupMax[g] = n; return; }   // cúp giành trên máy khác: máy đó đã cộng CIECAS
         if (n > cu) { var them = (n - cu) * ch.saoMoiCup; v.kiem += them; congNgay(v, now, them); v.cupMax[g] = n; }
       });
     });

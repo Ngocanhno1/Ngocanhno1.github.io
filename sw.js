@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261211-dongbo-amtham-60phut-0112";
+const CACHE = "ngocanh-v20261212-dongbo-ipad-tv";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
