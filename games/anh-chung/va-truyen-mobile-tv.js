@@ -133,8 +133,8 @@
           }
           vid.addEventListener("error", khoiPhucAnh);
           setTimeout(function () {
-            if (vid.parentNode && vid.readyState < 2 && vid.videoWidth === 0) khoiPhucAnh();
-          }, 5000);
+            if (vid.parentNode && vid.readyState === 0 && vid.networkState === 3 && vid.videoWidth === 0) khoiPhucAnh();
+          }, 15000);
         })(v);
       }
     } catch (e) {}
