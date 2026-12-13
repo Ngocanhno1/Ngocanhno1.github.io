@@ -816,6 +816,7 @@ function startSiblingBattle() {
     mode: "battle", title: "⚔️ Đấu Trường Chị Em: Lucie vs Lucas",
     turn: "lucie", target: 7,
     scores: { lucie: 0, lucas: 0 },
+    turnsDone: { lucie: 0, lucas: 0 },
     pools: { lucie: qLucie, lucas: qLucas },
     ptrs: { lucie: 0, lucas: 0 },
     combo: 0, answered: false, qStart: Date.now()
@@ -895,13 +896,18 @@ function renderQuiz() {
       </div>`;
   } else if (session.mode === "battle") {
     const k = session.turn;
-    const p1 = Math.round((session.scores.lucie / session.target) * 100);
-    const p2 = Math.round((session.scores.lucas / session.target) * 100);
+    const dynTarget = Math.max(session.target, session.scores.lucie, session.scores.lucas);
+    const p1 = Math.min(100, Math.round((session.scores.lucie / dynTarget) * 100));
+    const p2 = Math.min(100, Math.round((session.scores.lucas / dynTarget) * 100));
+    const roundNum = Math.min(session.turnsDone.lucie, session.turnsDone.lucas) + 1;
+    const isSuddenDeath = session.scores.lucie >= session.target && session.scores.lucas >= session.target && session.turnsDone.lucie === session.turnsDone.lucas;
+    const isEqualizeTurn = (k === "lucas" && session.scores.lucie >= session.target && session.turnsDone.lucie > session.turnsDone.lucas);
+    const turnNote = isSuddenDeath ? " · 🔥 HIỆP PHỤ SUDDEN DEATH!" : (isEqualizeTurn ? " · ⚡ LƯỢT GỠ HÒA CỦA LUCAS!" : ` · Vòng ${roundNum}`);
     topArena = `
       <div class="race-arena">
         <div class="turn-banner ${k}">
           <img src="/img/${k}.webp" alt="">
-          <span>LƯỢT CỦA ${k === "lucie" ? "LUCIE (LỚP 3)" : "LUCAS (LỚP 1)"}!</span>
+          <span>LƯỢT CỦA ${k === "lucie" ? "LUCIE (LỚP 3)" : "LUCAS (LỚP 1)"}${turnNote}</span>
         </div>
         <div class="race-row">
           <span class="race-name">🚀 Lucie</span>
@@ -1020,10 +1026,20 @@ function answerQ(choice) {
     return;
   }
 
-  // Check end conditions for Boss or Battle
+  // Ghi nhận hoàn thành lượt cho chế độ 2 người (luôn đảm bảo 2 chị em làm đủ số lượt bằng nhau!)
+  if (session.mode === "battle") {
+    session.turnsDone[activeKid] = (session.turnsDone[activeKid] || 0) + 1;
+  }
+  const equalTurns = session.mode === "battle" && session.turnsDone.lucie === session.turnsDone.lucas;
+  const reachedTarget = session.mode === "battle" && (session.scores.lucie >= session.target || session.scores.lucas >= session.target);
   const bossEnded = session.mode === "boss" && (session.bossHp <= 0 || session.kidHp <= 0);
-  const battleEnded = session.mode === "battle" && (session.scores.lucie >= session.target || session.scores.lucas >= session.target);
-  const nextLabel = (bossEnded || battleEnded) ? "🏆 Xem kết quả" : "Câu tiếp theo ➜";
+  const battleEnded = session.mode === "battle" && equalTurns && reachedTarget && (session.scores.lucie !== session.scores.lucas);
+  const isTieSudden = session.mode === "battle" && equalTurns && reachedTarget && (session.scores.lucie === session.scores.lucas);
+  const isLucasEqualize = session.mode === "battle" && !equalTurns && session.scores.lucie >= session.target;
+  const nextLabel = (bossEnded || battleEnded) ? "🏆 Xem kết quả"
+                  : isTieSudden ? "🔥 Hòa rồi! Vào Hiệp Phụ ➜"
+                  : isLucasEqualize ? "⚡ Đến lượt Lucas trả lời ➜"
+                  : "Câu tiếp theo ➜";
 
   let lead = ok ? "✅ Chuẩn xác!" : "❌ Chưa đúng rồi!";
   if (session.mode === "boss" && ok && session.combo >= 3) lead = "🔥 TUYỆT CHIÊU SIÊU CẤP! Trừ 2 máu Boss!";
@@ -1045,7 +1061,9 @@ function nextStep() {
     session.idx++;
     renderQuiz();
   } else if (session.mode === "battle") {
-    if (session.scores.lucie >= session.target || session.scores.lucas >= session.target) { finishQuiz(); return; }
+    const equalTurns = session.turnsDone.lucie === session.turnsDone.lucas;
+    const reachedTarget = session.scores.lucie >= session.target || session.scores.lucas >= session.target;
+    if (equalTurns && reachedTarget && session.scores.lucie !== session.scores.lucas) { finishQuiz(); return; }
     session.ptrs[session.turn]++;
     session.turn = (session.turn === "lucie") ? "lucas" : "lucie";
     renderQuiz();
