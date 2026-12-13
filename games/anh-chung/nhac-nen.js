@@ -1,69 +1,157 @@
-/* Nhạc nền tự tổng hợp (Web Audio) cho các game của Lucie & Lucas (V2 — Tối ưu TV LG webOS & iPhone/iPad).
-   - Bỏ màn che toàn màn hình gây chắn nút/chèn lớp; tự mở khóa âm thanh êm mượt ngay cú chạm/bấm remote đầu tiên.
-   - Tự phục hồi AudioContext trên iPhone/iPad cả khi Safari đưa về trạng thái "interrupted" lẫn "suspended".
-   - Đang có giọng đọc: nhạc tự nhỏ xuống 35% cho con nghe rõ lời, đọc xong to mượt lại.
-   - Tự dừng nhịp khi ẩn tab / hết giờ nghỉ mắt (window.__nhacCtx) để tránh dồn nốt hoặc rè tiếng trên TV.
+/* Nhạc nền đa tầng tự tổng hợp (Web Audio V3 — Kích thích sáng tạo & hào hứng, tối ưu TV LG webOS & iPhone/iPad).
+   - 3 lớp âm thanh hòa âm: Giai điệu chính (có chuyển đoạn A -> B tươi sáng) + Hợp âm rải I-V-vi-IV + Nhịp trống mềm.
+   - 7 màu nhạc cụ: marimba, kalimba, xylophone, glock (êm dịu cho Sách Truyện), dantranh, piano (Ôn Thi / Tiếng Anh), arcade (Đua Xe).
+   - Tự mở khóa âm thanh êm mượt ngay cú chạm/bấm remote đầu tiên, không màn che.
+   - Tự nhỏ xuống 30% khi có giọng đọc (cả speechSynthesis lẫn giọng MP3 Hoài My), đọc xong to mượt lại.
+   - Tự dừng khi ẩn tab / hết giờ nghỉ mắt (window.__nhacCtx) để tránh dồn nốt trên TV.
 */
 (function () {
   if (window.__nhacNen) return; window.__nhacNen = true;
   var me = document.currentScript, d = (me && me.dataset) || {};
   var NGOAI = d.ngoai === "1";   // game đã có nhạc riêng: chỉ kích hoạt window.batDauNhac() ở cú chạm đầu
-  var BPM = +d.bpm || 112, KIEU = d.kieu || "marimba", AM = +(d.am || 0.11);
+  var BPM = +d.bpm || 114, KIEU = d.kieu || "marimba", AM = +(d.am || 0.115);
   var NOTES = (d.not || "C5 D5 E5 G5 A5 G5 E5 D5 C5 E5 G5 A5 G5 E5 D5 C5").trim().split(/\s+/);
   var NAMES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  function freq(n) { var m = /^([A-G])(#|b)?(\d)$/.exec(n); if (!m) return 0; var s = NAMES[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (s - 69) / 12); }
+  function freq(n) {
+    var m = /^([A-G])(#|b)?(\d)$/.exec(n);
+    if (!m) return 0;
+    var s = NAMES[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + (+m[3] + 1) * 12;
+    return 440 * Math.pow(2, (s - 69) / 12);
+  }
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   var root = NAMES[(d.goc || NOTES[0] || "C")[0]] || 0;
-  var BASS = [0, 7, 9, 5].map(function (s) { return 440 * Math.pow(2, (root + s + 36 - 69) / 12); });
-  var RHY = [1, 1, 0.5, 0.5, 1, 1, 1, 0.5, 0.5, 2];
+  // Hợp âm chuẩn kích thích sáng tạo & vui tươi: I - V - vi - IV
+  var CHORDS = [
+    [0, 4, 7, 12],   // I (Major)
+    [7, 11, 14, 19], // V (Major)
+    [9, 12, 16, 21], // vi (Minor ấm áp)
+    [5, 9, 12, 17]   // IV (Major tươi sáng)
+  ];
+  var BASS = [0, 7, 9, 5].map(function (s) { return midiFreq(root + s + 48); });
+  var RHY = (KIEU === "arcade")
+    ? [0.5, 0.5, 0.5, 0.5, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1]
+    : (KIEU === "glock")
+      ? [1, 1, 1, 1, 1.5, 0.5, 1, 1]
+      : [1, 0.5, 0.5, 1, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1];
   var ctx, out, on = true, timer = null, nextT = 0, i = 0, beat = 0, pass = 0, daBatNgoai = false;
   try { on = localStorage.getItem("nhacNen") !== "tat"; } catch (e) {}
 
-  function voice(t, f, dur, vol) {
+  function voice(t, f, dur, vol, kieuRieng) {
     if (!f || !ctx || !out) return;
+    var k = kieuRieng || KIEU;
     var o = ctx.createOscillator(), g = ctx.createGain(), o2, g2;
-    if (KIEU === "dantranh") {
-      o.type = "sawtooth"; var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 1.5, t + 0.4);
-      o.frequency.setValueAtTime(f * 1.01, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
+    if (k === "dantranh") {
+      o.type = "sawtooth";
+      var lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+      lp.frequency.setValueAtTime(f * 5.5, t); lp.frequency.exponentialRampToValueAtTime(f * 1.4, t + 0.42);
+      o.frequency.setValueAtTime(f * 1.012, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
       o.connect(lp); lp.connect(g);
-    } else { o.type = KIEU === "glock" ? "sine" : "triangle"; o.frequency.value = f; o.connect(g); }
-    var dec = KIEU === "glock" ? 1.2 : KIEU === "kalimba" ? 0.9 : 0.55;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, dec));
-    g.connect(out); o.start(t); o.stop(t + Math.max(dur, dec) + 0.05);
+    } else if (k === "arcade") {
+      o.type = "square";
+      var lpA = ctx.createBiquadFilter(); lpA.type = "lowpass"; lpA.frequency.setValueAtTime(f * 3.2, t);
+      o.frequency.value = f;
+      o.connect(lpA); lpA.connect(g);
+    } else if (k === "piano") {
+      o.type = "triangle";
+      o.frequency.value = f;
+      o.connect(g);
+    } else {
+      o.type = k === "glock" ? "sine" : "triangle";
+      o.frequency.value = f;
+      o.connect(g);
+    }
+    var dec = k === "glock" ? 1.25 : k === "piano" ? 0.95 : k === "kalimba" ? 0.9 : k === "arcade" ? 0.28 : 0.55;
+    var hold = Math.max(dur, dec);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + (k === "piano" ? 0.012 : 0.008));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + hold);
+    g.connect(out); o.start(t); o.stop(t + hold + 0.04);
+
+    // Họa âm sáng lấp lánh
     o2 = ctx.createOscillator(); g2 = ctx.createGain(); o2.type = "sine";
-    o2.frequency.value = f * (KIEU === "glock" ? 2.76 : KIEU === "xylophone" ? 3 : 4);
-    g2.gain.setValueAtTime(vol * 0.35, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-    o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + 0.15);
+    o2.frequency.value = f * (k === "glock" ? 2.76 : k === "piano" ? 2 : k === "xylophone" ? 3 : k === "arcade" ? 2 : 4);
+    var hVol = k === "arcade" ? vol * 0.22 : k === "piano" ? vol * 0.28 : vol * 0.34;
+    g2.gain.setValueAtTime(Math.max(0.0002, hVol), t);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + (k === "piano" ? 0.26 : 0.13));
+    o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + 0.3);
   }
+
+  function kick(t, v) {
+    if (!ctx || !out) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(128, t);
+    o.frequency.exponentialRampToValueAtTime(44, t + 0.11);
+    g.gain.setValueAtTime(Math.max(0.0002, v), t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.16);
+  }
+
+  var hatBuf = null;
   function hat(t, v) {
     if (!ctx || !out) return;
-    var b = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * 0.05)), ctx.sampleRate), a = b.getChannelData(0);
-    for (var k = 0; k < a.length; k++) a[k] = (Math.random() * 2 - 1) * (1 - k / a.length);
-    var s = ctx.createBufferSource(), h = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; h.type = "highpass"; h.frequency.value = 6000; g.gain.value = v;
+    if (!hatBuf) {
+      hatBuf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * 0.045)), ctx.sampleRate);
+      var a = hatBuf.getChannelData(0);
+      for (var k = 0; k < a.length; k++) a[k] = (Math.random() * 2 - 1) * (1 - k / a.length);
+    }
+    var s = ctx.createBufferSource(), h = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = hatBuf; h.type = "highpass"; h.frequency.value = 6200; g.gain.value = v;
     s.connect(h); h.connect(g); g.connect(out); s.start(t);
   }
+
+  function dangCoGiongDoc() {
+    try {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) return true;
+      if (window.__dangDocGiong) return true;
+      var auds = document.querySelectorAll("audio");
+      for (var k = 0; k < auds.length; k++) {
+        if (!auds[k].paused && !auds[k].ended && auds[k].currentTime > 0) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   var hamTieng = null;
   function tick() {
     if (!ctx || !out || document.hidden || ctx.state !== "running") return;
     var spb = 60 / BPM;
-    // Đang có giọng đọc thì nhạc nền tự nhỏ xuống 35% cho con nghe rõ lời, đọc xong to lại
+    // Đang có giọng đọc (TTS hoặc MP3 Hoài My) thì nhạc nền tự nhỏ xuống 30% cho con nghe rõ lời
     try {
-      var doc = !!(window.speechSynthesis && window.speechSynthesis.speaking);
-      if (doc !== hamTieng && out) { hamTieng = doc; out.gain.setTargetAtTime(doc ? AM * 0.35 : AM, ctx.currentTime, doc ? 0.08 : 0.4); }
+      var doc = dangCoGiongDoc();
+      if (doc !== hamTieng && out) {
+        hamTieng = doc;
+        out.gain.setTargetAtTime(doc ? AM * 0.30 : AM, ctx.currentTime, doc ? 0.08 : 0.38);
+      }
     } catch (e) {}
     // Chống dồn nốt sau khi TV/iPad bị khựng hoặc vừa mở lại màn hình
     if (nextT < ctx.currentTime - 0.15) nextT = ctx.currentTime + 0.06;
     while (nextT < ctx.currentTime + 0.25) {
-      var len = RHY[i % RHY.length] * spb, n = NOTES[i % NOTES.length], f = freq(n);
-      if (pass % 4 === 3 && i % 2 === 1) f *= 0.5;
-      voice(nextT, f, len * 0.9, 0.5);
-      var b0 = Math.floor(beat), b1 = Math.floor(beat + RHY[i % RHY.length]);
+      var stepLen = RHY[i % RHY.length];
+      var len = stepLen * spb, n = NOTES[i % NOTES.length], f = freq(n);
+      var laDoanB = (pass % 4 === 2 || pass % 4 === 3); // Đoạn B (điệp khúc tươi sáng, tránh lặp nhàm)
+      if (laDoanB && i % 4 === 0) f *= 1.12246; // nâng quãng 2 trưởng lấp lánh
+      else if (pass % 4 === 3 && i % 2 === 1) f *= 0.74915; // biến tấu hài hòa
+      voice(nextT, f, len * 0.88, laDoanB ? 0.50 : 0.45);
+
+      var b0 = Math.floor(beat), b1 = Math.floor(beat + stepLen);
       for (var b = b0; b < b1; b++) {
         var tb = nextT + (b - beat) * spb;
-        if (b % 4 === 0) voice(tb, BASS[Math.floor(b / 4) % 4], spb * 3.5, 0.35);
-        hat(tb + spb / 2, 0.06);
+        var chordIdx = Math.floor(b / 4) % 4;
+        var ch = CHORDS[chordIdx];
+        // Bass êm ở đầu ô nhịp
+        if (b % 4 === 0) voice(tb, BASS[chordIdx], spb * 2.8, 0.28, "piano");
+        // Hợp âm rải (Arpeggio Pad) tạo không khí sáng tạo, đầy đặn
+        var arpNote = ch[b % ch.length];
+        voice(tb, midiFreq(root + arpNote + 60), spb * 0.85, KIEU === "glock" ? 0.14 : 0.19, "piano");
+        // Nhịp trống mềm kích thích hứng thú (tắt ở chế độ Sách Truyện glock)
+        if (KIEU !== "glock") {
+          if (b % 2 === 0) kick(tb, KIEU === "arcade" ? 0.26 : 0.17);
+          hat(tb + spb / 2, laDoanB ? 0.065 : 0.045);
+        }
       }
-      beat += RHY[i % RHY.length]; nextT += len; i++;
-      if (i % NOTES.length === 0) { pass++; nextT += spb; beat += 1; }
+      beat += stepLen; nextT += len; i++;
+      if (i % NOTES.length === 0) { pass++; nextT += spb * 0.5; beat += 0.5; }
     }
   }
   function play() {
