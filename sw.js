@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261213-chuan-ciecas-v54";
+const CACHE = "ngocanh-v20261213-sach-16-16-v55";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
