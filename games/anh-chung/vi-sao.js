@@ -184,7 +184,11 @@
       }
       if (s.chot !== CS.luc) {
         s.chot = CS.luc; s.goc = { lucie: +CS.lucie || 0, lucas: +CS.lucas || 0 };
-        KIDS.forEach(function (c) { s.vi[c].kiem = 0; });
+        KIDS.forEach(function (c) {
+          s.vi[c].kiem = 0;
+          s.vi[c].du = 0;
+          s.vi[c].mocT = Math.max(s.vi[c].mocT || 0, CS.luc);
+        });
         doi = true;
       }
       Object.keys(tb).forEach(function (k) {

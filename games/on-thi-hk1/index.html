@@ -1250,6 +1250,10 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
+if (window.ViSao && window.ViSao.tuDong) {
+  window.ViSao.khiDoi(() => { if (curKid) updateCiecasHud(curKid); });
+  window.ViSao.tuDong(15);
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
 // Deep links from Homepage 3 Big Banners (?be=lucie | ?be=lucas | ?mode=battle | ?mode=exam)

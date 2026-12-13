@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261213-onthi-v3-boss-banner-v53";
+const CACHE = "ngocanh-v20261213-chuan-ciecas-v54";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
