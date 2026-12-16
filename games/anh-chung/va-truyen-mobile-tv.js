@@ -107,52 +107,10 @@
     return;
   }
 
-  // 5. Bảo vệ Sách Truyện trên điện thoại (ẩn nút Home tròn thừa + tự fallback ảnh khi video lỗi)
+  // 5. Bảo vệ Sách Truyện trên điện thoại: chỉ ẩn nút Home tròn thừa (video do hoat-hinh-truyen.js V8 quản lý duy nhất)
   if (!/sach-truyen/i.test(href)) return;
 
   var stST = document.createElement("style");
   stST.textContent = "@media (max-width: 900px) { #nutVeNha { display: none !important; } }";
   (document.head || document.documentElement).appendChild(stST);
-
-  function baoVeKhungTranh() {
-    try {
-      var vids = document.querySelectorAll("video");
-      for (var i = 0; i < vids.length; i++) {
-        var v = vids[i];
-        if (v.dataset.llGuard) continue;
-        v.dataset.llGuard = "1";
-        (function (vid) {
-          function khoiPhucAnh() {
-            var next = vid.nextSibling;
-            if (next && next.tagName === "IMG") {
-              next.style.display = "";
-              next.style.visibility = "visible";
-              next.style.opacity = "1";
-            }
-            if (vid.parentNode) vid.parentNode.removeChild(vid);
-          }
-          vid.addEventListener("error", khoiPhucAnh);
-          setTimeout(function () {
-            if (vid.parentNode && vid.readyState === 0 && vid.networkState === 3 && vid.videoWidth === 0) khoiPhucAnh();
-          }, 15000);
-        })(v);
-      }
-    } catch (e) {}
-  }
-
-  var timer = null;
-  function chayDebounced() {
-    if (timer) return;
-    timer = setTimeout(function () {
-      timer = null;
-      baoVeKhungTranh();
-    }, 250);
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chayDebounced);
-  else chayDebounced();
-
-  if (document.body) {
-    new MutationObserver(chayDebounced).observe(document.body, { childList: true, subtree: true });
-  }
 })();

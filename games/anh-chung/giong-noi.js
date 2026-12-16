@@ -1,15 +1,22 @@
-/* Giọng đọc đồng bộ cho mọi game & Sách Truyện Lucie & Lucas (Bản vá V25 — Tối ưu tuyệt đối TV LG webOS & iPhone/iPad Safari).
+/* Giọng đọc đồng bộ cho mọi game & Sách Truyện Lucie & Lucas (Bản vá V26 — Giải quyết triệt để lỗi mất tiếng khi phát video trên TV LG webOS & iPhone/iPad).
    - 100% ES5, không regex lookbehind.
-   - Dùng DUY NHẤT 1 thẻ <audio> tái sử dụng (sharedAu) đã mở khóa ở chạm đầu tiên để iPhone/iPad/TV LG KHÔNG BAO GIỜ bị NotAllowedError giữa các câu hay khi tự lật trang truyện.
-   - Tự cứu toàn bộ AudioContext trên iOS/iPadOS khi bị Safari chuyển sang trạng thái "interrupted" hoặc "suspended" (hết mất tiếng khi khóa màn hình / chuyển app / chồng thành phần).
-   - Có watchdog chống treo MP3 & chống treo speechSynthesis để không bao giờ kẹt trạng thái đang đọc.
-   - Ưu tiên tuyệt đối giọng Hoài My (danh-sach.json); dự phòng giong.json nếu câu chưa kịp sinh MP3 Hoài My.
+   - TV LG webOS chỉ có 1 luồng media phần cứng (UMS) dùng chung cho <video> và <audio>: khi clip hoạt hình MP4 chạy/lặp, thẻ <audio> bị TV ngắt tiếng.
+   - Bản V26 phát MP3 giọng Hoài My bằng Web Audio API (fetch -> decodeAudioData -> AudioBufferSourceNode) trên TV LG và các trang có clip hoạt hình (Sách Truyện, Trường Kỹ Năng): tách hoàn toàn khỏi luồng <video>, phát song song 100% ổn định, tải sẵn câu kế không bị hở khoảng lặng.
+   - Dự phòng tự động sang 1 thẻ <audio> duy nhất (sharedAu) và speechSynthesis nếu cần.
+   - Tự cứu toàn bộ AudioContext trên iPhone/iPad khi Safari chuyển sang "interrupted" / "suspended".
 */
 (function () {
   var me = document.currentScript;
   var ROOT_AC = me ? me.src.replace(/giong-noi\.js.*$/, "") : "/games/anh-chung/";
   var BASE = ROOT_AC + "giong/";
   var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+  var UA = navigator.userAgent || "";
+  var LA_TV = !!window.webOSSystem ||
+    /Web0S|webOS|SmartTV|SMART-TV|Tizen|NetCast|BRAVIA|HbbTV|AFT|CrKey|Android TV|LG Browser/i.test(UA) ||
+    /[?&]tv=1\b/i.test(location.search);
+  var CO_VIDEO_TRUYEN = /(sach-truyen|ky-nang)/i.test(location.href);
+  var DUNG_WEBAUDIO = !!(window.AudioContext || window.webkitAudioContext) && (LA_TV || CO_VIDEO_TRUYEN);
 
   // 0. Bộ cứu AudioContext toàn cục (vá triệt để lỗi "interrupted" trên iPhone/iPad Safari & LG TV cho mọi game)
   (function caiBoCuuAudioContext() {
@@ -63,43 +70,43 @@
     });
   })();
 
-  // Tự nạp CSS/JS tối ưu TV & Mobile (không nạp hoat-hinh-truyen.js ngoài Sách Truyện / Trường Kỹ Năng để tránh 404)
+  // Tự nạp CSS/JS tối ưu TV & Mobile (chỉ nạp hoat-hinh-truyen.js trên Sách Truyện / Trường Kỹ Năng)
   (function napBoToiUu() {
     try {
       var head = document.head || document.documentElement;
       if (head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
         var lk = document.createElement("link");
         lk.rel = "stylesheet";
-        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261210";
+        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261216";
         head.appendChild(lk);
       }
       if (head && !window.__toiUuTvMuot && !document.querySelector('script[src*="toi-uu-tv-muot.js"]')) {
         var sc1 = document.createElement("script");
-        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261210";
+        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261216";
         sc1.defer = true;
         head.appendChild(sc1);
       }
       if (head && !window.AmThanhChung && !document.querySelector('script[src*="am-thanh-chung.js"]')) {
         var sc2 = document.createElement("script");
-        sc2.src = ROOT_AC + "am-thanh-chung.js?v=20261210";
+        sc2.src = ROOT_AC + "am-thanh-chung.js?v=20261216";
         sc2.defer = true;
         head.appendChild(sc2);
       }
       if (head && /sach-truyen/i.test(location.href) && !window.__danhDauTruyenDaDoc && !document.querySelector('script[src*="danh-dau-truyen-da-doc.js"]')) {
         var sc3 = document.createElement("script");
-        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20261210";
+        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20261216";
         sc3.defer = true;
         head.appendChild(sc3);
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261210";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261216";
         scUx.defer = true;
         head.appendChild(scUx);
       }
-      if (head && /(sach-truyen|ky-nang)/i.test(location.href) && !window.__hoatHinhTruyenV6 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
+      if (head && CO_VIDEO_TRUYEN && !window.__hoatHinhTruyenV8 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
         var scHH = document.createElement("script");
-        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261210";
+        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261216";
         scHH.defer = true;
         head.appendChild(scHH);
       }
@@ -146,7 +153,88 @@
   var VN = /[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
   var CAT = /[.!?…;\n]+\s|\s[—–]\s/;
 
-  // 1 thẻ Audio dùng chung duy nhất (tránh lỗi NotAllowedError trên iPhone/iPad Safari & giới hạn kênh TV LG)
+  // --- Kênh 1: Web Audio API cho TV LG & trang có Video (KHÔNG tranh luồng UMS với <video>) ---
+  var voiceCtx = null;
+  var activeSrc = null;
+  var activeGain = null;
+  var bufCache = {};
+  var bufKeys = [];
+  var rawCache = {};
+
+  function layVoiceCtx() {
+    if (!DUNG_WEBAUDIO) return null;
+    if (!voiceCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { voiceCtx = new AC(); } catch (e) { return null; }
+    }
+    if (voiceCtx && voiceCtx.state !== "running" && voiceCtx.state !== "closed") {
+      try { var p = voiceCtx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    return voiceCtx;
+  }
+
+  function decodeBuf(ctx, ab) {
+    return new Promise(function (resolve, reject) {
+      try {
+        // Bản sao tránh detached ArrayBuffer trên một số WebKit cũ
+        var copy = ab.slice ? ab.slice(0) : ab;
+        var p = ctx.decodeAudioData(copy, resolve, reject);
+        if (p && typeof p.then === "function") p.then(resolve, reject);
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function taiVaGiaiMa(url) {
+    if (bufCache[url]) return Promise.resolve(bufCache[url]);
+    var ctx = layVoiceCtx();
+    if (!ctx) return Promise.reject(new Error("no-webaudio"));
+    var rawP = rawCache[url];
+    if (!rawP) {
+      rawP = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      });
+      rawCache[url] = rawP;
+    }
+    return rawP.then(function (ab) {
+      return decodeBuf(ctx, ab);
+    }).then(function (audioBuf) {
+      delete rawCache[url];
+      bufCache[url] = audioBuf;
+      bufKeys.push(url);
+      if (bufKeys.length > 24) {
+        var oldK = bufKeys.shift();
+        delete bufCache[oldK];
+      }
+      return audioBuf;
+    }, function (err) {
+      delete rawCache[url];
+      throw err;
+    });
+  }
+
+  function taiTruocCauKe(job) {
+    if (!DUNG_WEBAUDIO || !job || !job.ds || !job.ds.length) return;
+    var nextP = job.ds[0];
+    if (nextP && nextP.src && !bufCache[nextP.src] && !rawCache[nextP.src]) {
+      taiVaGiaiMa(nextP.src).catch(function () {});
+    }
+  }
+
+  function dungWebAudio() {
+    if (activeSrc) {
+      try { activeSrc.onended = null; activeSrc.stop(0); } catch (e) {}
+      try { activeSrc.disconnect(); } catch (e) {}
+      activeSrc = null;
+    }
+    if (activeGain) {
+      try { activeGain.disconnect(); } catch (e) {}
+      activeGain = null;
+    }
+  }
+
+  // --- Kênh 2: 1 thẻ Audio dùng chung duy nhất (dự phòng & cho game không có video) ---
   var sharedAu = window.__llSharedAudio || new Audio();
   try {
     sharedAu.preload = "auto";
@@ -158,19 +246,23 @@
 
   var daMoKhoaAudio = false;
   var dangMoKhoa = false;
-  var choMoKhoa = null; // Lưu job bị chặn autoplay trước lần chạm đầu để tự phát ngay khi chạm
+  var choMoKhoa = null;
 
   function moKhoaSharedAudio() {
     if (window.__llKhoiPhucAmThanh) window.__llKhoiPhucAmThanh();
+    if (DUNG_WEBAUDIO) layVoiceCtx();
     if (choMoKhoa) {
       var pending = choMoKhoa;
       choMoKhoa = null;
       daMoKhoaAudio = true;
       if (hang === pending.job) {
-        phatAudio(pending.job, pending.p, 1);
+        if (pending.webAudio) phatWebAudio(pending.job, pending.p, 1);
+        else phatAudio(pending.job, pending.p, 1);
         return;
       }
     }
+    // Trên TV LG có video truyện, KHÔNG chạm vào sharedAu (<audio>) khi đã dùng Web Audio để tránh tranh luồng UMS
+    if (DUNG_WEBAUDIO && LA_TV) { daMoKhoaAudio = true; return; }
     if (daMoKhoaAudio || dangMoKhoa || dangDoc) return;
     dangMoKhoa = true;
     try {
@@ -241,11 +333,9 @@
     var c1 = chuan(p), k1 = c1 ? ma(c1) : "";
     var p2 = chuanHoaVanNoi(p), c2 = chuan(p2), k2 = c2 ? ma(c2) : "";
 
-    // 1. Ưu tiên tuyệt đối giọng chính Hoài My (danh-sach.json)
     if (k1 && CO && CO[k1]) return k1;
     if (k2 && CO && CO[k2]) return k2;
 
-    // 2. Dự phòng cố định sang giong.json nếu câu chưa kịp sinh MP3 Hoài My (tránh mất tiếng)
     for (var i = 0; i < PHU.length; i++) {
       if (k1 && PHU[i].co[k1]) return PHU[i].thu + "/" + k1;
       if (k2 && PHU[i].co[k2]) return PHU[i].thu + "/" + k2;
@@ -271,9 +361,92 @@
     if (hang !== job) return;
     xoaHenGio();
     goSuKienAudio();
+    dungWebAudio();
     choMoKhoa = null;
     hang = null; dangDoc = false; dangPhat = null;
     try { job.u.dispatchEvent(new Event("end")); } catch (e) {}
+  }
+
+  // Phát MP3 qua Web Audio API (tách hoàn toàn khỏi bộ giải mã <video> trên TV LG!)
+  function phatWebAudio(job, p, thuLai) {
+    if (hang !== job) return;
+    xoaHenGio();
+    dungWebAudio();
+
+    var ctx = layVoiceCtx();
+    if (!ctx) { phatAudio(job, p, thuLai); return; }
+
+    var daXong = false;
+    // Watchdog 9s chờ tải + giải mã
+    henGio = setTimeout(function () {
+      if (daXong || hang !== job) return;
+      daXong = true;
+      dungWebAudio();
+      if (thuLai > 0) {
+        henTre = setTimeout(function () { phatWebAudio(job, p, thuLai - 1); }, 200);
+      } else {
+        phatAudio(job, p, 1);
+      }
+    }, 9000);
+
+    taiVaGiaiMa(p.src).then(function (audioBuf) {
+      if (daXong || hang !== job) return;
+      var resumeP = (ctx.state !== "running" && ctx.resume) ? ctx.resume().catch(function () {}) : Promise.resolve();
+      return resumeP.then(function () {
+        if (daXong || hang !== job) return;
+        if (ctx.state !== "running" && !daMoKhoaAudio) {
+          // Trình duyệt chưa mở khóa AudioContext trước lần chạm đầu -> chờ cú chạm đầu
+          xoaHenGio();
+          choMoKhoa = { job: job, p: p, webAudio: true };
+          henGio = setTimeout(function () {
+            if (choMoKhoa && choMoKhoa.job === job) { choMoKhoa = null; xong(job); }
+          }, 12000);
+          return;
+        }
+        daMoKhoaAudio = true;
+        var src = ctx.createBufferSource();
+        var gain = ctx.createGain();
+        src.buffer = audioBuf;
+        gain.gain.value = job.u.volume == null ? 1 : job.u.volume;
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        activeSrc = src;
+        activeGain = gain;
+
+        // Tải trước & giải mã sẵn câu kế tiếp trong lúc câu này đang đọc -> nối câu mượt tức thì
+        taiTruocCauKe(job);
+
+        // Watchdog chuẩn xác theo đúng độ dài bản ghi âm + 3 giây dự phòng
+        var durMs = Math.max(2500, Math.round((audioBuf.duration || 4) * 1000) + 3000);
+        if (henGio) clearTimeout(henGio);
+        henGio = setTimeout(function () {
+          if (daXong || hang !== job) return;
+          daXong = true;
+          dungWebAudio();
+          tiep(job);
+        }, durMs);
+
+        src.onended = function () {
+          if (daXong || hang !== job) return;
+          daXong = true;
+          xoaHenGio();
+          dungWebAudio();
+          tiep(job);
+        };
+        src.start(0);
+      });
+    }).catch(function () {
+      if (daXong || hang !== job) return;
+      daXong = true;
+      xoaHenGio();
+      dungWebAudio();
+      if (thuLai > 0 && hang === job) {
+        henTre = setTimeout(function () { phatWebAudio(job, p, thuLai - 1); }, 200);
+      } else {
+        // Dự phòng sang <audio> rồi sang speechSynthesis nếu Web Audio lỗi
+        phatAudio(job, p, 1);
+      }
+    });
   }
 
   function phatAudio(job, p, thuLai) {
@@ -306,7 +479,6 @@
     au.src = p.src;
     try { au.currentTime = 0; } catch (e) {}
 
-    // Watchdog thông minh: 8 giây chờ bắt đầu phát, tự gia hạn mỗi khi tiến độ phát chạy
     datWatchdog(8000);
 
     au.onplaying = function () {
@@ -342,12 +514,10 @@
         daMoKhoaAudio = true;
       }).catch(function (err) {
         if (daXong || hang !== job) return;
-        // Nếu trình duyệt chặn autoplay do người dùng chưa chạm màn hình lần nào: chờ cú chạm đầu tiên để phát giọng Hoài My
         if (err && err.name === "NotAllowedError" && !daMoKhoaAudio) {
           xoaHenGio();
           goSuKienAudio();
-          choMoKhoa = { job: job, p: p };
-          // Tự bỏ chờ sau 12s nếu không có thao tác để không kẹt trạng thái dangDoc
+          choMoKhoa = { job: job, p: p, webAudio: false };
           henGio = setTimeout(function () {
             if (choMoKhoa && choMoKhoa.job === job) {
               choMoKhoa = null;
@@ -372,8 +542,12 @@
     xoaHenGio();
     if (!job.ds.length) return xong(job);
     var p = job.ds.shift();
-    if (p.src) phatAudio(job, p, 2);
-    else doiMay(job, p.text);
+    if (p.src) {
+      if (DUNG_WEBAUDIO) phatWebAudio(job, p, 2);
+      else phatAudio(job, p, 2);
+    } else {
+      doiMay(job, p.text);
+    }
   }
 
   function doiMay(job, text) {
@@ -386,7 +560,6 @@
       xoaHenGio();
       tiep(job);
     }
-    // Watchdog chống treo cả đoạn nếu trình duyệt TV/iOS không bắn onend
     var ms = Math.max(3500, Math.min(16000, String(text || "").length * 130));
     henGio = setTimeout(boQua, ms);
 
@@ -450,7 +623,7 @@
     choMoKhoa = null;
     var j = hang; hang = null; dangDoc = false;
     goSuKienAudio();
-    // Không xóa src + load() để giữ nguyên trạng thái đã mở khóa của sharedAu trên iPhone/iPad Safari
+    dungWebAudio();
     try { if (dangPhat) { dangPhat.pause(); } } catch (e) {}
     dangPhat = null; goc.cancel();
     if (j) try { j.u.dispatchEvent(new Event("end")); } catch (e) {}
@@ -462,13 +635,17 @@
     });
   } catch (e) {}
 
-  // Khi quay lại tab từ màn hình khóa iPhone/iPad: nếu không còn phát thì giải phóng cờ dangDoc tránh kẹt
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && dangDoc && dangPhat && dangPhat.paused && !choMoKhoa) {
-      try {
-        var pr = dangPhat.play();
-        if (pr && pr.catch) pr.catch(function () { if (hang) xong(hang); });
-      } catch (e) { if (hang) xong(hang); }
+    if (!document.hidden && dangDoc && !choMoKhoa) {
+      if (voiceCtx && voiceCtx.state !== "running" && voiceCtx.state !== "closed") {
+        try { var pv = voiceCtx.resume(); if (pv && pv.catch) pv.catch(function () {}); } catch (e) {}
+      }
+      if (dangPhat && dangPhat.paused && !activeSrc) {
+        try {
+          var pr = dangPhat.play();
+          if (pr && pr.catch) pr.catch(function () { if (hang) xong(hang); });
+        } catch (e) { if (hang) xong(hang); }
+      }
     }
   });
 })();
