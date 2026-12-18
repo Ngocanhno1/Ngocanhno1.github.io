@@ -35,3 +35,4 @@
 18/12 21:56 Giữ bản vá: gói DEPLOY mới làm mất 'bỏ lệnh load()' trong games/anh-chung/giong-noi.js (sửa từ bản cũ) -> đã trả về bản trên kho
 19/12 00:18 Giữ bản vá: gói DEPLOY mới làm mất 'bỏ lệnh load()' trong games/anh-chung/giong-noi.js (sửa từ bản cũ) -> đã trả về bản trên kho
 19/12 02:21 Giữ bản vá: gói DEPLOY mới làm mất 'bỏ lệnh load()' trong games/anh-chung/giong-noi.js (sửa từ bản cũ) -> đã trả về bản trên kho
+19/12 05:54 Giữ bản vá: gói DEPLOY mới làm mất 'bỏ lệnh load()' trong games/anh-chung/giong-noi.js (sửa từ bản cũ) -> đã trả về bản trên kho
