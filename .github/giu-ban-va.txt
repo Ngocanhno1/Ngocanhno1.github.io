@@ -6,7 +6,6 @@ scripts/auto_gemini_web_video.py | LẶP LIỀN MẠCH
 scripts/auto_gemini_web_video.py | def thu_tu_uu_tien
 games/anh-chung/hoat-hinh-truyen.js | lapDay
 games/anh-chung/nhac-nen.js | hamTieng
-games/anh-chung/giong-noi.js | bỏ lệnh load()
 tools/doc_giong_edge.py | edge-xong-*.txt
 index.html | games/phat-qua/
 games/anh-chung/dong-bo.js | tiny-inflate
