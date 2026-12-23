@@ -38,6 +38,8 @@
     flyers: function (c) { return (rd("flyers_" + c) || {}).khien || 0; },
     thomo: function (c) { return Object.keys(rd("thomo_cup_" + c) || {}).length; },
     duaxe: function (c) { return (rd("duaXe_" + c) || {}).vang || 0; },
+    bosstuan: function (c) { return ((rd("bosstuan_" + c) || {}).ha || []).length; },
+    hoichotet: function (c) { var s = (rd("hoichotet_" + c) || {}).sao || {}, n = 0; for (var k in s) n += +s[k] || 0; return Math.floor(n / 3); },
     phatden: function (c) { return (rd("phatden_" + c) || {}).cup || 0; },
     phatqua: function (c) { return (rd("phatqua_" + c) || {}).cup || 0; },
     nongtrai: function (c) { return Math.floor(((rd("nongtrai_" + c) || {}).cap || 1) / 3); },

@@ -271,6 +271,11 @@ const CUP_ICONS = ["🏆", "🥇", "⚡", "👑", "🌟", "💎", "🚀", "📖"
 const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 // Cúp từng bé đã giành trong mỗi game (đọc thẳng từ dữ liệu game lưu trên máy này)
 const CUPS = {
+  bosstuan: c => { const o = readJSON("bosstuan_" + c) || {}, ha = o.ha || [], d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    const w = (readJSON("giaDinh_nhatKy") || []).filter(x => x && x.c === c && x.ok && x.t >= +d).length;
+    return { n: ha.length || (w ? 1 : 0), icons: Array(Math.min(ha.length, 12)).fill("🏆"), note: "tuần này góp " + w + " câu đúng" + (ha.length ? " · hạ " + ha.length + " boss" : "") }; },
+  hoichotet: c => { const o = readJSON("hoichotet_" + c) || {}, n = Object.values(o.sao || {}).reduce((a, b) => a + (+b || 0), 0);
+    return { n: n || (o.tong ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🌸"), note: n + "/12 sao · " + (o.do || []).length + "/12 món trang trí nhà" }; },
   phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/30 · " + n + " màn 3 sao" }; },
   phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/30 · " + n + " trận 3 sao" }; },
   nongtrai: c => { const o = readJSON("nongtrai_" + c) || {}, now = Date.now(), chin = (o.o || []).filter(x => x && x.end <= now).length;
@@ -324,6 +329,12 @@ function cupsHTML(key) {
 }
 const BIA = (g, mau) => `url(games/${g}/bia.webp) center/cover, ${mau}`;
 const GAMES = [
+  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", isNew: true, cups: "bosstuan",
+    desc: "Mỗi tuần một con quái khổng lồ ngộ nghĩnh! Cả hai chị em trả lời đúng ở BẤT KỲ game nào cũng làm quái mất máu, vào đây ra đòn thì mạnh gấp đôi. Cùng góp sức hạ boss trước tối Chủ nhật để giành huy chương Đồng, Bạc, Vàng.",
+    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
+  { href: "games/hoi-cho-tet/", name: "Hội Chợ Tết", isNew: true, cups: "hoichotet",
+    desc: "Đi chợ Tết với 4 gian hàng: gói bánh chưng, xếp câu đối cùng ông đồ, hái lộc lì xì, bắn pháo hoa giao thừa. Gom xu để trang trí ngôi nhà đón Tết của riêng con!",
+    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("hoi-cho-tet", "#b3202a"), art: "" },
   { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", isNew: true, cups: "phatqua",
     desc: "Lái xe tuần lộc bay qua đêm Giáng sinh, canh thật chuẩn để thả quà vào ống khói! Trả lời đúng được đầy túi quà và Quà Vàng. Sang Tết xe đổi thành chim én chở bánh chưng, lì xì.",
     tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },

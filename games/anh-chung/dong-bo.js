@@ -550,7 +550,7 @@ return tinf_uncompress;
 
   // Khóa lưu riêng của game đang mở (để tự nạp lại khi máy khác có bản mới)
   var GAME_KEY_MAP = {
-    "phat-den": /^phatden/i, "phat-qua": /^phatqua/i, "nong-trai": /^nongtrai/i, "tho-mo-nhi": /^thomo/i, "pho-cho-nhi": /^phocho/i, "ky-nang": /^kynang/i, "dua-thuyen": /^duaThuyen/i,
+    "phat-den": /^phatden/i, "boss-cuoi-tuan": /^bosstuan/i, "hoi-cho-tet": /^hoichotet/i, "phat-qua": /^phatqua/i, "nong-trai": /^nongtrai/i, "tho-mo-nhi": /^thomo/i, "pho-cho-nhi": /^phocho/i, "ky-nang": /^kynang/i, "dua-thuyen": /^duaThuyen/i,
     "dua-xe": /^duaXe/i, "sach-truyen": /^sachtruyen/i, "fun-for-flyers": /^flyers/i, "hoi-lang-ca-dao": /^cadao/i,
     "dao-kho-bau-toan-hoc": /^daoKhoBau/i, "duoi-hinh-bat-chu": /^dhbc/i, "rung-chuong-vang": /^rcv_/i,
     "lucie-lucas": /^lucieLucas/i, "on-thi-hk1": /^onthi/i, "lucas-racing": /^lucas/i

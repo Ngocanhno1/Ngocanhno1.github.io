@@ -98,3 +98,7 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
   Game mới: thêm một dòng vào bảng BAI (tên thư mục game -> mã bài), nạp script với data-ten. Giữ dòng ghi nguồn nhạc ở chân trang chủ và nhac/nguon.html (điều kiện của giấy phép).
 - TV LG yếu: games/anh-chung/che-do-tv.js tự đổi chất liệu 3D sang Lambert, giảm số mặt, tắt bóng, tự hạ độ nét khi khựng, khóa 30 khung/giây. Phải nạp ngay SAU three và TRƯỚC mã game.
   Game dùng module (duoi-hinh-bat-chu) tự xử lý qua window.CHE_DO_TV. Game Canvas 2D: trên TV vẽ tối đa 1280 điểm ngang.
+
+## 13. Boss Cuối Tuần và Hội Chợ Tết (23/12/2026)
+- games/boss-cuoi-tuan (mã bosstuan): máu boss trừ theo số câu đúng cả tuần của HAI con ở MỌI game (đọc giaDinh_nhatKy), câu trong game này tính gấp đôi. 12 boss đổi theo tuần (thứ Hai). Lưu bosstuan_<be>.
+- games/hoi-cho-tet (mã hoichotet): 4 gian (bánh chưng, câu đối, lì xì, pháo hoa) và ngôi nhà trang trí. Lưu hoichotet_<be>. Màn ngang vẽ theo khung cao 720 rồi phóng (biến tiLe), chạm phải chia cho tiLe.

@@ -12,6 +12,8 @@ games/lucie-lucas/index.html | NhacNen
 games/rung-chuong-vang/index.html | NhacNen
 tools/doc_giong_edge.py | edge-xong-*.txt
 index.html | games/phat-qua/
+index.html | games/boss-cuoi-tuan/
+index.html | games/hoi-cho-tet/
 games/anh-chung/dong-bo.js | tiny-inflate
 games/anh-chung/vi-sao.js | chotSo
 games/anh-chung/vi-sao.js | phatden
