@@ -226,7 +226,7 @@ function distinct(n, gen, guard = 200){ const s = new Set(); while (s.size < n &
    2. ÂM THANH (Web Audio API)
    ========================================================= */
 const Sound = {
-  ctx: null, master: null, sfx: null, mus: null, sfxOn: true, musOn: true, noiseBuf: null,
+  ctx: null, master: null, sfx: null, mus: null, sfxOn: true, musOn: (function(){ try { return localStorage.getItem("nhacNen") !== "tat"; } catch(e) { return true; } })(), noiseBuf: null,
   init(){
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     try {
@@ -285,35 +285,10 @@ const Sound = {
   toggleSfx(){ this.sfxOn = !this.sfxOn; if (this.sfx) this.sfx.gain.value = this.sfxOn ? 1 : 0; return this.sfxOn; },
   toggleMusic(){ this.musOn = !this.musOn; if (this.mus) this.mus.gain.value = this.musOn ? 0.32 : 0; return this.musOn; }
 };
-function noteFreq(n){
-  const map = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  const m = /^([A-G])(#?)(\d)$/.exec(n); if (!m) return 0;
-  const midi = 12 * (+m[3] + 1) + map[m[1]] + (m[2] ? 1 : 0);
-  return 440 * Math.pow(2, (midi - 69) / 12);
-}
+// Nhạc nền: dùng bản nhạc thật ở ../anh-chung/nhac-nen.js (23/12/2026), không tự tổng hợp nữa
 const Music = {
-  timer: null,
-  start(){
-    if (this.timer || !Sound.ctx) return;
-    const ctx = Sound.ctx, spb = 60 / 116 / 2;
-    const mel = ['E5','G5','A5','G5','E5','D5','C5','D5','E5','-','G5','E5','D5','-','C5','-',
-                 'A4','C5','D5','E5','G5','A5','G5','E5','D5','E5','D5','C5','A4','-','G4','-',
-                 'C5','E5','G5','E5','A5','G5','E5','C5','D5','-','E5','D5','C5','-','D5','-',
-                 'E5','G5','A5','C6','A5','G5','E5','D5','C5','D5','E5','G5','C5','-','-','-'];
-    const bass = ['C3','A2','F2','G2','C3','A2','F2','G2','A2','E3','F2','G2','C3','F2','G2','C3'];
-    let next = ctx.currentTime + 0.1, i = 0;
-    this.timer = setInterval(() => {
-      if (!Sound.musOn || ctx.state !== 'running') { next = ctx.currentTime + 0.1; return; } if (next < ctx.currentTime - 0.5) next = ctx.currentTime + 0.05; let guard = 0; while (next < ctx.currentTime + 0.35 && guard++ < 8) {
-        const d = next - ctx.currentTime;
-        const n = mel[i % mel.length];
-        if (n !== '-') Sound.tone(noteFreq(n), spb * 0.9, 'triangle', 0.09, d, null, Sound.mus);
-        if (i % 4 === 0) { const b = bass[(i / 4) % bass.length]; Sound.tone(noteFreq(b), spb * 3.6, 'sine', 0.16, d, null, Sound.mus); }
-        if (i % 2 === 1) Sound.tone(noteFreq(bass[Math.floor(i / 4) % bass.length]) * 2, spb * 0.5, 'square', 0.015, d, null, Sound.mus);
-        next += spb; i++;
-      }
-    }, 80);
-  },
-  stop(){ clearInterval(this.timer); this.timer = null; }
+  start(){ if (window.NhacNen) NhacNen.bat(true); },
+  stop(){ if (window.NhacNen) NhacNen.bat(false); }
 };
 function speakify(t){
   return String(t).replace(/<[^>]+>/g, ' ')
@@ -1834,6 +1809,7 @@ $('cardLucas').onmouseenter = () => { chars.lucas && (chars.lucas.cheer = 1.2); 
 $('btnBuoy').onclick = () => { Sound.init(); useBuoy(); };
 $('btnRead').onclick = () => { Sound.init(); if (G.stage === 0 && G.sort) speak(G.sort.dir === 'asc' ? 'Bấm các tảng đá theo thứ tự từ bé đến lớn' : 'Bấm các tảng đá theo thứ tự từ lớn đến bé'); else if (G.q) speak(G.q.say); };
 $('btnSound').onclick = () => { Sound.init(); $('btnSound').textContent = Sound.toggleSfx() ? '🔊' : '🔇'; };
+if (!Sound.musOn) $('btnMusic').style.opacity = 0.45;
 $('btnMusic').onclick = () => { Sound.init(); const on = Sound.toggleMusic(); if (on) Music.start(); else Music.stop(); $('btnMusic').style.opacity = on ? 1 : 0.45; };
 $('btnHome').onclick = () => {
   if (G.busy) return;
@@ -1919,7 +1895,7 @@ async function boot(){
 boot();
 </script>
 <script src="../anh-chung/anh-that.js" defer></script>
-<script>window.batDauNhac=function(){ try{ Sound.init(); if (Sound.musOn) Music.start(); }catch(e){} };</script>
+
 <script src="../anh-chung/nhac-nen.js" data-ten="Đảo Kho Báu Toán Học" data-ngoai="1"></script>
 </body>
 </html>

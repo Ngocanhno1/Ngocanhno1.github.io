@@ -386,7 +386,7 @@ function drawFarmer(c,who,x,y,walk,t){
 
 function render(){
   xepMan();
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var dpr=window.CHE_DO_TV?Math.min(1,1280/window.innerWidth):Math.min(window.devicePixelRatio||1,1.5);
   var cw=window.innerWidth, ch=window.innerHeight;
   if(cv.width!==Math.floor(cw*dpr)||cv.height!==Math.floor(ch*dpr)){
     cv.width=Math.floor(cw*dpr); cv.height=Math.floor(ch*dpr);
@@ -826,6 +826,6 @@ function init(){
 init();
 })();
 </script>
-<script src="../anh-chung/nhac-nen.js" data-ten="Nông Trại Của Em" data-bpm="104" data-goc="F" data-kieu="marimba" data-vitri="right:14px;top:14px" data-not="F4 A4 C5 F5 D5 C5 A4 C5 G4 A4 C5 D5 C5 A4 G4 F4"></script>
+<script src="../anh-chung/nhac-nen.js" data-ten="Nông Trại Của Em" data-vitri="right:14px;top:14px"></script>
 </body>
 </html>

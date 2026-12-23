@@ -832,6 +832,7 @@ document.addEventListener('keydown', moKhoaAmThanh);
 $('nutNhac').addEventListener('click', function () {
   AM_THANH.khoiTao();
   NHAC.bat = !NHAC.bat;
+  if (window.NhacNen) NhacNen.bat(NHAC.bat);
   $('nutNhac').textContent = NHAC.bat ? '🎵' : '🔕';
 });
 $('nutAmThanh').addEventListener('click', function () {
@@ -1372,7 +1373,7 @@ function datVaoO(thiSinh, chiSoO) {
 }
 for (let i = 0; i < 100; i++) {
   if (i === CAU_HINH.oChinh) continue;   // ô 45 dành cho nhân vật chính
-  if (window.CHE_DO_TV && i % 3 !== 0) continue;   // TV yếu: chỉ 1/3 số thí sinh để đỡ giật
+  if (window.CHE_DO_TV && (i + Math.floor(i / 10) * 2) % 5 !== 0) continue;   // TV yếu: chỉ 1/5 số thí sinh để đỡ giật
   taoThiSinh('ai', i);
 }
 const TONG_AI = TAT_CA.length;
@@ -1942,6 +1943,7 @@ function layBoDemOn() {
   return AM_THANH.boDemOn;
 }
 function batDauNhac() {
+  if (window.NhacNen) { if (NHAC.bat) NhacNen.choi(); return; }     // 23/12/2026: dùng nhạc thật ở nhac-nen.js
   if (!AM_THANH.ctx) return;
   if (!NHAC.gain) {
     NHAC.gain = AM_THANH.ctx.createGain();

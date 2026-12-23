@@ -45,47 +45,60 @@
     document.documentElement.classList.add("tv-nhe");
   }
 
-  // 2. Bọc THREE.WebGLRenderer bằng lớp con để tắt khử răng cưa, đổ bóng và giới hạn pixelRatio
+  // Bóng mờ trong Canvas 2D rất tốn trên TV -> bỏ hẳn
+  if (cheDoTV && window.CanvasRenderingContext2D) try {
+    Object.defineProperty(CanvasRenderingContext2D.prototype, "shadowBlur", { get: function () { return 0; }, set: function () {}, configurable: true });
+    Object.defineProperty(CanvasRenderingContext2D.prototype, "shadowColor", { get: function () { return "transparent"; }, set: function () {}, configurable: true });
+  } catch (e) {}
+
+  // 2. Game 3D trên TV: vẽ ít điểm ảnh, chất liệu nhẹ, tự hạ độ nét khi hình bị khựng (23/12/2026)
+  function nhe3D(T) {
+    // Chất liệu PBR / Phong tính ánh sáng cho TỪNG điểm ảnh, quá nặng với chip TV -> đổi sang Lambert (tính theo đỉnh)
+    var BO = ["metalness", "roughness", "metalnessMap", "roughnessMap", "normalMap", "normalScale", "bumpMap", "bumpScale", "envMap", "envMapIntensity", "clearcoat", "clearcoatRoughness",
+      "shininess", "specular", "flatShading", "displacementMap", "displacementScale", "displacementBias", "reflectivity", "transmission", "sheen", "aoMap", "aoMapIntensity"];
+    ["MeshStandardMaterial", "MeshPhysicalMaterial", "MeshPhongMaterial", "MeshToonMaterial"].forEach(function (ten) {
+      var Goc = T[ten]; if (!Goc) return;
+      var Nhe = function (p) {
+        p = p || {};
+        if (p.giuChatLieu) { var g = Object.assign({}, p); delete g.giuChatLieu; return new Goc(g); }
+        var q = {}; for (var k in p) if (BO.indexOf(k) < 0) q[k] = p[k];
+        var m = new T.MeshLambertMaterial(q); m.metalness = p.metalness || 0; m.roughness = p.roughness || 1; m.normalScale = new T.Vector2(1, 1); if (!m.specular) m.specular = new T.Color(0x111111); return m;
+      };
+      Nhe.prototype = T.MeshLambertMaterial.prototype; try { T[ten] = Nhe; } catch (e) {}
+    });
+    // Khối cầu, trụ, vòng: bớt số mặt (nhìn từ ghế sofa không nhận ra)
+    var GH = { SphereGeometry: [1, 18, 2, 12], CylinderGeometry: [3, 14, 4, 2], ConeGeometry: [2, 14, 3, 2], TorusGeometry: [2, 8, 3, 28], CircleGeometry: [1, 28], RingGeometry: [2, 28], CapsuleGeometry: [2, 4, 3, 12], LatheGeometry: [1, 16], TubeGeometry: [1, 24, 3, 6], IcosahedronGeometry: [1, 1], DodecahedronGeometry: [1, 0] };
+    Object.keys(GH).forEach(function (ten) {
+      [ten, ten.replace("Geometry", "BufferGeometry")].forEach(function (t) {
+        var Goc = T[t]; if (!Goc) return; var g = GH[ten];
+        var Nhe = function () { var a = [].slice.call(arguments); for (var i = 0; i < g.length; i += 2) if (a[g[i]] > g[i + 1]) a[g[i]] = g[i + 1]; return new (Function.prototype.bind.apply(Goc, [null].concat(a)))(); };
+        Nhe.prototype = Goc.prototype; try { T[t] = Nhe; } catch (e) {}
+      });
+    });
+  }
   function bocThreeRenderer() {
     if (!cheDoTV || !window.THREE || !window.THREE.WebGLRenderer) return;
-    if (window.THREE.WebGLRenderer.__daBocTV) return;
-
-    var OrigWebGLRenderer = window.THREE.WebGLRenderer;
-
-    class TVWebGLRenderer extends OrigWebGLRenderer {
-      constructor(parameters) {
-        var opts = Object.assign({}, parameters || {}, {
-          antialias: false,
-          powerPreference: "high-performance"
-        });
-        super(opts);
-
-        // Chặn setPixelRatio vượt quá 0.75 (vẽ ít điểm ảnh hơn, TV tự phóng to) (hỗ trợ cả r128 gán trên instance lẫn prototype)
-        var origSetPixelRatio = this.setPixelRatio;
-        if (typeof origSetPixelRatio === "function") {
-          this.setPixelRatio = function (value) {
-            var tiLe = typeof value === "number" && value > 0 ? Math.min(value, 0.75) : 0.75;
-            return origSetPixelRatio.call(this, tiLe);
-          };
-          this.setPixelRatio(0.75);
-        }
-
-        // Khóa shadowMap.enabled luôn là false
-        if (this.shadowMap) {
-          this.shadowMap.enabled = false;
-          try {
-            Object.defineProperty(this.shadowMap, "enabled", {
-              get: function () { return false; },
-              set: function () {},
-              configurable: true
-            });
-          } catch (e) {}
-        }
-      }
+    var T = window.THREE; if (T.WebGLRenderer.__daBocTV) return;
+    var Goc = T.WebGLRenderer; nhe3D(T);
+    function TVRenderer(p) {
+      var r = new Goc(Object.assign({}, p || {}, { antialias: false, powerPreference: "high-performance", precision: "mediump" }));
+      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.7, truoc = 0, tb = 33, dem = 0;
+      try { tiLe = Math.max(0.4, Math.min(0.75, Number(sessionStorage.getItem("tvTiLe")) || 0.7)); } catch (e) {}
+      if (Math.max(window.innerWidth, window.innerHeight) > 1400) tiLe = Math.min(tiLe, 0.6);    // app TV chạy khung 1920: 0.6 là vừa
+      r.setPixelRatio = function (v) { return dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); };
+      r.setPixelRatio(1);
+      if (r.shadowMap) { r.shadowMap.enabled = false; try { Object.defineProperty(r.shadowMap, "enabled", { get: function () { return false; }, set: function () {}, configurable: true }); } catch (e) {} }
+      // Đo nhịp vẽ thật: chậm liên tục thì hạ độ nét từng nấc thay vì để giật
+      r.render = function (a, b) {
+        ve.call(r, a, b); if (r.getRenderTarget && r.getRenderTarget()) return;
+        var n = performance.now(), dt = n - truoc; truoc = n; if (dt > 400 || dt < 4) return;
+        tb += (dt - tb) * 0.06; dem++;
+        if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { sessionStorage.setItem("tvTiLe", String(tiLe)); } catch (e) {} }
+      };
+      window.__tv3d = { r: r, tiLe: function () { return tiLe; }, nhip: function () { return tb; } };
+      return r;
     }
-
-    TVWebGLRenderer.__daBocTV = true;
-    window.THREE.WebGLRenderer = TVWebGLRenderer;
+    TVRenderer.prototype = Goc.prototype; TVRenderer.__daBocTV = true; T.WebGLRenderer = TVRenderer;
   }
 
   // 3. Giới hạn requestAnimationFrame tối đa 30 hình/giây (bỏ qua khung khi chưa đủ 33ms)

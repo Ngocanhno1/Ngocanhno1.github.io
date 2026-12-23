@@ -869,13 +869,14 @@ setTimeout(() => document.querySelector(".mode")?.focus(), 100);
 <script type="module">
 import * as THREE from "/games/anh-chung/thu-vien/three.170.module.min.js";
 const canvas = document.getElementById("c3d");
-const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+const TV = !!window.CHE_DO_TV;                              // TV: vẽ ít điểm ảnh, chất liệu nhẹ, bớt pháo giấy
+const R = new THREE.WebGLRenderer({ canvas, antialias: !TV, alpha: true, powerPreference: "high-performance" });
+let tiLeTV = innerWidth > 1400 ? .5 : .65; R.setPixelRatio(TV ? tiLeTV : Math.min(devicePixelRatio, 1.5));
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 100);
 scene.add(new THREE.HemisphereLight(0xfff2ff, 0x5a3a9a, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, 8, 6); scene.add(sun);
 const glow = new THREE.PointLight(0xffd76b, 0, 12); glow.position.set(0, 2.6, 2.5); scene.add(glow);
-const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, ...o });
+const M = (c, o = {}) => { if (TV) { const { roughness, metalness, ...p } = o; return new THREE.MeshLambertMaterial({ color: c, ...p }); } return new THREE.MeshStandardMaterial({ color: c, roughness: .55, ...o }); };
 
 /* sân khấu */
 const floor = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.6, .5, 64), M(0x7c4dff)); floor.position.y = -.25; scene.add(floor);
@@ -893,7 +894,7 @@ const frame = new THREE.Group(); frame.position.set(0, 3.25, 0); scene.add(frame
 const FW = 4.6, FH = 2.9, gold = M(0xffd34d, { metalness: .25, roughness: .35, emissive: 0xc98a00, emissiveIntensity: .45 });
 const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .28), gold); m.position.set(x, y, 0); frame.add(m); };
 bar(FW + .5, .3, 0, FH / 2 + .1); bar(FW + .5, .3, 0, -FH / 2 - .1); bar(.3, FH + .5, -FW / 2 - .1, 0); bar(.3, FH + .5, FW / 2 + .1, 0);
-const panel = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshStandardMaterial({ color: 0xfff8ec, roughness: .9, side: THREE.DoubleSide })); panel.position.z = -.02; frame.add(panel);
+const panel = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshLambertMaterial({ color: 0xfff8ec, side: THREE.DoubleSide })); panel.position.z = -.02; frame.add(panel);
 const gems = [];
 for (const [x, y] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) { const g = new THREE.Mesh(new THREE.OctahedronGeometry(.26), M(0xff5fa8, { emissive: 0xff2d8a, emissiveIntensity: .7, metalness: .3 }));
   g.position.set(x * (FW / 2 + .1), y * (FH / 2 + .1), .2); frame.add(g); gems.push(g); }
@@ -907,7 +908,7 @@ for (let i = 0; i < 9; i++) { const s = new THREE.Mesh(starGeo, M([0xffd93d, 0xf
   s.position.set(-6 + i * 1.5, 5.4 + Math.sin(i) * .5, -1 - (i % 3) * .5); s.scale.setScalar(.6 + (i % 3) * .2); s.userData.ph = i; scene.add(s); stars.push(s); }
 
 /* pháo giấy rơi */
-const CONF = 140, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.1, .18), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), CONF);
+const CONF = TV ? 36 : 140, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.1, .18), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), CONF);
 const cData = [], dummy = new THREE.Object3D(), pal = [0xff5fa8, 0xffd93d, 0x7ad1ff, 0x6ee59a, 0xc49bff, 0xff8a3d];
 for (let i = 0; i < CONF; i++) { cData.push({ x: (Math.random() - .5) * 16, y: Math.random() * 9, z: -2 + Math.random() * 4, v: .4 + Math.random() * .7, r: Math.random() * 6, s: 1 + Math.random() * 3 });
   conf.setColorAt(i, new THREE.Color(pal[i % pal.length])); }
@@ -994,7 +995,7 @@ function puzzleRect() {
     x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
   window.onPuzzleRect?.(x0 + 6, y0 + 6, x1 - x0 - 12, y1 - y0 - 12);
 }
-let lastRect = 0;
+let lastRect = 0, nhipTV = 33, demTV = 0, truocTV = 0;
 R.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
   // khung tranh: bay lơ lửng, xoay nhẹ, lật khi sang câu mới
@@ -1024,9 +1025,10 @@ R.setAnimationLoop(() => {
     if (b.t > 1.8) { scene.remove(b.pts); b.pts.geometry.dispose(); b.pts.material.dispose(); bursts.splice(i, 1); } }
   if (flipT < 0 && t - lastRect > .25) { lastRect = t; puzzleRect(); }
   R.render(scene, cam);
+  if (TV) { const n = performance.now(), d = n - truocTV; truocTV = n; if (d < 400) { nhipTV += (d - nhipTV) * .06; if (++demTV > 45 && nhipTV > 41 && tiLeTV > .35) { tiLeTV -= .1; demTV = 0; nhipTV = 33; R.setPixelRatio(tiLeTV); resize(); } } }
 });
 </script>
 <script src="../anh-chung/anh-that.js" defer></script>
-<script src="../anh-chung/nhac-nen.js" data-ten="Đuổi Hình Bắt Chữ" data-bpm="108" data-goc="C" data-kieu="kalimba" data-vitri="top:92px;right:22px" data-not="C5 D5 E5 G5 E5 D5 C5 A4 D5 E5 G5 A5 G5 E5 D5 C5"></script>
+<script src="../anh-chung/nhac-nen.js" data-ten="Đuổi Hình Bắt Chữ" data-vitri="top:92px;right:22px"></script>
 </body>
 </html>

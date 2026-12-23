@@ -1,238 +1,97 @@
-/* Nhạc nền đa tầng tự tổng hợp (Web Audio V3 — Kích thích sáng tạo & hào hứng, tối ưu TV LG webOS & iPhone/iPad).
-   - 3 lớp âm thanh hòa âm: Giai điệu chính (có chuyển đoạn A -> B tươi sáng) + Hợp âm rải I-V-vi-IV + Nhịp trống mềm.
-   - 7 màu nhạc cụ: marimba, kalimba, xylophone, glock (êm dịu cho Sách Truyện), dantranh, piano (Ôn Thi / Tiếng Anh), arcade (Đua Xe).
-   - Tự mở khóa âm thanh êm mượt ngay cú chạm/bấm remote đầu tiên, không màn che.
-   - Tự nhỏ xuống 30% khi có giọng đọc (cả speechSynthesis lẫn giọng MP3 Hoài My), đọc xong to mượt lại.
-   - Tự dừng khi ẩn tab / hết giờ nghỉ mắt (window.__nhacCtx) để tránh dồn nốt trên TV.
-*/
+/* Nhạc nền BẢN 5 (23/12/2026) — NHẠC THẬT của nhạc sĩ Kevin MacLeod (incompetech.com, giấy phép CC BY 4.0), không còn nhạc tự tạo.
+   - Mỗi game một bài, đã cắt thành vòng lặp liền mạch: anh-chung/nhac/<mã>.mp3. Đổi bài: sửa bảng BAI bên dưới, hoặc data-bai="mã" ở thẻ script.
+   - Phát bằng Web Audio (giải mã một lần rồi lặp) nên TV LG không bị tranh luồng với giọng đọc và video, gần như không tốn máy khi đang chơi.
+   - Tự nhỏ lại khi có giọng đọc; tự dừng khi ẩn trang / hết giờ chơi (window.__nhacCtx); tự mở khóa ở lần chạm / bấm điều khiển đầu tiên.
+   - window.NhacNen: choi(), dung(), bat(true|false), doi("mã") đổi bài giữa chừng. */
 (function () {
   if (window.__nhacNen) return; window.__nhacNen = true;
-  var me = document.currentScript, d = (me && me.dataset) || {};
-  var NGOAI = d.ngoai === "1";   // game đã có nhạc riêng: chỉ kích hoạt window.batDauNhac() ở cú chạm đầu
-  var BPM = +d.bpm || 114, KIEU = d.kieu || "marimba", AM = +(d.am || 0.115);
-  var NOTES = (d.not || "C5 D5 E5 G5 A5 G5 E5 D5 C5 E5 G5 A5 G5 E5 D5 C5").trim().split(/\s+/);
-  var NAMES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  function freq(n) {
-    var m = /^([A-G])(#|b)?(\d)$/.exec(n);
-    if (!m) return 0;
-    var s = NAMES[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + (+m[3] + 1) * 12;
-    return 440 * Math.pow(2, (s - 69) / 12);
-  }
-  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-  var root = NAMES[(d.goc || NOTES[0] || "C")[0]] || 0;
-  // Hợp âm chuẩn kích thích sáng tạo & vui tươi: I - V - vi - IV
-  var CHORDS = [
-    [0, 4, 7, 12],   // I (Major)
-    [7, 11, 14, 19], // V (Major)
-    [9, 12, 16, 21], // vi (Minor ấm áp)
-    [5, 9, 12, 17]   // IV (Major tươi sáng)
-  ];
-  var BASS = [0, 7, 9, 5].map(function (s) { return midiFreq(root + s + 48); });
-  var RHY = (KIEU === "arcade")
-    ? [0.5, 0.5, 0.5, 0.5, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1]
-    : (KIEU === "glock")
-      ? [1, 1, 1, 1, 1.5, 0.5, 1, 1]
-      : [1, 0.5, 0.5, 1, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1];
-  var ctx, out, on = true, timer = null, nextT = 0, i = 0, beat = 0, pass = 0, daBatNgoai = false;
+  var me = document.currentScript, d = (me && me.dataset) || {}, GOC = (me && me.src ? me.src.replace(/nhac-nen\.js.*$/, "") : "/games/anh-chung/") + "nhac/";
+  var VONG = {"beach": 96.0, "boss": 57.3134, "bossa": 82.2868, "carefree": 60.0003, "cheery": 65.8807, "easylemon": 99.5122, "elevator": 81.9512, "gameshow": 95.9999, "gocart": 50.1058, "guzheng": 79.7028, "jingle": 64.0, "monkeys": 126.6667, "pixelland": 58.4361, "riley": 98.8263, "scurvy": 96.0009, "shenyang": 88.6154, "sneaky": 66.2069, "sunny": 41.8722, "upbeat": 76.0975, "wallpaper": 82.5806, "winner": 96.0};   // độ dài vòng lặp (giây); tệp có thêm 0,25 giây ở mỗi đầu
+  var BAI = {"lucie-lucas": "monkeys", "nong-trai": "riley", "phat-qua": "jingle", "phat-den": "winner", "tho-mo-nhi": "pixelland", "pho-cho-nhi": "bossa", "ky-nang": "easylemon", "dua-xe": "gocart",
+    "lucas-racing": "upbeat", "dua-thuyen": "scurvy", "sach-truyen": "sunny", "fun-for-flyers": "cheery", "dao-kho-bau-toan-hoc": "beach", "duoi-hinh-bat-chu": "sneaky", "rung-chuong-vang": "gameshow",
+    "on-thi-hk1": "wallpaper", "cua-hang": "elevator", "hoi-lang-ca-dao": "guzheng", "boss-cuoi-tuan": "boss", "hoi-cho-tet": "shenyang"};
+  var nay = new Date(), th = nay.getMonth() + 1, game = (/\/games\/([^\/]+)\//.exec(location.pathname) || [])[1];
+  var bai = d.bai || BAI[game] || (th === 12 && nay.getDate() >= 18 && nay.getDate() <= 26 ? "jingle" : "carefree");
+  if (game === "phat-qua" && th !== 12) bai = th <= 2 ? "shenyang" : "carefree";
+  var NGOAI = d.ngoai === "1", AM = game === "sach-truyen" ? 0.17 : 0.3, NHO = game === "sach-truyen" ? 0.05 : 0.085;
+  var TV = window.CHE_DO_TV || /Web0S|webOS|SmartTV|SMART-TV|Tizen|NetCast|BRAVIA|HbbTV/i.test(navigator.userAgent || "");
+  var ctx, out, nguon = null, kho = {}, on = true, muon = false, hen = null, nho = null, daGoi = false;
   try { on = localStorage.getItem("nhacNen") !== "tat"; } catch (e) {}
 
-  function voice(t, f, dur, vol, kieuRieng) {
-    if (!f || !ctx || !out) return;
-    var k = kieuRieng || KIEU;
-    var o = ctx.createOscillator(), g = ctx.createGain(), o2, g2;
-    if (k === "dantranh") {
-      o.type = "sawtooth";
-      var lp = ctx.createBiquadFilter(); lp.type = "lowpass";
-      lp.frequency.setValueAtTime(f * 5.5, t); lp.frequency.exponentialRampToValueAtTime(f * 1.4, t + 0.42);
-      o.frequency.setValueAtTime(f * 1.012, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
-      o.connect(lp); lp.connect(g);
-    } else if (k === "arcade") {
-      o.type = "square";
-      var lpA = ctx.createBiquadFilter(); lpA.type = "lowpass"; lpA.frequency.setValueAtTime(f * 3.2, t);
-      o.frequency.value = f;
-      o.connect(lpA); lpA.connect(g);
-    } else if (k === "piano") {
-      o.type = "triangle";
-      o.frequency.value = f;
-      o.connect(g);
-    } else {
-      o.type = k === "glock" ? "sine" : "triangle";
-      o.frequency.value = f;
-      o.connect(g);
-    }
-    var dec = k === "glock" ? 1.25 : k === "piano" ? 0.95 : k === "kalimba" ? 0.9 : k === "arcade" ? 0.28 : 0.55;
-    var hold = Math.max(dur, dec);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + (k === "piano" ? 0.012 : 0.008));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + hold);
-    g.connect(out); o.start(t); o.stop(t + hold + 0.04);
-
-    // Họa âm sáng lấp lánh
-    o2 = ctx.createOscillator(); g2 = ctx.createGain(); o2.type = "sine";
-    o2.frequency.value = f * (k === "glock" ? 2.76 : k === "piano" ? 2 : k === "xylophone" ? 3 : k === "arcade" ? 2 : 4);
-    var hVol = k === "arcade" ? vol * 0.22 : k === "piano" ? vol * 0.28 : vol * 0.34;
-    g2.gain.setValueAtTime(Math.max(0.0002, hVol), t);
-    g2.gain.exponentialRampToValueAtTime(0.0001, t + (k === "piano" ? 0.26 : 0.13));
-    o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + 0.3);
+  function giaiMa(b) {
+    // TV: giải mã thẳng về 32 kHz rồi gộp một kênh, bộ nhớ chỉ còn khoảng 1/3
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, c = ctx;
+    if (TV && OC) try { c = new OC(1, 1, 32000); } catch (e) { c = ctx; }
+    return new Promise(function (ok, loi) { var p = c.decodeAudioData(b, ok, loi); if (p && p.catch) p.catch(loi); }).then(function (a) {
+      if (!TV || a.numberOfChannels < 2) return a;
+      try {
+        var m = ctx.createBuffer(1, a.length, a.sampleRate), x = a.getChannelData(0), y = a.getChannelData(1), z = m.getChannelData(0);
+        for (var i = 0; i < z.length; i++) z[i] = (x[i] + y[i]) * 0.5; return m;
+      } catch (e) { return a; }
+    });
   }
-
-  function kick(t, v) {
-    if (!ctx || !out) return;
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(128, t);
-    o.frequency.exponentialRampToValueAtTime(44, t + 0.11);
-    g.gain.setValueAtTime(Math.max(0.0002, v), t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.16);
+  function tai(ma) {
+    if (!kho[ma]) kho[ma] = fetch(GOC + ma + ".mp3", { cache: "force-cache" }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(giaiMa).catch(function () { delete kho[ma]; return null; });
+    return kho[ma];
   }
-
-  var hatBuf = null;
-  function hat(t, v) {
-    if (!ctx || !out) return;
-    if (!hatBuf) {
-      hatBuf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * 0.045)), ctx.sampleRate);
-      var a = hatBuf.getChannelData(0);
-      for (var k = 0; k < a.length; k++) a[k] = (Math.random() * 2 - 1) * (1 - k / a.length);
-    }
-    var s = ctx.createBufferSource(), h = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = hatBuf; h.type = "highpass"; h.frequency.value = 6200; g.gain.value = v;
-    s.connect(h); h.connect(g); g.connect(out); s.start(t);
-  }
-
-  function dangCoGiongDoc() {
+  function coGiong() {
     try {
-      if (window.speechSynthesis && window.speechSynthesis.speaking) return true;
-      if (window.__dangDocGiong) return true;
-      var auds = document.querySelectorAll("audio");
-      for (var k = 0; k < auds.length; k++) {
-        if (!auds[k].paused && !auds[k].ended && auds[k].currentTime > 0) return true;
-      }
-    } catch (e) {}
-    return false;
+      if (window.speechSynthesis && speechSynthesis.speaking || window.__dangDocGiong) return true;
+      var a = document.getElementsByTagName("audio"); for (var i = 0; i < a.length; i++) if (!a[i].paused && !a[i].ended && a[i].currentTime > 0) return true;
+    } catch (e) {} return false;
   }
-
-  var hamTieng = null;
-  function tick() {
+  function canh() {
     if (!ctx || !out || document.hidden || ctx.state !== "running") return;
-    var spb = 60 / BPM;
-    // Đang có giọng đọc (TTS hoặc MP3 Hoài My) thì nhạc nền tự nhỏ xuống 30% cho con nghe rõ lời
-    try {
-      var doc = dangCoGiongDoc();
-      if (doc !== hamTieng && out) {
-        hamTieng = doc;
-        out.gain.setTargetAtTime(doc ? AM * 0.30 : AM, ctx.currentTime, doc ? 0.08 : 0.38);
-      }
-    } catch (e) {}
-    // Chống dồn nốt sau khi TV/iPad bị khựng hoặc vừa mở lại màn hình
-    if (nextT < ctx.currentTime - 0.15) nextT = ctx.currentTime + 0.06;
-    while (nextT < ctx.currentTime + 0.25) {
-      var stepLen = RHY[i % RHY.length];
-      var len = stepLen * spb, n = NOTES[i % NOTES.length], f = freq(n);
-      var laDoanB = (pass % 4 === 2 || pass % 4 === 3); // Đoạn B (điệp khúc tươi sáng, tránh lặp nhàm)
-      if (laDoanB && i % 4 === 0) f *= 1.12246; // nâng quãng 2 trưởng lấp lánh
-      else if (pass % 4 === 3 && i % 2 === 1) f *= 0.74915; // biến tấu hài hòa
-      voice(nextT, f, len * 0.88, laDoanB ? 0.50 : 0.45);
-
-      var b0 = Math.floor(beat), b1 = Math.floor(beat + stepLen);
-      for (var b = b0; b < b1; b++) {
-        var tb = nextT + (b - beat) * spb;
-        var chordIdx = Math.floor(b / 4) % 4;
-        var ch = CHORDS[chordIdx];
-        // Bass êm ở đầu ô nhịp
-        if (b % 4 === 0) voice(tb, BASS[chordIdx], spb * 2.8, 0.28, "piano");
-        // Hợp âm rải (Arpeggio Pad) tạo không khí sáng tạo, đầy đặn
-        var arpNote = ch[b % ch.length];
-        voice(tb, midiFreq(root + arpNote + 60), spb * 0.85, KIEU === "glock" ? 0.14 : 0.19, "piano");
-        // Nhịp trống mềm kích thích hứng thú (tắt ở chế độ Sách Truyện glock)
-        if (KIEU !== "glock") {
-          if (b % 2 === 0) kick(tb, KIEU === "arcade" ? 0.26 : 0.17);
-          hat(tb + spb / 2, laDoanB ? 0.065 : 0.045);
-        }
-      }
-      beat += stepLen; nextT += len; i++;
-      if (i % NOTES.length === 0) { pass++; nextT += spb * 0.5; beat += 0.5; }
-    }
+    var g = coGiong(); if (g === nho) return; nho = g;
+    out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(g ? NHO : AM, ctx.currentTime, g ? 0.07 : 0.4);
   }
-  function play() {
-    if (NGOAI) {
-      if (!daBatNgoai) {
-        daBatNgoai = true;
-        setTimeout(function () { try { window.batDauNhac && window.batDauNhac(); } catch (e) {} }, 60);
-      }
-      return;
-    }
-    if (!on || document.hidden) return;
+  function phatBai() {
+    var ma = bai;
+    tai(ma).then(function (b) {
+      if (!b || !muon || !on || ma !== bai || (nguon && nguon.ma === ma)) return;
+      if (nguon) try { nguon.stop(); } catch (e) {}
+      nguon = ctx.createBufferSource(); nguon.ma = ma; nguon.buffer = b; nguon.loop = true; nguon.loopStart = 0.2; nguon.loopEnd = 0.2 + VONG[ma];
+      nguon.connect(out); nguon.start(0, 0.25);
+      out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(0.0001, ctx.currentTime); nho = null; canh();
+      Object.keys(kho).forEach(function (k) { if (k !== ma) delete kho[k]; });
+    });
+  }
+  function choi() {
+    muon = true; if (!on || document.hidden || document.getElementById("dgMan")) return;
     if (!ctx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      out = ctx.createGain();
-      out.gain.value = AM;
-      out.connect(ctx.destination);
-      window.__nhacCtx = ctx;
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); out = ctx.createGain(); out.gain.value = 0.0001; out.connect(ctx.destination); window.__nhacCtx = ctx;
     }
-    if (ctx.state !== "running") {
-      try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-    }
-    if (!timer) { nextT = ctx.currentTime + 0.1; timer = setInterval(tick, 60); }
+    if (ctx.state !== "running") try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    if (!hen) hen = setInterval(canh, 250);
+    if (!nguon || nguon.ma !== bai) phatBai();
   }
-  function stop() {
-    if (timer) { clearInterval(timer); timer = null; }
-    if (ctx && ctx.state === "running") {
-      try { var p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-    }
+  function dung(tamThoi) {
+    if (!tamThoi) muon = false; if (hen) { clearInterval(hen); hen = null; }
+    if (ctx && ctx.state === "running") try { var p = ctx.suspend(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
+  function datBat(v) { on = !!v; try { localStorage.setItem("nhacNen", on ? "bat" : "tat"); } catch (x) {} ve(); on ? choi() : dung(); }
+  window.NhacNen = { choi: choi, dung: dung, bat: datBat, dangBat: function () { return on; }, doi: function (ma) { if (VONG[ma] && ma !== bai) { bai = ma; if (muon) choi(); } }, trangThai: function () { return { bai: bai, phat: !!nguon && !!ctx && ctx.state === "running", am: out ? out.gain.value : 0 }; } };
 
-  // Nút bật/tắt nhạc gọn gàng, tránh đè đồng hồ #demGio ở góc dưới phải
+  // Nút bật/tắt nhạc, tránh đè đồng hồ giờ chơi ở góc dưới phải
   var viTri = d.vitri || "left:14px;bottom:14px";
-  if (/right\s*:/i.test(viTri) && /bottom\s*:\s*1\dpx/i.test(viTri) && location.pathname.indexOf("/games/") !== -1) {
-    viTri = viTri.replace(/bottom\s*:\s*\d+px/i, "bottom:58px");
-  }
-  var btn = document.createElement("button");
-  btn.id = "ll-nut-nhac";
-  btn.type = "button";
-  btn.setAttribute("aria-label", "Bật hoặc tắt nhạc nền");
-  btn.setAttribute("data-giu-icon", "");
-  btn.style.cssText = "position:fixed;" + viTri + ";z-index:9980;width:44px;height:44px;border-radius:50%;border:2.5px solid #f7c948;background:rgba(30,15,60,.82);color:#ffe066;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.92;-webkit-tap-highlight-color:transparent;";
-  function draw() {
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M9 17.5A2.5 2.5 0 1 1 7 15V5l12-2v11.5a2.5 2.5 0 1 1-2-2.45V7.2l-8 1.35z"/>' +
-      (on ? "" : '<path d="M3 3l18 18" stroke="#ff6b6b" stroke-width="2.6"/>') + "</svg>";
+  if (/right\s*:/i.test(viTri) && /bottom\s*:\s*1\dpx/i.test(viTri) && game) viTri = viTri.replace(/bottom\s*:\s*\d+px/i, "bottom:58px");
+  var btn = document.createElement("button"); btn.id = "ll-nut-nhac"; btn.type = "button"; btn.setAttribute("aria-label", "Bật hoặc tắt nhạc nền"); btn.setAttribute("data-giu-icon", "");
+  btn.style.cssText = "position:fixed;" + viTri + ";z-index:9980;width:44px;height:44px;border-radius:50%;border:2.5px solid #f7c948;background:rgba(30,15,60,.82);color:#ffe066;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+  function ve() {
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M9 17.5A2.5 2.5 0 1 1 7 15V5l12-2v11.5a2.5 2.5 0 1 1-2-2.45V7.2l-8 1.35z"/>' + (on ? "" : '<path d="M3 3l18 18" stroke="#ff6b6b" stroke-width="2.6"/>') + "</svg>";
     btn.title = on ? "Đang bật nhạc nền (chạm để tắt)" : "Đã tắt nhạc nền (chạm để bật)";
   }
-  btn.onclick = function (e) {
-    e.stopPropagation();
-    on = !on;
-    try { localStorage.setItem("nhacNen", on ? "bat" : "tat"); } catch (x) {}
-    draw();
-    on ? play() : stop();
-  };
-  draw();
-  function mount() { if (!NGOAI && document.body && !document.getElementById("ll-nut-nhac")) document.body.appendChild(btn); }
-  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  btn.onclick = function (e) { e.stopPropagation(); datBat(!on); }; ve();
+  function gan() { if (!NGOAI && document.body && !document.getElementById("ll-nut-nhac")) document.body.appendChild(btn); }
+  if (document.body) gan(); else document.addEventListener("DOMContentLoaded", gan);
 
-  // Tự mở khóa & phục hồi mượt trên MỌI thao tác (touchend/click cho iPhone/iPad, keydown cho remote TV LG)
-  function tuMoKhoa() {
-    if (window.__llMoKhoaAmThanh) { try { window.__llMoKhoaAmThanh(); } catch (e) {} }
-    if (NGOAI) { play(); return; }
-    if (!on) return;
-    if (!ctx || ctx.state !== "running" || !timer) play();
+  function moKhoa() {
+    if (window.__llMoKhoaAmThanh) try { window.__llMoKhoaAmThanh(); } catch (e) {}
+    if (NGOAI) { if (!daGoi) { daGoi = true; setTimeout(function () { try { window.batDauNhac && window.batDauNhac(); } catch (e) {} }, 60); } else if (muon && ctx && ctx.state !== "running") choi(); return; }
+    if (on && (!ctx || ctx.state !== "running" || !nguon)) choi();
   }
-  ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, tuMoKhoa, { capture: true, passive: true });
-  });
-
-  // Thử tự phát êm nếu trình duyệt (TV LG app / PWA) cho phép, KHÔNG hiện màn che chặn người dùng
-  if (d.chao !== "0" && !NGOAI && on) {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(play, 250); });
-    else setTimeout(play, 250);
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      stop();
-    } else if (on && !NGOAI) {
-      setTimeout(function () { if (!document.hidden && on) play(); }, 150);
-    }
-  });
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, moKhoa, { capture: true, passive: true }); });
+  if (d.chao !== "0" && !NGOAI && on) { if (document.readyState === "complete") setTimeout(choi, 300); else addEventListener("load", function () { setTimeout(choi, 300); }); }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) dung(true); else if (on && muon) setTimeout(function () { if (!document.hidden) choi(); }, 150); });
 })();

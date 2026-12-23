@@ -92,3 +92,9 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Hình đồ vật, con vật trong Canvas: games/anh-chung/hinh-3d.js (H3.ve), hình ở games/anh-chung/hinh3d/ (Fluent Emoji 3D, giấy phép MIT).
 - Thư viện ngoài (three, qrcode, font-awesome, twemoji, cubejs) để sẵn ở games/anh-chung/thu-vien/. KHÔNG gọi CDN. Tailwind dựng sẵn: sửa class xong chạy `bash tools/dung_tailwind.sh`.
 - Mẫu tham khảo: games/phat-den, games/phat-qua (30 màn), games/nong-trai (cây lớn theo giờ thật). Bìa game là ảnh chụp trong game: games/<game>/bia.webp.
+
+## 12. Nhạc nền và chơi trên TV (23/12/2026)
+- Nhạc nền là NHẠC THẬT (Kevin MacLeod, CC BY 4.0) ở games/anh-chung/nhac/*.mp3, phát bằng games/anh-chung/nhac-nen.js. TUYỆT ĐỐI không viết lại nhạc tự tổng hợp (oscillator) làm nhạc nền; thuộc tính data-bpm/data-goc/data-not đã bỏ.
+  Game mới: thêm một dòng vào bảng BAI (tên thư mục game -> mã bài), nạp script với data-ten. Giữ dòng ghi nguồn nhạc ở chân trang chủ và nhac/nguon.html (điều kiện của giấy phép).
+- TV LG yếu: games/anh-chung/che-do-tv.js tự đổi chất liệu 3D sang Lambert, giảm số mặt, tắt bóng, tự hạ độ nét khi khựng, khóa 30 khung/giây. Phải nạp ngay SAU three và TRƯỚC mã game.
+  Game dùng module (duoi-hinh-bat-chu) tự xử lý qua window.CHE_DO_TV. Game Canvas 2D: trên TV vẽ tối đa 1280 điểm ngang.
