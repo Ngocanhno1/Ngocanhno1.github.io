@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0d0d14" />
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/games/anh-chung/thu-vien/three.r128.min.js"></script>
   <style>
     :root {
       --bg: #0d0d14;
@@ -1218,8 +1218,8 @@ const workerSrc = `
   let ready = false, err = null;
   try {
     importScripts(
-      'https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/cube.js',
-      'https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/solve.js'
+      '/games/anh-chung/thu-vien/cube.js',
+      '/games/anh-chung/thu-vien/solve.js'
     );
     Cube.initSolver();
     ready = true;

@@ -76,7 +76,7 @@
   function css() {
     if (document.getElementById("hdCss")) return;
     var s = document.createElement("style"); s.id = "hdCss";
-    s.textContent = ".hdNen{position:fixed;inset:0;z-index:2147482000;background:rgba(20,14,50,.62);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Baloo 2',system-ui,sans-serif;overflow:auto}" +
+    s.textContent = ".hdNen{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147482000;background:rgba(20,14,50,.62);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Baloo 2',system-ui,sans-serif;overflow:auto}" +
       ".hdHop{background:#fffdf5;color:#2b2340;border-radius:28px;max-width:940px;width:100%;margin:auto;padding:clamp(14px,2.4vw,28px);box-shadow:0 18px 60px rgba(0,0,0,.45);animation:hdVao .28s cubic-bezier(.2,1.4,.5,1)}@keyframes hdVao{from{transform:scale(.8);opacity:0}}" +
       ".hdDau{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(16px,2vw,22px);color:#6b4bd6}.hdDau img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:4px solid #ff8fc4}.hdDau.lucas img{border-color:#4aa8ff}.hdDau .g{flex:1}" +
       ".hdCau{font-size:clamp(22px,3.4vw,38px);font-weight:800;line-height:1.3;margin:12px 0 16px;text-align:center;overflow-wrap:anywhere}" +

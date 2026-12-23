@@ -9,7 +9,7 @@
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lucas Turbo #95 - Đường Đua Tri Thức Lớp 1 (Cánh Diều)</title>
+<title>Lucas Turbo #95 - Đường Đua Tri Thức Lớp 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -518,6 +518,9 @@
     .lane-choice-btn { padding: 6px 8px; flex-wrap: wrap; gap: 4px; }
   }
 </style>
+<style>/* chỉnh màn hình 23/12/2026 */
+.top-hud{padding-left:62px!important}
+</style>
 </head>
 <body>
 <div id="appLayout">
@@ -527,7 +530,7 @@
       <div class="number-95">#95</div>
       <div>
         <div class="brand-title">LUCAS TURBO RACING</div>
-        <div class="brand-sub" id="worldNameLabel">Chặng 1/30: Thung Lũng Đá Đỏ (SGK Cánh Diều Lớp 1)</div>
+        <div class="brand-sub" id="worldNameLabel">Chặng 1/30: Thung Lũng Đá Đỏ (Lớp 1)</div>
       </div>
     </div>
 
@@ -549,8 +552,8 @@
     <div class="hud-actions">
       <select id="subjectSelect" class="hud-select" aria-label="Chọn môn học">
         <option value="all">🌟 Tất cả môn Lớp 1</option>
-        <option value="math">🔢 Toán Lớp 1 (Cánh Diều)</option>
-        <option value="viet">📖 Tiếng Việt Lớp 1 (Cánh Diều)</option>
+        <option value="math">🔢 Toán Lớp 1</option>
+        <option value="viet">📖 Tiếng Việt Lớp 1</option>
         <option value="tnxh">🌱 Tự nhiên & Xã hội + Đạo đức</option>
         <option value="eng">🇬🇧 Tiếng Anh Trẻ Em (Starters)</option>
       </select>
@@ -569,7 +572,7 @@
     <!-- QUESTION & 3-LANE GATE SELECTOR OVERLAY -->
     <section class="question-hud" id="questionHud">
       <div class="q-top-row">
-        <span class="q-subject-tag" id="qSubjectBadge">🔢 Toán Lớp 1 - Cánh Diều</span>
+        <span class="q-subject-tag" id="qSubjectBadge">🔢 Toán Lớp 1</span>
         <div class="q-timer-wrap">
           <span>⏱️ <span id="qTimeLeftText">15</span>s</span>
           <div class="q-timer-bar-bg">
@@ -744,7 +747,7 @@
     { id: 1, icon: '🏆', name: 'Cúp Piston Đồng Khởi Đầu', desc: 'Đạt chuỗi 5 câu đúng liên tiếp lần đầu' },
     { id: 2, icon: '⚡', name: 'Cúp Tia Chớp Bạc #95', desc: 'Đạt 2 chuỗi 5 câu đúng (10 câu)' },
     { id: 3, icon: '🔥', name: 'Cúp Tên Lửa Nitro Vàng', desc: 'Đạt 3 chuỗi 5 câu đúng (15 câu)' },
-    { id: 4, icon: '🌟', name: 'Cúp Ngôi Sao Cánh Diều', desc: 'Đạt 4 chuỗi 5 câu đúng (20 câu)' },
+    { id: 4, icon: '🌟', name: 'Cúp Ngôi Sao Sáng', desc: 'Đạt 4 chuỗi 5 câu đúng (20 câu)' },
     { id: 5, icon: '👑', name: 'Cúp Vương Miện Toán Học', desc: 'Đạt 5 chuỗi 5 câu đúng (25 câu)' },
     { id: 6, icon: '💎', name: 'Cúp Kim Cương Siêu Tốc', desc: 'Đạt 6 chuỗi 5 câu đúng (30 câu)' },
     { id: 7, icon: '🚀', name: 'Cúp Phi Thuyền Ngân Hà', desc: 'Đạt 7 chuỗi 5 câu đúng (35 câu)' },
@@ -1038,7 +1041,7 @@
   function updateTopHudUI() {
     const world = getWorldForStage(state.stage);
     document.getElementById('worldNameLabel').textContent =
-      `Chặng ${state.stage}/30: ${world.name} (SGK Cánh Diều Lớp 1)`;
+      `Chặng ${state.stage}/30: ${world.name} (Lớp 1)`;
     document.getElementById('stageNumText').textContent = state.stage;
     document.getElementById('scoreText').textContent = state.score;
     document.getElementById('streakText').textContent = state.streak % 5;

@@ -97,6 +97,19 @@ button{font-family:inherit;cursor:pointer;border:0}
 #demGio{top:12px!important;bottom:auto!important}
 @media (max-aspect-ratio:1/1){ #ban{grid-template-columns:1fr;grid-template-rows:1fr 1fr} .dapan button{font-size:clamp(16px,4.2vw,26px)} .cau{font-size:clamp(18px,4.8vw,30px)} }
 </style>
+<style>/* chỉnh màn hình 23/12/2026 */
+.man{overflow-y:auto;justify-content:safe center}
+@media (min-aspect-ratio:1/1){
+ #manDau{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;align-content:center;gap:1.4vh 2vw;padding:2vh 5vw}
+ #manDau.hide{display:none}
+ #manDau h1{grid-column:1/-1}#manDau .hai{grid-column:1;flex-wrap:nowrap}#manDau #tayCam{grid-column:2;grid-row:2/5;align-self:center}
+ #manDau p{grid-column:1;margin:0}#manDau .garaRow{grid-column:1;margin:0}#manDau .garaRow .btn{font-size:clamp(14px,1.5vw,22px)}#manDau .nutRow{grid-column:1/-1}
+}
+@media (max-aspect-ratio:1/1){
+ .man{justify-content:flex-start;padding-top:64px}
+ #tayCam{max-width:100%;order:9}#tayCam figure div{width:36vw;height:36vw}
+}
+</style>
 </head>
 <body>
 <div id="song"><div class="song-ve"></div><div class="lan" id="lan1"></div><div class="lan" id="lan2"></div>
@@ -134,7 +147,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/qrcode.js"></script>
-<script>if(!window.qrcode){var _q=document.createElement("script");_q.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";_q.onload=function(){if(window.veQR)veQR()};document.head.appendChild(_q)}</script>
+<script>if(!window.qrcode){var _q=document.createElement("script");_q.src="/games/anh-chung/thu-vien/qrcode.js";_q.onload=function(){if(window.veQR)veQR()};document.head.appendChild(_q)}</script>
 <script>
 /*KB*/
 const KB = {

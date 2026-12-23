@@ -1169,32 +1169,44 @@ function showBadges() {
     </div>`;
 }
 
+const VAN = {};
+function docDoanVan(i) { const w = BANK[curKid].tlvWorkshops[i], v = VAN[i] || {}; const t = w.steps.map((x, j) => v[j] == null ? "" : x.choices[v[j]]).filter(Boolean).join(" "); return t || "Con hãy chọn câu cho từng bước nhé!"; }
+function chonCauVan(i, j, k) {
+  (VAN[i] = VAN[i] || {})[j] = k; const o = document.getElementById("tlv" + i);
+  o.querySelectorAll(`[data-b="${j}"]`).forEach(b => { const on = +b.dataset.c === k; b.style.background = on ? "#fde047" : ""; b.style.color = on ? "#1f2937" : ""; });
+  o.querySelector(".doanVan").textContent = docDoanVan(i); playTone("ok");
+  if (Object.keys(VAN[i]).length === BANK[curKid].tlvWorkshops[i].steps.length) { burstConfetti(); showToast("🎉 Con đã viết xong cả đoạn văn!"); }
+}
 function showStudio() {
   unlockBadge(curKid, "studio1");
   const info = BANK[curKid];
   let html = "";
   if (curKid === "lucie") {
-    const reads = (info.readingCards || []).map(c => `
+    const reads = (info.readingCards || []).map((c, i) => `
       <div class="studio-card">
         <h3>📖 ${c.title}</h3>
-        <p><b>Ý chính:</b> ${c.mainIdea}</p>
-        <p><b>Câu hỏi gợi ý:</b> ${c.prompt}</p>
-        <button class="btn btn-sky" onclick="speak('${(c.title + ". " + c.mainIdea).replace(/'/g,"")}')">🔊 Nghe tóm tắt</button>
+        <p style="font-size:1.12em;line-height:1.6;">${c.excerpt || ""}</p>
+        <p style="color:#fde68a;"><b>Cách đọc:</b> ${c.tip || ""}</p>
+        <button class="btn btn-sky" onclick="speak(BANK[curKid].readingCards[${i}].excerpt.replace(/\s*\/\s*/g, ', '))">🔊 Nghe đọc mẫu</button>
       </div>`).join("");
-    const tlvs = (info.tlvWorkshops || []).map(w => `
-      <div class="studio-card">
+    const tlvs = (info.tlvWorkshops || []).map((w, i) => `
+      <div class="studio-card" id="tlv${i}" style="grid-column:1/-1;">
         <h3>✍️ ${w.title}</h3>
-        <ul>${(w.steps || []).map(x => `<li>${x}</li>`).join("")}</ul>
+        <p>Mỗi bước con chọn một câu, các câu ghép lại thành đoạn văn của con.</p>
+        ${(w.steps || []).map((x, j) => `<div style="margin:12px 0;"><b style="color:#7dd3fc;">${x.label}</b>
+          ${(x.choices || []).map((c, k) => `<button class="btn btn-ghost" data-b="${j}" data-c="${k}" onclick="chonCauVan(${i},${j},${k})" style="display:block;width:100%;text-align:left;margin:6px 0;white-space:normal;line-height:1.4;">${c}</button>`).join("")}</div>`).join("")}
+        <div class="doanVan" style="background:#fffbeb;color:#1f2937;border-radius:14px;padding:14px;font-size:1.15em;line-height:1.6;min-height:3em;">Đoạn văn của con sẽ hiện ở đây.</div>
+        <button class="btn btn-sky" style="margin-top:10px;" onclick="speak(docDoanVan(${i}))">🔊 Nghe đoạn văn của con</button>
       </div>`).join("");
-    html = `<h3 style="color:#7dd3fc;">📖 6 Bài Đọc Trọng Tâm</h3><div class="studio-grid">${reads}</div>
-            <h3 style="color:#f9a8d4;margin-top:20px;">✍️ 2 Xưởng Tập Làm Văn 4 Bước</h3><div class="studio-grid">${tlvs}</div>`;
+    html = `<h3 style="color:#7dd3fc;">📖 Bài đọc trọng tâm</h3><div class="studio-grid">${reads}</div>
+            <h3 style="color:#f9a8d4;margin-top:20px;">✍️ Xưởng Tập Làm Văn 4 Bước</h3><div class="studio-grid">${tlvs}</div>`;
   } else {
-    const cards = (info.speakingCards || []).map(c => `
+    const cards = (info.speakingCards || []).map((c, i) => `
       <div class="studio-card">
         <h3>🎤 ${c.title}</h3>
-        <p><b>Gợi ý:</b> ${c.prompt}</p>
+        <p><b>Từ gợi ý:</b> ${c.keywords || ""}</p>
         <p style="color:#86efac;"><b>Mẫu câu:</b> ${c.sample}</p>
-        <button class="btn btn-sky" onclick="speak('${(c.title + ". " + c.sample).replace(/'/g,"")}')">🔊 Nghe đọc mẫu</button>
+        <button class="btn btn-sky" onclick="speak(BANK[curKid].speakingCards[${i}].sample)">🔊 Nghe đọc mẫu</button>
       </div>`).join("");
     html = `<div class="studio-grid">${cards}</div>`;
   }

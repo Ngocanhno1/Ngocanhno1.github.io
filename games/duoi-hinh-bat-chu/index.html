@@ -122,6 +122,9 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#7c4dff"><link rel="apple-touch-icon" href="/img/icon-192.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/giong-noi.js"></script>
+<style>/* chỉnh màn hình 23/12/2026 */
+@media (max-aspect-ratio:1/1){#menu{justify-content:flex-start;padding-top:66px}.mode{width:min(78vw,340px);padding:10px}}
+</style>
 </head>
 <body>
 <canvas id="c3d"></canvas>
@@ -860,12 +863,11 @@ document.addEventListener("keydown", e => {
 setSound(soundOn); renderMenu();
 setTimeout(() => document.querySelector(".mode")?.focus(), 100);
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous" onload="renderMenu()"></script>
+<script src="/games/anh-chung/thu-vien/twemoji.min.js" crossorigin="anonymous" onload="renderMenu()"></script>
 
 <!-- =================== SÂN KHẤU 3D (Three.js) =================== -->
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
 <script type="module">
-import * as THREE from "three";
+import * as THREE from "/games/anh-chung/thu-vien/three.170.module.min.js";
 const canvas = document.getElementById("c3d");
 const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -929,6 +931,9 @@ function kid(type) {
     const hl = new THREE.Mesh(new THREE.SphereGeometry(.018, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); hl.position.set(s * .14 + .02, .06, .41); head.add(hl);
     const ch = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 10), M(0xff9db8)); ch.position.set(s * .23, -.08, .31); ch.scale.z = .4; head.add(ch); }
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(.08, .018, 6, 16, Math.PI), M(0xc2185b)); mouth.rotation.z = Math.PI; mouth.position.set(0, -.1, .37); head.add(mouth);
+  // khuôn mặt thật của hai bé
+  const tx = new THREE.TextureLoader().load("/img/" + type + ".webp"); tx.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.Mesh(new THREE.CircleGeometry(.47, 40), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); mat.position.set(0, .02, .5); head.add(mat); head.scale.setScalar(1.25); head.position.y = 2.05;
   const hairM = M(pink ? 0x5a3220 : 0x3a2414);
   const hair = new THREE.Mesh(new THREE.SphereGeometry(.43, 24, 16, 0, Math.PI * 2, 0, Math.PI * .55), hairM); hair.rotation.x = -.35; hair.position.set(0, .04, -.03); head.add(hair);
   if (pink) { for (const s of [-1, 1]) { const tail = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 10), hairM); tail.scale.y = 1.8; tail.position.set(s * .42, -.18, -.08); head.add(tail);
