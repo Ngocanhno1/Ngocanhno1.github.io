@@ -271,6 +271,10 @@ const CUP_ICONS = ["🏆", "🥇", "⚡", "👑", "🌟", "💎", "🚀", "📖"
 const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 // Cúp từng bé đã giành trong mỗi game (đọc thẳng từ dữ liệu game lưu trên máy này)
 const CUPS = {
+  phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/30 · " + n + " màn 3 sao" }; },
+  phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/30 · " + n + " trận 3 sao" }; },
+  nongtrai: c => { const o = readJSON("nongtrai_" + c) || {}, now = Date.now(), chin = (o.o || []).filter(x => x && x.end <= now).length;
+    return { n: o.cap ? 1 : 0, icons: [], note: "Cấp " + (o.cap || 1) + (chin ? " · 🥕 " + chin + " cây đã chín, vào thu hoạch!" : (o.o || []).some(Boolean) ? " · cây đang lớn" : "") }; },
   phocho: c => { const o = readJSON("phocho_" + c) || {}, n = o.cup || 0, h = (o.hu || {}).tietkiem || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("🏪"), note: n + "/30 phiên 3 sao · Hũ Tiết Kiệm " + h }; },
   phieuluu: c => { const p = readJSON("lucieLucas_v3_" + c) || {}, n = p.trophies || 0;
@@ -289,7 +293,7 @@ const CUPS = {
   sachtruyen: c => { const o = readJSON("sachtruyen_" + c) || {}, nt = Object.keys(o.truyen || {}).length, n = o.sao || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("⭐"), note: nt + " truyện đã nghe · ⭐" + n }; },
   kynang: c => { const o = readJSON("kynang_" + c) || {}, n = o.cup || 0, b = Object.keys(o.sao || {}).length;
-    return { n, icons: Array(Math.min(n, 12)).fill("🏅"), note: n + "/12 huy hiệu · đã học " + b + "/12 bài" }; },
+    return { n, icons: Array(Math.min(n, 12)).fill("🏅"), note: n + "/18 huy hiệu · đã học " + b + "/18 bài" }; },
   duathuyen: c => { const o = readJSON("duaThuyen_" + c) || {}, n = o.dongDoi || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("🏆"), note: n + " cúp đồng đội · về nhất " + (o.nhat || 0) + " lần" }; },
   duaxe: c => { const o = readJSON("duaXe_" + c) || {}, n = o.vang || 0;
@@ -318,8 +322,18 @@ function cupsHTML(key) {
       : `<span class="none">${nm} chưa có cúp — chơi để giành cúp đầu tiên!</span>`) + `</div>`;
   }).join("") + `</div>`;
 }
+const BIA = (g, mau) => `url(games/${g}/bia.webp) center/cover, ${mau}`;
 const GAMES = [
-  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", isNew: true, cups: "thomo",
+  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", isNew: true, cups: "phatqua",
+    desc: "Lái xe tuần lộc bay qua đêm Giáng sinh, canh thật chuẩn để thả quà vào ống khói! Trả lời đúng được đầy túi quà và Quà Vàng. Sang Tết xe đổi thành chim én chở bánh chưng, lì xì.",
+    tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
+  { href: "games/phat-den/", name: "Sút Phạt Đền", isNew: true, cups: "phatden",
+    desc: "30 trận luân lưu với thủ môn gấu, hổ, bạch tuộc 6 tay! Trả lời đúng được Cú Sút Vàng, rồi bay người bắt bóng. Hai chị em đấu với nhau được: một bạn sút, một bạn bắt!",
+    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
+  { href: "games/nong-trai/", name: "Nông Trại Của Em", isNew: true, cups: "nongtrai",
+    desc: "Mỗi con một nông trại riêng: gieo hạt, tưới nước, nuôi gà vịt bò cừu, giao hàng cho dân làng. Cây lớn cả khi tắt máy, mai vào lại là chín! Sang nhà chị, nhà em tưới giúp được thưởng cả hai.",
+    tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
+  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", cups: "thomo",
     desc: "10 màn, 200 bài, mỗi bài một khung cảnh mới! Đào mỏ mở rương kho báu, cuối mỗi bài đánh BOSS bằng cách trả lời đúng câu hỏi. 30 cấp cuốc, 30 bộ trang phục: càng nâng cấp càng mạnh, càng nhanh!",
     tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(games/tho-mo-nhi/anh/bia.webp) center/cover, linear-gradient(180deg,#8fd3ff 0,#8fd3ff 30%,#5dbb3c 30%,#5dbb3c 36%,#8b5a2b 36%,#6b6b6b 62%,#2c2c3a 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
@@ -330,7 +344,7 @@ const GAMES = [
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏪</span><span class="em" style="font-size:34px;left:6%;top:18px">🧺</span>` },
   { href: "games/ky-nang/", name: "Trường Kỹ Năng", cups: "kynang",
-    desc: "12 bài học kỹ năng sống bằng truyện tranh có giọng kể: chào hỏi, cảm ơn xin lỗi, bình tĩnh khi giận, an toàn với người lạ, an toàn giao thông... Học xong làm bài kiểm tra ngay, trả lời đúng được thưởng CIECAS!",
+    desc: "18 bài học kỹ năng sống bằng truyện tranh có giọng kể: chào hỏi, cảm ơn xin lỗi, bình tĩnh khi giận, an toàn với người lạ, an toàn giao thông... Học xong làm bài kiểm tra ngay, trả lời đúng được thưởng CIECAS!",
     tags: ["Kỹ năng sống", "Lucie lớp 3", "Lucas lớp 1", "Học rồi kiểm tra"], bg: "linear-gradient(180deg,#8fd3ff 0,#d6f0ff 55%,#9be29b 55%,#5cbf5c 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏫</span><span class="em" style="font-size:34px;left:6%;top:18px">🤝</span>` },
@@ -460,6 +474,22 @@ document.querySelectorAll("a.game").forEach((a, i) => {
   a.addEventListener("focus", () => hienHero(i));
 });
 hienHero(0);
+// Điều khiển TV đi được tới MỌI nút phía trên lưới trò chơi (nhiệm vụ, vòng quay, thú cưng, phòng cúp, bộ lọc)
+window.addEventListener("keydown", e => {
+  const h = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = document.activeElement;
+  if (!h || !a || a === document.body || a.closest("#grid")) return;
+  if (a.closest("#ll-portal-onthi-hk1") && e.key !== "ArrowUp") return;
+  const noi = x => { for (; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).position === "fixed") return true; return false; };
+  if (noi(a)) return;                                   // đang ở trong hộp thoại nổi: để hộp thoại tự lo
+  const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let tot = null, it = 1e9;
+  document.querySelectorAll("a[href],button").forEach(b => {
+    if (b === a || !b.offsetParent || noi(b)) return;
+    const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - x, dy = q.top + q.height / 2 - y, t = dx * h[0] + dy * h[1];
+    if (t < 10) return; const d = t + (h[0] ? 4 * Math.abs(dy) : 0.6 * Math.abs(dx)); if (d < it) { it = d; tot = b; }
+  });
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (tot) { tot.focus({ preventScroll: true }); tot.scrollIntoView({ block: "nearest" }); }
+}, true);
 // Phím mũi tên & phím số 1-9 trên điều khiển TV để chuyển nhanh giữa các trò chơi
 document.addEventListener("keydown", e => {
   const items = [...document.querySelectorAll("a.game")];

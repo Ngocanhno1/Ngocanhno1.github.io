@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261216-tv-video-giongdoc-webaudio-v58";
+const CACHE = "ngocanh-v20261223-game-moi";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(

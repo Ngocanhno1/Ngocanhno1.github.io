@@ -174,6 +174,13 @@ def main():
                 continue
             for p in cau_trong_json(j):
                 can.setdefault(ma(chuan(p)), p)
+    for f in ["games/anh-chung/hoi-dap.js"]:   # hộp hỏi đáp dùng chung + ngân hàng câu hỏi gộp
+        if os.path.exists(f):
+            for p in cau_trong(f):
+                can.setdefault(ma(chuan(p)), p)
+    for j in sorted(glob.glob("games/anh-chung/cau-hoi/*.json")):
+        for p in cau_trong_json(j):
+            can.setdefault(ma(chuan(p)), p)
     cau_chinh = dict(can)   # câu trọn vẹn (để đọc bằng các giọng phụ)
     for v in list(can.values()):   # thư viện từng chữ: câu ghép lúc chơi chưa có sẵn thì game ghép chữ để đọc
         for t in re.findall(r"[\wÀ-ỹ]+", chuan(v)):

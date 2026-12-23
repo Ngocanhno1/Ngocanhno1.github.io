@@ -85,3 +85,10 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Token/chat_id: C:\GeminiAutoVideo\telegram.json hoặc C:\GeminiBot\.env; chưa có chat_id thì nhắn /start, bot tự lưu. Chỉ trả lời đúng chat_id đã lưu.
 - Lệnh: /trangthai /clip /giong /loi /giup. Tự báo 10 phút/lần: workflow lỗi, gói DEPLOY mới, cảnh báo giữ bản vá, máy ngừng đẩy clip >2 giờ, tổng kết 21h.
 - Dữ liệu lấy từ GitHub công khai (raw + API), nên đúng cả khi kho trên máy chưa cập nhật. Nhật ký: C:\GeminiAutoVideo\Logs\bot-telegram.log.
+
+## 11. Bộ khung game mới (23/12/2026)
+- Game mới KHÔNG tự viết câu hỏi hay hộp câu hỏi: nạp games/anh-chung/hoi-dap.js (HoiDap.chonBe / hoi / ketQua / noi / tieng). Kho câu dùng chung ở
+  games/anh-chung/cau-hoi/{lucie,lucas}.json (~2.000 câu, gộp bằng `node tools/gop_cau_hoi.js`). Hộp hỏi tự chống lặp, cho gặp lại câu sai, tự chỉnh độ khó, ưu tiên môn sắp thi.
+- Hình đồ vật, con vật trong Canvas: games/anh-chung/hinh-3d.js (H3.ve), hình ở games/anh-chung/hinh3d/ (Fluent Emoji 3D, giấy phép MIT).
+- Thư viện ngoài (three, qrcode, font-awesome, twemoji, cubejs) để sẵn ở games/anh-chung/thu-vien/. KHÔNG gọi CDN. Tailwind dựng sẵn: sửa class xong chạy `bash tools/dung_tailwind.sh`.
+- Mẫu tham khảo: games/phat-den, games/phat-qua (30 màn), games/nong-trai (cây lớn theo giờ thật). Bìa game là ảnh chụp trong game: games/<game>/bia.webp.
