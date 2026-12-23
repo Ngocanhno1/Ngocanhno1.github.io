@@ -1,0 +1,170 @@
+/* HỎI ĐÁP DÙNG CHUNG (23/12/2026) — game mới chỉ cần lo phần chơi, câu hỏi để tệp này lo.
+   Ngân hàng: anh-chung/cau-hoi/lucie.json (1.000+ câu lớp 3), lucas.json (900+ câu lớp 1). Gộp lại bằng: node tools/gop_cau_hoi.js
+   - HoiDap.chonBe({ten, moTa, hai, nut})     -> Promise "lucie" | "lucas" | "ca"   (màn mở đầu thống nhất, mặt thật hai bé)
+   - HoiDap.hoi({be, game, mon, tieuDe})      -> Promise {dung, mon, chuoi}          (hộp câu hỏi; chạm, phím 1-4, mũi tên + OK)
+   - HoiDap.noi("...")  đọc to;  HoiDap.tieng("dung"|"sai"|"xu"|"thang"|"nhay"|"bam")  hiệu ứng âm thanh
+   - HoiDap.ketQua({be, sao, tieuDe, dong, nut}) -> Promise số nút đã bấm            (màn kết quả)
+   - HoiDap.dangMo  true khi đang có hộp thoại: game phải tạm dừng.
+   Tự lo: không lặp câu vừa hỏi, câu sai sẽ gặp lại tới khi đúng, tự tăng giảm độ khó, ưu tiên môn sắp thi, ghi nhật ký tính CIECAS. */
+(function () {
+  if (window.HoiDap) return;
+  var me = document.currentScript, GOC = me ? me.src.replace(/hoi-dap\.js.*$/, "") : "/games/anh-chung/";
+  var TEN = { lucie: "Tường San", lucas: "Tường Minh" }, kho = {}, chuoi = { lucie: 0, lucas: 0 };
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function mat(c) { return GOC.replace(/games\/anh-chung\/$/, "") + "img/" + c + ".webp"; }
+  function tron(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function tai(be) {
+    if (!kho[be]) kho[be] = fetch(GOC + "cau-hoi/" + be + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { delete kho[be]; return null; });
+    return kho[be];
+  }
+  function duPhong(be) {           // mất mạng: tự sinh phép tính, game không bao giờ đứng
+    var n = be === "lucie" ? 400 : 8, a = 1 + Math.floor(Math.random() * n), b = 1 + Math.floor(Math.random() * (be === "lucie" ? n : 10 - a)), s = a + b;
+    return ["Toán", 1, "Tính: " + a + " + " + b + " = ?", "" + s, "" + (s + 1), "" + Math.max(0, s - 1), "" + (s + 2), a + " + " + b + " = " + s + ".", ""];
+  }
+  function ngay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function chon(be, ds, mon) {
+    if (!ds) return duPhong(be);
+    var st = rd("hoidap_" + be, {}), xem = st.xem || [], sai = st.sai || [], muc = st.muc || 1, nay = ngay(new Date()), het = ngay(new Date(Date.now() + 8 * 864e5));
+    if (mon) { var m = ds.filter(function (q) { return q[0] === mon; }); if (m.length) ds = m; }
+    if (sai.length && Math.random() < 0.3) {      // ôn lại câu từng sai (không phải câu vừa sai xong)
+      var cu = ds.filter(function (q) { return sai.indexOf(q[2]) >= 0 && xem.slice(-6).indexOf(q[2]) < 0; });
+      if (cu.length) return cu[Math.floor(Math.random() * cu.length)];
+    }
+    var moi = ds.filter(function (q) { return xem.indexOf(q[2]) < 0; }); if (moi.length < 5) moi = ds;
+    var thi = moi.filter(function (q) { return q[8] && q[8] >= nay && q[8] <= het; });
+    if (thi.length && Math.random() < 0.4) moi = thi;
+    else {
+      // chia đều các môn (kho Toán nhiều gấp mấy lần môn khác) rồi mới xét độ khó
+      var ten = {}; moi.forEach(function (q) { ten[q[0]] = 1; });
+      var nhom = Object.keys(ten).filter(function (x) { return /Toán|Tiếng Việt|Tiếng Anh/.test(x); }); if (!nhom.length || Math.random() < 0.12) nhom = Object.keys(ten);
+      var c = nhom[Math.floor(Math.random() * nhom.length)];
+      moi = moi.filter(function (q) { return q[0] === c; });
+      var vua = moi.filter(function (q) { return q[1] <= muc; }); if (vua.length >= 4) moi = vua;
+    }
+    return moi[Math.floor(Math.random() * moi.length)];
+  }
+  function ghi(be, game, q, ok) {
+    var st = rd("hoidap_" + be, {}); st.xem = (st.xem || []); st.xem.push(q[2]); if (st.xem.length > 260) st.xem = st.xem.slice(-260);
+    st.sai = (st.sai || []).filter(function (x) { return x !== q[2]; }); if (!ok) st.sai.push(q[2]); if (st.sai.length > 60) st.sai = st.sai.slice(-60);
+    st.gan = (st.gan || []); st.gan.push(ok ? 1 : 0); if (st.gan.length > 10) st.gan = st.gan.slice(-10);
+    var d = st.gan.reduce(function (a, b) { return a + b; }, 0);
+    if (st.gan.length >= 8) { if (d >= 9 && (st.muc || 1) < 3) { st.muc = (st.muc || 1) + 1; st.gan = []; } else if (d <= 4 && (st.muc || 1) > 1) { st.muc--; st.gan = []; } }
+    wr("hoidap_" + be, st);
+    var a = rd("giaDinh_nhatKy", []); if (!Array.isArray(a)) a = [];
+    a.push({ t: Date.now(), g: game || "game", c: be, s: q[0], q: q[2], ok: !!ok }); wr("giaDinh_nhatKy", a.slice(-6000));
+    chuoi[be] = ok ? chuoi[be] + 1 : 0;
+    if (window.ViSao) try { ViSao.dongBo(); } catch (e) {}
+  }
+  function noi(cau, en) {
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(cau); u.lang = en ? "en-US" : "vi-VN"; speechSynthesis.speak(u); } catch (e) {}
+  }
+  var ac;
+  function tieng(k) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume();
+      var N = { dung: [660, 880, 1175], sai: [330, 262], xu: [988, 1319], thang: [523, 659, 784, 1047, 784, 1047], nhay: [420, 620], bam: [520] }[k] || [520], t = ac.currentTime;
+      N.forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain(), s = t + i * (k === "thang" ? 0.13 : 0.08);
+        o.type = k === "sai" ? "sine" : "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.16, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.2);
+        o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + 0.22);
+      });
+    } catch (e) {}
+  }
+  function css() {
+    if (document.getElementById("hdCss")) return;
+    var s = document.createElement("style"); s.id = "hdCss";
+    s.textContent = ".hdNen{position:fixed;inset:0;z-index:2147482000;background:rgba(20,14,50,.62);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Baloo 2',system-ui,sans-serif;overflow:auto}" +
+      ".hdHop{background:#fffdf5;color:#2b2340;border-radius:28px;max-width:940px;width:100%;margin:auto;padding:clamp(14px,2.4vw,28px);box-shadow:0 18px 60px rgba(0,0,0,.45);animation:hdVao .28s cubic-bezier(.2,1.4,.5,1)}@keyframes hdVao{from{transform:scale(.8);opacity:0}}" +
+      ".hdDau{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(16px,2vw,22px);color:#6b4bd6}.hdDau img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:4px solid #ff8fc4}.hdDau.lucas img{border-color:#4aa8ff}.hdDau .g{flex:1}" +
+      ".hdCau{font-size:clamp(22px,3.4vw,38px);font-weight:800;line-height:1.3;margin:12px 0 16px;text-align:center;overflow-wrap:anywhere}" +
+      ".hdDs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hdHop button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:20px;touch-action:manipulation}" +
+      ".hdDs button{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px;padding:10px 16px;font-size:clamp(18px,2.4vw,28px);line-height:1.2;color:#2b2340;background:#efeaff;box-shadow:0 5px 0 #cfc3f7}" +
+      ".hdDs b{flex:none;width:40px;height:40px;border-radius:50%;background:#7c4dff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}" +
+      ".hdHop button:focus{outline:6px solid #ffb703;outline-offset:3px}.hdDs button.dung{background:#c8f7d4;box-shadow:0 5px 0 #6fcf8a}.hdDs button.dung b{background:#1f9d4d}.hdDs button.sai{background:#ffd9d3;box-shadow:0 5px 0 #f0a096}.hdDs button.sai b{background:#d64532}.hdDs button.mo{opacity:.45}" +
+      ".hdLoi{min-height:34px;margin-top:14px;text-align:center;font-weight:700;font-size:clamp(17px,2.2vw,25px)}.hdNut{background:#ff8a00;color:#fff;box-shadow:0 5px 0 #c96a00;padding:10px 26px;font-size:clamp(18px,2.2vw,25px);margin:8px 6px 4px}.hdDoc{background:#e2f1ff;color:#0b62b5;padding:8px 14px;font-size:18px}" +
+      ".hdBe{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}.hdBe button{width:min(230px,42vw);padding:16px 10px;background:#ffe3f0;color:#2b2340;box-shadow:0 7px 0 #ffb2d3;font-size:clamp(20px,2.6vw,28px)}.hdBe button.lucas{background:#dceeff;box-shadow:0 7px 0 #a5d0ff}.hdBe button.ca{background:#fff0c2;box-shadow:0 7px 0 #f5cf66}" +
+      ".hdBe img{display:block;width:min(130px,24vw);height:min(130px,24vw);border-radius:50%;object-fit:cover;margin:0 auto 8px;border:6px solid #ff8fc4}.hdBe .lucas img{border-color:#4aa8ff}.hdBe .ca span{display:flex;justify-content:center;margin-bottom:8px}.hdBe .ca img{width:min(92px,17vw);height:min(92px,17vw);margin:min(19px,3.5vw) -8px}.hdBe small{display:block;font-size:17px;font-weight:700;opacity:.75}" +
+      ".hdTua{text-align:center;margin:0;font-size:clamp(30px,5.6vw,60px);line-height:1.1;color:#e0357f;font-weight:800}.hdMo{text-align:center;font-size:clamp(17px,2.2vw,25px);margin:8px auto 0;max-width:760px;font-weight:600}" +
+      ".hdSao{text-align:center;font-size:clamp(46px,8vw,84px);line-height:1;letter-spacing:8px;color:#ffb703}.hdSao i{font-style:normal;color:#ddd6ef}.hdGiua{text-align:center}" +
+      "@media(max-width:620px){.hdDs{grid-template-columns:1fr;gap:10px}.hdDs button{min-height:58px}}@media(max-height:560px){.hdCau{margin:6px 0 10px}.hdDs button{min-height:52px}.hdBe img{width:80px;height:80px}}";
+    document.head.appendChild(s);
+  }
+  function mo(html, dieuKhien) {     // hộp thoại: giữ phím mũi tên / OK / số cho riêng nó
+    css(); var n = document.createElement("div"); n.className = "hdNen"; n.setAttribute("data-giu-icon", ""); n.innerHTML = '<div class="hdHop" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(n); HoiDap.dangMo = true;
+    function nut() { return [].slice.call(n.querySelectorAll("button,a[href]")).filter(function (b) { return !b.disabled && b.offsetParent; }); }
+    function phim(e) {
+      if (document.getElementById("dgMan")) return;             // màn hết giờ chơi của bố mẹ đang mở
+      var k = e.key, c = e.keyCode, ds = nut(), cu = document.activeElement, i = ds.indexOf(cu);
+      if (dieuKhien && dieuKhien(e) === true) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      var h = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[c] || { ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowDown: [0, 1] }[k];
+      if (h) {
+        e.preventDefault(); if (i < 0) { if (ds[0]) ds[0].focus(); }
+        else {
+          var r = cu.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, tot = null, it = 1e9;
+          ds.forEach(function (b) { if (b === cu) return; var q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - x, dy = q.top + q.height / 2 - y, t = dx * h[0] + dy * h[1]; if (t < 8) return; var d = t + 2.5 * Math.abs(h[0] ? dy : dx); if (d < it) { it = d; tot = b; } });
+          if (tot) tot.focus();
+        }
+      } else if (c === 13 || k === "Enter" || k === " ") { e.preventDefault(); if (!e.repeat) (i >= 0 ? cu : ds[0]).click(); }
+      e.stopImmediatePropagation();
+    }
+    function chan(e) { e.stopImmediatePropagation(); }
+    addEventListener("keydown", phim, true); addEventListener("keyup", chan, true);
+    ["pointerdown", "touchstart", "mousedown", "click"].forEach(function (ev) { n.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+    return { n: n, dong: function () { removeEventListener("keydown", phim, true); removeEventListener("keyup", chan, true); n.remove(); HoiDap.dangMo = false; } };
+  }
+  function laAnh(s) { return /[a-z]{2}/i.test(s) && !/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(s); }
+
+  function hoi(o) {
+    var be = o.be === "lucas" ? "lucas" : "lucie";
+    return tai(be).then(function (ds) {
+      var q = chon(be, ds, o.mon), dap = tron([q[3], q[4], q[5], q[6]].filter(Boolean)), xong = false, luc = Date.now();
+      return new Promise(function (tra) {
+        var h = mo('<div class="hdDau ' + be + '"><img src="' + mat(be) + '" alt=""><span class="g">' + esc(o.tieuDe || TEN[be]) + " · " + esc(q[0]) + (chuoi[be] > 1 ? " · Chuỗi đúng " + chuoi[be] : "") + '</span><button type="button" class="hdDoc">🔊 Đọc</button></div><div class="hdCau">' + esc(q[2]) + '</div><div class="hdDs">' +
+          dap.map(function (d, i) { return '<button type="button" data-i="' + i + '"><b>' + (i + 1) + "</b><span>" + esc(d) + "</span></button>"; }).join("") + '</div><div class="hdLoi" aria-live="polite"></div>', function (e) {
+            var m = /^[1-4]$/.exec(e.key) || (e.keyCode >= 49 && e.keyCode <= 52 ? [String(e.keyCode - 48)] : null);
+            if (m && !xong && nut[+m[0] - 1]) { dapAn(+m[0] - 1); return true; }
+          });
+        var nut = [].slice.call(h.n.querySelectorAll(".hdDs button")), loi = h.n.querySelector(".hdLoi");
+        function doc() { noi(q[2]); }
+        function dapAn(i) {
+          if (xong || Date.now() - luc < 350) return; xong = true;      // chống bấm nhầm khi hộp vừa hiện
+          var ok = dap[i] === q[3]; ghi(be, o.game, q, ok); tieng(ok ? "dung" : "sai");
+          nut.forEach(function (b, j) { b.disabled = true; b.classList.add(dap[j] === q[3] ? "dung" : j === i ? "sai" : "mo"); });
+          var khen = ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)];
+          loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + '</div><button type="button" class="hdNut">Chơi tiếp</button>';
+          var b = loi.querySelector("button"), het = false; b.focus();
+          noi(ok ? khen : (laAnh(q[3]) ? "Cố lên con nhé!" : "Đáp án đúng là: " + q[3]));
+          function tiep() { if (het) return; het = true; clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
+          var hen = setTimeout(tiep, ok ? 1700 : 6500); b.onclick = tiep;
+        }
+        nut.forEach(function (b, i) { b.onclick = function () { dapAn(i); }; });
+        h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); if (be === "lucas" || o.doc) setTimeout(doc, 250);
+      });
+    });
+  }
+  function chonBe(o) {
+    tai("lucie"); tai("lucas");
+    return new Promise(function (tra) {
+      var h = mo('<h1 class="hdTua">' + esc(o.ten) + '</h1><p class="hdMo">' + esc(o.moTa || "") + '</p><div class="hdBe"><button type="button" data-c="lucie"><img src="' + mat("lucie") + '" alt="">' + TEN.lucie + '<small>' + esc((o.phu || {}).lucie || "Lớp 3") + '</small></button><button type="button" class="lucas" data-c="lucas"><img src="' + mat("lucas") + '" alt="">' + TEN.lucas + "<small>" + esc((o.phu || {}).lucas || "Lớp 1") + "</small></button>" +
+        (o.hai ? '<button type="button" class="ca" data-c="ca"><span><img src="' + mat("lucie") + '" alt=""><img src="' + mat("lucas") + '" alt=""></span>Hai chị em<small>' + esc(o.hai === true ? "Chơi cùng nhau" : o.hai) + "</small></button>" : "") + '</div><div class="hdGiua"><button type="button" class="hdNut" data-c="ve" style="background:#6b7280;box-shadow:0 5px 0 #4b5563">Trang chủ</button></div>', function (e) {
+          var i = ["1", "2", "3"].indexOf(e.key); if (i >= 0) { var b = h.n.querySelectorAll(".hdBe button")[i]; if (b) b.click(); return true; }
+        });
+      h.n.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { var c = b.getAttribute("data-c"); tieng("bam"); if (c === "ve") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(c); }; });
+      h.n.querySelector("[data-c]").focus();
+    });
+  }
+  function ketQua(o) {
+    return new Promise(function (tra) {
+      var ds = o.nut || ["Chơi lại", "Trang chủ"], s = o.sao == null ? null : Math.max(0, Math.min(3, o.sao));
+      tieng("thang"); if (o.noi) noi(o.noi);
+      var h = mo('<div class="hdGiua">' + (o.be && o.be !== "ca" ? '<img src="' + mat(o.be) + '" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:6px solid #ffb703">' : "") + '<h1 class="hdTua">' + esc(o.tieuDe || "Hoàn thành!") + "</h1>" + (s == null ? "" : '<div class="hdSao">' + "★★★".slice(0, s) + "<i>" + "★★★".slice(s) + "</i></div>") + '<p class="hdMo">' + (o.dong || []).map(esc).join("<br>") + "</p><div>" + ds.map(function (x, i) { return '<button type="button" class="hdNut" data-i="' + i + '">' + esc(x) + "</button>"; }).join("") + "</div></div>");
+      h.n.querySelectorAll("[data-i]").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); if (ds[i] === "Trang chủ") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(i); }; });
+      var n0 = h.n.querySelector("[data-i]"); if (n0) setTimeout(function () { n0.focus(); }, 500);
+    });
+  }
+  window.HoiDap = { hoi: hoi, chonBe: chonBe, ketQua: ketQua, noi: noi, tieng: tieng, tai: tai, mat: mat, TEN: TEN, dangMo: false, moHop: mo };
+})();
