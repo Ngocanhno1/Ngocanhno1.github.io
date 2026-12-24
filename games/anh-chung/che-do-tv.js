@@ -83,7 +83,7 @@
     function TVRenderer(p) {
       var r = new Goc(Object.assign({}, p || {}, { antialias: false, powerPreference: "high-performance", precision: "mediump" }));
       var dat = r.setPixelRatio, ve = r.render, tiLe = 0.85, truoc = 0, tb = 33, dem = 0;
-      try { tiLe = Math.max(0.4, Math.min(0.85, Number(sessionStorage.getItem("tvTiLe")) || 0.85)); } catch (e) {}
+      try { tiLe = Math.max(0.4, Math.min(0.85, Number(localStorage.getItem("cheDoTV_tiLe")) || 0.85)); } catch (e) {}
       if (Math.max(window.innerWidth, window.innerHeight) > 1400) tiLe = Math.min(tiLe, 0.6);    // app TV chạy khung 1920: 0.6 là vừa
       r.setPixelRatio = function (v) { return dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); };
       r.setPixelRatio(1);
@@ -94,7 +94,7 @@
           var n = performance.now(), dt = n - truoc; truoc = n;
           if (dt <= 400 && dt >= 4) {
             tb += (dt - tb) * 0.06; dem++;
-            if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { sessionStorage.setItem("tvTiLe", String(tiLe)); } catch (e) {} }
+            if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { localStorage.setItem("cheDoTV_tiLe", String(tiLe)); } catch (e) {} }
           }
         }
         ve.call(r, a, b);
@@ -104,6 +104,19 @@
     }
     TVRenderer.prototype = Goc.prototype; TVRenderer.__daBocTV = true; T.WebGLRenderer = TVRenderer;
   }
+
+  // Sổ đo: ghi lại TV là đời nào, mỗi game chạy bao nhiêu hình/giây (khóa tvDo, tự đồng bộ như điểm số) để biết game nào còn nặng mà sửa
+  var doKhung = 0, doTong = 0;
+  function ghiSoDo() {
+    if (!cheDoTV || doKhung < 300) return;
+    try {
+      var o = JSON.parse(localStorage.getItem("tvDo") || "{}"), g = (/\/games\/([^\/]+)/.exec(location.pathname) || [0, "trang-chu"])[1], ua = navigator.userAgent;
+      o.trinhDuyet = (/Chrome\/(\d+)/.exec(ua) || [])[1] || "?"; o.man = screen.width + "x" + screen.height + (window.TRONG_KHUNG_TV ? " trong khung" : "");
+      o.game = o.game || {}; o.game[g] = { hinhGiay: Math.round(10000 * doKhung / doTong) / 10, net: window.__tv3d ? Math.round(__tv3d.tiLe() * 100) / 100 : undefined, luc: Date.now() };
+      localStorage.setItem("tvDo", JSON.stringify(o)); doKhung = doTong = 0;
+    } catch (e) {}
+  }
+  if (cheDoTV) { setInterval(ghiSoDo, 90000); window.addEventListener("pagehide", ghiSoDo); }
 
   // 3. Giới hạn requestAnimationFrame tối đa 30 hình/giây (bỏ qua khung khi chưa đủ 33ms)
   function gioiHanFPS() {
@@ -136,6 +149,7 @@
         return;
       }
 
+      if (thoiDiem - lanChayCuoi < 400) { doKhung++; doTong += thoiDiem - lanChayCuoi; }
       lanChayCuoi = thoiDiem;
       dangChay = hangDoi;
       hangDoi = Object.create(null);

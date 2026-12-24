@@ -33,6 +33,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#3a1020;font-family:
 "use strict";
 
 var MA_GAME="hoichotet";
+if(window.HoiDap&&HoiDap.nap)HoiDap.nap(["trong-lan","la","gieo","buoc-lat","giay","mo-bao","nhieu-xu","lap-lanh"]);
 var H3_DS=["1f3ee","1f338","1f343","1f35a","dau-xanh","1f969","1f9e7","1f33c","1f33a","1f349","1f34a","1f431","1f411","1f38a","1fa99","1f490","1f4dc","1f9e8","1f31f"];
 var CAU_DOI=[
   ["An khang thịnh vượng","Chúc mọi người mạnh khỏe, bình an và sung túc."],
@@ -170,7 +171,7 @@ function saoCao(gian){
   if(cheDo==="ca")return Math.max(dl.lucie.sao[gian]||0,dl.lucas.sao[gian]||0);
   return dl[cheDo].sao[gian]||0;
 }
-function tieng(k){try{if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(k);}catch(e){}}
+function tieng(k,o){try{if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(k,o);}catch(e){}}
 function noi(s){try{if(window.HoiDap&&HoiDap.noi)HoiDap.noi(s);}catch(e){}}
 function hopMo(){return dangHoi||Boolean(window.HoiDap&&HoiDap.dangMo);}
 function chuTet(){
@@ -745,7 +746,7 @@ function chonKhayBanh(idx){
   if(!mon||!can)return;
   var tb=toaDoBanh();
   if(mon.id===can.id){
-    tieng("dung");banh.lop++;banh.nhac="";banh.nhacT=0;
+    tieng(can.id==="ladong"?"la":"gieo");banh.lop++;banh.nhac="";banh.nhacT=0;
     themHat(tb.cx,tb.cy,12,["#ffd54f","#a5d6a7","#ffffff"],210);
     themChuBay("Đúng: "+can.ten+"!",tb.cx,tb.cy-tb.sz*0.58,"#a5f79c");
     if(banh.lop>=5){
@@ -770,11 +771,11 @@ function bamBuocLat(){
   var chuan=(lech<0.22);
   banh.lat++;
   if(chuan){
-    tieng("xu");banh.xuNhan+=(banh.laVang?6:3);banh.baoNhip="Chuẩn nhịp!";banh.baoNhipT=0.8;
+    tieng("buoc-lat");tieng("xu",{to:0.7});banh.xuNhan+=(banh.laVang?6:3);banh.baoNhip="Chuẩn nhịp!";banh.baoNhipT=0.8;
     themHat(tb.cx,tb.cy,16,["#ffe600","#ff9800","#ffffff"],250);
     themChuBay(banh.laVang?"+6 xu":" +3 xu",tb.cx,tb.cy-tb.sz*0.58,"#ffe600");
   }else{
-    tieng("bam");banh.xuNhan+=(banh.laVang?2:1);banh.baoNhip="Gần đúng rồi!";banh.baoNhipT=0.8;
+    tieng("buoc-lat");banh.xuNhan+=(banh.laVang?2:1);banh.baoNhip="Gần đúng rồi!";banh.baoNhipT=0.8;
   }
   if(banh.lat>=4){
     var thuong=banh.laVang?24:12;
@@ -811,7 +812,7 @@ function ketThucBanh(){
   HoiDap.ketQua({
     be:cheDo==="ca"?"lucie":cheDo,sao:sao,tieuDe:"Kết quả Gói Bánh Chưng",
     dong:["Xong "+banh.xong+"/5 chiếc bánh","Thưởng: +"+banh.xuNhan+" xu lì xì"],
-    noi:"Con đã gói xong "+banh.xong+" chiếc bánh chưng và nhận được "+banh.xuNhan+" xu lì xì!",
+    noi:"Con đã gói xong "+banh.xong+" chiếc bánh chưng! "+(sao>0?"Giỏi quá, xu lì xì của con đây!":"Lần sau mình gói nhanh hơn nhé!"),
     nut:["Chơi lại","Về chợ"]
   }).then(function(nut){
     dangHoi=false;
@@ -981,14 +982,14 @@ function chonTheDoi(idx){
   if(!t||t.da)return;
   var tuDs=doi.cau.split(" "),can=tuDs[doi.daXep.length];
   if(t===can||t.tu===can){
-    tieng("dung");doi.daXep.push(can);
+    tieng("giay");doi.daXep.push(can);
     doi.the[idx]={tu:can,da:true};
     doi.xuNhan+=4;themChuBay("+4 xu",W/2,H*0.3,"#ffe600");
     var next=-1;for(var k=0;k<4;k++){if(!doi.the[k].da){next=k;break;}}
     if(next>=0)doi.chon=next;
     if(doi.daXep.length>=4){
       if(doi.saiLan<=1)doi.xepDung++;
-      doi.buoc="doc";doi.docT=3.8;tieng("thang");
+      doi.buoc="doc";doi.docT=3.8;tieng("trong-lan");
       themHat(W/2,H*0.42,26,["#ffe600","#e53935","#fff"],280);
       noi(doi.cau+". "+doi.nghia);
     }
@@ -1024,7 +1025,7 @@ function tiepLuotDoi(){
     HoiDap.ketQua({
       be:cheDo==="ca"?"lucie":cheDo,sao:sao,tieuDe:"Kết quả Ông Đồ Câu Đối",
       dong:["Xếp đúng "+doi.xepDung+"/6 câu chúc","Thưởng: +"+doi.xuNhan+" xu lì xì"],
-      noi:"Con đã hoàn thành "+doi.xepDung+" câu đối và nhận được "+doi.xuNhan+" xu!",
+      noi:"Con đã hoàn thành "+doi.xepDung+" câu đối! Ông đồ khen con giỏi lắm!",
       nut:["Chơi lại","Về chợ"]
     }).then(function(nut){dangHoi=false;if(nut===0)khoiTaoDoi();else moGian("cho");});
   }else batDauLuotDoi();
@@ -1186,11 +1187,11 @@ function chonBaoLixi(idx){
     lixi.moIdx=idx;lixi.buoc="mo";lixi.moT=2.0;
     var pts=toaDoBao(),p=pts[idx];
     if(kq&&kq.dung){
-      lixi.dungHoi++;bObj.mo=true;tieng("thang");
+      lixi.dungHoi++;bObj.mo=true;tieng("mo-bao");tieng("nhieu-xu",{sau:0.5});
       if(bObj.qua==="x2"){
         var them=lixi.xuNhan>0?lixi.xuNhan:20;
         lixi.xuNhan+=them;lixi.moNhan="NHÂN ĐÔI!";lixi.moPhu="+"+them+" xu";
-        noi("Tuyệt vời! Nhân đôi số xu, con được cộng thêm "+them+" xu!");
+        noi("Tuyệt vời! Con được nhân đôi số xu!");
       }else if(bObj.qua==="+1"){
         lixi.luotCon+=1;lixi.xuNhan+=10;lixi.moNhan="THÊM LƯỢT!";lixi.moPhu="+1 lượt & +10 xu";
         noi("May mắn quá! Con được thêm một lượt và mười xu!");
@@ -1221,7 +1222,7 @@ function capNhatLixi(dt){
         HoiDap.ketQua({
           be:cheDo==="ca"?"lucie":cheDo,sao:sao,tieuDe:"Kết quả Hái Lộc Lì Xì",
           dong:["Mở thành công "+lixi.dungHoi+" bao","Thưởng: +"+lixi.xuNhan+" xu lì xì"],
-          noi:"Con đã hái được "+lixi.xuNhan+" xu lì xì từ cây đào Tết!",
+          noi:"Con đã hái được thật nhiều xu lì xì từ cây đào Tết!",
           nut:["Chơi lại","Về chợ"]
         }).then(function(nut){dangHoi=false;if(nut===0)khoiTaoLixi();else moGian("cho");});
       }else{
@@ -1298,7 +1299,7 @@ function taoYeuCauPhao(){
   }
 }
 function khoiTaoPhao(){
-  man="phao";phao.qua=[];phao.no=[];phao.dung=0;phao.sai=0;phao.xuNhan=0;phao.chon=0;
+  HoiDap.nap&&HoiDap.nap(["phao","xit"]);man="phao";phao.qua=[];phao.no=[];phao.dung=0;phao.sai=0;phao.xuNhan=0;phao.chon=0;
   phao.tgCon=laLucasLuot()?75:60;phao.spawnT=0;phao.tb="";phao.tbT=0;phao.buoc="hoi";
   phao.yc=taoYeuCauPhao();
   if(dangHoi)return;
@@ -1332,7 +1333,7 @@ function banQuaPhao(idx){
   var q=phao.qua[idx];if(!q)return;
   phao.qua.splice(idx,1);
   if(phao.yc.kt(q.so)){
-    tieng("thang");phao.dung++;var thuong=phao.xuNhan<110?5:1;phao.xuNhan+=thuong;rung=6;
+    tieng("phao");phao.dung++;var thuong=phao.xuNhan<110?5:1;phao.xuNhan+=thuong;rung=6;
     phao.no.push({x:q.x,y:q.y,mau:q.mau,t:0,life:1.5,loai:"hoa"});
     themHat(q.x,q.y,22,[q.mau,"#ffe600","#ffffff"],280);
     themChuBay("+"+thuong+" xu",q.x,q.y-24,"#ffe600");
@@ -1343,7 +1344,7 @@ function banQuaPhao(idx){
       if(!phao.qua.some(function(o){return phao.yc.kt(o.so);}))sinhQuaPhao(true);
     }
   }else{
-    tieng("sai");phao.sai++;
+    tieng("xit");phao.sai++;
     phao.no.push({x:q.x,y:q.y,mau:"#eceff1",t:0,life:0.85,loai:"khoi"});
     themChuBay("Xịt khói!",q.x,q.y-20,"#cfd8dc");
   }
@@ -1373,7 +1374,7 @@ function capNhatPhao(dt){
     HoiDap.ketQua({
       be:cheDo==="ca"?"lucie":cheDo,sao:sao,tieuDe:"Kết quả Pháo Hoa Giao Thừa",
       dong:["Bắn trúng "+phao.dung+" quả pháo","Thưởng: +"+phao.xuNhan+" xu lì xì"],
-      noi:"Tuyệt vời! Con đã bắn trúng "+phao.dung+" quả pháo hoa và nhận "+phao.xuNhan+" xu!",
+      noi:"Tuyệt vời! Con đã thắp sáng cả bầu trời đêm giao thừa!",
       nut:["Chơi lại","Về chợ"]
     }).then(function(nut){dangHoi=false;if(nut===0)khoiTaoPhao();else moGian("cho");});
   }
@@ -1465,7 +1466,7 @@ function muaDo(idx){
   if(d.xu<m.gia){
     tieng("sai");var thieu=m.gia-d.xu;
     nha.thongBao="Còn thiếu "+thieu+" xu để mua "+m.ten+"!";nha.tbT=2.8;
-    noi("Con còn thiếu "+thieu+" xu, ra chợ chơi thêm nhé!");return;
+    noi("Con chưa đủ xu, ra chợ chơi thêm nhé!");return;
   }
   if(cheDo==="ca"&&dl.lucie.xu>=m.gia&&dl.lucas.xu>=m.gia){
     dl.lucie.xu-=m.gia;if(dl.lucie.do.indexOf(m.id)<0)dl.lucie.do.push(m.id);ghiDuLieu("lucie",dl.lucie);
@@ -1473,12 +1474,12 @@ function muaDo(idx){
   }else{
     d.xu-=m.gia;d.do.push(m.id);ghiDuLieu(beNha,d);
   }
-  tieng("xu");tieng("thang");
+  tieng("nhieu-xu");tieng("lap-lanh",{sau:0.25,to:0.8});
   themHat(W/2,H*0.36,30,["#ffe600","#e91e63","#4caf50","#fff"],300);
   nha.thongBao="Đã đặt "+m.ten+" vào nhà!";nha.tbT=2.5;
-  noi("Con đã mua "+m.ten+" rồi!");
+  if(dl[beNha].do.length<12||nha.daChaoDu)noi("Con đã mua "+m.ten+" rồi!");
   if(dl[beNha].do.length>=12&&!nha.daChaoDu){
-    nha.daChaoDu=true;
+    nha.daChaoDu=true;tieng("trong-lan",{sau:0.6});tieng("phao",{sau:1.2});
     noi("Hoan hô! Đủ mười hai món rồi! Chị em chúc cả nhà năm mới Đinh Mùi an khang, mạnh khỏe, thật nhiều niềm vui!");
   }
 }
@@ -1729,6 +1730,7 @@ function khoiDong(){
     dangHoi=true;
     HoiDap.chonBe({ten:"Hội Chợ Tết",moTa:"Chơi 4 gian hàng Tết gom xu lì xì trang trí nhà!",hai:"Cùng nhau chơi"}).then(function(be){
       dangHoi=false;daChonBe=true;cheDo=be||"lucie";beNha=(cheDo==="ca"?"lucie":cheDo);
+      tieng("trong-lan",{to:0.8});
       noi("Chào mừng "+layTen("lucie")+" và "+layTen("lucas")+" đến Hội Chợ Tết! Cùng chọn một gian hàng nhé!");
     });
   }else{daChonBe=true;}

@@ -200,12 +200,14 @@ function makeOrder(cap){
 }
 function cur(){return farms[viewing];}
 function isHome(){return viewing===me;}
-function toast(msg){
+function toast(msg,im){
   var el=document.getElementById("toast");
   el.textContent=msg; el.style.display="block"; toastT=2.8;
+  if(me==="lucas"&&!im)say(msg.replace(/\s*\+\d+ xu/,"").replace(/ Chờ (?!chín|một).*/,"").replace(/nhận \d+ xu/,"nhận xu"));   // Lucas lớp 1 chưa đọc nhanh: đọc hộ dòng thông báo
 }
 function say(t){if(window.HoiDap&&HoiDap.noi)HoiDap.noi(t);}
-function sfx(k){if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(k);}
+function sfx(k,o){if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(k,o);}
+if(window.HoiDap&&HoiDap.nap)HoiDap.nap(["gieo","tuoi","thu-hoach","nhieu-xu","len-cap","ga","vit","bo","cuu","ong","lap-lanh"]);
 
 function addXpXu(who,kn,xu){
   var d=farms[who]; d.kn+=kn; d.xu+=xu;
@@ -213,15 +215,15 @@ function addXpXu(who,kn,xu){
   while(d.cap<30&&d.kn>=xpNeed(d.cap)){
     d.kn-=xpNeed(d.cap); d.cap++; leveled=true;
     if(plotsForCap(d.cap)>plotsForCap(d.cap-1))unlocked.push("Mở thêm 1 ô ruộng mới");
-    for(var i=0;i<CROPS.length;i++)if(CROPS[i].cap===d.cap)unlocked.push("Cây "+CROPS[i].ten);
+    for(var i=0;i<CROPS.length;i++)if(CROPS[i].cap===d.cap)unlocked.push("Trồng "+CROPS[i].ten);
     for(var j=0;j<ANIMALS.length;j++)if(ANIMALS[j].cap===d.cap)unlocked.push("Nuôi "+ANIMALS[j].ten);
   }
   saveFarm(who);
   if(who===me&&leveled){
-    sfx("thang");
+    sfx("len-cap");
     for(var c=0;c<45;c++)confetti.push({x:Math.random()*W,y:-20-Math.random()*120,vx:(Math.random()-0.5)*140,vy:90+Math.random()*160,c:["#ff5252","#ffeb3b","#40c4ff","#69f0ae","#e040fb"][c%5],s:6+Math.random()*6,a:Math.random()*6});
     var msg="Chúc mừng lên cấp "+d.cap+"!"+(unlocked.length?" Mở khóa: "+unlocked.join(", "):" Nông trại thêm rộng lớn!");
-    toast(msg); say(msg);
+    toast(msg,1); say("Chúc mừng lên cấp "+d.cap+"! "+(unlocked.length?unlocked.map(function(u){return "Con được "+u.charAt(0).toLowerCase()+u.slice(1)+"!";}).join(" "):"Nông trại thêm rộng lớn!"));
   }
   syncUI();
 }
@@ -536,7 +538,7 @@ function actPlot(idx){
       o.end=Date.now()+rem*(r.dung?0.5:0.8);
       farms[me].giupNgay=todayStr();
       saveFarm(viewing); addXpXu(me,20,25); addXpXu(viewing,15,20);
-      toast("Cả hai chị em đều được thưởng xu và kinh nghiệm!");
+      sfx("tuoi");toast("Cả hai chị em đều được thưởng xu và kinh nghiệm!",1);
       say("Giỏi quá! Cả hai đều có quà!");
     });
     return;
@@ -546,11 +548,11 @@ function actPlot(idx){
     var cr=cropById(o.id);
     d.kho[cr.id]=(d.kho[cr.id]||0)+1;
     d.o[idx]=null;
-    sfx("xu");
+    sfx("thu-hoach");sfx("xu",{sau:0.35,to:0.7});
     fx.push({x:p.x+p.w/2,y:p.y+10,tx:135,ty:150,t:0.75,cr:cr});
     spawnText(p.x+p.w/2,p.y-10,"+"+cr.ban+" xu");
     addXpXu(me,cr.kn,cr.ban);
-    toast("Thu hoạch "+cr.ten+"! +"+cr.ban+" xu");
+    toast("Thu hoạch "+cr.ten+"! +"+cr.ban+" xu",tutStep===2);
     if(tutStep===2){tutStep=3;say("Khi có nông sản, mở Đơn hàng để giao cho dân làng kiếm xu nhé!");}
   }else{
     if((o.tuoi||0)>=2){toast("Cây này đã tưới đủ 2 lần rồi, chờ chín nhé!");sfx("bam");return;}
@@ -559,7 +561,8 @@ function actPlot(idx){
       o.end=Date.now()+rem*(r.dung?0.5:0.8);
       o.tuoi=(o.tuoi||0)+1;
       saveFarm(me);
-      toast(r.dung?"Đúng rồi! Cây lớn nhanh gấp đôi!":"Cố lên! Cây vẫn lớn nhanh hơn 20%!");
+      sfx("tuoi");
+      toast(r.dung?"Đúng rồi! Cây lớn nhanh gấp đôi!":"Cố lên! Cây vẫn lớn nhanh hơn 20%!",tutStep===2);
       if(tutStep===2){tutStep=3;say("Khi có nông sản, mở Đơn hàng để giao cho dân làng kiếm xu nhé!");}
     });
   }
@@ -568,12 +571,12 @@ function actAnimal(idx){
   var d=cur(), an=ANIMALS[idx], st=d.con[idx], as=animState[idx], now=Date.now();
   if(d.cap<an.cap)return;
   walkTo(as.x-28,as.y+16);
-  as.sayT=2.0; spawnHeart(as.x,as.y-15); sfx("nhay");
+  as.sayT=2.0; spawnHeart(as.x,as.y-15); sfx(an.id);
   if(!isHome()){toast(an.ten+" rất vui khi được em vuốt ve!");return;}
   if(st.st===1&&st.end<=now){
     d.kho[an.sp]=(d.kho[an.sp]||0)+1;
     st.st=0; st.end=0;
-    sfx("xu"); spawnText(as.x,as.y-25,"+1 "+an.spTen);
+    sfx("thu-hoach",{sau:0.4}); spawnText(as.x,as.y-25,"+1 "+an.spTen);
     addXpXu(me,an.kn,an.ban);
     toast("Thu được "+an.spTen+"! +"+an.ban+" xu");
   }else if(st.st===0){
@@ -653,7 +656,7 @@ function openModal(type,plotIdx){
     var box=document.createElement("div"); box.className="ordCard";
     box.innerHTML="<div><b>Ngày thứ "+day+" liên tiếp!</b><br><span>Quà hôm nay: "+rw+" xu và +"+(day*10)+" KN</span></div>";
     var btn=document.createElement("button"); btn.className="btn pri"; btn.textContent="Nhận quà";
-    btn.onclick=function(){addXpXu(me,day*10,rw);sfx("thang");toast("Đã nhận "+rw+" xu quà mỗi ngày!");closeModal();};
+    btn.onclick=function(){addXpXu(me,day*10,rw);sfx("nhieu-xu");toast("Đã nhận "+rw+" xu quà mỗi ngày!");closeModal();};
     box.appendChild(btn); body.appendChild(box); modal.items.push(box);
   }
   highlightModal(); syncUI();
@@ -676,8 +679,8 @@ function plantSeed(ci){
   d.xu-=cr.gia;
   var dur=cr.m*60000;
   d.o[idx]={id:cr.id,t0:Date.now(),end:Date.now()+dur,dur:dur,tuoi:0};
-  saveFarm(me); sfx("nhay"); closeModal(); syncUI();
-  toast("Đã trồng "+cr.ten+"! Chạm vào cây để tưới nước nhé!");
+  saveFarm(me); sfx("gieo"); closeModal(); syncUI();
+  toast("Đã trồng "+cr.ten+"! Chạm vào cây để tưới nước nhé!",tutStep===1);
   if(tutStep===1){tutStep=2;say("Tuyệt lắm! Chạm lại cây đang lớn để tưới nước giúp cây mau chín nhé!");}
 }
 function deliverOrder(idx){
@@ -685,7 +688,7 @@ function deliverOrder(idx){
   for(var k=0;k<ord.req.length;k++)if((d.kho[ord.req[k].id]||0)<ord.req[k].sl){toast("Chưa đủ nông sản để giao đơn này!");sfx("bam");return;}
   for(var j=0;j<ord.req.length;j++)d.kho[ord.req[j].id]-=ord.req[j].sl;
   d.donHang[idx]=makeOrder(d.cap);
-  sfx("thang"); addXpXu(me,ord.kn,ord.xu);
+  sfx("nhieu-xu"); sfx("gioi",{to:0.7}); addXpXu(me,ord.kn,ord.xu);
   toast("Giao đơn cho "+ord.nguoi+" thành công! +"+ord.xu+" xu");
   openModal("order");
 }
@@ -694,7 +697,7 @@ function buyDecor(idx){
   if(d.trangTri.indexOf(dc.id)>=0){toast("Nông trại đã có "+dc.ten+" rồi!");return;}
   if(d.xu<dc.gia){toast("Cần "+dc.gia+" xu để mua "+dc.ten+"!");sfx("bam");return;}
   d.xu-=dc.gia; d.trangTri.push(dc.id);
-  saveFarm(me); sfx("thang"); closeModal(); syncUI();
+  saveFarm(me); sfx("nhieu-xu"); sfx("lap-lanh",{sau:0.2,to:0.7}); closeModal(); syncUI();
   toast("Đã đặt "+dc.ten+" lên nông trại!");
 }
 function barAct(bi){

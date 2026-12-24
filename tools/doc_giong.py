@@ -151,6 +151,10 @@ def main():
     uu_tien = ["hoi-lang-ca-dao", "rung-chuong-vang", "tho-mo-nhi", "dao-kho-bau-toan-hoc", "duoi-hinh-bat-chu"]
     game.sort(key=lambda f: next((i for i, g in enumerate(uu_tien) if g in f), 99))
     can = {}
+    try:   # câu ghép lúc chơi của các game dùng hoi-dap.js, liệt kê bằng tools/cau_doc_hoi_dap.js (mã đã tính sẵn đúng như giong-noi.js)
+        can.update(json.load(open("games/anh-chung/cau-doc-them.json", encoding="utf-8")))
+    except Exception as e:
+        print("không đọc được cau-doc-them.json", e, flush=True)
     for x in ["A", "B", "C", "D"] + [str(i) for i in range(0, 101)]:
         can.setdefault(ma(chuan(x)), x)
     for f in sorted(glob.glob("games/sach-truyen/truyen/tuan-*.json"), reverse=True):   # truyện mới nhất đọc trước

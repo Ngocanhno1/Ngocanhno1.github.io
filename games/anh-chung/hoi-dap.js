@@ -61,18 +61,54 @@
   function noi(cau, en) {
     try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(cau); u.lang = en ? "en-US" : "vi-VN"; speechSynthesis.speak(u); } catch (e) {}
   }
-  var ac;
-  function tieng(k) {
+  var choNoi = 0;
+  function noiSau(cau, ms) {            // đọc sau khi câu đang đọc (nếu có) đã xong, không cắt ngang
+    var luot = ++choNoi, han = Date.now() + 7000;
+    setTimeout(function xem() {
+      if (luot !== choNoi) return;
+      if (speechSynthesis.speaking && Date.now() < han) { setTimeout(xem, 160); return; }
+      noi(cau);
+    }, ms || 0);
+  }
+  /* ===== Tiếng động: bản ghi thật trong tieng/*.mp3 (nguồn: tieng/nguon.html), phát bằng Web Audio để chạy được trên TV LG.
+     tieng("ten")            phát một tiếng;  tieng("ten", {to: 0.6, toc: 1.1, sau: 0.2})  chỉnh to nhỏ, tốc độ, trễ (giây)
+     nap(["ten", ...])       game gọi lúc mở trang để tải sẵn các tiếng riêng của mình. Tự nhỏ xuống khi đang có giọng đọc. */
+  var ac, ra, BUF = {}, DANG = {}, LAN = {}, soTieng = 0;
+  var NHIEU = { kiem: 2, "quai-dau": 3, "quai-cuoi": 2, phao: 3, vut: 2, sut: 2 };          // tiếng có nhiều bản, mỗi lần chọn một bản khác
+  var DAI = { thang: 1, gioi: 1, "len-cap": 1, "co-len": 1, "reo-to": 1 };                    // khúc nhạc ngắn: không chồng lên nhau
+  function moAm() {
+    if (ac) { if (ac.state !== "running" && ac.resume) try { var p = ac.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} return ac; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try { ac = new AC(); ra = ac.createGain(); ra.connect(ac.destination); } catch (e) { ac = null; } return ac;
+  }
+  function taiTep(t) {
+    if (BUF[t] || DANG[t]) return DANG[t] || Promise.resolve(BUF[t]);
+    DANG[t] = fetch(GOC + "tieng/" + t + ".mp3").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+      return new Promise(function (ok, loi) { if (!moAm()) return loi(); ac.decodeAudioData(b, ok, loi); });
+    }).then(function (b) { BUF[t] = b; delete DANG[t]; return b; }, function () { delete DANG[t]; return null; });
+    return DANG[t];
+  }
+  function cacBan(k) { var a = []; if (!NHIEU[k]) return [k]; for (var i = 1; i <= NHIEU[k]; i++) a.push(k + "-" + i); return a; }
+  function nap(ds) {                    // tải lần lượt từng tiếng để không làm khựng hình trên TV
+    var q = []; ds.forEach(function (k) { q = q.concat(cacBan(k)); });
+    (function ke() { var t = q.shift(); if (t) taiTep(t).then(function () { setTimeout(ke, 30); }); })();
+  }
+  function tieng(k, o) {
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume();
-      var N = { dung: [660, 880, 1175], sai: [330, 262], xu: [988, 1319], thang: [523, 659, 784, 1047, 784, 1047], nhay: [420, 620], bam: [520] }[k] || [520], t = ac.currentTime;
-      N.forEach(function (f, i) {
-        var o = ac.createOscillator(), g = ac.createGain(), s = t + i * (k === "thang" ? 0.13 : 0.08);
-        o.type = k === "sai" ? "sine" : "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.16, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.2);
-        o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + 0.22);
-      });
+      o = o || {}; var gio = Date.now(); if (LAN[k] && gio - LAN[k] < (DAI[k] ? 1500 : 45)) return; LAN[k] = gio;
+      var b = cacBan(k), t = b[Math.floor(Math.random() * b.length)]; if (!moAm()) return;
+      if (BUF[t]) phat(BUF[t], o); else taiTep(t).then(function (x) { if (x && Date.now() - gio < 450) phat(x, o); });
     } catch (e) {}
   }
+  function phat(b, o) {
+    if (soTieng > 9) return;
+    var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = o.toc || 1; g.gain.value = o.to == null ? 1 : o.to;
+    ra.gain.setTargetAtTime(dangNoi() ? 0.5 : 1, ac.currentTime, 0.03);
+    s.connect(g); g.connect(ra); soTieng++; s.onended = function () { soTieng--; try { g.disconnect(); } catch (e) {} }; s.start(ac.currentTime + (o.sau || 0));
+  }
+  function dangNoi() { try { return !!speechSynthesis.speaking; } catch (e) { return false; } }
+  setInterval(function () { if (soTieng > 0 && ac) ra.gain.setTargetAtTime(dangNoi() ? 0.5 : 1, ac.currentTime, 0.08); }, 200);
+  setTimeout(function () { nap(["bam", "mo-hoi", "dung", "sai", "xu", "nhay", "thang", "gioi", "co-len"]); }, 600);
   function css() {
     if (document.getElementById("hdCss")) return;
     var s = document.createElement("style"); s.id = "hdCss";
@@ -130,10 +166,10 @@
             if (m && !xong && nut[+m[0] - 1]) { dapAn(+m[0] - 1); return true; }
           });
         var nut = [].slice.call(h.n.querySelectorAll(".hdDs button")), loi = h.n.querySelector(".hdLoi");
-        function doc() { noi(q[2]); }
+        function doc() { choNoi++; noi(q[2]); }
         function dapAn(i) {
-          if (xong || Date.now() - luc < 350) return; xong = true;      // chống bấm nhầm khi hộp vừa hiện
-          var ok = dap[i] === q[3]; ghi(be, o.game, q, ok); tieng(ok ? "dung" : "sai");
+          if (xong || Date.now() - luc < 350) return; xong = true; choNoi++;      // chống bấm nhầm khi hộp vừa hiện
+          var ok = dap[i] === q[3]; ghi(be, o.game, q, ok); tieng(ok ? "dung" : "sai", ok ? { toc: 1 + 0.05 * Math.min(5, chuoi[be] - 1) } : null);   // đúng liên tiếp: tiếng cao dần
           nut.forEach(function (b, j) { b.disabled = true; b.classList.add(dap[j] === q[3] ? "dung" : j === i ? "sai" : "mo"); });
           var khen = ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)];
           loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + '</div><button type="button" class="hdNut">Chơi tiếp</button>';
@@ -143,7 +179,7 @@
           var hen = setTimeout(tiep, ok ? 1700 : 6500); b.onclick = tiep;
         }
         nut.forEach(function (b, i) { b.onclick = function () { dapAn(i); }; });
-        h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); if (be === "lucas" || o.doc) setTimeout(doc, 250);
+        h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); tieng("mo-hoi"); if (be === "lucas" || o.doc) noiSau(q[2], 250);
       });
     });
   }
@@ -161,11 +197,11 @@
   function ketQua(o) {
     return new Promise(function (tra) {
       var ds = o.nut || ["Chơi lại", "Trang chủ"], s = o.sao == null ? null : Math.max(0, Math.min(3, o.sao));
-      tieng("thang"); if (o.noi) noi(o.noi);
+      tieng(s === 0 ? "co-len" : "thang"); if (o.noi) noiSau(o.noi, 900);
       var h = mo('<div class="hdGiua">' + (o.be && o.be !== "ca" ? '<img src="' + mat(o.be) + '" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:6px solid #ffb703">' : "") + '<h1 class="hdTua">' + esc(o.tieuDe || "Hoàn thành!") + "</h1>" + (s == null ? "" : '<div class="hdSao">' + "★★★".slice(0, s) + "<i>" + "★★★".slice(s) + "</i></div>") + '<p class="hdMo">' + (o.dong || []).map(esc).join("<br>") + "</p><div>" + ds.map(function (x, i) { return '<button type="button" class="hdNut" data-i="' + i + '">' + esc(x) + "</button>"; }).join("") + "</div></div>");
       h.n.querySelectorAll("[data-i]").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); if (ds[i] === "Trang chủ") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(i); }; });
       var n0 = h.n.querySelector("[data-i]"); if (n0) setTimeout(function () { n0.focus(); }, 500);
     });
   }
-  window.HoiDap = { hoi: hoi, chonBe: chonBe, ketQua: ketQua, noi: noi, tieng: tieng, tai: tai, mat: mat, TEN: TEN, dangMo: false, moHop: mo };
+  window.HoiDap = { hoi: hoi, chonBe: chonBe, ketQua: ketQua, noi: noi, noiSau: noiSau, tieng: tieng, nap: nap, tai: tai, mat: mat, TEN: TEN, dangMo: false, moHop: mo };
 })();

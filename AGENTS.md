@@ -114,3 +114,8 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
   Game tự xử lý phím nào thì PHẢI gọi e.preventDefault() cho phím đó, nếu không nút sáng sẽ nhảy hai lần.
 - CSS riêng cho TV: đặt trong `.tv-nhe ...`. Chữ câu hỏi từ 30px, đáp án từ 24px, không chữ nào dưới 15px; cả 4 đáp án phải nằm trong một màn, không phải cuộn.
 - Tranh bìa trang chủ: img/bia/<tên game>.webp (640x326), thêm tên vào CO_BIA trong index.html.
+
+## 15. Âm thanh 5 game mới (24/12/2026)
+- Tiếng động: bản ghi thật `games/anh-chung/tieng/*.mp3` (56 tệp, ~0,9 MB; nguồn và giấy phép ở `tieng/nguon.html`, công thức cắt trộn ở `tools/lam_tieng_dong.py`). Phát bằng `HoiDap.tieng("ten", {to, toc, sau})`, đầu game gọi `HoiDap.nap([...])` để tải sẵn. Chạy bằng Web Audio, tự nhỏ xuống khi có giọng đọc. KHÔNG quay lại tiếng oscillator.
+- Giọng đọc: mọi câu ghép lúc chơi phải nằm trong `tools/cau_doc_hoi_dap.js`. Sửa lời thoại, thêm câu hỏi thì chạy `node tools/cau_doc_hoi_dap.js` rồi đẩy `games/anh-chung/cau-doc-them.json`; máy chủ tự đọc bằng Hoài My. Tránh ghép số không giới hạn (tổng xu, tổng điểm) vào câu nói.
+- `HoiDap.noiSau(câu, ms)`: đọc sau khi câu trước xong, không cắt ngang.

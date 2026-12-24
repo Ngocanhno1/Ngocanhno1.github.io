@@ -65,6 +65,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <script>
 /* speechSynthesis */
 (function(){
+if(window.HoiDap&&HoiDap.nap)HoiDap.nap(["chuong-xe","vut","trung-qua","roi-tuyet","sam","suc-manh","lap-lanh"]);
 var MA="phatqua",cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 var W=1280,H=720,dpr=1,thang=new Date().getMonth()+1;
 var chuDe=(thang<=2)?"tet":(thang>=11?"noel":"ngay");
@@ -162,7 +163,7 @@ function batDauMan(m){
   var x=W*0.75;
   while(x<W+650){taoNha(x);x+=kcNha();}
   capHud();
-  if(window.HoiDap&&HoiDap.noi)HoiDap.noi("Màn "+m+". Phát "+st.mucTieu+" gói quà nào!");
+  if(window.HoiDap&&HoiDap.noi){HoiDap.tieng("chuong-xe");HoiDap.noi("Màn "+m+". Phát "+st.mucTieu+" gói quà nào!");}
 }
 function kcNha(){
   var base=Math.max(190,340-st.man*4.5);
@@ -189,19 +190,20 @@ function thaQua(){
   if(st.quaVang>0){vang=true;st.quaVang--;}else{st.tui--;st.mauKe=(st.mauKe+1)%3;}
   var kidH=H*0.18;
   st.qua.push({x:st.px,y:st.py+kidH*0.32,vx:-st.tocDo*0.14+st.gio,vy:25,vang:vang,mau:mau,xoay:0});
-  if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("nhay");
+  if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("vut");
   capHud();
 }
 
 function goiHoi(tieuDe){
   if(dangHoi||!window.HoiDap)return;
   dangHoi=true;st.soHoi++;
+  if(HoiDap.noi)HoiDap.noi(tieuDe);
   HoiDap.hoi({be:be,game:MA,tieuDe:tieuDe}).then(function(kq){
     dangHoi=false;
     if(kq&&kq.dung){
       st.tui=5;st.quaVang+=1;
       themChu(st.px,st.py-40,"Đầy túi + Quà Vàng!", "#ffd84d");
-      if(HoiDap.tieng)HoiDap.tieng("thang");
+      if(HoiDap.tieng)HoiDap.tieng("suc-manh");
     }else{
       st.tui=Math.max(st.tui,3);
       themChu(st.px,st.py-40,"Nhận 3 gói quà!", "#7dd3fc");
@@ -217,11 +219,11 @@ function ketThucMan(){
   if(sao>=(luu.sao[st.man]||0))luu.sao[st.man]=sao;
   if(sao>=1&&st.man>=luu.man&&luu.man<30)luu.man=st.man+1;
   ghiLuu();
-  if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(sao>=1?"thang":"dung");
+  if(window.HoiDap&&HoiDap.tieng&&sao>=1)HoiDap.tieng("chuong-xe",{sau:0.3});
   var nut=st.man<30?["Màn tiếp theo","Chơi lại","Chọn màn","Trang chủ"]:["Chơi lại","Chọn màn","Trang chủ"];
   if(!window.HoiDap){moChonMan();return;}
   HoiDap.ketQua({be:be,sao:sao,tieuDe:sao>=1?"Tuyệt vời! Xong màn "+st.man:"Cố lên nhé! Màn "+st.man,
-    dong:["Phát trúng: "+p+"/"+n+" gói quà","Tổng điểm: "+st.diem+" điểm"],nut:nut}).then(function(idx){
+    dong:["Phát trúng: "+p+"/"+n+" gói quà","Tổng điểm: "+st.diem+" điểm"],noi:sao>=1?"Tuyệt vời! Con đã phát quà xong màn "+st.man+"!":"Cố lên nhé! Mình thử lại lần nữa nào!",nut:nut}).then(function(idx){
     if(st.man<30){
       if(idx===0){manChon=Math.min(luu.man,st.man+1);batDauMan(manChon);}
       else if(idx===1)batDauMan(st.man);
@@ -294,12 +296,12 @@ function capNhat(dt){
         st.diem+=cong;
         noHat(okX,okY,"#ffd84d",g.vang?24:14);
         themChu(okX,okY-26,"+"+cong+(g.vang?" ★":""),g.vang?"#ffd84d":"#7effa1");
-        if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("dung");
+        if(window.HoiDap&&HoiDap.tieng){HoiDap.tieng("trung-qua",{toc:1+0.12*(heSo-1)});if(g.vang)HoiDap.tieng("lap-lanh",{to:0.7});}
         capHud();break;
       }
     }
     if(trung||g.y>datY+10){
-      if(!trung){st.chuoi=0;capHud();}
+      if(!trung){st.chuoi=0;capHud();if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("roi-tuyet");}
       st.qua.splice(i,1);
     }
   }
@@ -317,7 +319,7 @@ function capNhat(dt){
   for(i=st.may.length-1;i>=0;i--){
     m=st.may[i];m.x-=toc*1.08*dt;
     if(!m.cham&&Math.abs(m.x-st.px)<m.r+kidH*0.35&&Math.abs(m.y-st.py)<m.r+kidH*0.35){
-      m.cham=true;st.chamMay=1.8;themChu(st.px,st.py-44,"Mây dông!","#93c5fd");
+      m.cham=true;st.chamMay=1.8;if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("sam");themChu(st.px,st.py-44,"Mây dông!","#93c5fd");
     }
     if(m.x<-80)st.may.splice(i,1);
   }

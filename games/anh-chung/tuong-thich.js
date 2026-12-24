@@ -143,10 +143,12 @@
     for (var i = 0; i < ds.length; i++) { var el = ds[i], s = getComputedStyle(el), ma = ""; if (s.display === "none") continue;
       if (s.display === "flex" || s.display === "inline-flex") { var rg = so(s.rowGap || s.gridRowGap), cg = so(s.columnGap || s.gridColumnGap), cot = s.flexDirection.indexOf("column") === 0, nguoc = s.flexDirection.indexOf("reverse") > 0, xuong = s.flexWrap !== "nowrap"; if (rg || cg) ma = (xuong ? "w" : cot ? "c" : cg && coChuRoi(el) ? "t" : "r") + (nguoc ? "n" : "") + "-" + Math.round(rg * 10) + "-" + Math.round(cg * 10); }
       if ((el.getAttribute("data-kc") || "") !== ma) viec.push([el, ma]); }
+    if (!viec.length) return false;
     viec.forEach(function (v) { if (v[1]) datThuoc.call(v[0], "data-kc", v[1]); else v[0].removeAttribute("data-kc");
       if (v[1] && !daCo[v[1]]) { daCo[v[1]] = 1; var p = v[1].split("-"), r = p[1] / 10, c = p[2] / 10, k = '[data-kc="' + v[1] + '"]>', n = p[0].indexOf("n") > 0;
         if (!bang) { bang = document.createElement("style"); bang.id = "tuong-thich-gap"; bang.__tt = ""; (document.head || document.documentElement).insertBefore(bang, (document.head || document.documentElement).firstChild); }
         bang.appendChild(document.createTextNode(p[0][0] === "t" ? k + "*{margin-left:" + c * 0.6 + "px;margin-right:" + c * 0.8 + "px}\n" : p[0][0] === "w" ? k + "*{margin:" + r / 2 + "px " + c / 2 + "px}\n" : k + "*+*{margin-" + (p[0][0] === "c" ? (n ? "bottom" : "top") + ":" + r : (n ? "right" : "left") + ":" + c) + "px}\n")); bang.__tt = bang.textContent; } });
+    return true;
   }
   function lamTiLe() {
     if (!thieu.tiLe || !chonTiLe) return; var ds; try { ds = document.querySelectorAll(chonTiLe); } catch (e) { return; }
@@ -154,8 +156,9 @@
       if (el.style.height && !el.__tl) continue; var w = el.offsetWidth; if (!w || el.__tl === w) continue; el.style.height = Math.round(w / t) + "px"; el.__tl = w; }
   }
   var cho = 0;
-  function quet() { cho = 0; if (quetLuat) docLuat(); lamGap(); lamTiLe(); }
-  function hen() { if (!cho) cho = setTimeout(quet, 60); }
+  var lang = 0, D = window.__tuongThich; D.lan = 0; D.ms = 0;
+  function quet() { var t0 = performance.now(); cho = 0; if (quetLuat) docLuat(); var doi = lamGap(); lamTiLe(); lang = doi ? 0 : Math.min(6, lang + 1); D.lan++; D.ms += performance.now() - t0; }
+  function hen() { if (!cho) cho = setTimeout(quet, 60 + lang * 60); }     // giao diện đứng yên thì quét thưa dần, đỡ tốn chip TV
   function xem(n) { if (n.nodeType !== 1) { if (n.parentNode && n.parentNode.nodeName === "STYLE") dichThe(n.parentNode); return; }
     if (n.nodeName === "STYLE") dichThe(n); else if (n.nodeName === "LINK") dichTep(n); else { if (n.hasAttribute("style")) dichTrong(n); if (n.firstElementChild) { var ds = n.querySelectorAll('style,link,[style*="inset"],[style*="clamp("],[style*="min("],[style*="max("],[style*="aspect-ratio"]'); for (var i = 0; i < ds.length; i++) xem1(ds[i]); } } }
   function xem1(e) { if (e.nodeName === "STYLE") dichThe(e); else if (e.nodeName === "LINK") dichTep(e); else dichTrong(e); }

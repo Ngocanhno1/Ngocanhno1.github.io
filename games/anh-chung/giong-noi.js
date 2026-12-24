@@ -152,6 +152,7 @@
   var CO = null, PHU = [], goc = { speak: ss.speak.bind(ss), cancel: ss.cancel.bind(ss) };
   var VN = /[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
   var CAT = /[.!?…;\n]+\s|\s[—–]\s/;
+  var CAT_VE = /:\s+/;
 
   // --- Kênh 1: Web Audio API cho TV LG & trang có Video (KHÔNG tranh luồng UMS với <video>) ---
   var voiceCtx = null;
@@ -599,7 +600,12 @@
         /* TV_SINGLE_AUDIO_PATCH */ ds.push({ src: BASE + duongDan + ".mp3", text: p });
         coFile++;
       } else {
-        ds.push({ text: p });
+        // máy chủ đọc sẵn theo từng vế quanh dấu hai chấm ("Đáp án đúng là: ..."): đủ các vế thì ghép lại, khỏi dùng giọng máy
+        var ve = p.split(CAT_VE).filter(coChuSo), vt = ve.map(timFileChoCau);
+        if (ve.length > 1 && vt.every(Boolean)) {
+          vt.forEach(function (d, i) { ds.push({ src: BASE + d + ".mp3", text: ve[i] }); });
+          coFile++;
+        } else ds.push({ text: p });
       }
     });
 

@@ -30,6 +30,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#12182b;font-family:
 "use strict";
 
 var MA_GAME = "bosstuan";
+if (window.HoiDap && HoiDap.nap) HoiDap.nap(["trong-tran", "kiem", "lua", "set", "trung-don", "quai-dau", "quai-cuoi", "do-don", "suc-manh", "lap-lanh", "len-cap", "reo-to"]);
 var MOC_TUAN = new Date(2026, 0, 5, 0, 0, 0, 0).getTime();
 var MS_NGAY = 86400000;
 var MS_TUAN = 7 * MS_NGAY;
@@ -291,9 +292,9 @@ function noi(cau) {
   } catch (e) {}
 }
 
-function tieng(loai) {
+function tieng(loai, o) {
   try {
-    if (window.HoiDap && typeof HoiDap.tieng === "function") HoiDap.tieng(loai);
+    if (window.HoiDap && typeof HoiDap.tieng === "function") HoiDap.tieng(loai, o);
   } catch (e) {}
 }
 
@@ -1243,8 +1244,8 @@ function batDauTran() {
   st.heroGiut = 0;
   if (st.cheDo === "ca") st.beHienTai = "lucie";
   else st.beHienTai = st.cheDo;
-  tieng("bam");
-  noi("Lượt 1 của " + tenBe(st.beHienTai) + "! Chọn một trong ba đòn tấn công nhé!");
+  tieng("trong-tran");
+  noi("Lượt đầu tiên của " + tenBe(st.beHienTai) + "! Chọn một trong ba đòn tấn công nhé!");
 }
 
 function goiCauHoi() {
@@ -1272,7 +1273,7 @@ function xuLyKetQuaHoi(dung) {
     if (st.chuoi === 3 || st.chuoi === 5 || st.chuoi === 7) {
       st.comboText = "COMBO " + st.chuoi + " LIÊN TIẾP!";
       st.comboT = 2.0;
-      tieng("xu");
+      tieng("suc-manh");
     }
     // Chuyen sang thanh canh luc
     st.man = "canh";
@@ -1286,6 +1287,7 @@ function xuLyKetQuaHoi(dung) {
     st.doR = 1.0;
     st.doDaBam = false;
     st.doThanhCong = false;
+    tieng("quai-cuoi", {to: 0.8});
     noi(quaiHienTai.ten + " ra đòn! Bấm nhanh khi vòng vàng chạm vào khiên để đỡ nhé!");
   }
 }
@@ -1331,7 +1333,8 @@ function chotCanhLuc() {
   st.dienChiMang = chiMang;
   st.dienCapMoi = capMoi;
 
-  tieng(chiMang ? "thang" : "dung");
+  tieng(["kiem", "lua", "set"][st.chonDon] || "kiem");
+  if (chiMang) tieng("lap-lanh", {to: 0.7});
 }
 
 function chotDoDon(tuDongHetGio) {
@@ -1341,14 +1344,14 @@ function chotDoDon(tuDongHetGio) {
   st.doThanhCong = thanhCong;
   var p = viTriSanDau();
   if (thanhCong) {
-    tieng("nhay");
+    tieng("do-don");
     themHat(p.hx + 30, p.hy - 10, 16, ["#4ade80","#fde047","#ffffff"], 200);
     themSoBay("ĐỠ ĐƯỢC!", p.hx, p.hy - p.hCo * 0.65, "#4ade80", 30);
   } else {
     st.tim = Math.max(0, st.tim - 1);
     st.rung = 0.4;
     st.heroGiut = 1.0;
-    tieng("sai");
+    tieng("trung-don");
     themHat(p.hx, p.hy, 14, [quaiHienTai.mauDon,"#f87171","#ffffff"], 180);
     themSoBay("-1 TIM", p.hx, p.hy - p.hCo * 0.65, "#fca5a5", 28);
   }
@@ -1366,7 +1369,7 @@ function ketThucDien() {
     st.dienT = 0;
     st.dienMax = 5.5;
     themPhaoGiay(MAX_HAT);
-    tieng("thang");
+    tieng("len-cap"); tieng("reo-to", {sau: 0.5});
     var capTen = TEN_CAP[st.dienCapMoi - 1];
     noi("Tuyệt vời! Cả hai chị em Lucie và Lucas đã cùng nhau hạ được " + quaiHienTai.ten + " cấp " + capTen + "!");
     return;
@@ -1417,7 +1420,7 @@ function ketThucTran() {
     "Chuỗi đúng dài nhất: " + st.chuoiMax + " | " + dongMau,
     loiRu
   ];
-  var cauDoc = "Trận đấu kết thúc! Gây được " + st.stTran + " sát thương. " + loiRu;
+  var cauDoc = "Trận đấu kết thúc! " + loiRu;
 
   if (window.HoiDap && typeof HoiDap.ketQua === "function") {
     HoiDap.ketQua({
@@ -1505,6 +1508,7 @@ function capNhat(dt) {
       if (truoc < st.dienMax * 0.52 && st.dienT >= st.dienMax * 0.52) {
         st.quaiGiut = 1.0;
         st.quaiFlash = 1.0;
+        tieng("trung-don"); tieng("quai-dau", {sau: 0.06, to: st.dienChiMang ? 1 : 0.8});
         st.rung = st.dienChiMang ? 0.7 : 0.4;
         var mauH = [DS_DON[st.dienDonIdx].mau, "#fde047", "#ffffff"];
         themHat(p.qx, p.qy, st.dienChiMang ? 24 : 14, mauH, st.dienChiMang ? 300 : 210);
