@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <meta name="robots" content="noindex, nofollow">
@@ -193,6 +194,10 @@
   .win .record { color: #e8590c; font-weight: bold; }
   .win button { font-size: 24px; border: none; border-radius: 20px; padding: 14px 24px; margin: 12px 6px 0; cursor: pointer; color: #fff; font-weight: bold; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
 
+  /* TV: gọn lại để màn chọn bé và bản đồ level nằm trọn khung, nút chọn làn không cần vì đã có phím lên/xuống */
+  .tv-nhe #startScreen h1 { font-size: 44px; margin: 4px 0; } .tv-nhe #startScreen .hint { font-size: 21px; margin: 4px 0 12px; }
+  .tv-nhe .charCard { padding: 12px 26px; } .tv-nhe .charCard h2 { font-size: 34px; margin: 4px 0; } .tv-nhe .resetAll { font-size: 15px; margin-top: 12px; }
+  .tv-nhe .laneBtns { display: none !important; }
   #tapStart { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; cursor: pointer;
               background: radial-gradient(circle at 50% 40%, #fff0f6 0%, #d0ebff 55%, #b2f2bb 100%); }
   .tapBox { text-align: center; padding: 20px; }
@@ -271,7 +276,7 @@
   <div class="tapBox">
     <div class="tapTitle">🌈 Lucie &amp; Lucas phiêu lưu 🌈</div>
     <div class="tapHeroes"><div class="tapHero" data-hero="lucie"></div><div class="tapHero car" data-hero="lucas"></div></div>
-    <div class="tapBtn">👆 Chạm vào đây để bắt đầu 🎵</div>
+    <div class="tapBtn">👆 Bấm OK hoặc chạm để bắt đầu 🎵</div>
   </div>
 </div>
 

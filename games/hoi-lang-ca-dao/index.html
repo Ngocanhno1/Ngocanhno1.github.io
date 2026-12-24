@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <meta charset="UTF-8">
@@ -145,6 +146,13 @@
   @keyframes shake { 20%,60% { transform:translateX(-8px); } 40%,80% { transform:translateX(8px); } }
   @media (max-width:640px) { .answers { gap:10px; } .answers.has-long { grid-template-columns:1fr; } .ans { padding:8px 10px; } .letter { width:34px; height:34px; font-size:18px; } :root { --pic:42vw; } }
   @media (max-height:640px) { :root { --pic:min(24vh,220px); } .question { margin:8px 0; } }
+
+/* TV: khung tranh thấp lại để câu hỏi dài vẫn thấy đủ 4 đáp án */
+.tv-nhe .panel{padding:8px 18px 10px;max-height:100vh}
+.tv-nhe .frame{padding:14px 14px 6px}
+.tv-nhe{--pic:min(24vw,168px)}
+.tv-nhe .pics{gap:18px}
+.tv-nhe .ans.long{font-size:20px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#7c4dff"><link rel="apple-touch-icon" href="/img/icon-192.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="../anh-chung/thong-tin.js"></script>

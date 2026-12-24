@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
+<script src="/games/anh-chung/che-do-tv.js"></script>
 <script>(function(){var u=navigator.userAgent||"";var tv=!!window.webOSSystem||/web0s|webos|smart-?tv|tizen|netcast|hbbtv|googletv|appletv|lg browser|\btv\b/i.test(u)||/[?&]tv=1\b/i.test(location.search)||(window.innerWidth>=1100&&!("ontouchstart" in window)&&(navigator.maxTouchPoints||0)===0);if(tv)document.documentElement.classList.add("che-do-tv");})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,6 +56,8 @@
     border: 6px solid #fff; box-shadow: 0 8px 18px rgba(0,0,0,.25); z-index: 2; }
   .art .face.pink { border-color: #ff8fc7; } .art .face.blue { border-color: #5ec8ff; }
   .art .em { position: absolute; z-index: 3; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); line-height: 1; }
+  .art .gocMat { position: absolute; bottom: 8px; right: 10px; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #fff; border: 3px solid #5ec8ff; z-index: 2; }
+  .art .gocMat.pink { right: 50px; border-color: #ff8fc7; z-index: 3; }
   .art .big { position: absolute; z-index: 1; line-height: 1; }
   .art .ray { position: absolute; top: -20px; width: 120px; height: 260px; background: linear-gradient(rgba(255,255,255,.45), transparent 80%);
     transform-origin: top center; z-index: 0; }
@@ -243,6 +247,34 @@
       z-index: 5;
     }
   }
+
+  /* TV THẬT (tv-nhe): gom phần đầu trang lại để vừa mở đã thấy ngay hàng game đầu tiên, chữ to đọc từ xa */
+  html.tv-nhe header { padding: 5px 14px !important; margin-bottom: 6px !important; }
+  html.tv-nhe header .sub { display: none !important; }
+  html.tv-nhe header h1 { font-size: 30px !important; margin: 0 !important; }
+  html.tv-nhe .hface { width: 42px !important; height: 42px !important; }
+  html.tv-nhe #ll-dai-nhiem-vu { margin: 6px auto !important; padding: 6px 12px !important; flex-wrap: nowrap !important; font-size: 16px !important; }
+  html.tv-nhe #ll-dai-nhiem-vu > span:first-child { display: none; }
+  html.tv-nhe .filter-bar { margin: 4px auto !important; padding: 2px 0 !important; }
+  html.tv-nhe .filter-bar button { font-size: 17px !important; padding: 6px 16px !important; min-height: 42px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 { margin: 6px auto 12px !important; padding: 10px 14px 14px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-head { margin-bottom: 8px !important; flex-wrap: nowrap !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-title { font-size: 23px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-badge { font-size: 15px !important; white-space: nowrap; }
+  html.tv-nhe #ll-portal-onthi-hk1 a.pt-card { min-height: 0 !important; padding: 12px 14px !important; gap: 8px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-av { width: 58px !important; height: 58px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-name { font-size: 21px !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-sub { display: none !important; }
+  html.tv-nhe #ll-portal-onthi-hk1 .pt-cta { padding: 6px 14px !important; font-size: 17px !important; }
+  html.tv-nhe a.game .tags { display: none !important; }
+  html.tv-nhe .art { height: 186px !important; }
+  html.tv-nhe .cupRow { font-size: 16px !important; }
+  html.tv-nhe #ll-pet-companion { display: none !important; }
+  html.tv-nhe a.game .body h2 { font-size: 27px !important; }
+  html.tv-nhe a.game .body p { font-size: 18px !important; flex: none !important; max-height: 2.65em; }
+  html.tv-nhe a.game .play { margin-top: auto !important; }
+  html.tv-nhe.che-do-tv body a.game:focus, html.tv-nhe body a.game:focus { outline: none !important; border-color: #ffd54a !important; box-shadow: 0 0 0 4px #1b1140, 0 0 0 12px #ffd54a, 0 0 0 15px #1b1140 !important; }
+  html.tv-nhe body #ll-portal-onthi-hk1 a.pt-card:focus { outline: none !important; box-shadow: 0 0 0 4px #1b1140, 0 0 0 11px #ffd54a !important; }
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#7c4dff"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
@@ -429,6 +461,11 @@ const GAMES = [
           <img class="face pink" src="${F.lucie}" style="left:12%;top:90px;width:96px;height:96px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:12%;top:90px;width:96px;height:96px" alt="Lucas">
           <span class="em" style="font-size:38px;left:44%;top:150px">🎁</span>` },
 ];
+// Tranh bìa của từng game (img/bia/<tên game>.webp, 640x326, nhẹ cho TV): có tranh thì dùng tranh, kèm mặt thật hai bé ở góc
+const CO_BIA = "boss-cuoi-tuan dao-kho-bau-toan-hoc dua-thuyen dua-xe duoi-hinh-bat-chu fun-for-flyers hoi-cho-tet hoi-lang-ca-dao ky-nang lucie-lucas nong-trai phat-den phat-qua pho-cho-nhi rung-chuong-vang sach-truyen tho-mo-nhi".split(" ");
+GAMES.forEach(g => { const t = (/games\/([^\/]+)\//.exec(g.href) || [])[1]; if (CO_BIA.indexOf(t) < 0) return;
+  g.bg = `url(img/bia/${t}.webp) center/cover, #3b2f8f`;
+  g.art = `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">`; });
 const grid = document.getElementById("grid");
 const filterBar = document.getElementById("filterBar");
 const FILTERS = [

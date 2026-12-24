@@ -82,18 +82,22 @@
     var Goc = T.WebGLRenderer; nhe3D(T);
     function TVRenderer(p) {
       var r = new Goc(Object.assign({}, p || {}, { antialias: false, powerPreference: "high-performance", precision: "mediump" }));
-      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.7, truoc = 0, tb = 33, dem = 0;
-      try { tiLe = Math.max(0.4, Math.min(0.75, Number(sessionStorage.getItem("tvTiLe")) || 0.7)); } catch (e) {}
+      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.85, truoc = 0, tb = 33, dem = 0;
+      try { tiLe = Math.max(0.4, Math.min(0.85, Number(sessionStorage.getItem("tvTiLe")) || 0.85)); } catch (e) {}
       if (Math.max(window.innerWidth, window.innerHeight) > 1400) tiLe = Math.min(tiLe, 0.6);    // app TV chạy khung 1920: 0.6 là vừa
       r.setPixelRatio = function (v) { return dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); };
       r.setPixelRatio(1);
       if (r.shadowMap) { r.shadowMap.enabled = false; try { Object.defineProperty(r.shadowMap, "enabled", { get: function () { return false; }, set: function () {}, configurable: true }); } catch (e) {} }
-      // Đo nhịp vẽ thật: chậm liên tục thì hạ độ nét từng nấc thay vì để giật
+      // Đo nhịp vẽ thật: chậm liên tục thì hạ độ nét từng nấc thay vì để giật. Phải đổi cỡ TRƯỚC khi vẽ, đổi sau khi vẽ sẽ chớp đen một khung.
       r.render = function (a, b) {
-        ve.call(r, a, b); if (r.getRenderTarget && r.getRenderTarget()) return;
-        var n = performance.now(), dt = n - truoc; truoc = n; if (dt > 400 || dt < 4) return;
-        tb += (dt - tb) * 0.06; dem++;
-        if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { sessionStorage.setItem("tvTiLe", String(tiLe)); } catch (e) {} }
+        if (!(r.getRenderTarget && r.getRenderTarget())) {
+          var n = performance.now(), dt = n - truoc; truoc = n;
+          if (dt <= 400 && dt >= 4) {
+            tb += (dt - tb) * 0.06; dem++;
+            if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { sessionStorage.setItem("tvTiLe", String(tiLe)); } catch (e) {} }
+          }
+        }
+        ve.call(r, a, b);
       };
       window.__tv3d = { r: r, tiLe: function () { return tiLe; }, nhip: function () { return tb; } };
       return r;
@@ -170,18 +174,19 @@
     var style = document.createElement("style");
     style.id = "tv-nhe-style";
     style.textContent = [
+      ".tv-nhe *:not(h1):not(h2):not(.ten-game) { text-shadow: none !important; }",   // tiêu đề giữ bóng chữ, bỏ đi thì chữ trắng chìm trên nền sáng
       ".tv-nhe *, .tv-nhe *::before, .tv-nhe *::after {",
       "  backdrop-filter: none !important;",
       "  -webkit-backdrop-filter: none !important;",
       "  filter: none !important;",
       "  -webkit-filter: none !important;",
-      "  text-shadow: none !important;",
       "  box-shadow: none !important;",
       "  animation-duration: 0.01s !important;",
       "  animation-iteration-count: 1 !important;",
       "}",
-      ".tv-nhe button:focus, .tv-nhe a:focus, .tv-nhe input:focus, .tv-nhe [role=\"button\"]:focus, .tv-nhe [tabindex]:focus {",
-      "  box-shadow: 0 0 0 3px #ffeb3b !important;",
+      // viền chọn hai lớp vàng + tím đậm: nhìn rõ từ xa trên cả nền sáng lẫn nền tối
+      ".tv-nhe button:focus, .tv-nhe a:focus, .tv-nhe input:focus, .tv-nhe [role=\"button\"]:focus, .tv-nhe [tabindex]:focus, .tv-nhe [onclick]:focus {",
+      "  outline: none !important; box-shadow: 0 0 0 4px #1b1140, 0 0 0 10px #ffd54a, 0 0 0 13px #1b1140 !important;",   // bóng cứng nên bo tròn theo nút, TV vẽ nhẹ
       "}",
       ".tv-nhe canvas#phaoGiay, .tv-nhe canvas.phao {",
       "  display: none !important;",
@@ -261,6 +266,9 @@
       }
     }, true);
   }
+
+  // Điều khiển từ xa dùng chung cho mọi trang
+  if (!window.__dieuKhienTV && !document.querySelector('script[src*="dieu-khien-tv.js"]')) { var dk = document.createElement("script"); dk.src = "/games/anh-chung/dieu-khien-tv.js"; dk.async = true; (document.head || document.documentElement).appendChild(dk); }
 
   // Khởi chạy ngay lập tức
   bocThreeRenderer();

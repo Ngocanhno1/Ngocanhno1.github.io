@@ -98,6 +98,7 @@
     function nut() { return [].slice.call(n.querySelectorAll("button,a[href]")).filter(function (b) { return !b.disabled && b.offsetParent; }); }
     function phim(e) {
       if (document.getElementById("dgMan")) return;             // màn hết giờ chơi của bố mẹ đang mở
+      if (e.keyCode === 461 || e.keyCode === 10009 || e.key === "Escape" || e.key === "GoBack") return;      // nút Quay lại: để dieu-khien-tv.js lo
       var k = e.key, c = e.keyCode, ds = nut(), cu = document.activeElement, i = ds.indexOf(cu);
       if (dieuKhien && dieuKhien(e) === true) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       var h = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[c] || { ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowDown: [0, 1] }[k];

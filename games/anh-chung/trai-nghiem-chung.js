@@ -43,7 +43,8 @@
     (document.head || document.documentElement).appendChild(sc);
   }
 
-  // 1. Điều khiển Remote TV: mũi tên + phím số 1-4 chọn đáp án
+  if (!window.__dieuKhienTV) { var scDK = document.createElement("script"); scDK.src = "/games/anh-chung/dieu-khien-tv.js"; (document.head || document.documentElement).appendChild(scDK); }
+  // 1. Điều khiển Remote TV: phím số 1-4 chọn đáp án
   if (location.pathname.indexOf("/games/") !== -1) {
     document.addEventListener("keydown", function (e) {
       if (e.defaultPrevented) return;
@@ -58,14 +59,7 @@
           return;
         }
       }
-      if (k !== "ArrowRight" && k !== "ArrowLeft" && k !== "ArrowDown" && k !== "ArrowUp") return;
-      var btns = Array.prototype.slice.call(document.querySelectorAll("button:not([disabled]), a[href], [role='button']"))
-        .filter(function (el) { return el.offsetParent !== null && el.offsetWidth > 24 && el.offsetHeight > 24; });
-      if (btns.length < 2) return;
-      var idx = btns.indexOf(document.activeElement);
-      var step = (k === "ArrowRight" || k === "ArrowDown") ? 1 : -1;
-      var next = idx < 0 ? 0 : (idx + step + btns.length) % btns.length;
-      btns[next].focus();
+      // Mũi tên, OK, Quay lại: games/anh-chung/dieu-khien-tv.js (nhảy đúng hướng bấm)
     });
   }
 
@@ -114,7 +108,7 @@
   else init();
 
   // BỘ 3 BANNER CỔNG GAME LỚN CỐ ĐỊNH VĨNH VIỄN (V11 — Không bao giờ tự ẩn, luôn nổi bật trên TV LG & iPhone, hỗ trợ điều khiển Lên/Xuống/Trái/Phải)
-  if (location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) {
+  if ((location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) && location.pathname.indexOf("/games/") === -1 && !/thanh-tich|trang-thai|theo-doi/.test(location.pathname)) {   // chỉ trang chủ, không chèn vào trong game
     function chenCongGameOnThiHK1() {
       // Xóa trạng thái ẩn cũ để đảm bảo 3 banner luôn hiện cố định
       try { localStorage.removeItem("ll_an_onthi_hk1"); } catch (e) {}

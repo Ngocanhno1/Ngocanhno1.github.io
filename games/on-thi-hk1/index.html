@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
 <script src="../anh-chung/che-do-tv.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
@@ -121,7 +122,7 @@ button:focus, button:focus-visible, a:focus, a:focus-visible, [tabindex]:focus {
   padding: 16px 20px; margin-bottom: 16px;
 }
 .dash-kid { display: flex; align-items: center; gap: 14px; }
-.dash-kid img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+.dash-kid > img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
 .rank-tag { display: inline-block; background: rgba(250,204,21,0.18); color: #fef08a; border: 1px solid rgba(250,204,21,0.5); padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-top: 4px; }
 
 /* Super Modes Strip */
@@ -285,6 +286,24 @@ button:focus, button:focus-visible, a:focus, a:focus-visible, [tabindex]:focus {
 .chk-item input { width: 22px; height: 22px; accent-color: #22c55e; }
 
 .hide { display: none !important; }
+
+/* TV: gọn đầu trang để câu hỏi và cả 4 đáp án nằm trọn một màn, chữ to đọc được từ ghế sofa */
+.tv-nhe .app { padding: 8px 16px 18px; }
+.tv-nhe .topbar { padding: 3px 14px; margin-bottom: 8px; }
+.tv-nhe .quiz-hud { margin-bottom: 8px; }
+.tv-nhe .race-arena { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 18px; align-items: center; padding: 8px 14px; margin-bottom: 10px; }
+.tv-nhe .race-arena .turn-banner { grid-row: 1 / span 2; margin: 0; padding: 7px 12px; font-size: 21px; }
+.tv-nhe .race-row { margin: 3px 0; }
+.tv-nhe .boss-arena { padding: 8px 16px; margin-bottom: 10px; }
+.tv-nhe .q-card { padding: 16px 24px; margin-bottom: 14px; }
+.tv-nhe .q-text { font-size: 33px; }
+.tv-nhe .q-svg svg { max-height: 190px; }
+.tv-nhe .opt-btn { font-size: 27px; padding: 17px 20px; }
+.tv-nhe .explain-box { margin-top: 12px; padding: 11px 18px; }
+.tv-nhe .explain-txt { font-size: 21px; }
+.tv-nhe .dash-header { padding: 10px 18px; margin-bottom: 12px; }
+.tv-nhe .mode-title { font-size: 19px; } .tv-nhe .mode-sub, .tv-nhe .rank-tag { font-size: 15.5px; }
+.tv-nhe .subj-date { font-size: 14px; } .tv-nhe .subj-acts .btn { font-size: 17px; } .tv-nhe .badge-name { font-size: 17px; } .tv-nhe .badge-desc { font-size: 15px; }
 </style>
 </head>
 <body>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <meta charset="utf-8">
@@ -725,12 +726,12 @@ function boDi(obj, scene) {
   if (scene) scene.remove(obj);
   else if (obj.parent) obj.parent.remove(obj);
   obj.traverse(c => {
-    if (c.geometry && !c.geometry.userData?.shared) c.geometry.dispose();
+    if (c.geometry && !(c.geometry.userData && c.geometry.userData.shared)) c.geometry.dispose();
     if (c.material) {
       const mats = Array.isArray(c.material) ? c.material : [c.material];
       mats.forEach(m => {
-        if (!m || m.userData?.shared) return;
-        if (m.map && !m.map.userData?.shared) m.map.dispose();
+        if (!m || (m.userData && m.userData.shared)) return;
+        if (m.map && !(m.map.userData && m.map.userData.shared)) m.map.dispose();
         m.dispose();
       });
     }
@@ -1366,8 +1367,8 @@ function loop(t) {
       if (G2.cd <= 0) { G2.state = "race"; G.state = "race"; G2.t0 = performance.now(); }
     }
     if (G2.state === "race") step2(dt);
-    const maxSp = Math.max(G2.players[0]?.speed || 0, G2.players[1]?.speed || 0);
-    const anyGas = !!(G2.players[0]?.gas || G2.players[1]?.gas || G2.players[0]?.boost > 0 || G2.players[1]?.boost > 0);
+    const maxSp = Math.max((G2.players[0] || {}).speed || 0, (G2.players[1] || {}).speed || 0);
+    const anyGas = !!((G2.players[0] || {}).gas || (G2.players[1] || {}).gas || (G2.players[0] || {}).boost > 0 || (G2.players[1] || {}).boost > 0);
     SFX.engine(maxSp, G2.state === "race" || G2.state === "count", anyGas);
     if (G2.state !== "menu") { if (R3) render3(G2.state === "pause" ? 0 : dt); else if (C2) render2(dt); }
     return;
@@ -2068,7 +2069,12 @@ addEventListener("keydown", e => {
     return;
   }
   if (focusList.length && (!$("start").classList.contains("hide") || !$("pause").classList.contains("hide") || !$("end").classList.contains("hide"))) {
-    if (k === "ArrowRight" || k === "ArrowDown") { setFoc(foc + 1); e.preventDefault(); }
+    if ((k === "ArrowDown" || k === "ArrowUp") && focusList.length > 3) {     // hàng xe / hàng gara: lên xuống đúng hàng
+      const r = focusList[foc].getBoundingClientRect(), x = r.left + r.width / 2, y = r.top; let tot = -1, it = 1e9;
+      focusList.forEach((b, i) => { const q = b.getBoundingClientRect(), dy = (q.top - y) * (k === "ArrowDown" ? 1 : -1); if (dy < 20 || !q.width) return; const d = dy + Math.abs(q.left + q.width / 2 - x); if (d < it) { it = d; tot = i; } });
+      if (tot >= 0) setFoc(tot); e.preventDefault();
+    }
+    else if (k === "ArrowRight" || k === "ArrowDown") { setFoc(foc + 1); e.preventDefault(); }
     else if (k === "ArrowLeft" || k === "ArrowUp") { setFoc(foc - 1); e.preventDefault(); }
     else if (k === "Enter" || k === " ") { focusList[foc] && focusList[foc].click(); e.preventDefault(); }
     else if (!$("pause").classList.contains("hide") && (k === "Escape" || k === "p" || k === "P")) resume();

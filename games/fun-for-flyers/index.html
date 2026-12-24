@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi" class="dark">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <script src="/games/anh-chung/dong-bo.js"></script>
 <script src="../anh-chung/che-do-tv.js"></script>
 <script src="/games/anh-chung/giong-noi.js"></script>
@@ -2837,28 +2838,7 @@
           }
         }
 
-        // Spatial D-Pad Arrow Navigation for Smart TV Remotes
-        if (!isInput && ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) {
-          const modal = document.getElementById("unit-modal"); const scope = (modal && !modal.classList.contains("hidden")) ? modal : document; const focusables = Array.from(scope.querySelectorAll(".tv-focusable")).filter(el => {
-            return el.getClientRects().length > 0 && !el.disabled;
-          });
-          if (focusables.length === 0) return;
-          const currentIdx = focusables.indexOf(document.activeElement);
-          if (currentIdx === -1) {
-            focusables[0].focus();
-            e.preventDefault();
-            return;
-          }
-          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-            const next = focusables[(currentIdx + 1) % focusables.length];
-            next.focus(); next.scrollIntoView({ block: "nearest", inline: "nearest" });
-            e.preventDefault();
-          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-            const prev = focusables[(currentIdx - 1 + focusables.length) % focusables.length];
-            prev.focus(); prev.scrollIntoView({ block: "nearest", inline: "nearest" });
-            e.preventDefault();
-          }
-        }
+        // Mũi tên: dùng bộ điều khiển chung games/anh-chung/dieu-khien-tv.js (nhảy tới nút gần nhất theo đúng hướng bấm)
       });
     }
 

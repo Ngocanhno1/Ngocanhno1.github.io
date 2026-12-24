@@ -24,3 +24,31 @@ games/dao-kho-bau-toan-hoc/index.html | tailwind.css
 games/hoi-lang-ca-dao/index.html | tailwind.css
 games/rung-chuong-vang/index.html | tailwind.css
 games/duoi-hinh-bat-chu/index.html | khuôn mặt thật
+games/anh-chung/tuong-thich.js | __tuongThich
+games/anh-chung/dieu-khien-tv.js | timTheoHuong
+games/anh-chung/che-do-tv.js | dieu-khien-tv.js
+games/anh-chung/trai-nghiem-chung.js | dieu-khien-tv.js
+games/anh-chung/anh-that.js | ba3d
+index.html | CO_BIA
+games/on-thi-hk1/index.html | .tv-nhe .race-arena
+index.html | tuong-thich.js
+games/boss-cuoi-tuan/index.html | tuong-thich.js
+games/cua-hang/index.html | tuong-thich.js
+games/dao-kho-bau-toan-hoc/index.html | tuong-thich.js
+games/dua-thuyen/index.html | tuong-thich.js
+games/dua-xe/index.html | tuong-thich.js
+games/duoi-hinh-bat-chu/index.html | tuong-thich.js
+games/fun-for-flyers/index.html | tuong-thich.js
+games/hoi-cho-tet/index.html | tuong-thich.js
+games/hoi-lang-ca-dao/index.html | tuong-thich.js
+games/ky-nang/index.html | tuong-thich.js
+games/lucas-racing/index.html | tuong-thich.js
+games/lucie-lucas/index.html | tuong-thich.js
+games/nong-trai/index.html | tuong-thich.js
+games/on-thi-hk1/index.html | tuong-thich.js
+games/phat-den/index.html | tuong-thich.js
+games/phat-qua/index.html | tuong-thich.js
+games/pho-cho-nhi/index.html | tuong-thich.js
+games/rung-chuong-vang/index.html | tuong-thich.js
+games/sach-truyen/index.html | tuong-thich.js
+games/tho-mo-nhi/index.html | tuong-thich.js

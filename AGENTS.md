@@ -102,3 +102,15 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 ## 13. Boss Cuối Tuần và Hội Chợ Tết (23/12/2026)
 - games/boss-cuoi-tuan (mã bosstuan): máu boss trừ theo số câu đúng cả tuần của HAI con ở MỌI game (đọc giaDinh_nhatKy), câu trong game này tính gấp đôi. 12 boss đổi theo tuần (thứ Hai). Lưu bosstuan_<be>.
 - games/hoi-cho-tet (mã hoichotet): 4 gian (bánh chưng, câu đối, lì xì, pháo hoa) và ngôi nhà trang trí. Lưu hoichotet_<be>. Màn ngang vẽ theo khung cao 720 rồi phóng (biến tiLe), chạm phải chia cho tiLe.
+
+## 14. TV LG: khung 1280, trình duyệt cũ, điều khiển từ xa (24/12/2026)
+- TV LG chạy Chrome đời cũ (webOS 5 = Chrome 68, webOS 6 = 79, webOS 22 = 87). Dòng ĐẦU TIÊN trong <head> mọi trang phải là
+  `<script src="/games/anh-chung/tuong-thich.js"></script>`: tự dịch CSS mới (inset, clamp, min/max, gap trong flex, aspect-ratio, :focus-visible, :where) và bù hàm JS thiếu.
+  CÚ PHÁP JavaScript thì không dịch được: CẤM `?.`, `??`, `||=`, trường riêng `#x`, `static {}`. Một chữ `?.` là cả game không chạy trên TV.
+  Trước khi đẩy lên: `node tools/kiem_tra_tv.js` (báo tệp và dòng có cú pháp TV không hiểu).
+- App TV chạy màn 1920x1080: tuong-thich.js bọc trang trong khung 1280x720 rồi phóng lên (chữ to gấp rưỡi, chip nhẹ hơn 2 lần). Thiết kế cho TV ở cỡ 1280x720. Tắt thử: ?khung=0.
+  Sách truyện và Trường Kỹ Năng (có phim) chạy ngoài khung.
+- Điều khiển từ xa: games/anh-chung/dieu-khien-tv.js lo mũi tên (nhảy tới nút gần nhất đúng hướng), OK, Quay lại và tự làm sáng nút chính. Game mới chỉ cần nút là <button>/<a>.
+  Game tự xử lý phím nào thì PHẢI gọi e.preventDefault() cho phím đó, nếu không nút sáng sẽ nhảy hai lần.
+- CSS riêng cho TV: đặt trong `.tv-nhe ...`. Chữ câu hỏi từ 30px, đáp án từ 24px, không chữ nào dưới 15px; cả 4 đáp án phải nằm trong một màn, không phải cuộn.
+- Tranh bìa trang chủ: img/bia/<tên game>.webp (640x326), thêm tên vào CO_BIA trong index.html.

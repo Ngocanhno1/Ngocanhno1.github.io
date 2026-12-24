@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phố Chợ Nhí Lucie & Lucas</title>
@@ -184,7 +185,7 @@ const sXu = () => { [988, 1319, 1568].forEach((f, i) => tone(f, .1, "square", .0
 function noi(t, en) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = en ? "en-US" : "vi-VN"; u.rate = be === "lucas" ? .9 : 1; speechSynthesis.speak(u); } catch (e) {} }
 
 // ---------- màn hình ----------
-function show(id) { clearTimeout(henKq); try { speechSynthesis.cancel(); } catch (e) {} $$(".scr").forEach(s => s.classList.toggle("on", s.id === id)); const f = [...document.querySelectorAll("#" + id + " .opt, #" + id + " .stall, #" + id + " .kid, #" + id + " .lv:not([disabled]), #" + id + " #kqTiep, #" + id + " #kqLai, #" + id + " button:not([disabled])")].find(el => el.offsetParent !== null && !el.disabled); if (f) setTimeout(() => f.focus(), 30); }
+function show(id) { clearTimeout(henKq); try { speechSynthesis.cancel(); } catch (e) {} $$(".scr").forEach(s => s.classList.toggle("on", s.id === id)); const f = [...document.querySelectorAll("#" + id + " .opt, #" + id + " .stall, #" + id + " .kid, #" + id + " .lv:not([disabled]), #" + id + " #kqTiep, #" + id + " #kqLai"), ...document.querySelectorAll("#" + id + " button:not([disabled])")].find(el => el.offsetParent !== null && !el.disabled); if (f) setTimeout(() => f.focus(), 30); }
 function md(c) { return LV[lv].che_do_di_cho_tiet_kiem[c === "lucie" ? "lucie_lop_3" : "lucas_lop_1"]; }
 function qs(c) { return LV[lv].che_do_chu_sap_tai_ba[c === "lucie" ? "lucie_lop_3" : "lucas_lop_1"]; }
 function wallet() { const o = doc(be); return `<img src="${MatThat.url(be)}" style="width:34px;height:34px;border-radius:50%;vertical-align:middle"> ${TEN[be]} · Ví chợ ${XU} <b>${o.vi}</b>`; }
