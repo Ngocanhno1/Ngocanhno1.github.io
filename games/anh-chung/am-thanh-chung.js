@@ -83,7 +83,7 @@
   setInterval(function () {
     if (!bgm || !batNhac || bgm.paused) return;
     var dangNoi = false;
-    try { dangNoi = !!(root.speechSynthesis && root.speechSynthesis.speaking); } catch (e) {}
+    try { dangNoi = !!(root.__dangDocGiong || (root.speechSynthesis && root.speechSynthesis.speaking)); } catch (e) {}
     if (dangNoi && !dangHaNho) {
       dangHaNho = true;
       datAmLuongMuot(bgmVolGoc * 0.22, 220);

@@ -106,7 +106,7 @@
     ra.gain.setTargetAtTime(dangNoi() ? 0.5 : 1, ac.currentTime, 0.03);
     s.connect(g); g.connect(ra); soTieng++; s.onended = function () { soTieng--; try { g.disconnect(); } catch (e) {} }; s.start(ac.currentTime + (o.sau || 0));
   }
-  function dangNoi() { try { return !!speechSynthesis.speaking; } catch (e) { return false; } }
+  function dangNoi() { try { return !!(window.__dangDocGiong || speechSynthesis.speaking); } catch (e) { return false; } }
   setInterval(function () { if (soTieng > 0 && ac) ra.gain.setTargetAtTime(dangNoi() ? 0.5 : 1, ac.currentTime, 0.08); }, 200);
   setTimeout(function () { nap(["bam", "mo-hoi", "dung", "sai", "xu", "nhay", "thang", "gioi", "co-len"]); }, 600);
   function css() {
