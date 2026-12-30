@@ -298,7 +298,10 @@
 
     ctx.translate(x + dx, y + dy);
     ctx.rotate(rot);
-    ctx.scale(sx, sy);
+    // Phối cảnh 3D uốn lượn nhẹ (yaw foreshortening + nghiêng thân theo đòn đánh, thay đứng phẳng 2D!)
+    var yawH = phase === "lunge" ? (0.9 + 0.14 * Math.sin(atkT * Math.PI)) : (0.96 + 0.04 * Math.cos(t * 2.2 + (laChi ? 0 : 1.5)));
+    var shearH = phase === "lunge" ? -0.1 * Math.sin(atkT * Math.PI) : (Math.sin(t * 2.2 + (laChi ? 0 : 1.5)) * 0.035);
+    ctx.transform(sx * yawH, shearH, 0, sy, 0, 0);
 
     if (sp) {
       // Vẽ nhân vật 3D Pixar nguyên khối (tạo hình 3D khuôn mặt thật của bé, KHÔNG ghép ảnh tròn rời!)
@@ -444,24 +447,32 @@
     var rgb = cap === 0 ? "251,146,60" : (cap === 1 ? "56,189,248" : "250,204,21");
     veQuang(ctx, 0, 0, co * (0.72 + Math.sin(t * 4) * 0.04), rgb, 0.55);
 
-    // Vòng phép xoay cổ ngữ dưới lưng Boss
+    // Vòng phép 3D nằm nghiêng trên mặt đất dưới chân Boss (elip phối cảnh xoay cực đẹp!)
     if (cap >= 1 || chargeT > 0) {
       ctx.save();
-      ctx.rotate(t * (chargeT > 0 ? 2.4 : (cap >= 2 ? 1.1 : 0.6)));
-      ctx.strokeStyle = chargeT > 0 ? "rgba(255,95,95,0.75)" : ("rgba(" + rgb + ",0.55)");
-      ctx.lineWidth = 4;
-      ctx.setLineDash([18, 12]);
+      ctx.translate(0, co * 0.44);
+      ctx.scale(1, 0.34);
+      ctx.rotate(t * (chargeT > 0 ? 2.8 : (cap >= 2 ? 1.2 : 0.7)));
+      ctx.strokeStyle = chargeT > 0 ? "rgba(255,95,95,0.82)" : ("rgba(" + rgb + ",0.68)");
+      ctx.lineWidth = 5;
+      ctx.setLineDash([20, 12]);
       ctx.beginPath();
-      ctx.arc(0, 0, co * 0.54, 0, Math.PI * 2);
+      ctx.arc(0, 0, co * 0.56, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
     }
 
-    ctx.rotate(rot);
-    var scx = (1 - tho * 0.6) * (1 + chargeT * 0.08);
+    // Chuyển động uốn lượn 3D hình số 8 (yaw nghiêng góc + độ sâu thở 3D!)
+    var swayX = Math.sin(t * 1.9) * co * 0.055;
+    var swayY = Math.sin(t * 3.8) * co * 0.028;
+    var yawB = 0.94 + 0.06 * Math.abs(Math.cos(t * 1.9));
+    var shearB = Math.cos(t * 1.9) * 0.045;
+    ctx.translate(swayX, swayY);
+    ctx.rotate(rot + Math.cos(t * 1.9) * 0.035);
+    var scx = (1 - tho * 0.6) * (1 + chargeT * 0.08) * yawB;
     var scy = (1 + tho) * (1 - chargeT * 0.06);
-    ctx.scale(scx, scy);
+    ctx.transform(scx, shearB, 0, scy, 0, 0);
 
     var sp = sanSang("boss_" + ma);
     if (sp) {
@@ -1153,6 +1164,7 @@
     ctx.beginPath();
     ctx.ellipse(W * 0.5, H * 0.79, 13, 5, 0, 0, Math.PI * 2);
     ctx.fill();
+    veThoiTiet3D(ctx, W, H, t || 0);
     return true;
   }
 
@@ -1263,11 +1275,26 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    ctx.scale(sc, sc);
+    // Uốn lượn 3D nghiêng vai & đổ người bắt bóng tự nhiên
+    var gkYaw = 0.94 + 0.06 * Math.abs(Math.cos(t * 2.8));
+    var gkShear = Math.sin(t * 2.8) * 0.045 + (rot || 0) * 0.14;
+    ctx.transform(sc * gkYaw, gkShear * sc, 0, sc, 0, 0);
 
     // Bong san
     ctx.fillStyle = "rgba(5,25,12,0.34)";
     ctx.beginPath(); ctx.ellipse(0, 46, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Uu tien sprite Thu Mon 3D Pixar that (gk_<ma>) neu da tai!
+    if (!opts.kidId && an && an.h) {
+      var spAn = sanSang("gk_" + an.h);
+      if (spAn) {
+        if (an.boss) veQuang(ctx, 0, -14, 62, "250,204,21", 0.52);
+        var szAn = an.boss ? 148 : 132;
+        ctx.drawImage(spAn, -szAn * 0.5, -szAn * 0.64, szAn, szAn);
+        ctx.restore();
+        return;
+      }
+    }
 
     // Neu la che do 2 nguoi (be bat bong) -> uu tien sprite 3D Pixar nguyen khoi + hao quang thu mon
     if (opts.kidId) {
@@ -1498,6 +1525,7 @@
     }
     ctx.lineTo(W, datY + 12); ctx.lineTo(0, datY + 12); ctx.closePath();
     ctx.fill();
+    veThoiTiet3D(ctx, W, H, t || 0, chuDe === "noel" ? "tuyet_roi" : null);
     return true;
   }
 
@@ -1583,17 +1611,19 @@
     ctx.restore();
   }
 
-  // Xe truot tuyet co tich + tuan loc phi nuoc dai + day cuong anh sao (thay 3 hinh chu nhat hong)
+  // Xe truot tuyet co tich + tuan loc phi nuoc dai + uon luon 3D muot ma
   function veXeTruotCaoCap(ctx, opts) {
     var x = opts.x, y = opts.y, t = opts.t || 0, laChi = opts.be !== "lucas";
     var tilt = opts.tilt || 0;
     var sc = opts.sc || 1;
     var ink = "#2b1224";
+    var waveY = Math.sin(t * 3.4) * 5.5;
+    var waveRoll = Math.cos(t * 3.4) * 0.05;
 
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(sc, sc);
-    ctx.rotate(tilt);
+    ctx.translate(x, y + waveY);
+    ctx.rotate(tilt + waveRoll);
+    ctx.transform(sc, Math.sin(t * 2.5) * 0.03 * sc, 0, sc, 0, 0);
 
     // Dai bui sao phia sau xe
     for (var s = 1; s <= 4; s++) {
@@ -1940,11 +1970,14 @@
     ctx.restore();
   }
 
-  // Hop qua 3D Ultra-HD lap lanh (thay o vuong / icon phang trong Xe Truot Phat Qua)
+  // Hop qua 3D Ultra-HD xoay nhao lon phoi canh 3D that (khong xoay phang 2D!)
   function veHopQua3D(ctx, g, chuDe, mauQua) {
     ctx.save();
     ctx.translate(g.x, g.y);
-    ctx.rotate(g.xoay || 0);
+    var ang = g.xoay || 0;
+    ctx.rotate(ang * 0.55);
+    var perspX = 0.72 + 0.28 * Math.abs(Math.cos(ang * 1.4));
+    ctx.transform(perspX, Math.sin(ang * 1.4) * 0.14, 0, 1, 0, 0);
     var col = g.vang ? "#f59e0b" : ((mauQua && mauQua[g.mau]) || "#ec4899");
     var r = g.vang ? 21 : 18;
     if (g.vang) veQuang(ctx, 0, 0, 42, "255,216,77", 0.85);
@@ -1971,6 +2004,102 @@
     // Anh phan quang bong
     ctx.fillStyle = "rgba(255,255,255,0.45)";
     rr(ctx, -r * 0.78, -r * 0.78, r * 0.42, r * 0.2, 3); ctx.fill();
+    ctx.restore();
+  }
+
+  // ==================== 5. HỆ THỐNG THỜI TIẾT ĐỘNG & NGÀY/ĐÊM 3D (60FPS CHUẨN TV LG) ====================
+  var WX_SEEDS = null;
+  function taoHatThoiTiet() {
+    if (WX_SEEDS) return WX_SEEDS;
+    WX_SEEDS = [];
+    var n = laTV() ? 18 : 34;
+    for (var i = 0; i < n; i++) {
+      WX_SEEDS.push({
+        rx: (i * 0.6180339) % 1,
+        ry: (i * 0.381966 + 0.17) % 1,
+        z: 0.45 + ((i * 7) % 10) * 0.08, // chiều sâu 3D (gần to nhanh, xa nhỏ chậm!)
+        ph: i * 1.37
+      });
+    }
+    return WX_SEEDS;
+  }
+  function docCheDoThoiTiet(macDinh) {
+    try {
+      var cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
+      if (cfg && cfg.thoiTiet && cfg.thoiTiet !== "auto") return cfg.thoiTiet;
+    } catch (e) {}
+    if (macDinh) return macDinh;
+    var h = new Date().getHours();
+    if (h >= 6 && h < 11) return "binh_minh";
+    if (h >= 16 && h < 19) return "hoang_hon";
+    if (h >= 19 || h < 5) return "sao_bang";
+    return "binh_minh";
+  }
+  function veThoiTiet3D(ctx, W, H, t, modeOverride) {
+    var mode = docCheDoThoiTiet(modeOverride);
+    var arr = taoHatThoiTiet();
+    var tt = t || (Date.now() * 0.001);
+    ctx.save();
+    if (mode === "hoang_hon") {
+      // Ánh hoàng hôn vàng cam ấm áp + đom đóm 3D lượn nhẹ
+      var gH = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+      gH.addColorStop(0, "rgba(249,115,22,0.16)");
+      gH.addColorStop(1, "rgba(236,72,153,0)");
+      ctx.fillStyle = gH; ctx.fillRect(0, 0, W, H * 0.55);
+      for (var i0 = 0; i0 < arr.length; i0++) {
+        var s0 = arr[i0];
+        var x0 = ((s0.rx * W + Math.sin(tt * 0.9 + s0.ph) * 42 * s0.z) % W + W) % W;
+        var y0 = ((s0.ry * H * 0.72 - tt * 14 * s0.z) % (H * 0.72) + H * 0.72) % (H * 0.72);
+        var a0 = 0.35 + 0.45 * Math.sin(tt * 3.2 + s0.ph);
+        ctx.fillStyle = "rgba(254,240,138," + Math.max(0.1, a0).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(x0, y0, 2.2 + s0.z * 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mode === "sao_bang") {
+      // Mưa sao băng 3D xẹt ngang bầu trời + bụi tinh tú chiều sâu
+      for (var i1 = 0; i1 < 4; i1++) {
+        var cyc = (tt * 0.52 + i1 * 0.77) % 2.4;
+        if (cyc < 0.75) {
+          var sx = W * (0.18 + i1 * 0.24) + cyc * W * 0.38;
+          var sy = H * (0.04 + (i1 % 2) * 0.1) + cyc * H * 0.22;
+          var sg = ctx.createLinearGradient(sx, sy, sx - 90, sy - 38);
+          sg.addColorStop(0, "rgba(255,255,255,0.92)");
+          sg.addColorStop(0.4, "rgba(253,224,71,0.55)");
+          sg.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.strokeStyle = sg; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 90, sy - 38); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      for (var j1 = 0; j1 < Math.min(14, arr.length); j1++) {
+        var p1 = arr[j1];
+        var al = 0.25 + 0.55 * Math.abs(Math.sin(tt * 2.4 + p1.ph));
+        ctx.fillStyle = "rgba(224,242,254," + al.toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(p1.rx * W, p1.ry * H * 0.45, 1.5 + p1.z * 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mode === "tuyet_roi") {
+      // Tuyết rơi xoáy 3D đa lớp (hạt gần to & nhanh, hạt xa nhỏ & chậm)
+      for (var i2 = 0; i2 < arr.length; i2++) {
+        var s2 = arr[i2];
+        var x2 = ((s2.rx * W + Math.sin(tt * 1.4 + s2.ph) * 55 * s2.z + tt * 18 * s2.z) % W + W) % W;
+        var y2 = ((s2.ry * H + tt * (34 + s2.z * 52)) % H + H) % H;
+        ctx.fillStyle = "rgba(255,255,255," + (0.38 + s2.z * 0.45).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(x2, y2, 1.8 + s2.z * 3.1, 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      // Bình minh nắng vàng + hạt sáng lấp lánh nhẹ
+      var gB = ctx.createLinearGradient(0, 0, W * 0.5, H * 0.5);
+      gB.addColorStop(0, "rgba(254,240,138,0.16)");
+      gB.addColorStop(1, "rgba(254,240,138,0)");
+      ctx.fillStyle = gB; ctx.fillRect(0, 0, W, H * 0.5);
+      for (var i3 = 0; i3 < Math.min(18, arr.length); i3++) {
+        var s3 = arr[i3];
+        var x3 = ((s3.rx * W + Math.sin(tt * 0.7 + s3.ph) * 28) % W + W) % W;
+        var y3 = ((s3.ry * H * 0.65 - tt * 10 * s3.z) % (H * 0.65) + H * 0.65) % (H * 0.65);
+        ctx.fillStyle = "rgba(255,255,255," + (0.22 + 0.35 * Math.abs(Math.sin(tt * 2 + s3.ph))).toFixed(2) + ")";
+        ctx.beginPath(); ctx.arc(x3, y3, 1.6 + s3.z * 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
@@ -2005,6 +2134,7 @@
     veKhungGianTet: veKhungGianTet,
     veNongDan: veNongDan,
     veODatCaoCap: veODatCaoCap,
-    veNhanThuHoach: veNhanThuHoach
+    veNhanThuHoach: veNhanThuHoach,
+    veThoiTiet3D: veThoiTiet3D
   };
 })(window);
