@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261230-linhvat-v3";
+const CACHE = "ngocanh-v20261230-trung-the-v4";
 const TINH = "ngocanh-tinh-1";   // hình, thư viện: hiện ngay bản đã lưu, đồng thời tải bản mới cho lần sau (TV mở nhanh hơn)
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

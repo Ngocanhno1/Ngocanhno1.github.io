@@ -226,8 +226,12 @@
                 lvMsg = '<div style="color:#0284c7;font-size:.88em;margin-top:4px;">❄️ Khiên Hộ Mệnh của ' + esc(lvKq.lv.ten) + ' đã bảo vệ chuỗi Combo!</div>';
               } else {
                 var bits = [];
+                if (ok && chuoi[be] >= 10) bits.push("👑 BẤT BẠI x" + chuoi[be] + "!");
+                else if (ok && chuoi[be] >= 5) bits.push("⚡ THẦN TỐC x" + chuoi[be] + "!");
+                else if (ok && chuoi[be] >= 3) bits.push("🔥 SIÊU COMBO x" + chuoi[be] + "!");
                 if (lvKq.lenCap) bits.push("🌟 " + esc(lvKq.lv.ten) + " TIẾN HÓA CẤP " + lvKq.capMoi + "!");
                 if (lvKq.xuThuong > 0) bits.push("💎 Thưởng nóng +" + lvKq.xuThuong + " xu CIECAS!");
+                if (lvKq.trung && lvKq.trung.vuaSanSang) bits.push("🥚 TRỨNG THẦN BÍ VỪA NỨT VỎ! Về Trang Chủ đập trứng ngay!");
                 if (bits.length) lvMsg = '<div style="color:#d97706;font-size:.88em;margin-top:4px;">' + bits.join(" · ") + '</div>';
               }
             }

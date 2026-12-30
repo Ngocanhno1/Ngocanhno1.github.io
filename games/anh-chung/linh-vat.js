@@ -226,8 +226,9 @@
     var expNext = cap < 5 ? MOC_EXP[cap] : MOC_EXP[4];
     var bonusDmg = [0, 8, 16, 26, 40][cap - 1] || 0;
     var bonusXu = [0, 8, 16, 24, 35][cap - 1] || 0;
-    var dmgPct = lv.dmgPct + bonusDmg;
-    var xuPct = lv.xuPct + bonusXu;
+    var bonusThe = (root.VuonTrung && typeof root.VuonTrung.buffTheBai === "function") ? root.VuonTrung.buffTheBai(b) : 0;
+    var dmgPct = lv.dmgPct + bonusDmg + bonusThe;
+    var xuPct = lv.xuPct + bonusXu + bonusThe;
     var khienMax = lv.khien + (lv.khien > 0 && cap >= 4 ? 1 : 0);
     var noMax = lv.goiY ? 2 : 3;
     var ph = PHIEN[b];
@@ -300,6 +301,9 @@
         var bonus = lv.id === "meo_than_tai" ? (4 + Math.floor(Math.random() * 7)) : (2 + Math.floor(capSau * 0.6));
         doiXu(b, bonus, lv.ten + " tặng xu chuỗi đúng");
         kq.xuThuong += bonus;
+      }
+      if (root.VuonTrung && typeof root.VuonTrung.congDiemAp === "function") {
+        kq.trung = root.VuonTrung.congDiemAp(b, 1);
       }
     } else {
       if (ph.khienCon > 0) {
@@ -377,57 +381,86 @@
 
     var hinh = "";
     if (lv.id === "rong_lua" || lv.id === "rong_vu_tru") {
+      var laVuTru = lv.id === "rong_vu_tru";
       hinh =
-        '<path d="M22,64 Q2,34 12,80 Q18,86 30,74 Z" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        '<path d="M98,64 Q118,34 108,80 Q102,86 90,74 Z" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        '<polygon points="34,36 40,12 52,32" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
-        '<polygon points="86,36 80,12 68,32" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
-        (lv.id === "rong_vu_tru" ? '<polygon points="60,4 54,28 66,28" fill="#67e8f9" stroke="#fde047" stroke-width="2"/>' : '') +
+        '<path d="M24,62 Q2,28 10,76 Q16,88 32,74 Z" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2.2"/>' +
+        '<path d="M96,62 Q118,28 110,76 Q104,88 88,74 Z" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2.2"/>' +
+        '<path d="M24,62 Q10,48 16,74" fill="none" stroke="' + lv.mau3 + '" stroke-width="2" opacity="0.8"/>' +
+        '<path d="M96,62 Q110,48 104,74" fill="none" stroke="' + lv.mau3 + '" stroke-width="2" opacity="0.8"/>' +
+        '<polygon points="34,36 38,10 52,32" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
+        '<polygon points="86,36 82,10 68,32" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
+        (laVuTru ? '<polygon points="60,2 53,28 67,28" fill="#67e8f9" stroke="#fde047" stroke-width="2"/><ellipse cx="60" cy="68" rx="52" ry="15" transform="rotate(-14 60 68)" fill="none" stroke="#fde047" stroke-width="2.2" opacity="0.85"/>' : '<path d="M44,30 Q60,12 76,30 Q60,24 44,30 Z" fill="#fde047"/>') +
         '<ellipse cx="60" cy="64" rx="34" ry="32" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.5"/>' +
-        '<ellipse cx="60" cy="76" rx="20" ry="15" fill="' + lv.mau3 + '" opacity="0.82"/>';
+        '<ellipse cx="60" cy="78" rx="20" ry="14" fill="' + lv.mau3 + '" opacity="0.88"/>' +
+        '<path d="M46,74 H74 M48,80 H72 M52,86 H68" stroke="' + lv.mau2 + '" stroke-width="1.6" opacity="0.45"/>' +
+        (laVuTru ? '<circle cx="26" cy="36" r="2.8" fill="#fde047"/><circle cx="94" cy="36" r="2.8" fill="#67e8f9"/><circle cx="88" cy="86" r="2.4" fill="#fde047"/>' : '<path d="M36,64 Q24,62 22,56 M84,64 Q96,62 98,56" stroke="#fde047" stroke-width="2.2" fill="none" stroke-linecap="round"/>');
     } else if (lv.id === "phuong_hoang" || lv.id === "dai_bang_set") {
+      var laSet = lv.id === "dai_bang_set";
       hinh =
-        '<path d="M26,60 Q4,26 10,68 Q18,84 32,74 Z" fill="url(#' + uid + '_g)" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        '<path d="M94,60 Q116,26 110,68 Q102,84 88,74 Z" fill="url(#' + uid + '_g)" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        '<polygon points="50,30 60,8 70,30" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
+        '<path d="M28,58 Q2,20 8,66 Q16,86 34,74 Z" fill="url(#' + uid + '_g)" stroke="' + lv.mau3 + '" stroke-width="2.2"/>' +
+        '<path d="M92,58 Q118,20 112,66 Q104,86 86,74 Z" fill="url(#' + uid + '_g)" stroke="' + lv.mau3 + '" stroke-width="2.2"/>' +
+        '<polygon points="48,32 60,6 72,32" fill="' + lv.mau3 + '" stroke="' + lv.mau2 + '" stroke-width="2"/>' +
+        (laSet ? '<polyline points="16,42 26,52 18,56 28,68" fill="none" stroke="#fde047" stroke-width="2.5"/><polyline points="104,42 94,52 102,56 92,68" fill="none" stroke="#fde047" stroke-width="2.5"/>' : '<circle cx="20" cy="40" r="3" fill="#e0f2fe"/><circle cx="100" cy="40" r="3" fill="#e0f2fe"/><circle cx="60" cy="10" r="3.5" fill="#fff"/>') +
         '<circle cx="60" cy="64" r="32" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.5"/>' +
-        '<polygon points="53,69 67,69 60,80" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>';
+        '<ellipse cx="60" cy="79" rx="18" ry="12" fill="' + (laSet ? "#fde047" : "#e0f2fe") + '" opacity="0.75"/>' +
+        '<polygon points="52,68 68,68 60,81" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>';
     } else if (lv.id === "ky_lan") {
       hinh =
-        '<polygon points="60,4 51,34 69,34" fill="#67e8f9" stroke="#fde047" stroke-width="2.5"/>' +
-        '<polygon points="32,38 40,18 52,36" fill="' + lv.mau1 + '" stroke="' + lv.mau2 + '" stroke-width="2.5"/>' +
-        '<polygon points="88,38 80,18 68,36" fill="' + lv.mau1 + '" stroke="' + lv.mau2 + '" stroke-width="2.5"/>' +
+        '<path d="M24,66 Q8,46 16,78 Q22,82 32,74 Z" fill="#fde047" stroke="#b45309" stroke-width="1.8"/>' +
+        '<path d="M96,66 Q112,46 104,78 Q98,82 88,74 Z" fill="#fde047" stroke="#b45309" stroke-width="1.8"/>' +
+        '<polygon points="60,2 51,34 69,34" fill="#67e8f9" stroke="#fde047" stroke-width="2.5"/>' +
+        '<line x1="55" y1="22" x2="66" y2="19" stroke="#fff" stroke-width="2"/><line x1="53" y1="29" x2="68" y2="26" stroke="#fff" stroke-width="2"/>' +
+        '<polygon points="32,38 40,16 52,36" fill="#fbcfe8" stroke="' + lv.mau2 + '" stroke-width="2.5"/>' +
+        '<polygon points="88,38 80,16 68,36" fill="#fbcfe8" stroke="' + lv.mau2 + '" stroke-width="2.5"/>' +
+        '<path d="M36,42 Q60,22 84,42" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M40,40 Q60,26 80,40" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>' +
         '<circle cx="60" cy="66" r="34" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.5"/>' +
-        '<ellipse cx="60" cy="79" rx="20" ry="12" fill="#fff" opacity="0.65"/>';
+        '<ellipse cx="60" cy="80" rx="20" ry="12" fill="#fff" opacity="0.82"/>';
     } else if (lv.id === "rua_than") {
       hinh =
-        '<ellipse cx="60" cy="76" rx="40" ry="26" fill="' + lv.mau2 + '" stroke="#fde047" stroke-width="3.5"/>' +
-        '<polygon points="60,54 76,64 76,82 60,92 44,82 44,64" fill="none" stroke="#fde047" stroke-width="2.2"/>' +
-        '<circle cx="60" cy="54" r="24" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3"/>';
-    } else {
+        '<ellipse cx="60" cy="78" rx="42" ry="26" fill="' + lv.mau2 + '" stroke="#fde047" stroke-width="3.8"/>' +
+        '<polygon points="60,55 77,65 77,83 60,93 43,83 43,65" fill="#10b981" stroke="#fde047" stroke-width="2.4"/>' +
+        '<path d="M60,64 Q67,74 60,84 Q53,74 60,64 Z" fill="#fde047"/>' +
+        '<circle cx="60" cy="52" r="24" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.2"/>';
+    } else if (lv.id === "cao_chin_duoi") {
       hinh =
-        '<polygon points="28,44 36,16 54,34" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        '<polygon points="92,44 84,16 66,34" fill="' + lv.mau2 + '" stroke="' + lv.mau3 + '" stroke-width="2"/>' +
-        (lv.id === "cao_chin_duoi" ? '<path d="M18,78 Q4,52 24,52 M102,78 Q116,52 96,52" stroke="#fbcfe8" stroke-width="10" stroke-linecap="round" fill="none"/>' : '') +
-        '<circle cx="60" cy="65" r="34" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.5"/>' +
-        '<ellipse cx="60" cy="78" rx="21" ry="13" fill="#fff" opacity="0.6"/>';
+        '<g stroke="#f5d0fe" stroke-width="9" stroke-linecap="round" fill="none">' +
+          '<path d="M26,82 Q4,62 14,40"/><path d="M28,88 Q6,82 10,64"/><path d="M32,76 Q14,34 30,28"/>' +
+          '<path d="M94,82 Q116,62 106,40"/><path d="M92,88 Q114,82 110,64"/><path d="M88,76 Q106,34 90,28"/>' +
+        '</g>' +
+        '<polygon points="30,44 36,14 54,34" fill="#fff" stroke="#db2777" stroke-width="2.5"/>' +
+        '<polygon points="90,44 84,14 66,34" fill="#fff" stroke="#db2777" stroke-width="2.5"/>' +
+        '<circle cx="60" cy="66" r="33" fill="url(#' + uid + '_g)" stroke="#db2777" stroke-width="3.2"/>' +
+        '<path d="M63,40 A6,6 0 1,0 63,50 A4.5,4.5 0 1,1 63,40 Z" fill="#fde047" stroke="#b45309" stroke-width="1"/>' +
+        '<ellipse cx="60" cy="79" rx="20" ry="12" fill="#fff" opacity="0.82"/>';
+    } else {
+      // Meo Than Tai Ngan Ha
+      hinh =
+        '<polygon points="28,44 36,14 54,34" fill="#fff" stroke="' + lv.mau2 + '" stroke-width="2.8"/>' +
+        '<polygon points="92,44 84,14 66,34" fill="#fff" stroke="' + lv.mau2 + '" stroke-width="2.8"/>' +
+        '<polygon points="35,38 40,22 49,34" fill="#fbcfe8"/><polygon points="85,38 80,22 71,34" fill="#fbcfe8"/>' +
+        '<circle cx="60" cy="63" r="34" fill="url(#' + uid + '_g)" stroke="' + lv.mau2 + '" stroke-width="3.5"/>' +
+        '<path d="M36,92 Q60,102 84,92" stroke="#7c3aed" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="98" r="9" fill="#fde047" stroke="#b45309" stroke-width="2"/><polygon points="60,92 62,96 66,97 63,99 64,103 60,101 56,103 57,99 54,97 58,96" fill="#fff"/>';
     }
 
-    var matY = lv.id === "rua_than" ? 50 : 60;
+    var matY = lv.id === "rua_than" ? 49 : 60;
     var mom = (lv.id === "phuong_hoang" || lv.id === "dai_bang_set")
       ? ""
-      : '<path d="M52,' + (matY + 13) + ' Q60,' + (matY + 20) + ' 68,' + (matY + 13) + '" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>';
+      : '<path d="M52,' + (matY + 13) + ' Q60,' + (matY + 21) + ' 68,' + (matY + 13) + '" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>';
 
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + w + '" height="' + w + '">' +
-      '<defs><radialGradient id="' + uid + '_g" cx="35%" cy="30%" r="72%">' +
+      '<defs><radialGradient id="' + uid + '_g" cx="35%" cy="28%" r="72%">' +
         '<stop offset="0%" stop-color="#ffffff"/>' +
-        '<stop offset="28%" stop-color="' + lv.mau1 + '"/>' +
+        '<stop offset="30%" stop-color="' + lv.mau1 + '"/>' +
         '<stop offset="100%" stop-color="' + lv.mau2 + '"/>' +
       '</radialGradient></defs>' +
       aura + hinh + vuongMien +
-      '<circle cx="47" cy="' + matY + '" r="6.2" fill="#0f172a"/><circle cx="73" cy="' + matY + '" r="6.2" fill="#0f172a"/>' +
-      '<circle cx="49" cy="' + (matY - 2) + '" r="2.3" fill="#fff"/><circle cx="75" cy="' + (matY - 2) + '" r="2.3" fill="#fff"/>' +
-      '<ellipse cx="37" cy="' + (matY + 9) + '" rx="5.5" ry="3.2" fill="#fda4af"/><ellipse cx="83" cy="' + (matY + 9) + '" rx="5.5" ry="3.2" fill="#fda4af"/>' +
+      '<circle cx="46.5" cy="' + matY + '" r="7.5" fill="#0f172a"/><circle cx="73.5" cy="' + matY + '" r="7.5" fill="#0f172a"/>' +
+      '<circle cx="46.5" cy="' + (matY + 1.5) + '" r="5" fill="' + lv.mau1 + '" opacity="0.55"/><circle cx="73.5" cy="' + (matY + 1.5) + '" r="5" fill="' + lv.mau1 + '" opacity="0.55"/>' +
+      '<circle cx="49" cy="' + (matY - 2.6) + '" r="2.8" fill="#fff"/><circle cx="76" cy="' + (matY - 2.6) + '" r="2.8" fill="#fff"/>' +
+      '<circle cx="44" cy="' + (matY + 2.5) + '" r="1.4" fill="#fff"/><circle cx="71" cy="' + (matY + 2.5) + '" r="1.4" fill="#fff"/>' +
+      '<ellipse cx="36" cy="' + (matY + 10) + '" rx="5.8" ry="3.4" fill="#fda4af" opacity="0.9"/><ellipse cx="84" cy="' + (matY + 10) + '" rx="5.8" ry="3.4" fill="#fda4af" opacity="0.9"/>' +
       mom + '</svg>';
   }
 
@@ -831,10 +864,11 @@
     }
 
     function theBe(be, info, mauVien) {
+      var dh = (root.VuonTrung && root.VuonTrung.danhHieu) ? root.VuonTrung.danhHieu(be) : null;
       return '<button type="button" data-open-lv="' + be + '" style="display:flex;align-items:center;gap:9px;background:rgba(15,23,42,.58);border:2px solid ' + mauVien + ';border-radius:16px;padding:6px 11px 6px 7px;color:#fff;cursor:pointer;text-align:left;font-family:inherit;">' +
         veHtml(info.lv, info.cap, 52) +
         '<div>' +
-          '<div style="font-size:14.5px;font-weight:900;color:#fde047;line-height:1.15;">' + (be === "lucie" ? "Lucie" : "Lucas") + ' · ' + info.lv.ten + '</div>' +
+          '<div style="font-size:14.5px;font-weight:900;color:#fde047;line-height:1.15;">' + (be === "lucie" ? "Lucie" : "Lucas") + ' · ' + info.lv.ten + (dh ? ' <span style="font-size:11px;color:' + dh.mau + ';">' + dh.icon + ' ' + dh.ten + '</span>' : '') + '</div>' +
           '<div style="font-size:12px;color:#bae6fd;font-weight:700;line-height:1.2;">Lv.' + info.cap + ' · ' + info.moTaNgan + '</div>' +
         '</div>' +
       '</button>';
@@ -860,6 +894,9 @@
     if (bLv) bLv.onclick = function () { moThanhDien(BE_CUR); };
     var bQ7 = document.getElementById("ll-home-q7-btn");
     if (bQ7) bQ7.onclick = function () { moQuaHangNgay(quaL > 0 ? "lucie" : (quaM > 0 ? "lucas" : BE_CUR)); };
+    if (root.VuonTrung && typeof root.VuonTrung.capNhatNutTrangChu === "function") {
+      root.VuonTrung.capNhatNutTrangChu();
+    }
   }
 
   // ==================== HUY HIỆU LINH VẬT GỌN GÀNG TRONG CÁC GAME KHÁC ====================
