@@ -13,7 +13,7 @@
   function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function mat(c) { return GOC.replace(/games\/anh-chung\/$/, "") + "img/" + c + ".webp"; }
+  function mat(c) { return GOC.replace(/games\/anh-chung\/$/, "") + "img/" + c + "-3d.jpg"; }
   function tron(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function tai(be) {
     if (!kho[be]) kho[be] = fetch(GOC + "cau-hoi/" + be + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })

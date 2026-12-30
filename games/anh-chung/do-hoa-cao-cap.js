@@ -1002,8 +1002,16 @@
     ctx.fillStyle = "rgba(5,25,12,0.34)";
     ctx.beginPath(); ctx.ellipse(0, 46, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Neu la che do 2 nguoi (be bat bong)
+    // Neu la che do 2 nguoi (be bat bong) -> uu tien sprite 3D Pixar nguyen khoi + hao quang thu mon
     if (opts.kidId) {
+      var spGK = sanSang(opts.kidId === "lucie" ? "cauThu_lucie" : "cauThu_lucas");
+      if (spGK) {
+        veQuang(ctx, 0, -14, 52, opts.kidId === "lucie" ? "255,150,210" : "96,195,255", 0.45);
+        var szGK = 132;
+        ctx.drawImage(spGK, -szGK * 0.5, -szGK * 0.66, szGK, szGK);
+        ctx.restore();
+        return;
+      }
       var ao = opts.kidId === "lucie" ? "#ec4899" : "#2563eb";
       ctx.strokeStyle = ink; ctx.lineWidth = 3;
       // 2 tay mang gang thu mon vang-xanh
@@ -1400,15 +1408,31 @@
     ctx.moveTo(18, 18); ctx.lineTo(18, 25);
     ctx.stroke();
 
-    // 5. Mat that Lucie / Lucas + mu Noel / Tet de thuong
-    veMatThat(ctx, layMat(opts.be, opts.matImg), 2, -20, 22, "#fde047");
-    ctx.fillStyle = "#dc2626"; ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    // 5. Chan dung 3D Pixar Lucie / Lucas ngoi trong xe truot + khan quang do bay trong gio & mu Noel em ai
+    // Khan quang do bay phia sau
+    var scarfW = Math.sin(t * 9) * 4;
+    ctx.fillStyle = "#dc2626"; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(-16, -34); ctx.quadraticCurveTo(2, -62, 22, -46); ctx.lineTo(18, -34); ctx.closePath();
+    ctx.moveTo(-6, -2);
+    ctx.quadraticCurveTo(-24, -4 + scarfW, -38, 2 - scarfW);
+    ctx.lineTo(-34, 10 - scarfW);
+    ctx.quadraticCurveTo(-20, 4 + scarfW, -4, 4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Ao choang long trang co mu dong
+    ctx.fillStyle = laChi ? "#f472b6" : "#38bdf8";
+    rr(ctx, -14, -6, 32, 16, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    rr(ctx, -12, -8, 28, 7, 4); ctx.fill();
+    // Chan dung 3D Pixar co anh sang am ap hoa hop voi xe truot
+    veQuang(ctx, 2, -23, 30, laChi ? "255,180,210" : "150,215,255", 0.42);
+    veMatThat(ctx, layMat(opts.be, opts.matImg), 2, -23, 24, "#fff7d6");
+    ctx.fillStyle = "#dc2626"; ctx.strokeStyle = ink; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-17, -38); ctx.quadraticCurveTo(2, -68, 24, -50); ctx.lineTo(19, -38); ctx.closePath();
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    rr(ctx, -18, -39, 38, 8, 4); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(23, -46, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    rr(ctx, -19, -43, 40, 8, 4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(25, -50, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
