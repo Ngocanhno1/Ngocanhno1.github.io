@@ -35,7 +35,12 @@
     }
     var moi = ds.filter(function (q) { return xem.indexOf(q[2]) < 0; }); if (moi.length < 5) moi = ds;
     var thi = moi.filter(function (q) { return q[8] && q[8] >= nay && q[8] <= het; });
-    if (thi.length && Math.random() < 0.4) moi = thi;
+    var monBoMe = "";
+    try { var cfgBM = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null"); if (cfgBM && cfgBM.monUuTien) monBoMe = cfgBM.monUuTien; } catch (e) {}
+    if (!mon && monBoMe && monBoMe !== "can_bang" && Math.random() < 0.65) {
+      var uu = moi.filter(function (q) { return q[0] === monBoMe; });
+      if (uu.length) moi = uu;
+    } else if (thi.length && Math.random() < 0.4) moi = thi;
     else {
       // chia đều các môn (kho Toán nhiều gấp mấy lần môn khác) rồi mới xét độ khó
       var ten = {}; moi.forEach(function (q) { ten[q[0]] = 1; });
@@ -62,13 +67,43 @@
     try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(cau); u.lang = en ? "en-US" : "vi-VN"; speechSynthesis.speak(u); } catch (e) {}
   }
   var choNoi = 0;
+  function noiChuoi(danhSach, msDau) {  // đọc lần lượt câu hỏi + 4 đáp án (hoặc câu + giải thích), tự dừng ngay khi bé bấm chọn!
+    var luot = ++choNoi;
+    var qList = danhSach.slice();
+    function buoc() {
+      if (luot !== choNoi || !qList.length) return;
+      var item = qList.shift();
+      var txt = typeof item === "string" ? item : item.text;
+      var isEn = typeof item === "object" && !!item.en;
+      if (!txt) { buoc(); return; }
+      var daXong = false;
+      function tiep() { if (daXong || luot !== choNoi) return; daXong = true; setTimeout(buoc, 180); }
+      try {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = isEn ? "en-US" : "vi-VN";
+        u.onend = tiep; u.onerror = tiep;
+        u.addEventListener && u.addEventListener("end", tiep);
+        speechSynthesis.speak(u);
+        setTimeout(tiep, Math.max(2200, Math.min(9500, txt.length * 130 + 1200)));
+      } catch (e) { tiep(); }
+    }
+    setTimeout(buoc, msDau || 0);
+  }
   function noiSau(cau, ms) {            // đọc sau khi câu đang đọc (nếu có) đã xong, không cắt ngang
     var luot = ++choNoi, han = Date.now() + 7000;
     setTimeout(function xem() {
       if (luot !== choNoi) return;
-      if (speechSynthesis.speaking && Date.now() < han) { setTimeout(xem, 160); return; }
-      noi(cau);
+      if (dangNoi() && Date.now() < han) { setTimeout(xem, 160); return; }
+      noi(cau, laAnh(cau));
     }, ms || 0);
+  }
+  function batTuDoc() {
+    try {
+      var cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
+      if (cfg && cfg.tuDocChu === false) return false;
+    } catch (e) {}
+    return window.__llTuDocChu !== false;
   }
   /* ===== Tiếng động: bản ghi thật trong tieng/*.mp3 (nguồn: tieng/nguon.html), phát bằng Web Audio để chạy được trên TV LG.
      tieng("ten")            phát một tiếng;  tieng("ten", {to: 0.6, toc: 1.1, sau: 0.2})  chỉnh to nhỏ, tốc độ, trễ (giây)
@@ -211,7 +246,15 @@
         }
         var gyEl = h.n.querySelector(".hdGoiY");
         if (gyEl) gyEl.onclick = kichGoiY;
-        function doc() { choNoi++; noi(q[2]); }
+        function docHet() {
+          var dsDoc = [{ text: q[2], en: laAnh(q[2]) }];
+          for (var di = 0; di < dap.length; di++) {
+            dsDoc.push({ text: "Đáp án " + (di + 1), en: false });
+            dsDoc.push({ text: dap[di], en: laAnh(dap[di]) });
+          }
+          noiChuoi(dsDoc, 180);
+        }
+        function doc() { docHet(); }
         function dapAn(i) {
           if (xong || Date.now() - luc < 350) return; xong = true; choNoi++;      // chống bấm nhầm khi hộp vừa hiện
           var ok = dap[i] === q[3];
@@ -249,12 +292,19 @@
                 : ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)]);
           loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + "</div>" + lvMsg + '<button type="button" class="hdNut">Chơi tiếp</button>';
           var b = loi.querySelector("button"), het = false; b.focus();
-          noi(ok ? khen : (laAnh(q[3]) ? "Cố lên con nhé!" : "Đáp án đúng là: " + q[3]));
-          function tiep() { if (het) return; het = true; clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
-          var hen = setTimeout(tiep, ok ? (lvMsg ? 2600 : 1700) : 6500); b.onclick = tiep;
+          if (ok) {
+            noi(khen);
+          } else {
+            var dsSai = [{ text: "Đáp án đúng là", en: false }, { text: q[3], en: laAnh(q[3]) }];
+            if (q[7]) dsSai.push({ text: q[7], en: laAnh(q[7]) });
+            noiChuoi(dsSai, 60);
+          }
+          function tiep() { if (het) return; het = true; choNoi++; try { speechSynthesis.cancel(); } catch (e) {} clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
+          var hen = setTimeout(tiep, ok ? (lvMsg ? 2700 : 1800) : (q[7] ? 8500 : 6500)); b.onclick = tiep;
         }
         nut.forEach(function (b, i) { b.onclick = function () { dapAn(i); }; });
-        h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); tieng("mo-hoi"); if (be === "lucas" || o.doc) noiSau(q[2], 250);
+        h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); tieng("mo-hoi");
+        if (batTuDoc() || be === "lucas" || o.doc) docHet();
       });
     });
   }
@@ -265,14 +315,17 @@
         (o.hai ? '<button type="button" class="ca" data-c="ca"><span><img src="' + mat("lucie") + '" alt=""><img src="' + mat("lucas") + '" alt=""></span>Hai chị em<small>' + esc(o.hai === true ? "Chơi cùng nhau" : o.hai) + "</small></button>" : "") + '</div><div class="hdGiua"><button type="button" class="hdNut" data-c="ve" style="background:#6b7280;box-shadow:0 5px 0 #4b5563">Trang chủ</button></div>', function (e) {
           var i = ["1", "2", "3"].indexOf(e.key); if (i >= 0) { var b = h.n.querySelectorAll(".hdBe button")[i]; if (b) b.click(); return true; }
         });
-      h.n.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { var c = b.getAttribute("data-c"); tieng("bam"); if (c === "ve") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(c); }; });
+      h.n.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { var c = b.getAttribute("data-c"); choNoi++; try { speechSynthesis.cancel(); } catch (e) {} tieng("bam"); if (c === "ve") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(c); }; });
       h.n.querySelector("[data-c]").focus();
+      if (batTuDoc() && o.ten) noiSau(o.ten + (o.moTa ? ". " + o.moTa : ""), 350);
     });
   }
   function ketQua(o) {
     return new Promise(function (tra) {
       var ds = o.nut || ["Chơi lại", "Trang chủ"], s = o.sao == null ? null : Math.max(0, Math.min(3, o.sao));
-      tieng(s === 0 ? "co-len" : "thang"); if (o.noi) noiSau(o.noi, 900);
+      tieng(s === 0 ? "co-len" : "thang");
+      if (o.noi) noiSau(o.noi, 850);
+      else if (batTuDoc()) noiSau((o.tieuDe || "Hoàn thành!") + (o.dong && o.dong.length ? ". " + o.dong.join(". ") : ""), 850);
       var h = mo('<div class="hdGiua">' + (o.be && o.be !== "ca" ? '<img src="' + mat(o.be) + '" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:6px solid #ffb703">' : "") + '<h1 class="hdTua">' + esc(o.tieuDe || "Hoàn thành!") + "</h1>" + (s == null ? "" : '<div class="hdSao">' + "★★★".slice(0, s) + "<i>" + "★★★".slice(s) + "</i></div>") + '<p class="hdMo">' + (o.dong || []).map(esc).join("<br>") + "</p><div>" + ds.map(function (x, i) { return '<button type="button" class="hdNut" data-i="' + i + '">' + esc(x) + "</button>"; }).join("") + "</div></div>");
       h.n.querySelectorAll("[data-i]").forEach(function (b) { b.onclick = function () { var i = +b.getAttribute("data-i"); if (ds[i] === "Trang chủ") { location.href = GOC.replace(/games\/anh-chung\/$/, ""); return; } h.dong(); tra(i); }; });
       var n0 = h.n.querySelector("[data-i]"); if (n0) setTimeout(function () { n0.focus(); }, 500);

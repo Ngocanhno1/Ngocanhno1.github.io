@@ -556,11 +556,11 @@
       if (DUNG_WEBAUDIO) phatWebAudio(job, p, 2);
       else phatAudio(job, p, 2);
     } else {
-      doiMay(job, p.text);
+      doiMay(job, p.text, p.en);
     }
   }
 
-  function doiMay(job, text) {
+  function doiMay(job, text, forceEn) {
     if (hang !== job) return;
     xoaHenGio();
     var daQua = false;
@@ -573,18 +573,30 @@
     var ms = Math.max(3500, Math.min(16000, String(text || "").length * 130));
     henGio = setTimeout(boQua, ms);
 
-    var u = new SpeechSynthesisUtterance(chuanHoaVanNoi(text)), o = job.u;
-    u.lang = o.lang || "vi-VN";
-    if (o.voice) u.voice = o.voice;
+    var laEn = !!forceEn || /^en/i.test((job.u && job.u.lang) || "");
+    var u = new SpeechSynthesisUtterance(laEn ? String(text || "") : chuanHoaVanNoi(text)), o = job.u;
+    u.lang = laEn ? "en-US" : (o.lang || "vi-VN");
+    if (o.voice && !laEn) u.voice = o.voice;
     else {
       try {
         var vs = ss.getVoices() || [];
-        for (var vi = 0; vi < vs.length; vi++) {
-          if (/hoai\s*my/i.test(vs[vi].name || "")) { u.voice = vs[vi]; break; }
-        }
-        if (!u.voice) {
-          for (var vi2 = 0; vi2 < vs.length; vi2++) {
-            if (/^vi/i.test(vs[vi2].lang)) { u.voice = vs[vi2]; break; }
+        if (laEn) {
+          for (var ve0 = 0; ve0 < vs.length; ve0++) {
+            if (/jenny|samantha|aria|google us english/i.test(vs[ve0].name || "")) { u.voice = vs[ve0]; break; }
+          }
+          if (!u.voice) {
+            for (var ve1 = 0; ve1 < vs.length; ve1++) {
+              if (/^en[-_]US/i.test(vs[ve1].lang)) { u.voice = vs[ve1]; break; }
+            }
+          }
+        } else {
+          for (var vi = 0; vi < vs.length; vi++) {
+            if (/hoai\s*my/i.test(vs[vi].name || "")) { u.voice = vs[vi]; break; }
+          }
+          if (!u.voice) {
+            for (var vi2 = 0; vi2 < vs.length; vi2++) {
+              if (/^vi/i.test(vs[vi2].lang)) { u.voice = vs[vi2]; break; }
+            }
           }
         }
       } catch (e) {}
@@ -596,27 +608,61 @@
     try { goc.speak(u); } catch (e) { boQua(); }
   }
 
+  // Doc trang thai Tu Doc Toan Bo Chu tu cau hinh Bo Me (mac dinh BAT = true!)
+  function docCaiDatTuDoc() {
+    try {
+      var cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
+      if (cfg && cfg.tuDocChu === false) return false;
+    } catch (e) {}
+    return true;
+  }
+  window.__llTuDocChu = docCaiDatTuDoc();
+
   function thucHienDoc(u) {
     var raw = (u && u.text) || "", lang = (u && u.lang) || "";
-    if (!CO || /^en/i.test(lang) || (!/^vi/i.test(lang) && !VN.test(raw))) return goc.speak(u);
+    if (!CO) return goc.speak(u);
 
     var ds = [], coFile = 0;
-    raw.split(CAT).forEach(function (p) {
-      p = p.trim();
+    function themManh(p, laTiengAnh) {
+      p = String(p || "").trim();
       if (!p || !coChuSo(p)) return;
       var duongDan = timFileChoCau(p);
       if (duongDan) {
-        /* TV_SINGLE_AUDIO_PATCH */ ds.push({ src: BASE + duongDan + ".mp3", text: p });
+        /* TV_SINGLE_AUDIO_PATCH */ ds.push({ src: BASE + duongDan + ".mp3", text: p, en: !!laTiengAnh });
         coFile++;
-      } else {
-        // máy chủ đọc sẵn theo từng vế quanh dấu hai chấm ("Đáp án đúng là: ..."): đủ các vế thì ghép lại, khỏi dùng giọng máy
-        var ve = p.split(CAT_VE).filter(coChuSo), vt = ve.map(timFileChoCau);
-        if (ve.length > 1 && vt.every(Boolean)) {
-          vt.forEach(function (d, i) { ds.push({ src: BASE + d + ".mp3", text: ve[i] }); });
-          coFile++;
-        } else ds.push({ text: p });
+        return;
       }
-    });
+      // Tach theo dau hai cham hoac trich dan Tieng Anh de ghep MP3 Hoai My + Jenny Neural (khong im tieng tren TV LG!)
+      var ve = p.split(CAT_VE).filter(coChuSo);
+      if (ve.length > 1) {
+        var vt = ve.map(timFileChoCau);
+        if (vt.some(Boolean)) {
+          ve.forEach(function (vStr, vi) {
+            if (vt[vi]) { ds.push({ src: BASE + vt[vi] + ".mp3", text: vStr }); coFile++; }
+            else ds.push({ text: vStr, en: !VN.test(vStr) && /[a-z]{2}/i.test(vStr) });
+          });
+          return;
+        }
+      }
+      // Tach doan trich dan Tieng Anh trong ngoac kep/ngoac don (vd: Tu 'elephant' nghia la gi?)
+      var mQ = p.match(/^(.*?)['"“]([A-Za-z][A-Za-z0-9\s\-!?.,']{1,45})['"”](.*)$/);
+      if (mQ) {
+        var truoc = mQ[1].trim(), giua = mQ[2].trim(), sau = mQ[3].trim();
+        var kTruoc = truoc ? timFileChoCau(truoc) : null;
+        var kGiua = giua ? timFileChoCau(giua) : null;
+        var kSau = sau ? timFileChoCau(sau) : null;
+        if (kTruoc || kGiua || kSau) {
+          if (truoc) { if (kTruoc) { ds.push({ src: BASE + kTruoc + ".mp3", text: truoc }); coFile++; } else ds.push({ text: truoc, en: false }); }
+          if (giua) { if (kGiua) { ds.push({ src: BASE + kGiua + ".mp3", text: giua, en: true }); coFile++; } else ds.push({ text: giua, en: true }); }
+          if (sau) { if (kSau) { ds.push({ src: BASE + kSau + ".mp3", text: sau }); coFile++; } else ds.push({ text: sau, en: false }); }
+          return;
+        }
+      }
+      ds.push({ text: p, en: !!laTiengAnh || (!VN.test(p) && /[a-z]{2}/i.test(p)) });
+    }
+
+    var isEnLang = /^en/i.test(lang);
+    raw.split(CAT).forEach(function (p) { themManh(p, isEnLang); });
 
     if (!coFile) return goc.speak(u);
     ss.cancel();
