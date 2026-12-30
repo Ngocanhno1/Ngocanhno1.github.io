@@ -453,19 +453,14 @@ const GAMES = [
           <img class="face pink" src="${F.lucie}" style="left:16%;top:56px" alt="Lucie"><span class="em" style="font-size:46px;left:calc(16% + 34px);top:22px">👑</span>
           <img class="face blue" src="${F.lucas}" style="right:16%;top:56px" alt="Lucas"><span class="em" style="font-size:58px;right:calc(16% - 26px);top:128px">🏎️</span>
           <span class="em" style="font-size:40px;left:calc(16% - 22px);top:134px">🧸</span>` },
-  { href: "thanh-tich/", name: "Bảng thành tích", cls: "stats",
+  { href: "thanh-tich/", name: "Bảng thành tích", cls: "stats", rib: "🏆 VINH DANH BÉ GIỎI",
     desc: "Bố mẹ xem hôm nay con chơi bao lâu, đúng bao nhiêu câu, môn nào giỏi, môn nào cần luyện thêm.",
-    tags: ["Dành cho bố mẹ", "Mỗi ngày"], bg: "linear-gradient(135deg,#fff3bf,#ffd43b 45%,#ff922b)",
-    art: `<span class="big" style="font-size:120px;top:40px">🏆</span>
-          <img class="face pink" src="${F.lucie}" style="left:8%;top:70px;width:96px;height:96px" alt="Lucie">
-          <img class="face blue" src="${F.lucas}" style="right:8%;top:70px;width:96px;height:96px" alt="Lucas">
-          <span class="em" style="font-size:36px;left:24%;top:22px">⭐</span><span class="em" style="font-size:36px;right:24%;top:22px">📈</span>` },
-  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", cups: "vi",
+    tags: ["Dành cho bố mẹ", "Mỗi ngày"], bg: "url(img/bia/thanh-tich.jpg) center/cover, linear-gradient(135deg,#fff3bf,#ffd43b 45%,#ff922b)",
+    art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
+  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", cups: "vi", rib: "🎁 ĐỔI QUÀ THẬT",
     desc: "Đồng CIECAS kiếm được ở mọi trò chơi đổi lấy quà thật bố mẹ đặt: đi công viên, truyện mới, que kem... Chọn mục tiêu, tích đủ CIECAS rồi xin bố mẹ duyệt nhé!",
-    tags: ["Lucie", "Lucas", "Đổi quà", "Bố mẹ duyệt"], bg: "radial-gradient(circle at 50% 30%,#fff3bf 0,#ffd43b 40%,#ff8fc7 100%)",
-    art: `<img src="games/anh-chung/xu-ciecas.webp" alt="" style="position:absolute;width:150px;top:22px;z-index:1"><span class="big" style="font-size:40px;left:26%;top:40px">🎡</span><span class="big" style="font-size:44px;right:8%;top:22px">📚</span>
-          <img class="face pink" src="${F.lucie}" style="left:12%;top:90px;width:96px;height:96px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:12%;top:90px;width:96px;height:96px" alt="Lucas">
-          <span class="em" style="font-size:38px;left:44%;top:150px">🎁</span>` },
+    tags: ["Lucie", "Lucas", "Đổi quà", "Bố mẹ duyệt"], bg: "url(img/bia/cua-hang.jpg) center/cover, radial-gradient(circle at 50% 30%,#fff3bf 0,#ffd43b 40%,#ff8fc7 100%)",
+    art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
 ];
 // Tranh bìa của từng game (img/bia/<tên game>.webp, 640x326, nhẹ cho TV): có tranh thì dùng tranh, kèm mặt thật hai bé ở góc
 const CO_BIA = "boss-cuoi-tuan dao-kho-bau-toan-hoc dua-thuyen dua-xe duoi-hinh-bat-chu fun-for-flyers hoi-cho-tet hoi-lang-ca-dao ky-nang lucie-lucas nong-trai phat-den phat-qua pho-cho-nhi rung-chuong-vang sach-truyen tho-mo-nhi".split(" ");
