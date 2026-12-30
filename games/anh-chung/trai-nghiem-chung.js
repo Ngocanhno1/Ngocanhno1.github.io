@@ -119,7 +119,7 @@
         } else if (el.matches && el.matches("button.ans, .hdDs button")) {
           txt = el.textContent || "";
         }
-        txt = String(txt || "").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF★☆⚡✨🔥❄️🛡️🏆🎮🎁📚👧👦🌟]/gu, "").replace(/\s+/g, " ").trim();
+        txt = String(txt || "").replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "").replace(/[\u2600-\u27BF\uFE0F]/g, "").replace(/\s+/g, " ").trim();
         if (!txt || txt.length > 90 || txt === lastSpoken) return;
         clearTimeout(focTimer);
         focTimer = setTimeout(function () {
