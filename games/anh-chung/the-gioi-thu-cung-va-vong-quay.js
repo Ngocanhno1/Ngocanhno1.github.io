@@ -16,17 +16,21 @@
     { id: "chim_canh_cut", ten: "Cánh Cụt Hoàng Tử", gia: 135, mau1: "#93c5fd", mau2: "#1d4ed8", tai: "#1e3a8a", loai: "penguin", cau: ["Lạch bạch thật vui!", "Mát lạnh sảng khoái!", "Cùng chinh phục 50 màn nhé!"] },
     { id: "ky_lan", ten: "Kỳ Lân Cầu Vồng", gia: 160, mau1: "#e9d5ff", mau2: "#a855f7", tai: "#ec4899", loai: "unicorn", cau: ["Phép màu cầu vồng!", "Huyền thoại xuất hiện!", "Không gì làm khó được bé!"] },
     { id: "phuong_hoang", ten: "Phượng Hoàng Lửa", gia: 210, mau1: "#fecaca", mau2: "#ef4444", tai: "#f59e0b", loai: "phoenix", cau: ["Rực cháy đam mê học tập!", "Vỗ cánh bay thật cao!", "Hào quang chiến thắng!"] },
-    { id: "su_tu_hoang_kim", ten: "Sư Tử Hoàng Kim", gia: 260, mau1: "#fef08a", mau2: "#d97706", tai: "#b45309", loai: "lion", cau: ["Vua của mọi Huân Chương!", "Dũng cảm số 1!", "Huyền thoại Lucie & Lucas!"] }
+    { id: "su_tu_hoang_kim", ten: "Sư Tử Hoàng Kim", gia: 260, mau1: "#fef08a", mau2: "#d97706", tai: "#b45309", loai: "lion", cau: ["Vua của mọi Huân Chương!", "Dũng cảm số 1!", "Huyền thoại Lucie & Lucas!"] },
+    { id: "rong_pha_le", ten: "Rồng Pha Lê Băng", gia: 310, mau1: "#cffafe", mau2: "#06b6d4", tai: "#0284c7", loai: "ice_dragon", cau: ["Lấp lánh như kim cương!", "Sức mạnh băng giá siêu đẳng!", "Phá đảo 60 màn nào!"] },
+    { id: "ky_lan_ngan_ha", ten: "Kỳ Lân Ngân Hà", gia: 380, mau1: "#f5d0fe", mau2: "#9333ea", tai: "#facc15", loai: "galaxy_unicorn", cau: ["Ánh sao thiên hà chiếu rọi!", "Thần thú Vũ Trụ tối thượng!", "Lucie & Lucas vô địch!"] }
   ];
 
-  // Phụ kiện thời trang mở khóa miễn phí theo số Huân Huy Chương đạt được
+  // 8 Phụ kiện thời trang Ultra-HD mở khóa miễn phí theo số Huân Huy Chương đạt được
   var PHU_KIEN = [
     { id: "khong", ten: "Tự nhiên", canHc: 0, icon: "✨" },
     { id: "no_do", ten: "Nơ Hoàng Gia", canHc: 1, icon: "🎀" },
     { id: "kinh_sao", ten: "Kính Râm Siêu Sao", canHc: 3, icon: "🕶️" },
     { id: "ao_choang", ten: "Áo Choàng Anh Hùng", canHc: 6, icon: "🦸" },
     { id: "canh_thien_than", ten: "Cánh Thiên Thần", canHc: 9, icon: "🪽" },
-    { id: "vuong_mien_kc", ten: "Vương Miện Kim Cương", canHc: 12, icon: "💎" }
+    { id: "vuong_mien_kc", ten: "Vương Miện Kim Cương", canHc: 12, icon: "💎" },
+    { id: "kiem_anh_sao", ten: "Kiếm Ánh Sao Mini", canHc: 15, icon: "⚔️" },
+    { id: "sieu_xe_mini", ten: "Siêu Xe Tia Chớp Mini", canHc: 18, icon: "🏎️" }
   ];
 
   // 5 bậc quý hiếm của Huân Huy Chương
@@ -360,13 +364,17 @@
     if (pet.loai === "rabbit") {
       ears = '<ellipse cx="44" cy="24" rx="9" ry="22" fill="' + pet.mau1 + '" stroke="' + pet.tai + '" stroke-width="3"/>' +
              '<ellipse cx="76" cy="24" rx="9" ry="22" fill="' + pet.mau1 + '" stroke="' + pet.tai + '" stroke-width="3"/>';
-    } else if (pet.loai === "unicorn") {
-      ears = '<polygon points="60,4 52,32 68,32" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>' +
+    } else if (pet.loai === "unicorn" || pet.loai === "galaxy_unicorn") {
+      var hornCol = pet.loai === "galaxy_unicorn" ? "#67e8f9" : "#fde047";
+      ears = '<polygon points="60,2 51,32 69,32" fill="' + hornCol + '" stroke="#f59e0b" stroke-width="2.5"/>' +
              '<polygon points="32,36 42,16 52,34" fill="' + pet.mau1 + '" stroke="' + pet.tai + '" stroke-width="3"/>' +
-             '<polygon points="88,36 78,16 68,34" fill="' + pet.mau1 + '" stroke="' + pet.tai + '" stroke-width="3"/>';
-    } else if (pet.loai === "dragon" || pet.loai === "phoenix") {
-      ears = '<path d="M22,68 Q2,42 15,86 Z" fill="' + pet.tai + '"/><path d="M98,68 Q118,42 105,86 Z" fill="' + pet.tai + '"/>' +
-             '<polygon points="36,34 42,14 52,32" fill="#fde047"/><polygon points="84,34 78,14 68,32" fill="#fde047"/>';
+             '<polygon points="88,36 78,16 68,34" fill="' + pet.mau1 + '" stroke="' + pet.tai + '" stroke-width="3"/>' +
+             (pet.loai === "galaxy_unicorn" ? '<circle cx="60" cy="4" r="4" fill="#fde047"/><circle cx="24" cy="44" r="3" fill="#67e8f9"/><circle cx="96" cy="44" r="3" fill="#fde047"/>' : '');
+    } else if (pet.loai === "dragon" || pet.loai === "phoenix" || pet.loai === "ice_dragon") {
+      var wingC = pet.loai === "ice_dragon" ? "#38bdf8" : pet.tai;
+      var hornC = pet.loai === "ice_dragon" ? "#e0f2fe" : "#fde047";
+      ears = '<path d="M22,68 Q2,38 14,88 Z" fill="' + wingC + '" stroke="#fff" stroke-width="1.5"/><path d="M98,68 Q118,38 106,88 Z" fill="' + wingC + '" stroke="#fff" stroke-width="1.5"/>' +
+             '<polygon points="36,34 42,12 52,32" fill="' + hornC + '" stroke="' + wingC + '" stroke-width="1.5"/><polygon points="84,34 78,12 68,32" fill="' + hornC + '" stroke="' + wingC + '" stroke-width="1.5"/>';
     } else if (pet.loai === "panda") {
       ears = '<circle cx="34" cy="34" r="12" fill="#0f172a"/><circle cx="86" cy="34" r="12" fill="#0f172a"/>';
     } else if (pet.loai === "penguin") {
@@ -378,9 +386,11 @@
       ears = '<polygon points="28,44 38,16 54,34" fill="' + pet.tai + '"/><polygon points="92,44 82,16 66,34" fill="' + pet.tai + '"/>';
     }
 
-    var aura = cap >= 5
-      ? '<circle cx="60" cy="64" r="56" fill="none" stroke="#e879f9" stroke-width="3.5" stroke-dasharray="7 4"/><circle cx="60" cy="64" r="50" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 5"/>'
-      : (cap >= 3 ? '<circle cx="60" cy="64" r="54" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="6 5"/>' : "");
+    var aura = cap >= 6
+      ? '<circle cx="60" cy="64" r="57" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="9 4"/><circle cx="60" cy="64" r="51" fill="none" stroke="#e879f9" stroke-width="3" stroke-dasharray="6 4"/><circle cx="60" cy="64" r="45" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 4"/>'
+      : (cap >= 5
+        ? '<circle cx="60" cy="64" r="56" fill="none" stroke="#e879f9" stroke-width="3.5" stroke-dasharray="7 4"/><circle cx="60" cy="64" r="50" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 5"/>'
+        : (cap >= 3 ? '<circle cx="60" cy="64" r="54" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="6 5"/>' : ""));
 
     // Cánh thiên thần (Cấp 4+ hoặc phụ kiện)
     var wings = (cap >= 4 || pk === "canh_thien_than")
@@ -410,6 +420,13 @@
       ? '<polygon points="54,68 66,68 60,77" fill="#f97316"/>'
       : '<path d="M52,72 Q60,80 68,72" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>';
 
+    var kiemSao = pk === "kiem_anh_sao"
+      ? '<g transform="translate(96,76) rotate(22)"><polygon points="0,-28 5,-18 3,6 -3,6 -5,-18" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><rect x="-8" y="4" width="16" height="5" rx="2" fill="#facc15" stroke="#b45309" stroke-width="1.2"/><rect x="-2.5" y="9" width="5" height="10" rx="2" fill="#1e3a8a"/><circle cx="0" cy="-29" r="3.5" fill="#fde047"/></g>'
+      : "";
+    var sieuXe = pk === "sieu_xe_mini"
+      ? '<g transform="translate(18,92)"><path d="M4,14 L10,6 L28,4 L42,10 L46,16 H2 Z" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><path d="M14,7 L27,6 L34,11 H12 Z" fill="#38bdf8"/><circle cx="13" cy="17" r="4.5" fill="#111827" stroke="#fde047" stroke-width="1.4"/><circle cx="36" cy="17" r="4.5" fill="#111827" stroke="#fde047" stroke-width="1.4"/></g>'
+      : "";
+
     return '<svg class="ll-pet-anim" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + w + '" height="' + w + '">' +
       aura + cape + wings + ears +
       '<circle cx="60" cy="66" r="36" fill="' + pet.mau1 + '" stroke="' + pet.mau2 + '" stroke-width="4"/>' +
@@ -419,7 +436,7 @@
       '<circle cx="48" cy="58" r="2.2" fill="#fff"/><circle cx="76" cy="58" r="2.2" fill="#fff"/>' +
       kinh +
       '<ellipse cx="36" cy="70" rx="6" ry="3.5" fill="#fda4af"/><ellipse cx="84" cy="70" rx="6" ry="3.5" fill="#fda4af"/>' +
-      mom + noDo +
+      mom + noDo + kiemSao + sieuXe +
       '</svg>';
   }
 
@@ -463,10 +480,11 @@
       den += '<circle cx="' + (130 + 123 * Math.cos(ad)).toFixed(1) + '" cy="' + (130 + 123 * Math.sin(ad)).toFixed(1) + '" r="4" fill="' + (d0 % 2 === 0 ? "#fde047" : "#ffffff") + '"/>';
     }
 
+    var ruongSvg = '<svg viewBox="0 0 64 52" width="44" height="36" style="vertical-align:middle;margin-right:6px;"><defs><linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect x="6" y="18" width="52" height="28" rx="6" fill="url(#rg2)" stroke="#fef08a" stroke-width="3"/><path d="M6,20 Q32,4 58,20 Z" fill="url(#rg1)" stroke="#fff" stroke-width="2"/><rect x="26" y="20" width="12" height="14" rx="3" fill="url(#rg1)" stroke="#78350f" stroke-width="1.5"/><circle cx="32" cy="27" r="2.6" fill="#0f172a"/><polygon points="32,2 35,9 42,10 36,14 38,20 32,16 26,20 28,14 22,10 29,9" fill="#fde047"/></svg>';
     wrap.innerHTML =
       '<div style="background:#0f172a;color:#fff;max-width:460px;width:100%;border-radius:26px;padding:20px;border:3px solid #fde047;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.35);">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-          '<h3 style="margin:0;color:#fde047;font-size:20px;">🎡 Vòng Quay Siêu Rương</h3>' +
+          '<h3 style="margin:0;color:#fde047;font-size:20px;display:flex;align-items:center;">' + ruongSvg + 'Vòng Quay Siêu Rương</h3>' +
           '<button id="ll-dong-vq" style="border:none;background:#ef4444;color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;cursor:pointer;">Đóng</button>' +
         '</div>' +
         '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px;">' +
@@ -521,8 +539,8 @@
     var petHien = timPet(st.dang_chon);
     var capHien = st.cap[petHien.id] || 1;
     var hcInfo = demThuongChoNhan(BE);
-    var capLabel = { 1: "Cấp 1 · Sơ Sinh", 2: "Cấp 2 · Siêu Nhí", 3: "Cấp 3 · Hiệp Sĩ", 4: "Cấp 4 · Hoàng Gia", 5: "Cấp 5 · Thần Thoại" };
-    var giaCap = { 1: 10, 2: 15, 3: 25, 4: 40 };
+    var capLabel = { 1: "Cấp 1 · Sơ Sinh", 2: "Cấp 2 · Siêu Nhí", 3: "Cấp 3 · Hiệp Sĩ", 4: "Cấp 4 · Hoàng Gia", 5: "Cấp 5 · Thần Thoại", 6: "Cấp 6 · Thần Thú Vũ Trụ" };
+    var giaCap = { 1: 10, 2: 15, 3: 25, 4: 40, 5: 65 };
 
     // Chọn tối đa 5 Huân Huy Chương đẹp nhất bé đã đạt để trưng bày ngay trên sân khấu thú cưng!
     var topHc = [];
@@ -570,9 +588,9 @@
           var cap = st.cap[p.id] || 1;
           var gCap = giaCap[cap] || 20;
           var btn = dangChon
-            ? (cap < 5
+            ? (cap < 6
                 ? '<button data-feed="' + p.id + '" style="width:100%;padding:7px;border:none;border-radius:10px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;font-weight:900;cursor:pointer;">⭐ Tiến hóa Cấp ' + (cap + 1) + ' (' + gCap + ' xu)</button>'
-                : '<button disabled style="width:100%;padding:7px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:900;">👑 Tối đa Cấp 5!</button>')
+                : '<button disabled style="width:100%;padding:7px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:900;">👑 Tối đa Cấp 6 Vũ Trụ!</button>')
             : daCo
               ? '<button data-pick="' + p.id + '" style="width:100%;padding:7px;border:none;border-radius:10px;background:#38bdf8;color:#0f172a;font-weight:800;cursor:pointer;">Dẫn đi chơi</button>'
               : '<button data-buy="' + p.id + '" style="width:100%;padding:7px;border:none;border-radius:10px;background:' + (xu >= p.gia ? "#ec4899" : "#475569") + ';color:#fff;font-weight:800;cursor:pointer;">Nhận nuôi ' + p.gia + ' xu</button>';
@@ -629,7 +647,7 @@
               '<div style="font-size:12.5px;color:#e0e7ff;font-weight:700;margin-bottom:6px;">' + (capLabel[capHien] || "Cấp 1") + ' · ❤️ ' + (st.vuot_ve || 0) + ' lượt vuốt ve</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                 '<button id="ll-pet-hug" type="button" style="border:0;border-radius:999px;padding:5px 12px;background:#ec4899;color:#fff;font-weight:800;font-size:12px;cursor:pointer;">❤️ Vuốt ve</button>' +
-                (capHien < 5 ? '<button data-feed="' + petHien.id + '" type="button" style="border:0;border-radius:999px;padding:5px 12px;background:#facc15;color:#1e1b4b;font-weight:900;font-size:12px;cursor:pointer;">⭐ Tiến hóa (' + (giaCap[capHien] || 20) + ' xu)</button>' : '<span style="padding:5px 10px;border-radius:999px;background:#10b981;color:#fff;font-weight:800;font-size:12px;">👑 Cấp Thần Thoại</span>') +
+                (capHien < 6 ? '<button data-feed="' + petHien.id + '" type="button" style="border:0;border-radius:999px;padding:5px 12px;background:#facc15;color:#1e1b4b;font-weight:900;font-size:12px;cursor:pointer;">⭐ Tiến hóa (' + (giaCap[capHien] || 20) + ' xu)</button>' : '<span style="padding:5px 10px;border-radius:999px;background:#10b981;color:#fff;font-weight:800;font-size:12px;">👑 Cấp 6 Thần Thú Vũ Trụ</span>') +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -642,8 +660,8 @@
         // 3 Tab điều hướng rõ nét chuẩn TV LG
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
           '<button data-tab="huan_chuong" style="flex:1;min-width:150px;padding:9px 12px;border-radius:14px;border:2px solid ' + (TAB_HIEN_TAI === "huan_chuong" ? "#fde047" : "#334155") + ';background:' + (TAB_HIEN_TAI === "huan_chuong" ? "#b45309" : "#1e293b") + ';color:#fff;font-weight:900;font-size:14px;cursor:pointer;">🏅 Tủ Huân Huy Chương (' + hcInfo.daDat + '/20)' + (hcInfo.choNhan > 0 ? ' · 🎁' + hcInfo.choNhan : '') + '</button>' +
-          '<button data-tab="thu_cung" style="flex:1;min-width:150px;padding:9px 12px;border-radius:14px;border:2px solid ' + (TAB_HIEN_TAI === "thu_cung" ? "#fde047" : "#334155") + ';background:' + (TAB_HIEN_TAI === "thu_cung" ? "#0369a1" : "#1e293b") + ';color:#fff;font-weight:900;font-size:14px;cursor:pointer;">🐾 10 Bé Thú Cưng (' + st.da_mua.length + '/10)</button>' +
-          '<button data-tab="phu_kien" style="flex:1;min-width:150px;padding:9px 12px;border-radius:14px;border:2px solid ' + (TAB_HIEN_TAI === "phu_kien" ? "#fde047" : "#334155") + ';background:' + (TAB_HIEN_TAI === "phu_kien" ? "#7c3aed" : "#1e293b") + ';color:#fff;font-weight:900;font-size:14px;cursor:pointer;">👑 Phụ Kiện Thú Cưng</button>' +
+          '<button data-tab="thu_cung" style="flex:1;min-width:150px;padding:9px 12px;border-radius:14px;border:2px solid ' + (TAB_HIEN_TAI === "thu_cung" ? "#fde047" : "#334155") + ';background:' + (TAB_HIEN_TAI === "thu_cung" ? "#0369a1" : "#1e293b") + ';color:#fff;font-weight:900;font-size:14px;cursor:pointer;">🐾 12 Bé Thú Cưng (' + st.da_mua.length + '/' + PETS.length + ')</button>' +
+          '<button data-tab="phu_kien" style="flex:1;min-width:150px;padding:9px 12px;border-radius:14px;border:2px solid ' + (TAB_HIEN_TAI === "phu_kien" ? "#fde047" : "#334155") + ';background:' + (TAB_HIEN_TAI === "phu_kien" ? "#7c3aed" : "#1e293b") + ';color:#fff;font-weight:900;font-size:14px;cursor:pointer;">👑 8 Phụ Kiện Ultra-HD</button>' +
         '</div>' +
 
         tabBody +
@@ -690,7 +708,7 @@
         var cost = giaCap[curC] || 20;
         if (docXu(BE) < cost) { alert("Bé cần " + cost + " xu CIECAS để cho thú cưng tiến hóa Cấp " + (curC + 1) + " nhé!"); return; }
         doiXu(BE, -cost, "Tiến hóa thú cưng Cấp " + (curC + 1));
-        st.cap[feed] = Math.min(5, curC + 1);
+        st.cap[feed] = Math.min(6, curC + 1);
         luuPetState(BE, st);
         phatTiengVui(); banPhaoHoa(); capNhatPetMini(); moTuThuCungModal();
       }
