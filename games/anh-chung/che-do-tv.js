@@ -289,10 +289,12 @@
     }, true);
   }
 
-  // Điều khiển từ xa, 8 Linh Vật Thần Thú & Vườn Trứng + Album 24 Thẻ Bài dùng chung cho mọi trang
+  // Điều khiển từ xa, 8 Linh Vật, Vườn Trứng + 24 Thẻ, Đảo Bay + Bản Đồ 30 Ngày, Tủ Đồ & Kỷ Lục dùng chung cho mọi trang
   if (!window.__dieuKhienTV && !document.querySelector('script[src*="dieu-khien-tv.js"]')) { var dk = document.createElement("script"); dk.src = "/games/anh-chung/dieu-khien-tv.js"; dk.async = true; (document.head || document.documentElement).appendChild(dk); }
-  if (!window.LinhVat && !document.querySelector('script[src*="linh-vat.js"]')) { var lvSc = document.createElement("script"); lvSc.src = "/games/anh-chung/linh-vat.js?v=20261230v4"; lvSc.defer = true; (document.head || document.documentElement).appendChild(lvSc); }
-  if (!window.VuonTrung && !document.querySelector('script[src*="vuon-trung-va-the-bai.js"]')) { var vtSc = document.createElement("script"); vtSc.src = "/games/anh-chung/vuon-trung-va-the-bai.js?v=20261230v4"; vtSc.defer = true; (document.head || document.documentElement).appendChild(vtSc); }
+  if (!window.LinhVat && !document.querySelector('script[src*="linh-vat.js"]')) { var lvSc = document.createElement("script"); lvSc.src = "/games/anh-chung/linh-vat.js?v=20261230v5"; lvSc.defer = true; (document.head || document.documentElement).appendChild(lvSc); }
+  if (!window.VuonTrung && !document.querySelector('script[src*="vuon-trung-va-the-bai.js"]')) { var vtSc = document.createElement("script"); vtSc.src = "/games/anh-chung/vuon-trung-va-the-bai.js?v=20261230v5"; vtSc.defer = true; (document.head || document.documentElement).appendChild(vtSc); }
+  if (!window.VuongQuoc && !document.querySelector('script[src*="vuong-quoc-dao-bay.js"]')) { var vqSc = document.createElement("script"); vqSc.src = "/games/anh-chung/vuong-quoc-dao-bay.js?v=20261230v5"; vqSc.defer = true; (document.head || document.documentElement).appendChild(vqSc); }
+  if (!window.KhungKyLuc && !document.querySelector('script[src*="khung-va-ky-luc.js"]')) { var klSc = document.createElement("script"); klSc.src = "/games/anh-chung/khung-va-ky-luc.js?v=20261230v5"; klSc.defer = true; (document.head || document.documentElement).appendChild(klSc); }
 
   // Khởi chạy ngay lập tức
   bocThreeRenderer();

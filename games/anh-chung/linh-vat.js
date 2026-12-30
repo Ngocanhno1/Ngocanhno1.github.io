@@ -305,6 +305,9 @@
       if (root.VuonTrung && typeof root.VuonTrung.congDiemAp === "function") {
         kq.trung = root.VuonTrung.congDiemAp(b, 1);
       }
+      if (root.VuongQuoc && typeof root.VuongQuoc.congDiemHanhTrinh === "function") {
+        root.VuongQuoc.congDiemHanhTrinh(b, 10);
+      }
     } else {
       if (ph.khienCon > 0) {
         ph.khienCon--;
@@ -896,6 +899,12 @@
     if (bQ7) bQ7.onclick = function () { moQuaHangNgay(quaL > 0 ? "lucie" : (quaM > 0 ? "lucas" : BE_CUR)); };
     if (root.VuonTrung && typeof root.VuonTrung.capNhatNutTrangChu === "function") {
       root.VuonTrung.capNhatNutTrangChu();
+    }
+    if (root.VuongQuoc && typeof root.VuongQuoc.capNhatNutTrangChu === "function") {
+      root.VuongQuoc.capNhatNutTrangChu();
+    }
+    if (root.KhungKyLuc && typeof root.KhungKyLuc.capNhatNutTrangChu === "function") {
+      root.KhungKyLuc.capNhatNutTrangChu();
     }
   }
 

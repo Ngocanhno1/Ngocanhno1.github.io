@@ -236,14 +236,22 @@
               }
             }
           }
+          var klRes = (ok && window.KhungKyLuc && typeof KhungKyLuc.capNhatKyLucChuoi === "function") ? KhungKyLuc.capNhatKyLucChuoi(be, chuoi[be]) : null;
+          if (klRes && klRes.pha) {
+            lvMsg = '<div style="color:#db2777;font-size:.95em;font-weight:900;margin-top:4px;">🏆 PHÁ KỶ LỤC GIA ĐÌNH! ' + esc(klRes.ten) + ' đạt chuỗi ' + klRes.chuoi + ' câu đúng liên tiếp!</div>' + lvMsg;
+          }
           tieng(ok ? "dung" : "sai", ok ? { toc: 1 + 0.05 * Math.min(5, chuoi[be] - 1) } : null);   // đúng liên tiếp: tiếng cao dần
           nut.forEach(function (b, j) { b.disabled = true; b.classList.add(dap[j] === q[3] ? "dung" : j === i ? "sai" : "mo"); });
-          var khen = ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)];
+          var khen = (ok && klRes && klRes.pha)
+            ? (klRes.ten + " vừa phá kỷ lục mới, xuất sắc quá!")
+            : ((ok && chuoi[be] >= 2 && window.KhungKyLuc && typeof KhungKyLuc.cauKhenDichDanh === "function")
+                ? KhungKyLuc.cauKhenDichDanh(be, chuoi[be])
+                : ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)]);
           loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + "</div>" + lvMsg + '<button type="button" class="hdNut">Chơi tiếp</button>';
           var b = loi.querySelector("button"), het = false; b.focus();
           noi(ok ? khen : (laAnh(q[3]) ? "Cố lên con nhé!" : "Đáp án đúng là: " + q[3]));
           function tiep() { if (het) return; het = true; clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
-          var hen = setTimeout(tiep, ok ? (lvMsg ? 2400 : 1700) : 6500); b.onclick = tiep;
+          var hen = setTimeout(tiep, ok ? (lvMsg ? 2600 : 1700) : 6500); b.onclick = tiep;
         }
         nut.forEach(function (b, i) { b.onclick = function () { dapAn(i); }; });
         h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); tieng("mo-hoi"); if (be === "lucas" || o.doc) noiSau(q[2], 250);
