@@ -514,6 +514,9 @@ function render(){
     }
   }
   drawFarmer(cx,viewing,player.x,player.y,player.walk,timeSec);
+  if(window.LinhVat&&LinhVat.veTrongGame){
+    LinhVat.veTrongGame(cx,{be:viewing,x:player.x-42,y:player.y-42,co:44,t:timeSec,attackT:0});
+  }
 
   for(var b=0;b<bugs.length;b++){
     var bf=bugs[b], flap=Math.sin(timeSec*14+b)*5;
@@ -570,10 +573,11 @@ function actPlot(idx){
     d.kho[cr.id]=(d.kho[cr.id]||0)+1;
     d.o[idx]=null;
     sfx("thu-hoach");sfx("xu",{sau:0.35,to:0.7});
+    var xuThu=Math.round(cr.ban*((window.LinhVat&&LinhVat.thongTinBuff)?LinhVat.thongTinBuff(me).xuMult:1));
     fx.push({x:p.x+p.w/2,y:p.y+10,tx:135,ty:150,t:0.75,cr:cr});
-    spawnText(p.x+p.w/2,p.y-10,"+"+cr.ban+" xu");
-    addXpXu(me,cr.kn,cr.ban);
-    toast("Thu hoạch "+cr.ten+"! +"+cr.ban+" xu",tutStep===2);
+    spawnText(p.x+p.w/2,p.y-10,"+"+xuThu+" xu");
+    addXpXu(me,cr.kn,xuThu);
+    toast("Thu hoạch "+cr.ten+"! +"+xuThu+" xu",tutStep===2);
     if(tutStep===2){tutStep=3;say("Khi có nông sản, mở Đơn hàng để giao cho dân làng kiếm xu nhé!");}
   }else{
     if((o.tuoi||0)>=2){toast("Cây này đã tưới đủ 2 lần rồi, chờ chín nhé!");sfx("bam");return;}
@@ -597,9 +601,10 @@ function actAnimal(idx){
   if(st.st===1&&st.end<=now){
     d.kho[an.sp]=(d.kho[an.sp]||0)+1;
     st.st=0; st.end=0;
+    var xuCon=Math.round(an.ban*((window.LinhVat&&LinhVat.thongTinBuff)?LinhVat.thongTinBuff(me).xuMult:1));
     sfx("thu-hoach",{sau:0.4}); spawnText(as.x,as.y-25,"+1 "+an.spTen);
-    addXpXu(me,an.kn,an.ban);
-    toast("Thu được "+an.spTen+"! +"+an.ban+" xu");
+    addXpXu(me,an.kn,xuCon);
+    toast("Thu được "+an.spTen+"! +"+xuCon+" xu");
   }else if(st.st===0){
     HoiDap.hoi({be:me,game:MA,tieuDe:"Cho "+an.ten+" ăn"}).then(function(r){
       var dur=an.m*60000*(r.dung?0.75:1);

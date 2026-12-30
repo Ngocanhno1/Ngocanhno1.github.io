@@ -1039,8 +1039,12 @@ function veTranDanh() {
   var nhun = Math.sin(st.t * 4.5) * 4;
   var anMung = (st.man === "dien" && st.dienLoai === "anmung");
 
-  // Quai & nhan vat
+  // Quai, Linh Vat dong hanh & nhan vat
   veQuai(p.qx, p.qy, p.qCo, anMung, anMung);
+  if (window.LinhVat && LinhVat.veTrongGame) {
+    var lvAtk = (st.man === "dien" && st.dienLoai === "danh") ? Math.min(1, st.dienT / st.dienMax) : 0;
+    LinhVat.veTrongGame(ctx, { be: st.beHienTai, x: p.hx - p.hCo * 0.58, y: p.hy - p.hCo * 0.42, co: Math.max(46, p.hCo * 0.46), t: st.t, attackT: lvAtk });
+  }
   veNhanVat(st.beHienTai, p.hx - st.heroGiut * 22, p.hy, p.hCo, nhun);
 
   // Hieu ung don danh 3 pha sac net (Kiem / Cau Lua / Sam Set - 0 shadowBlur)
@@ -1279,6 +1283,10 @@ function batDauTran() {
   st.heroGiut = 0;
   if (st.cheDo === "ca") st.beHienTai = "lucie";
   else st.beHienTai = st.cheDo;
+  if (window.LinhVat && LinhVat.resetTran) {
+    LinhVat.resetTran("lucie");
+    LinhVat.resetTran("lucas");
+  }
   tieng("trong-tran");
   noi("Lượt đầu tiên của " + tenBe(st.beHienTai) + "! Chọn một trong ba đòn tấn công nhé!");
 }
@@ -1341,6 +1349,15 @@ function chotCanhLuc() {
     them = don.diemX;
   }
 
+  // Cong them sat thuong that tu Linh Vat Than Thu!
+  var lvExtra = 0;
+  if (window.LinhVat && typeof LinhVat.thongTinBuff === "function") {
+    var lvB = LinhVat.thongTinBuff(st.beHienTai);
+    var goc = 2 + them;
+    lvExtra = Math.max(1, Math.round(goc * (lvB.dmgPct / 100)));
+    them += lvExtra;
+  }
+
   // Luu diem them cho be
   var capTruoc = st.capDaMo;
   if (them > 0) {
@@ -1351,6 +1368,10 @@ function chotCanhLuc() {
   tinhSatThuongTuan();
   var tongDon = 2 + them;
   st.stTran += tongDon;
+  if (lvExtra > 0) {
+    var pLv = viTriSanDau();
+    themSoBay("🐉 LINH VẬT +" + lvExtra + " ST!", pLv.hx, pLv.hy - pLv.hCo * 0.78, "#fde047", 24);
+  }
 
   // Kiem tra vuot cap moi
   var capMoi = 0;
@@ -1383,12 +1404,20 @@ function chotDoDon(tuDongHetGio) {
     themHat(p.hx + 30, p.hy - 10, 16, ["#4ade80","#fde047","#ffffff"], 200);
     themSoBay("ĐỠ ĐƯỢC!", p.hx, p.hy - p.hCo * 0.65, "#4ade80", 30);
   } else {
-    st.tim = Math.max(0, st.tim - 1);
-    st.rung = 0.4;
-    st.heroGiut = 1.0;
-    tieng("trung-don");
-    themHat(p.hx, p.hy, 14, [quaiHienTai.mauDon,"#f87171","#ffffff"], 180);
-    themSoBay("-1 TIM", p.hx, p.hy - p.hCo * 0.65, "#fca5a5", 28);
+    var khienRes = (window.LinhVat && typeof LinhVat.dungKhien === "function") ? LinhVat.dungKhien(st.beHienTai) : { ok: false };
+    if (khienRes && khienRes.ok) {
+      st.doThanhCong = true;
+      tieng("do-don");
+      themHat(p.hx + 20, p.hy - 10, 20, ["#38bdf8","#e0f2fe","#fde047"], 220);
+      themSoBay("❄️ KHIÊN LINH VẬT ĐỠ ĐÒN!", p.hx, p.hy - p.hCo * 0.72, "#38bdf8", 25);
+    } else {
+      st.tim = Math.max(0, st.tim - 1);
+      st.rung = 0.4;
+      st.heroGiut = 1.0;
+      tieng("trung-don");
+      themHat(p.hx, p.hy, 14, [quaiHienTai.mauDon,"#f87171","#ffffff"], 180);
+      themSoBay("-1 TIM", p.hx, p.hy - p.hCo * 0.65, "#fca5a5", 28);
+    }
   }
   st.man = "dien";
   st.dienLoai = "truot";
@@ -1514,10 +1543,11 @@ function capNhat(dt) {
     if (sb.life <= 0) soBays.splice(j, 1);
   }
 
-  // Canh luc
+  // Canh luc (Linh Vat Rua Than / Rong Vu Tru lam cham thanh canh luc de trung Chi Mang hon!)
   if (st.man === "canh") {
     var don = DS_DON[st.chonDon];
-    var toc = don.toc * (st.beHienTai === "lucas" ? 0.65 : 1.0);
+    var lvCham = (window.LinhVat && LinhVat.thongTinBuff) ? (1 - LinhVat.thongTinBuff(st.beHienTai).chamLuc) : 1;
+    var toc = don.toc * (st.beHienTai === "lucas" ? 0.65 : 1.0) * Math.max(0.65, lvCham);
     st.canhPos += st.canhDir * toc * dt;
     if (st.canhPos >= 1) { st.canhPos = 1; st.canhDir = -1; }
     else if (st.canhPos <= 0) { st.canhPos = 0; st.canhDir = 1; }

@@ -357,6 +357,10 @@ function launchBall(){
     var skill = Math.min(0.86, 0.24 + G.level * 0.02 + (an.boss ? 0.12 : 0));
     if(G.golden) skill *= 0.48;
     if(G.mode === "lucas") skill *= 0.85;
+    if(window.LinhVat && LinhVat.thongTinBuff){
+      var lvPd = LinhVat.thongTinBuff(G.mode === "lucas" ? "lucas" : "lucie");
+      skill *= Math.max(0.68, 1 - lvPd.chamLuc * 0.65);
+    }
     if(Math.random() < skill){
       G.keeper.tx = Math.max(-0.85, Math.min(0.85, G.aimX + (Math.random()-0.5)*0.22));
       G.keeper.ty = G.aimY;
@@ -480,7 +484,8 @@ function finishOnePlayer(){
     sfx("reo-to", {sau: 1.2, to: 0.8});
     if(window.NhacNen && NhacNen.chucMung) NhacNen.chucMung();
     if(G.level % 5 === 0 && window.ViSao && ViSao.cong){
-      try{ ViSao.cong(G.mode, G.level === 60 ? 50 : 12, "Thắng Boss Phạt Đền trận " + G.level); }catch(e){}
+      var multPd = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(G.mode).xuMult : 1;
+      try{ ViSao.cong(G.mode, Math.round((G.level === 60 ? 50 : 12) * multPd), "Thắng Boss Phạt Đền trận " + G.level); }catch(e){}
     }
   }
   var nuts = win && G.level < 60 ? ["Màn tiếp theo","Chơi lại","Trang chủ"] : ["Chơi lại","Chọn trận","Trang chủ"];
@@ -762,6 +767,9 @@ function drawKicker(){
   var kx = W * 0.5 - 74 * Math.max(1, Math.min(1.5, H / 600)) + runOff * 1.1;
   var ky = H * 0.83 - runOff * 0.45;
   var sc = Math.max(1.15, Math.min(2, H / 440));
+  if (window.LinhVat && LinhVat.veTrongGame) {
+    LinhVat.veTrongGame(ctx, { be: id, x: kx - 52 * sc, y: ky - 36 * sc, co: Math.max(40, 42 * sc), t: G.t, attackT: G.kicker.run });
+  }
   if (window.DoHoa && DoHoa.veCauThu) {
     DoHoa.veCauThu(ctx, { id: id, x: kx, y: ky, sc: sc, kick: G.kicker.run, t: (Date.now() % 1000000) * 0.001 });
     return;

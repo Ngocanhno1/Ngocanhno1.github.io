@@ -224,7 +224,10 @@ function ketThucMan(){
   if(sao>=1&&st.man>=luu.man&&luu.man<60)luu.man=st.man+1;
   ghiLuu();
   if(sao>=1&&window.NhacNen&&NhacNen.chucMung)NhacNen.chucMung();
-  if(sao>=1&&st.man%5===0&&window.ViSao&&ViSao.cong){try{ViSao.cong(be,st.man===60?50:12,"Vượt mốc màn "+st.man+" Phát Quà");}catch(e){}}
+  if(sao>=1&&st.man%5===0&&window.ViSao&&ViSao.cong){
+    var multPq=(window.LinhVat&&LinhVat.thongTinBuff)?LinhVat.thongTinBuff(be).xuMult:1;
+    try{ViSao.cong(be,Math.round((st.man===60?50:12)*multPq),"Vượt mốc màn "+st.man+" Phát Quà");}catch(e){}
+  }
   if(window.HoiDap&&HoiDap.tieng&&sao>=1)HoiDap.tieng("chuong-xe",{sau:0.3});
   var nut=st.man<60?["Màn tiếp theo","Chơi lại","Chọn màn","Trang chủ"]:["Chơi lại","Chọn màn","Trang chủ"];
   if(!window.HoiDap){moChonMan();return;}
@@ -294,7 +297,8 @@ function capNhat(dt){
     for(var k=0;k<st.nha.length;k++){
       n=st.nha[k];if(n.daNhan)continue;
       var okX=n.x+n.okOff+Math.sin(st.gioBay*2+n.pha)*n.rung,okY=datY-n.h-10;
-      if(Math.abs(g.x-okX)<n.okW*0.72&&g.y>=okY-18&&g.y<=okY+36){
+      var lvMoRong=(window.LinhVat&&LinhVat.thongTinBuff)?(LinhVat.thongTinBuff(be).chamLuc*0.55):0;
+      if(Math.abs(g.x-okX)<n.okW*(0.72+lvMoRong)&&g.y>=okY-18&&g.y<=okY+36){
         trung=true;n.daNhan=true;n.sang=2.5;
         st.daPhat++;st.chuoi++;
         var heSo=Math.min(3,Math.max(1,st.chuoi));
@@ -325,7 +329,13 @@ function capNhat(dt){
   for(i=st.may.length-1;i>=0;i--){
     m=st.may[i];m.x-=toc*1.08*dt;
     if(!m.cham&&Math.abs(m.x-st.px)<m.r+kidH*0.35&&Math.abs(m.y-st.py)<m.r+kidH*0.35){
-      m.cham=true;st.chamMay=1.8;if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("sam");themChu(st.px,st.py-44,"Mây dông!","#93c5fd");
+      m.cham=true;
+      var khPq=(window.LinhVat&&LinhVat.dungKhien)?LinhVat.dungKhien(be):{ok:false};
+      if(khPq&&khPq.ok){
+        noHat(st.px,st.py,"#38bdf8",16);themChu(st.px,st.py-44,"❄️ Khiên Linh Vật chắn sấm!","#38bdf8");
+      }else{
+        st.chamMay=1.8;if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng("sam");themChu(st.px,st.py-44,"Mây dông!","#93c5fd");
+      }
     }
     if(m.x<-80)st.may.splice(i,1);
   }
@@ -428,6 +438,9 @@ function veDuongRoi(){
 
 function veNhanVat(){
   var kidH=H*0.18,x=st.px,y=st.py+Math.sin(st.gioBay*4)*5;
+  if(window.LinhVat&&LinhVat.veTrongGame){
+    LinhVat.veTrongGame(ctx,{be:be,x:x-kidH*0.72,y:y-kidH*0.36,co:Math.max(40,kidH*0.48),t:st.gioBay,attackT:0});
+  }
   if(chuDe!=="ngay"&&window.DoHoa&&DoHoa.veXeTruotCaoCap){
     DoHoa.veXeTruotCaoCap(ctx,{x:x,y:y,be:be,t:st.gioBay,sc:Math.max(0.75,Math.min(1.25,kidH/112)),tilt:Math.sin(st.gioBay*4)*0.035,matImg:matSan?anhMat:null});
     return;
