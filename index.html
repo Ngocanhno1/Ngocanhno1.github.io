@@ -79,9 +79,21 @@
   .grid { position: relative; z-index: 1; max-width: 1280px; margin: 16px auto 0;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .filter-bar { position: relative; z-index: 1; max-width: 1280px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .filter-bar button { font: 800 14px/1.2 "Baloo 2", system-ui, sans-serif; border: 2px solid rgba(95,61,196,.22); background: rgba(255,255,255,.88); color: #3b2d66; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: transform .12s, background .12s, border-color .12s; }
-  .filter-bar button.on { background: #7c4dff; color: #fff; border-color: #5f3dc4; box-shadow: 0 3px 0 #5b21b6; }
+  .filter-bar button { font: 800 14.5px/1.2 "Baloo 2", system-ui, sans-serif; border: 2px solid rgba(95,61,196,.24); background: rgba(255,255,255,.92); color: #3b2d66; padding: 8px 15px; border-radius: 999px; cursor: pointer; transition: transform .12s, background .12s, border-color .12s; }
+  .filter-bar button.on { background: linear-gradient(135deg,#7c3aed,#4f46e5); color: #fff; border-color: #4338ca; box-shadow: 0 4px 0 #3730a3; }
   .filter-bar button:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .mo-rong-bar { position: relative; z-index: 1; max-width: min(92vw, 1500px); margin: 20px auto 0; padding: 14px 18px; border-radius: 22px; background: rgba(255,255,255,.86); border: 2.5px solid rgba(124,77,255,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 6px 18px rgba(43,33,64,.08); }
+  .mo-rong-bar .mr-txt { font-size: 15px; font-weight: 800; color: #3b2d66; }
+  .mo-rong-bar .mr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mo-rong-bar button, .mo-rong-bar a { font: 800 14.5px/1.2 "Baloo 2", system-ui, sans-serif; text-decoration: none; border: 2px solid #c4b5fd; background: linear-gradient(180deg,#ffffff,#f5f3ff); color: #4c1d95; padding: 8px 16px; border-radius: 999px; cursor: pointer; box-shadow: 0 3px 0 #ddd6fe; display: inline-flex; align-items: center; gap: 6px; }
+  .mo-rong-bar a.mr-gold { background: linear-gradient(180deg,#fef08a,#facc15); border-color: #eab308; color: #451a03; box-shadow: 0 3px 0 #ca8a04; }
+  .mo-rong-bar button:focus-visible, .mo-rong-bar a:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+  @media (min-width: 1280px) {
+    html:not(.tv-nhe) .grid.grid-top8 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: min(96vw, 1680px); gap: 18px; }
+  }
+  html.che-do-tv .mo-rong-bar, html.tv-nhe .mo-rong-bar { background: #ffffff !important; box-shadow: none !important; border: 2px solid #cbd5e1 !important; }
+  html.tv-nhe .mo-rong-bar button, html.tv-nhe .mo-rong-bar a { font-size: 17px !important; padding: 9px 18px !important; box-shadow: none !important; }
+  html.tv-nhe .mo-rong-bar button:focus, html.tv-nhe .mo-rong-bar a:focus { outline: none !important; box-shadow: 0 0 0 3px #1b1140, 0 0 0 8px #ffd54a !important; }
   @media (max-width: 640px) { .filter-bar { gap: 6px; } .filter-bar button { font-size: 13px; padding: 6px 11px; } }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
@@ -92,8 +104,9 @@
   a.game:hover, a.game:focus-visible { transform: translate3d(0, -5px, 0) scale(1.025); border-color: var(--focus);
     box-shadow: 0 0 0 6px rgba(255, 183, 3, .32), 0 14px 0 rgba(43, 33, 64, .14), 0 22px 36px rgba(43, 33, 64, .22); z-index: 5; }
   .art { height: 210px; display: grid; place-items: center; font-size: 96px; position: relative; overflow: hidden; }
-  .art .badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg,#fff,#fef08a); border: 2px solid #f59e0b; border-radius: 999px; padding: 2px 11px;
-    font-size: 13.5px; font-weight: 800; color: #b45309; box-shadow: 0 3px 0 rgba(0,0,0,.18); z-index: 4; }
+  .art .badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg,#fffbeb,#fde047); border: 2px solid #f59e0b; border-radius: 999px; padding: 2px 11px;
+    font-size: 13px; font-weight: 900; color: #92400e; box-shadow: 0 3px 0 rgba(0,0,0,.22); z-index: 4; }
+  .art .badge.ultra { background: linear-gradient(135deg,#fef08a,#f59e0b); border-color: #fff; color: #1e1b4b; }
   .art .ribbon { position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg,#1e1b4b,#4338ca); border: 2px solid #fde047; border-radius: 999px; padding: 2px 10px;
     font-size: 12.5px; font-weight: 800; color: #fde047; box-shadow: 0 3px 0 rgba(0,0,0,.22); z-index: 4; }
   .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg,transparent,rgba(15,23,42,.34)); pointer-events: none; z-index: 1; }
@@ -290,7 +303,7 @@
   <div class="kids" aria-hidden="true"><img class="hface pink" src="img/lucie-3d.jpg" onerror="this.src='img/lucie.webp'" alt=""><span>🎮</span><img class="hface blue" src="img/lucas-3d.jpg" onerror="this.src='img/lucas.webp'" alt=""></div>
   <div class="header-text">
     <h1>Góc Trò Chơi Lucie &amp; Lucas</h1>
-    <p class="sub">Cùng 8 Linh Vật Thần Thú phiêu lưu — vừa chơi siêu cuốn vừa học siêu giỏi!</p>
+    <p class="sub">8 Siêu Phẩm Ultra-HD · Giọng đọc AI &amp; Nhạc Studio hiện đại · Cùng 8 Linh Vật phiêu lưu!</p>
     <p class="sub" style="font-size:.95em">Của chị <b data-hs="lucie.ten">Nguyễn Ngọc Tường San</b> (lớp <span data-hs="lucie.lop">3A6</span>) và em <b data-hs="lucas.ten">Nguyễn Ngọc Tường Minh</b> (lớp <span data-hs="lucas.lop">1A5</span>) · <span data-hs="truong">Trường TH&amp;THCS Chu Văn An</span></p>
   </div>
 </header>
@@ -298,6 +311,7 @@
 <section id="hero" aria-live="polite"></section>
 <nav class="filter-bar" id="filterBar" aria-label="Lọc nhanh trò chơi"></nav>
 <main class="grid" id="grid"></main>
+<section class="mo-rong-bar" id="moRongBar" aria-label="Mở rộng kho học tập và tiện ích"></section>
 <footer>Bố mẹ làm tặng Lucie &amp; Lucas 💛<br><small><a href="games/anh-chung/nhac/nguon.html" style="color:inherit">Nhạc nền: Kevin MacLeod (incompetech.com), CC BY 4.0</a> · <a href="games/anh-chung/tieng/nguon.html" style="color:inherit">Nguồn tiếng động</a></small></footer>
 
 <script>
@@ -369,30 +383,42 @@ function cupsHTML(key) {
 }
 const BIA = (g, mau) => `url(games/${g}/bia.webp) center/cover, ${mau}`;
 const GAMES = [
-  { href: "games/thu-thanh/", name: "Cặp Đôi Siêu Nhân Thủ Thành", isNew: true, rib: "🛡️ 2 NGƯỜI · 15 ĐỢT", cups: "thuthanh",
-    desc: "GAME MỚI! Chị Lucie bắn Pháo Băng (Lớp 3), em Lucas bắn Pháo Lửa (Lớp 1) cùng Linh Vật bảo vệ Lâu Đài Kẹo Ngọt qua 15 đợt quái & 3 Boss Rồng Kẹo! Tích đầy năng lượng bắn Đại Pháo Hợp Lực quét sạch màn hình!",
+  { href: "games/thu-thanh/", name: "Cặp Đôi Siêu Nhân Thủ Thành", top8: true, isNew: true, ultra: true, rib: "🛡️ 2 NGƯỜI · 15 ĐỢT", cups: "thuthanh",
+    desc: "Chị Lucie bắn Pháo Băng (Lớp 3), em Lucas bắn Pháo Lửa (Lớp 1) cùng Linh Vật bảo vệ Lâu Đài Kẹo Ngọt qua 15 đợt quái & 3 Boss Rồng Kẹo! Tích năng lượng bắn Đại Pháo Hợp Lực quét sạch màn hình!",
     tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(img/bia/thu-thanh.svg) center/cover, #312e81",
     art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
-  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", isNew: true, rib: "🐉 6 CẤP THẦN THOẠI", cups: "bosstuan",
+  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", top8: true, ultra: true, rib: "🐉 6 CẤP THẦN THOẠI", cups: "bosstuan",
     desc: "Mỗi tuần một quái khổng lồ với 6 cấp tới Thần Thoại & 5 vũ khí huyền thoại! Linh Vật bay hỗ trợ tăng tới +85% sát thương & tạo Khiên Băng đỡ đòn. Cùng góp sức hạ Boss nhận huy chương lấp lánh!",
     tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
-  { href: "games/hoi-cho-tet/", name: "Hội Chợ Tết", isNew: true, rib: "🏮 4 GIAN XUÂN 3D", cups: "hoichotet",
-    desc: "Đi chợ Tết với 4 gian hàng: gói bánh chưng, xếp câu đối cùng ông đồ, hái lộc lì xì, bắn pháo hoa giao thừa. Gom xu để trang trí ngôi nhà đón Tết của riêng con!",
-    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("hoi-cho-tet", "#b3202a"), art: "" },
-  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", isNew: true, rib: "🎁 60 MÀN ULTRA-HD", cups: "phatqua",
-    desc: "60 màn lái xe tuần lộc 3D bay qua đêm Giáng sinh, thả hộp quà 3D & Quà Vàng vào ống khói! Linh Vật bay dẫn đường nới rộng ống khói & chắn mây dông siêu ngầu.",
-    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
-  { href: "games/phat-den/", name: "Sút Phạt Đền", isNew: true, rib: "⚽ 60 TRẬN SIÊU CÚP", cups: "phatden",
-    desc: "60 trận luân lưu kịch tính với thủ môn gấu, hổ, rồng, bạch tuộc 6 tay! Linh Vật tiếp sức Cú Sút Vàng & tăng thưởng Xu. Hai chị em đấu với nhau trực tiếp được luôn!",
-    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
-  { href: "games/nong-trai/", name: "Nông Trại Của Em", isNew: true, rib: "🌱 50 CẤP PHÚ HỘ", cups: "nongtrai",
-    desc: "50 cấp nông trại với cây quý hiếm, Khinh khí cầu & Lâu đài pha lê! Linh Vật bay cùng giúp tăng vọt xu thu hoạch. Cây lớn cả khi tắt máy, sang nhà chị/em tưới giúp được thưởng cả hai!",
-    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
-  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", rib: "⛏️ 300 BÀI · 35 CUỐC", cups: "thomo",
+  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", top8: true, ultra: true, rib: "🏎️ 50 GIẢI SIÊU XE", cups: "duaxe",
+    desc: "50 Giải đua & 15 cấp Siêu xe 3D Ultra-HD sáng bóng! Bật TURBO vượt qua thành phố, đồng lúa, bờ biển, núi tuyết để về nhất và mở khóa siêu xe vũ trụ!",
+    tags: ["Lucas lớp 1", "Lucie lớp 3", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#6ec6ff 0,#d8f1ff 42%,#3a3f4b 42%,#3a3f4b 100%)",
+    art: `<span class="big" style="font-size:54px;left:8%;top:28px">🏎️</span><span class="big" style="font-size:48px;right:8%;top:26px">🏁</span>
+          <span class="big" style="font-size:56px;left:42%;top:30px">🏆</span>
+          <img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
+          <span class="em" style="font-size:34px;left:45%;top:142px">🚦</span>` },
+  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", top8: true, ultra: true, rib: "⛏️ 300 BÀI · 35 CUỐC", cups: "thomo",
     desc: "15 màn, 300 bài đồ họa khối 3D Ultra-HD sáng bóng! Đào quặng quý mở rương kho báu, đấu 15 Boss rực lửa, nâng cấp 35 cấp cuốc & 30 bộ trang phục siêu mạnh!",
     tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(games/tho-mo-nhi/anh/bia.webp) center/cover, linear-gradient(180deg,#8fd3ff 0,#8fd3ff 30%,#5dbb3c 30%,#5dbb3c 36%,#8b5a2b 36%,#6b6b6b 62%,#2c2c3a 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
           <span class="em" style="font-size:30px;left:46%;top:140px">🪙</span>` },
+  { href: "games/phat-den/", name: "Sút Phạt Đền", top8: true, ultra: true, rib: "⚽ 60 TRẬN SIÊU CÚP", cups: "phatden",
+    desc: "60 trận luân lưu kịch tính với thủ môn gấu, hổ, rồng, bạch tuộc 6 tay! Linh Vật tiếp sức Cú Sút Vàng & tăng thưởng Xu. Hai chị em đấu với nhau trực tiếp được luôn!",
+    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
+  { href: "games/nong-trai/", name: "Nông Trại Của Em", top8: true, ultra: true, rib: "🌱 50 CẤP PHÚ HỘ", cups: "nongtrai",
+    desc: "50 cấp nông trại với cây quý hiếm, Khinh khí cầu & Lâu đài pha lê! Linh Vật bay cùng giúp tăng vọt xu thu hoạch. Cây lớn cả khi tắt máy, sang nhà chị/em tưới giúp được thưởng cả hai!",
+    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
+  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", top8: true, ultra: true, rib: "🎁 60 MÀN ULTRA-HD", cups: "phatqua",
+    desc: "60 màn lái xe tuần lộc 3D bay qua đêm Giáng sinh, thả hộp quà 3D & Quà Vàng vào ống khói! Linh Vật bay dẫn đường nới rộng ống khói & chắn mây dông siêu ngầu.",
+    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
+  { href: "games/dua-thuyen/", name: "Đua Thuyền Hai Chị Em", top8: true, ultra: true, rib: "⛵ 50 HẢI TRÌNH 3D", cups: "duathuyen",
+    desc: "50 Hải trình & 15 mẫu Du thuyền Gara Ultra-HD! Hai chị em chơi CÙNG LÚC trên một màn hình chia đôi: chị trả lời câu lớp 3 bên trái, em trả lời câu lớp 1 bên phải để về Đảo Kẹo giành Cúp đồng đội!",
+    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#8fd8ff 0,#c9f0ff 35%,#3fb4e8 35%,#1e8ed1 100%)",
+    art: `<img class="face pink" src="${F.lucie}" style="left:16%;top:70px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:42%;top:118px" alt="Lucas">
+          <span class="big" style="font-size:54px;right:8%;top:60px">🏝️</span><span class="em" style="font-size:34px;left:6%;top:20px">⛵</span>` },
+  { href: "games/hoi-cho-tet/", name: "Hội Chợ Tết", rib: "🏮 4 GIAN XUÂN 3D", cups: "hoichotet",
+    desc: "Đi chợ Tết với 4 gian hàng: gói bánh chưng, xếp câu đối cùng ông đồ, hái lộc lì xì, bắn pháo hoa giao thừa. Gom xu để trang trí ngôi nhà đón Tết của riêng con!",
+    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("hoi-cho-tet", "#b3202a"), art: "" },
   { href: "games/pho-cho-nhi/", name: "Phố Chợ Nhí", rib: "🏪 30 PHIÊN CHỢ", cups: "phocho",
     desc: "30 phiên chợ: đi chợ chọn quầy tiết kiệm nhất để nấu Mâm Cơm Việt Nam, rồi làm Chủ Sạp Tài Ba tính tiền cho khách. CIECAS kiếm được chia vào 3 hũ, Hũ Tiết Kiệm đổi quà thật cuối tuần!",
     tags: ["Tư duy chi tiêu", "Lucie lớp 3", "Lucas lớp 1", "Toán"], bg: "linear-gradient(180deg,#ffd6a5 0,#fff1d6 55%,#f4a261 55%,#e76f51 100%)",
@@ -403,18 +429,6 @@ const GAMES = [
     tags: ["Kỹ năng sống", "Lucie lớp 3", "Lucas lớp 1", "Học rồi kiểm tra"], bg: "linear-gradient(180deg,#8fd3ff 0,#d6f0ff 55%,#9be29b 55%,#5cbf5c 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏫</span><span class="em" style="font-size:34px;left:6%;top:18px">🤝</span>` },
-  { href: "games/dua-thuyen/", name: "Đua Thuyền Hai Chị Em", rib: "⛵ 50 HẢI TRÌNH 3D", cups: "duathuyen",
-    desc: "50 Hải trình & 15 mẫu Du thuyền Gara Ultra-HD! Hai chị em chơi CÙNG LÚC trên một màn hình chia đôi: chị trả lời câu lớp 3 bên trái, em trả lời câu lớp 1 bên phải để về Đảo Kẹo giành Cúp đồng đội!",
-    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#8fd8ff 0,#c9f0ff 35%,#3fb4e8 35%,#1e8ed1 100%)",
-    art: `<img class="face pink" src="${F.lucie}" style="left:16%;top:70px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:42%;top:118px" alt="Lucas">
-          <span class="big" style="font-size:54px;right:8%;top:60px">🏝️</span><span class="em" style="font-size:34px;left:6%;top:20px">⛵</span>` },
-  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", rib: "🏎️ 50 GIẢI SIÊU XE", cups: "duaxe",
-    desc: "50 Giải đua & 15 cấp Siêu xe 3D Ultra-HD sáng bóng! Bật TURBO vượt qua thành phố, đồng lúa, bờ biển, núi tuyết để về nhất và mở khóa siêu xe vũ trụ!",
-    tags: ["Lucas lớp 1", "Lucie lớp 3", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#6ec6ff 0,#d8f1ff 42%,#3a3f4b 42%,#3a3f4b 100%)",
-    art: `<span class="big" style="font-size:54px;left:8%;top:28px">🏎️</span><span class="big" style="font-size:48px;right:8%;top:26px">🏁</span>
-          <span class="big" style="font-size:56px;left:42%;top:30px">🏆</span>
-          <img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
-          <span class="em" style="font-size:34px;left:45%;top:142px">🚦</span>` },
   { href: "games/sach-truyen/", name: "Sách truyện nói", cups: "sachtruyen",
     desc: "Hai ngày có một truyện mới, Lucie và Lucas là nhân vật chính: tranh Gemini vẽ, giọng kể, bài học nhỏ và câu đố riêng cho từng bé. Nghe trước giờ đi ngủ nhé!",
     tags: ["Lucie", "Lucas", "Đọc truyện", "2 ngày 1 truyện"], bg: "url(games/sach-truyen/anh/tuan-01-bia.webp) center/cover, radial-gradient(circle at 75% 25%,#fff6c9 0 9%,transparent 10%),linear-gradient(#1d1a52,#3c2f86)",
@@ -459,14 +473,14 @@ const GAMES = [
           <img class="face pink" src="${F.lucie}" style="left:16%;top:56px" alt="Lucie"><span class="em" style="font-size:46px;left:calc(16% + 34px);top:22px">👑</span>
           <img class="face blue" src="${F.lucas}" style="right:16%;top:56px" alt="Lucas"><span class="em" style="font-size:58px;right:calc(16% - 26px);top:128px">🏎️</span>
           <span class="em" style="font-size:40px;left:calc(16% - 22px);top:134px">🧸</span>` },
-  { href: "thanh-tich/", name: "Bảng thành tích", cls: "stats", rib: "🏆 VINH DANH BÉ GIỎI",
-    desc: "Bố mẹ xem hôm nay con chơi bao lâu, đúng bao nhiêu câu, môn nào giỏi, môn nào cần luyện thêm.",
-    tags: ["Dành cho bố mẹ", "Mỗi ngày"], bg: "url(img/bia/thanh-tich.svg) center/cover, linear-gradient(135deg,#fff3bf,#ffd43b 45%,#ff922b)",
-    art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
-  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", cups: "vi", rib: "🎁 ĐỔI QUÀ THẬT",
+  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", tienIch: true, cups: "vi", rib: "🎁 ĐỔI QUÀ THẬT",
     desc: "Đồng CIECAS kiếm được ở mọi trò chơi đổi lấy quà thật bố mẹ đặt: đi công viên, truyện mới, que kem... Chọn mục tiêu, tích đủ CIECAS rồi xin bố mẹ duyệt nhé!",
     tags: ["Lucie", "Lucas", "Đổi quà", "Bố mẹ duyệt"], bg: "url(img/bia/cua-hang.svg) center/cover, radial-gradient(circle at 50% 30%,#fff3bf 0,#ffd43b 40%,#ff8fc7 100%)",
     art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
+  { href: "thanh-tich/", name: "Bảng thành tích", tienIch: true, cls: "stats", rib: "🏆 VINH DANH BÉ GIỎI",
+    desc: "Bố mẹ xem hôm nay con chơi bao lâu, đúng bao nhiêu câu, môn nào giỏi, môn nào cần luyện thêm.",
+    tags: ["Dành cho bố mẹ", "Mỗi ngày"], bg: "url(img/bia/thanh-tich.svg) center/cover, linear-gradient(135deg,#fff3bf,#ffd43b 45%,#ff922b)",
+    art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` }
 ];
 // Tranh bìa của từng game (img/bia/<tên game>.webp, 640x326, nhẹ cho TV): có tranh thì dùng tranh, kèm mặt thật hai bé ở góc
 const CO_BIA = "boss-cuoi-tuan dao-kho-bau-toan-hoc dua-thuyen dua-xe duoi-hinh-bat-chu fun-for-flyers hoi-cho-tet hoi-lang-ca-dao ky-nang lucie-lucas nong-trai phat-den phat-qua pho-cho-nhi rung-chuong-vang sach-truyen tho-mo-nhi".split(" ");
@@ -475,35 +489,61 @@ GAMES.forEach(g => { const t = (/games\/([^\/]+)\//.exec(g.href) || [])[1]; if (
   g.art = `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">`; });
 const grid = document.getElementById("grid");
 const filterBar = document.getElementById("filterBar");
+const moRongBar = document.getElementById("moRongBar");
 const FILTERS = [
-  { id: "all", label: "Tất cả" },
-  { id: "lucie", label: "Lucie lớp 3", fn: g => g.tags.some(t => /lucie|3a6|tường san/i.test(t)) },
-  { id: "lucas", label: "Lucas lớp 1", fn: g => g.tags.some(t => /lucas|1a5|tường minh/i.test(t)) },
-  { id: "toan", label: "Toán", fn: g => g.tags.some(t => /^toán$/i.test(t)) },
-  { id: "tv", label: "Tiếng Việt & Truyện", fn: g => g.tags.some(t => /tiếng việt|đọc truyện/i.test(t)) },
-  { id: "ta", label: "Tiếng Anh", fn: g => g.tags.some(t => /tiếng anh/i.test(t)) },
-  { id: "chung", label: "Chơi chung & Kỹ năng", fn: g => g.tags.some(t => /chơi cùng lúc|kỹ năng|đố vui|đổi quà/i.test(t)) }
+  { id: "top8", label: "⭐ 8 Siêu Phẩm Ultra-HD", fn: g => !!g.top8 },
+  { id: "hoc", label: "📚 Góc Học & Truyện (10)", fn: g => !g.top8 && !g.tienIch },
+  { id: "tienich", label: "🎁 Quà & Thành Tích", fn: g => !!g.tienIch },
+  { id: "lucie", label: "👧 Lucie lớp 3", fn: g => g.tags.some(t => /lucie|3a6|tường san/i.test(t)) },
+  { id: "lucas", label: "👦 Lucas lớp 1", fn: g => g.tags.some(t => /lucas|1a5|tường minh/i.test(t)) },
+  { id: "all", label: "🌟 Tất cả (20)" }
 ];
-let curFilter = "all";
+let curFilter = "top8";
 function renderFilters() {
   if (!filterBar) return;
   filterBar.innerHTML = FILTERS.map(f => `<button type="button" data-giu-icon="" class="${f.id === curFilter ? "on" : ""}" data-f="${f.id}">${f.label}</button>`).join("");
   filterBar.querySelectorAll("button").forEach(b => b.onclick = () => { curFilter = b.dataset.f; renderFilters(); renderGrid(false); });
 }
+function renderMoRong() {
+  if (!moRongBar) return;
+  if (curFilter === "top8") {
+    moRongBar.innerHTML = `<div class="mr-txt">✨ Đang hiện <b>8 Siêu Phẩm Ultra-HD</b> tinh gọn nhất để Lucie &amp; Lucas chơi tập trung, không bị rối mắt!</div>
+      <div class="mr-btns">
+        <button type="button" data-giu-icon="" id="btnMoHoc">📚 Mở thêm 10 góc học &amp; Truyện nói ▾</button>
+        <a class="mr-gold" data-giu-icon="" href="games/cua-hang/">🎁 Cửa hàng đổi quà CIECAS</a>
+        <a data-giu-icon="" href="thanh-tich/">🏆 Bảng thành tích</a>
+        <button type="button" data-giu-icon="" id="btnMoAll">🌟 Xem tất cả (20)</button>
+      </div>`;
+    const bh = document.getElementById("btnMoHoc"), ba = document.getElementById("btnMoAll");
+    if (bh) bh.onclick = () => { curFilter = "hoc"; renderFilters(); renderGrid(false); window.scrollTo(0, 0); };
+    if (ba) ba.onclick = () => { curFilter = "all"; renderFilters(); renderGrid(false); window.scrollTo(0, 0); };
+  } else {
+    moRongBar.innerHTML = `<div class="mr-txt">🎮 Muốn thu gọn màn hình lại cho hai con đỡ rối mắt?</div>
+      <div class="mr-btns">
+        <button type="button" data-giu-icon="" id="btnVeTop8" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border-color:#4338ca;box-shadow:0 3px 0 #3730a3;">⭐ Quay lại 8 Siêu Phẩm Ultra-HD</button>
+        <a class="mr-gold" data-giu-icon="" href="games/cua-hang/">🎁 Cửa hàng CIECAS</a>
+      </div>`;
+    const bt = document.getElementById("btnVeTop8");
+    if (bt) bt.onclick = () => { curFilter = "top8"; renderFilters(); renderGrid(false); window.scrollTo(0, 0); };
+  }
+}
 function renderGrid(autoFocusFirst) {
   const f = FILTERS.find(x => x.id === curFilter);
   const list = (f && f.fn) ? GAMES.filter(f.fn) : GAMES;
+  grid.className = "grid" + (curFilter === "top8" ? " grid-top8" : "");
   grid.innerHTML = "";
   list.forEach((g, i) => {
     const a = document.createElement("a");
     a.className = "game" + (g.cls ? " " + g.cls : ""); a.href = g.href; a.tabIndex = 0;
-    a.innerHTML = `<div class="art" style="background:${g.bg}">${g.isNew ? '<span class="badge">MỚI</span>' : ""}${g.rib ? `<span class="ribbon">${g.rib}</span>` : ""}${g.art}</div>
+    const huyHieu = g.isNew ? '<span class="badge ultra">✨ MỚI · ULTRA-HD</span>' : (g.ultra ? '<span class="badge ultra">✨ ULTRA-HD</span>' : "");
+    a.innerHTML = `<div class="art" style="background:${g.bg}">${huyHieu}${g.rib ? `<span class="ribbon">${g.rib}</span>` : ""}${g.art}</div>
       <div class="body"><h2>${g.name}</h2><p>${g.desc}</p>
       <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>${g.cups ? cupsHTML(g.cups) : ""}
       <span class="play">Chơi ngay ▶</span></div>`;
     grid.appendChild(a);
     if (autoFocusFirst && i === 0) setTimeout(() => a.focus({ preventScroll: true }), 300);
   });
+  renderMoRong();
 }
 renderFilters();
 renderGrid(true);
