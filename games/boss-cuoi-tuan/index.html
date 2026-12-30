@@ -1154,14 +1154,14 @@ function veChonDon() {
     for (var si = 0; si < th.skills.length; si++) {
       var sk = th.skills[si];
       var sx = panelX + si * (skW + skGap);
-      var duNo = th.no >= sk.no;
+      var duNo = th.no >= sk.noCan;
       nutHienTai.push({ id: "skill_" + si, x: sx, y: skY, w: skW, h: skH });
       ctx.fillStyle = duNo ? "rgba(88,28,135,0.94)" : "rgba(15,23,42,0.82)";
       veBoGoc(ctx, sx, skY, skW, skH, 14); ctx.fill();
       ctx.strokeStyle = duNo ? "#fde047" : "#475569";
       ctx.lineWidth = duNo ? 3 : 1.5; ctx.stroke();
       veChu(sk.ic + " " + sk.ten + " [" + hotKeys[si] + "]", sx + skW / 2, skY + 18, laDoc ? 10.5 : 13.5, duNo ? "#fde047" : "#94a3b8", "#0f172a", "center", skW - 10);
-      veChu(duNo ? ("⚡ SẴN SÀNG! (" + sk.no + " Nộ · Lv." + sk.lv + ")") : ("Cần " + sk.no + " Nộ (Có " + th.no + ")"), sx + skW / 2, skY + 37, laDoc ? 9.5 : 11.5, duNo ? "#4ade80" : "#64748b", null, "center", skW - 10);
+      veChu(duNo ? ("⚡ SẴN SÀNG! (" + sk.noCan + " Nộ · Lv." + sk.cap + ")") : ("Cần " + sk.noCan + " Nộ (Có " + th.no + ")"), sx + skW / 2, skY + 37, laDoc ? 9.5 : 11.5, duNo ? "#4ade80" : "#64748b", null, "center", skW - 10);
     }
   }
 
@@ -1435,11 +1435,11 @@ function kichHoatSkillHero(idx) {
   }
   var sk = res.skill;
   var p = viTriSanDau();
-  st.skillFx = { loai: sk.loai, be: st.beHienTai, t: 0, max: 1.35 };
+  st.skillFx = { loai: sk.loai, be: st.beHienTai, t: 1.4, maxT: 1.4 };
   st.comboText = sk.ic + " " + sk.ten.toUpperCase() + "!";
   st.comboT = 2.0;
   st.rung = 0.85;
-  tieng(sk.loai === "hoa_than" ? "len-cap" : (sk.loai === "sao_bang" ? "set" : "suc-manh"));
+  tieng(sk.loai === "hoathan" ? "len-cap" : (sk.loai === "saobang" || sk.loai === "set" ? "set" : "suc-manh"));
 
   if (sk.loai === "khien") {
     if (st.tim < st.timMax) st.tim++;
@@ -1448,7 +1448,7 @@ function kichHoatSkillHero(idx) {
     noi(tenBe(st.beHienTai) + " bật " + sk.ten + " hồi phục và bảo vệ!");
     return;
   }
-  if (sk.loai === "hoa_than") {
+  if (sk.loai === "hoathan") {
     st.hoaThanLuot = 3;
     if (st.tim < st.timMax) st.tim++;
     themHat(p.hx, p.hy, 28, ["#fde047", "#ec4899", "#38bdf8"], 260);
@@ -1460,12 +1460,12 @@ function kichHoatSkillHero(idx) {
   // Kỹ năng sát thương trực tiếp (Bão Băng / Long Viêm / Mưa Sao Băng / Thiên Lôi) — XUYÊN PHÁ GIÁP BOSS!
   var th = TienHoaNV.thongTin(st.beHienTai);
   var lvB = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(st.beHienTai) : { dmgMult: 1 };
-  var stSkill = Math.round((sk.loai === "sao_bang" ? 18 : 13) * res.mult * th.atkMult * lvB.dmgMult * (st.hoaThanLuot > 0 ? 1.8 : 1));
+  var stSkill = Math.round(((sk.loai === "saobang" || sk.loai === "set") ? 18 : 13) * (sk.dmgHeSo || 2) * th.atkMult * lvB.dmgMult * (st.hoaThanLuot > 0 ? 1.8 : 1));
   if (st.bossGiap > 0) {
     st.bossGiap = 0;
     themSoBay("💥 PHÁ TAN HỘ THUẪN BOSS!", p.qx, p.qy - p.qCo * 0.55, "#e879f9", 26);
   }
-  if (sk.loai === "bang_hoa") st.bossDongBang = 2;
+  if (sk.loai === "bang" || sk.loai === "lua") st.bossDongBang = 2;
 
   var capTruoc = st.capDaMo;
   var sv = docDuLieuBe(st.beHienTai, maTuanHienTai);
@@ -1785,8 +1785,8 @@ function capNhat(dt) {
   if (st.heroGiut > 0) st.heroGiut = Math.max(0, st.heroGiut - dt * 3.0);
   if (st.comboT > 0) st.comboT = Math.max(0, st.comboT - dt);
   if (st.skillFx) {
-    st.skillFx.t += dt;
-    if (st.skillFx.t >= st.skillFx.max) st.skillFx = null;
+    st.skillFx.t -= dt;
+    if (st.skillFx.t <= 0) st.skillFx = null;
   }
 
   // Hat hieu ung

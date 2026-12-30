@@ -259,8 +259,8 @@
     var sk = res.skill;
     var th = TienHoaNV.thongTin(be);
     var lvB = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(be) : { dmgMult: 1 };
-    var dmg = Math.round(135 * res.mult * th.atkMult * lvB.dmgMult * (1 + G.dot * 0.1));
-    G.skillFx = { loai: be === "lucie" ? "bang_hoa" : "sao_bang", be: be, t: 0, max: 1.45 };
+    var dmg = Math.round(135 * (sk.dmgHeSo || 2) * th.atkMult * lvB.dmgMult * (1 + G.dot * 0.1));
+    G.skillFx = { loai: sk.loai, be: be, t: 1.45, maxT: 1.45 };
     G.flash = 0.6; G.rung = 0.55;
     G.danQuai = [];
     for (var i = 0; i < G.quai.length; i++) {
@@ -433,7 +433,7 @@
     G.t += dt;
     if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 1.8);
     if (G.rung > 0) G.rung = Math.max(0, G.rung - dt * 2.5);
-    if (G.skillFx) { G.skillFx.t += dt; if (G.skillFx.t >= G.skillFx.max) G.skillFx = null; }
+    if (G.skillFx) { G.skillFx.t -= dt; if (G.skillFx.t <= 0) G.skillFx = null; }
 
     for (var hi = G.hat.length - 1; hi >= 0; hi--) {
       var h = G.hat[hi];

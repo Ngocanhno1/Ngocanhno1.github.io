@@ -133,11 +133,13 @@
 
     var dsSk = SKILLS[b].map(function (sk) {
       var slv = Math.min(5, Math.max(1, st.skillLv[sk.id] || 1));
+      var nc = Math.max(1, sk.noCan - (slv >= 5 ? 1 : 0));
+      var hs = Number((sk.dmgHeSo + (slv - 1) * 0.35).toFixed(2));
       return {
         id: sk.id, ten: sk.ten, ic: sk.ic, loai: sk.loai, mau: sk.mau, moTa: sk.moTa,
-        cap: slv, noCan: Math.max(1, sk.noCan - (slv >= 5 ? 1 : 0)),
-        dmgHeSo: Number((sk.dmgHeSo + (slv - 1) * 0.35).toFixed(2)),
-        sanSang: ph.no >= Math.max(1, sk.noCan - (slv >= 5 ? 1 : 0))
+        cap: slv, lv: slv, noCan: nc, no: nc,
+        dmgHeSo: hs, mult: hs,
+        sanSang: ph.no >= nc
       };
     });
 
@@ -220,7 +222,7 @@
     var info = thongTin(b);
     var sk = info.skills[idx || 0];
     if (!sk) return { ok: false };
-    if (PHIEN[b].no < sk.noCan) return { ok: false, thieu: sk.noCan - PHIEN[b].no };
+    if (PHIEN[b].no < sk.noCan) return { ok: false, thieu: sk.noCan - PHIEN[b].no, can: sk.noCan - PHIEN[b].no };
     PHIEN[b].no -= sk.noCan;
     if (sk.loai === "khien") PHIEN[b].khienBonus += 1;
     if (sk.loai === "hoathan") PHIEN[b].hoaThanHet = Date.now() + 12000;
@@ -228,7 +230,7 @@
       if (root.HoiDap && root.HoiDap.tieng) root.HoiDap.tieng("len-cap");
       if (root.HoiDap && root.HoiDap.noi) root.HoiDap.noi((b === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " tung tuyệt chiêu " + sk.ten + "!");
     } catch (e) {}
-    return { ok: true, skill: sk, info: thongTin(b) };
+    return { ok: true, skill: sk, mult: sk.dmgHeSo, info: thongTin(b) };
   }
 
   // ==================== VẼ HÀO QUANG & CÁNH TIẾN HÓA 3D QUANH NHÂN VẬT ====================
@@ -480,6 +482,7 @@
           doiXu(BE_CUR, -gia, "Nâng cấp " + nc.ten);
           st.stats[stId] = cap + 1;
           luuState(BE_CUR, st);
+          if (root.LinhVat && root.LinhVat.capNhatDaiTrangChu) root.LinhVat.capNhatDaiTrangChu();
           try { if (root.HoiDap && root.HoiDap.tieng) root.HoiDap.tieng("len-cap"); } catch (er) {}
           moDienTienHoa(BE_CUR);
         }
