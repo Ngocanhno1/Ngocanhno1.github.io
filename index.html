@@ -92,8 +92,12 @@
   a.game:hover, a.game:focus-visible { transform: translate3d(0, -5px, 0) scale(1.025); border-color: var(--focus);
     box-shadow: 0 0 0 6px rgba(255, 183, 3, .32), 0 14px 0 rgba(43, 33, 64, .14), 0 22px 36px rgba(43, 33, 64, .22); z-index: 5; }
   .art { height: 210px; display: grid; place-items: center; font-size: 96px; position: relative; overflow: hidden; }
-  .art .badge { position: absolute; top: 12px; left: 12px; background: #fff; border-radius: 999px; padding: 2px 12px;
-    font-size: 15px; font-weight: 800; color: #e8590c; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+  .art .badge { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg,#fff,#fef08a); border: 2px solid #f59e0b; border-radius: 999px; padding: 2px 11px;
+    font-size: 13.5px; font-weight: 800; color: #b45309; box-shadow: 0 3px 0 rgba(0,0,0,.18); z-index: 4; }
+  .art .ribbon { position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg,#1e1b4b,#4338ca); border: 2px solid #fde047; border-radius: 999px; padding: 2px 10px;
+    font-size: 12.5px; font-weight: 800; color: #fde047; box-shadow: 0 3px 0 rgba(0,0,0,.22); z-index: 4; }
+  .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(180deg,transparent,rgba(15,23,42,.34)); pointer-events: none; z-index: 1; }
+  .art .gocMat { border-width: 3.5px; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
   .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
   .body h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; }
   .body p { margin: 0; font-size: 16px; line-height: 1.32; color: #5b5274; flex: 1; }
@@ -253,7 +257,9 @@
   html.tv-nhe header .sub { display: none !important; }
   html.tv-nhe header h1 { font-size: 30px !important; margin: 0 !important; }
   html.tv-nhe .hface { width: 42px !important; height: 42px !important; }
-  html.tv-nhe #ll-dai-nhiem-vu { margin: 6px auto !important; padding: 6px 12px !important; flex-wrap: nowrap !important; font-size: 16px !important; }
+  html.tv-nhe #ll-dai-linh-vat { margin: 5px auto !important; padding: 6px 12px !important; border-radius: 16px !important; }
+  html.tv-nhe #ll-dai-linh-vat button { padding: 5px 10px !important; font-size: 14px !important; }
+  html.tv-nhe #ll-dai-nhiem-vu { margin: 5px auto !important; padding: 5px 12px !important; flex-wrap: nowrap !important; font-size: 15px !important; }
   html.tv-nhe #ll-dai-nhiem-vu > span:first-child { display: none; }
   html.tv-nhe .filter-bar { margin: 4px auto !important; padding: 2px 0 !important; }
   html.tv-nhe .filter-bar button { font-size: 17px !important; padding: 6px 16px !important; min-height: 42px !important; }
@@ -281,10 +287,10 @@
 </head>
 <body>
 <header>
-  <div class="kids" aria-hidden="true"><img class="hface pink" src="img/lucie.webp" alt=""><span>🎮</span><img class="hface blue" src="img/lucas.webp" alt=""></div>
+  <div class="kids" aria-hidden="true"><img class="hface pink" src="img/lucie-3d.jpg" onerror="this.src='img/lucie.webp'" alt=""><span>🎮</span><img class="hface blue" src="img/lucas-3d.jpg" onerror="this.src='img/lucas.webp'" alt=""></div>
   <div class="header-text">
     <h1>Góc Trò Chơi Lucie &amp; Lucas</h1>
-    <p class="sub">Chọn một trò chơi để vừa chơi vừa học nhé!</p>
+    <p class="sub">Cùng 8 Linh Vật Thần Thú phiêu lưu — vừa chơi siêu cuốn vừa học siêu giỏi!</p>
     <p class="sub" style="font-size:.95em">Của chị <b data-hs="lucie.ten">Nguyễn Ngọc Tường San</b> (lớp <span data-hs="lucie.lop">3A6</span>) và em <b data-hs="lucas.ten">Nguyễn Ngọc Tường Minh</b> (lớp <span data-hs="lucas.lop">1A5</span>) · <span data-hs="truong">Trường TH&amp;THCS Chu Văn An</span></p>
   </div>
 </header>
@@ -296,7 +302,7 @@
 
 <script>
 /* DANH SÁCH TRÒ CHƠI — thêm game mới: thêm một dòng vào đây (game mới nhất để trên cùng) */
-const F = { lucie: "img/lucie.webp", lucas: "img/lucas.webp" };
+const F = { lucie: "img/lucie-3d.jpg", lucas: "img/lucas-3d.jpg" };
 const CUP_ICONS = ["🏆", "🥇", "⚡", "👑", "🌟", "💎", "🚀", "📖", "🐉", "🦄", "🪐", "🌈", "🌻", "🐬", "🦉", "🦁", "🐝", "✏️", "🌍", "🔍", "🎹", "🎈", "🏰", "🪁", "🐳", "☀️", "🌙", "🌳", "🧰", "🔢", "📝", "🔤", "🔥", "❄️", "🏡", "🎖️"];
 const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 // Cúp từng bé đã giành trong mỗi game (đọc thẳng từ dữ liệu game lưu trên máy này)
@@ -306,8 +312,8 @@ const CUPS = {
     return { n: ha.length || (w ? 1 : 0), icons: Array(Math.min(ha.length, 12)).fill("🏆"), note: "tuần này góp " + w + " câu đúng" + (ha.length ? " · hạ " + ha.length + " boss" : "") }; },
   hoichotet: c => { const o = readJSON("hoichotet_" + c) || {}, n = Object.values(o.sao || {}).reduce((a, b) => a + (+b || 0), 0);
     return { n: n || (o.tong ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🌸"), note: n + "/12 sao · " + (o.do || []).length + "/12 món trang trí nhà" }; },
-  phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/30 · " + n + " màn 3 sao" }; },
-  phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/30 · " + n + " trận 3 sao" }; },
+  phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/60 · " + n + " màn 3 sao" }; },
+  phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/60 · " + n + " trận 3 sao" }; },
   nongtrai: c => { const o = readJSON("nongtrai_" + c) || {}, now = Date.now(), chin = (o.o || []).filter(x => x && x.end <= now).length;
     return { n: o.cap ? 1 : 0, icons: [], note: "Cấp " + (o.cap || 1) + (chin ? " · 🥕 " + chin + " cây đã chín, vào thu hoạch!" : (o.o || []).some(Boolean) ? " · cây đang lớn" : "") }; },
   phocho: c => { const o = readJSON("phocho_" + c) || {}, n = o.cup || 0, h = (o.hu || {}).tietkiem || 0;
@@ -361,43 +367,43 @@ function cupsHTML(key) {
 }
 const BIA = (g, mau) => `url(games/${g}/bia.webp) center/cover, ${mau}`;
 const GAMES = [
-  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", isNew: true, cups: "bosstuan",
-    desc: "Mỗi tuần một con quái khổng lồ ngộ nghĩnh! Cả hai chị em trả lời đúng ở BẤT KỲ game nào cũng làm quái mất máu, vào đây ra đòn thì mạnh gấp đôi. Cùng góp sức hạ boss trước tối Chủ nhật để giành huy chương Đồng, Bạc, Vàng.",
-    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
-  { href: "games/hoi-cho-tet/", name: "Hội Chợ Tết", isNew: true, cups: "hoichotet",
+  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", isNew: true, rib: "🐉 6 CẤP THẦN THOẠI", cups: "bosstuan",
+    desc: "Mỗi tuần một quái khổng lồ với 6 cấp tới Thần Thoại & 5 vũ khí huyền thoại! Linh Vật bay hỗ trợ tăng tới +85% sát thương & tạo Khiên Băng đỡ đòn. Cùng góp sức hạ Boss nhận huy chương lấp lánh!",
+    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
+  { href: "games/hoi-cho-tet/", name: "Hội Chợ Tết", isNew: true, rib: "🏮 4 GIAN XUÂN 3D", cups: "hoichotet",
     desc: "Đi chợ Tết với 4 gian hàng: gói bánh chưng, xếp câu đối cùng ông đồ, hái lộc lì xì, bắn pháo hoa giao thừa. Gom xu để trang trí ngôi nhà đón Tết của riêng con!",
     tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("hoi-cho-tet", "#b3202a"), art: "" },
-  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", isNew: true, cups: "phatqua",
-    desc: "Lái xe tuần lộc bay qua đêm Giáng sinh, canh thật chuẩn để thả quà vào ống khói! Trả lời đúng được đầy túi quà và Quà Vàng. Sang Tết xe đổi thành chim én chở bánh chưng, lì xì.",
-    tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
-  { href: "games/phat-den/", name: "Sút Phạt Đền", isNew: true, cups: "phatden",
-    desc: "30 trận luân lưu với thủ môn gấu, hổ, bạch tuộc 6 tay! Trả lời đúng được Cú Sút Vàng, rồi bay người bắt bóng. Hai chị em đấu với nhau được: một bạn sút, một bạn bắt!",
-    tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
-  { href: "games/nong-trai/", name: "Nông Trại Của Em", isNew: true, cups: "nongtrai",
-    desc: "Mỗi con một nông trại riêng: gieo hạt, tưới nước, nuôi gà vịt bò cừu, giao hàng cho dân làng. Cây lớn cả khi tắt máy, mai vào lại là chín! Sang nhà chị, nhà em tưới giúp được thưởng cả hai.",
-    tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
-  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", cups: "thomo",
-    desc: "10 màn, 200 bài, mỗi bài một khung cảnh mới! Đào mỏ mở rương kho báu, cuối mỗi bài đánh BOSS bằng cách trả lời đúng câu hỏi. 30 cấp cuốc, 30 bộ trang phục: càng nâng cấp càng mạnh, càng nhanh!",
+  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", isNew: true, rib: "🎁 60 MÀN ULTRA-HD", cups: "phatqua",
+    desc: "60 màn lái xe tuần lộc 3D bay qua đêm Giáng sinh, thả hộp quà 3D & Quà Vàng vào ống khói! Linh Vật bay dẫn đường nới rộng ống khói & chắn mây dông siêu ngầu.",
+    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
+  { href: "games/phat-den/", name: "Sút Phạt Đền", isNew: true, rib: "⚽ 60 TRẬN SIÊU CÚP", cups: "phatden",
+    desc: "60 trận luân lưu kịch tính với thủ môn gấu, hổ, rồng, bạch tuộc 6 tay! Linh Vật tiếp sức Cú Sút Vàng & tăng thưởng Xu. Hai chị em đấu với nhau trực tiếp được luôn!",
+    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
+  { href: "games/nong-trai/", name: "Nông Trại Của Em", isNew: true, rib: "🌱 50 CẤP PHÚ HỘ", cups: "nongtrai",
+    desc: "50 cấp nông trại với cây quý hiếm, Khinh khí cầu & Lâu đài pha lê! Linh Vật bay cùng giúp tăng vọt xu thu hoạch. Cây lớn cả khi tắt máy, sang nhà chị/em tưới giúp được thưởng cả hai!",
+    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
+  { href: "games/tho-mo-nhi/", name: "Thợ Mỏ Nhí 3D", rib: "⛏️ 300 BÀI · 35 CUỐC", cups: "thomo",
+    desc: "15 màn, 300 bài đồ họa khối 3D Ultra-HD sáng bóng! Đào quặng quý mở rương kho báu, đấu 15 Boss rực lửa, nâng cấp 35 cấp cuốc & 30 bộ trang phục siêu mạnh!",
     tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(games/tho-mo-nhi/anh/bia.webp) center/cover, linear-gradient(180deg,#8fd3ff 0,#8fd3ff 30%,#5dbb3c 30%,#5dbb3c 36%,#8b5a2b 36%,#6b6b6b 62%,#2c2c3a 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
           <span class="em" style="font-size:30px;left:46%;top:140px">🪙</span>` },
-  { href: "games/pho-cho-nhi/", name: "Phố Chợ Nhí", cups: "phocho",
+  { href: "games/pho-cho-nhi/", name: "Phố Chợ Nhí", rib: "🏪 30 PHIÊN CHỢ", cups: "phocho",
     desc: "30 phiên chợ: đi chợ chọn quầy tiết kiệm nhất để nấu Mâm Cơm Việt Nam, rồi làm Chủ Sạp Tài Ba tính tiền cho khách. CIECAS kiếm được chia vào 3 hũ, Hũ Tiết Kiệm đổi quà thật cuối tuần!",
     tags: ["Tư duy chi tiêu", "Lucie lớp 3", "Lucas lớp 1", "Toán"], bg: "linear-gradient(180deg,#ffd6a5 0,#fff1d6 55%,#f4a261 55%,#e76f51 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏪</span><span class="em" style="font-size:34px;left:6%;top:18px">🧺</span>` },
-  { href: "games/ky-nang/", name: "Trường Kỹ Năng", cups: "kynang",
+  { href: "games/ky-nang/", name: "Trường Kỹ Năng", rib: "🏫 18 BÀI HỌC", cups: "kynang",
     desc: "18 bài học kỹ năng sống bằng truyện tranh có giọng kể: chào hỏi, cảm ơn xin lỗi, bình tĩnh khi giận, an toàn với người lạ, an toàn giao thông... Học xong làm bài kiểm tra ngay, trả lời đúng được thưởng CIECAS!",
     tags: ["Kỹ năng sống", "Lucie lớp 3", "Lucas lớp 1", "Học rồi kiểm tra"], bg: "linear-gradient(180deg,#8fd3ff 0,#d6f0ff 55%,#9be29b 55%,#5cbf5c 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏫</span><span class="em" style="font-size:34px;left:6%;top:18px">🤝</span>` },
-  { href: "games/dua-thuyen/", name: "Đua Thuyền Hai Chị Em", cups: "duathuyen",
-    desc: "Hai chị em chơi CÙNG LÚC trên một màn hình chia đôi: chị trả lời câu lớp 3 bên trái, em trả lời câu lớp 1 bên phải. Đúng thì thuyền tiến về Đảo Kẹo. Cùng về đích được Cúp đồng đội!",
+  { href: "games/dua-thuyen/", name: "Đua Thuyền Hai Chị Em", rib: "⛵ 50 HẢI TRÌNH 3D", cups: "duathuyen",
+    desc: "50 Hải trình & 15 mẫu Du thuyền Gara Ultra-HD! Hai chị em chơi CÙNG LÚC trên một màn hình chia đôi: chị trả lời câu lớp 3 bên trái, em trả lời câu lớp 1 bên phải để về Đảo Kẹo giành Cúp đồng đội!",
     tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#8fd8ff 0,#c9f0ff 35%,#3fb4e8 35%,#1e8ed1 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:16%;top:70px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:42%;top:118px" alt="Lucas">
           <span class="big" style="font-size:54px;right:8%;top:60px">🏝️</span><span class="em" style="font-size:34px;left:6%;top:20px">⛵</span>` },
-  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", cups: "duaxe",
-    desc: "Lái xe đua qua thành phố, đồng lúa, bờ biển, núi tuyết. Lái vào cổng có đáp án đúng để bật TURBO, vượt Thỏ Trắng, Cáo Cam, Gấu Nâu và về nhất!",
+  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", rib: "🏎️ 50 GIẢI SIÊU XE", cups: "duaxe",
+    desc: "50 Giải đua & 15 cấp Siêu xe 3D Ultra-HD sáng bóng! Bật TURBO vượt qua thành phố, đồng lúa, bờ biển, núi tuyết để về nhất và mở khóa siêu xe vũ trụ!",
     tags: ["Lucas lớp 1", "Lucie lớp 3", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#6ec6ff 0,#d8f1ff 42%,#3a3f4b 42%,#3a3f4b 100%)",
     art: `<span class="big" style="font-size:54px;left:8%;top:28px">🏎️</span><span class="big" style="font-size:48px;right:8%;top:26px">🏁</span>
           <span class="big" style="font-size:56px;left:42%;top:30px">🏆</span>
@@ -490,7 +496,7 @@ function renderGrid(autoFocusFirst) {
   list.forEach((g, i) => {
     const a = document.createElement("a");
     a.className = "game" + (g.cls ? " " + g.cls : ""); a.href = g.href; a.tabIndex = 0;
-    a.innerHTML = `<div class="art" style="background:${g.bg}">${g.isNew ? '<span class="badge" style="z-index:4">MỚI</span>' : ""}${g.art}</div>
+    a.innerHTML = `<div class="art" style="background:${g.bg}">${g.isNew ? '<span class="badge">MỚI</span>' : ""}${g.rib ? `<span class="ribbon">${g.rib}</span>` : ""}${g.art}</div>
       <div class="body"><h2>${g.name}</h2><p>${g.desc}</p>
       <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>${g.cups ? cupsHTML(g.cups) : ""}
       <span class="play">Chơi ngay ▶</span></div>`;
