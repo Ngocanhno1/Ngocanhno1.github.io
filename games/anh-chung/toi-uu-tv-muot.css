@@ -1,4 +1,4 @@
-/* TỐI ƯU HIỂN THỊ TOÀN KHO GAME: TV LG webOS + ĐIỆN THOẠI DI ĐỘNG + TỐC ĐỘ MƯỢT 60FPS */
+/* TỐI ƯU HIỂN THỊ TOÀN KHO GAME: TV LG webOS + ĐIỆN THOẠI DI ĐỘNG + TỐC ĐỘ MƯỢT (V2 - 29/12/2026) */
 
 /* 1. Ổn định khung hình toàn trang, chống tràn ngang trên điện thoại & giảm giật khi chạm */
 html, body {
@@ -15,7 +15,7 @@ html, body {
   animation: none !important;
 }
 
-/* 3. Khởi động êm: tạm dừng animation nặng 350ms đầu để TV vẽ xong giao diện trước -> hết giật cục */
+/* 3. Khởi động êm: tạm dừng animation nặng đầu phiên để TV vẽ xong giao diện trước */
 body.dang-khoi-dong *,
 body.dang-khoi-dong *::before,
 body.dang-khoi-dong *::after,
@@ -26,13 +26,20 @@ body.tab-an *::after {
   transition: none !important;
 }
 
-/* 4. Chế độ TV mượt (tự bật trên LG webOS / Smart TV): tắt backdrop-filter blur cực nặng GPU */
+/* 4. Chế độ TV mượt (tự bật trên LG webOS / Smart TV): tắt toàn bộ backdrop-filter & filter blur/drop-shadow cực nặng GPU */
+html.tv-nhe *,
+html.tv-nhe *::before,
+html.tv-nhe *::after,
 body.che-do-tv *,
 body.che-do-tv *::before,
 body.che-do-tv *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
 }
+html.tv-nhe a.game,
+html.tv-nhe .card,
 body.che-do-tv a.game,
 body.che-do-tv .card {
   will-change: auto !important;

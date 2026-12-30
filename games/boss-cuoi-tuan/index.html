@@ -7,12 +7,15 @@
 <script src="../anh-chung/che-do-tv.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/giong-noi.js"></script>
 <script src="../anh-chung/mat-that.js"></script>
 <script src="../anh-chung/vi-sao.js"></script>
 <script src="../anh-chung/hoi-dap.js"></script>
 <script src="../anh-chung/hinh-3d.js"></script>
+<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
+<script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <title>Boss Cuối Tuần</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -34,9 +37,9 @@ if (window.HoiDap && HoiDap.nap) HoiDap.nap(["trong-tran", "kiem", "lua", "set",
 var MOC_TUAN = new Date(2026, 0, 5, 0, 0, 0, 0).getTime();
 var MS_NGAY = 86400000;
 var MS_TUAN = 7 * MS_NGAY;
-var MOC_MAU = [60, 160, 320];
-var TEN_CAP = ["Đồng", "Bạc", "Vàng"];
-var MAU_CAP = ["#cd7f32", "#cbd5e1", "#fbbf24"];
+var MOC_MAU = [60, 160, 320, 520, 780];
+var TEN_CAP = ["Đồng", "Bạc", "Vàng", "Bạch Kim", "Huyền Thoại"];
+var MAU_CAP = ["#cd7f32", "#cbd5e1", "#fbbf24", "#38bdf8", "#e879f9"];
 var MAX_HAT = window.CHE_DO_TV ? 24 : 60;
 
 var DS_HINH = [
@@ -242,6 +245,8 @@ function tinhSatThuongTuan() {
 }
 
 function layCapTuTong(tong) {
+  if (tong >= MOC_MAU[4]) return 5;
+  if (tong >= MOC_MAU[3]) return 4;
   if (tong >= MOC_MAU[2]) return 3;
   if (tong >= MOC_MAU[1]) return 2;
   if (tong >= MOC_MAU[0]) return 1;
@@ -263,7 +268,11 @@ function ghiCapHaChoCaHai(maTuan, capMoi) {
     }
     if (!timThay) d.ha.push({w: maTuan, cap: capMoi});
     ghiJSON("bosstuan_" + be, d);
+    if (window.ViSao && typeof ViSao.cong === "function") {
+      try { ViSao.cong(be, capMoi * 8, "Hạ Boss cấp " + (TEN_CAP[capMoi - 1] || capMoi)); } catch (e) {}
+    }
   }
+  if (window.NhacNen && typeof NhacNen.chucMung === "function") NhacNen.chucMung();
 }
 
 function layBoSuuTap() {
@@ -438,6 +447,19 @@ function veMatTron(be, x, y, r) {
 }
 
 function veNhanVat(be, x, y, co, nhun) {
+  if (window.DoHoa && DoHoa.veHiepSi) {
+    var ph = "idle", atkT = 0;
+    if (st.man === "canh") { ph = "charge"; atkT = Math.min(1, st.canhTime * 1.4); }
+    else if (st.man === "dien" && st.dienLoai === "danh") {
+      var pr = Math.min(1, st.dienT / st.dienMax);
+      if (pr < 0.24) { ph = "charge"; atkT = pr / 0.24; }
+      else if (pr < 0.72) { ph = "lunge"; atkT = (pr - 0.24) / 0.48; }
+    } else if (st.man === "dien" && st.dienLoai === "anmung") { ph = "win"; }
+    else if (st.heroGiut > 0.08) { ph = "hurt"; }
+    var donM = DS_DON[st.chonDon] ? DS_DON[st.chonDon].mau : "#38bdf8";
+    DoHoa.veHiepSi(ctx, { be: be, x: x, y: y + (nhun || 0), co: co, t: st.t, giut: st.heroGiut, phase: ph, attackT: atkT, chiMang: st.dienChiMang, mauDon: donM });
+    return;
+  }
   ctx.save();
   ctx.translate(x, y + (nhun || 0));
   var laChi = be === "lucie";
@@ -538,6 +560,18 @@ function veNenLauDai() {
   bgCanvas.width = Math.max(1, Math.round(W * dpr)); bgCanvas.height = Math.max(1, Math.round(H * dpr));
   bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   var c = bgCtx, q = quaiHienTai, S = Math.min(W, H), i, g;
+  if (window.DoHoa) {
+    DoHoa.taiAnh("nen_boss", "anh/nen-lau-dai.jpg", function () { bgDirty = true; });
+    DoHoa.taiAnh("hiepSi_lucie", "anh/lucie-hiep-si.png");
+    DoHoa.taiAnh("hiepSi_lucas", "anh/lucas-hiep-si.png");
+    if (q && q.ma === "1f98d") DoHoa.taiAnh("boss_1f98d", "anh/boss-1f98d.png");
+    var imNen = DoHoa.sanSang("nen_boss");
+    if (imNen) {
+      DoHoa.veAnhCover(c, imNen, W, H, q.troi[0], 0.2, 0.34);
+      bgDirty = false;
+      return;
+    }
+  }
   g = c.createLinearGradient(0, 0, 0, H * 0.72); g.addColorStop(0, q.troi[1]); g.addColorStop(0.45, q.troi[0]); g.addColorStop(1, phaMau(q.nui, 0.5)); c.fillStyle = g; c.fillRect(0, 0, W, H);
   c.fillStyle = "#fff"; for (i = 0; i < 70; i++) { c.globalAlpha = 0.35 + (i % 5) * 0.13; c.beginPath(); c.arc(((i * 197 + 43) % 1000) / 1000 * W, ((i * 131 + 19) % 1000) / 1000 * H * 0.5, 0.8 + i % 3 * 0.7, 0, 6.3); c.fill(); } c.globalAlpha = 1;
   // trăng có quầng sáng
@@ -629,40 +663,39 @@ function themSoBay(text, x, y, mau, co) {
 function veThanhMau3Doan(x, y, w, h) {
   var tong = st.tong;
   var cap = st.capDaMo;
-  var tieuDe = cap >= 3
-    ? "ĐÃ HẠ CẢ 3 CẤP! Tổng sát thương: " + tong
+  var tieuDe = cap >= 5
+    ? "👑 ĐÃ HẠ CẢ 5 CẤP HUYỀN THOẠI! Tổng sát thương: " + tong
     : "Cấp " + TEN_CAP[cap] + " (" + tong + " / " + MOC_MAU[cap] + ")";
 
-  // Khung nen
-  ctx.fillStyle = "rgba(15,23,42,0.84)";
-  veBoGoc(ctx, x - 8, y - 30, w + 16, h + 42, 16);
+  // Khung nen RPG vien vang sang ro tren TV
+  ctx.fillStyle = "rgba(10,15,34,0.88)";
+  veBoGoc(ctx, x - 10, y - 32, w + 20, h + 46, 18);
   ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.28)";
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 3;
   ctx.stroke();
 
   veChu(tieuDe, x + w / 2, y - 14, laDoc ? 17 : 20, "#fef08a", "#0f172a", "center", w);
 
   // 3 doan: Dong (0-60), Bac (60-160), Vang (160-320)
-  var tiLe = [0.25, 0.35, 0.40];
-  var mocTruoc = [0, 60, 160];
-  var mocSau = [60, 160, 320];
+  var tiLe = [0.16, 0.19, 0.21, 0.22, 0.22];
+  var mocTruoc = [0, 60, 160, 320, 520];
+  var mocSau = [60, 160, 320, 520, 780];
+  var barCols = ["#f97316", "#94a3b8", "#eab308", "#38bdf8", "#d946ef"];
   var curX = x;
-  for (var i = 0; i < 3; i++) {
-    var sw = w * tiLe[i] - (i < 2 ? 4 : 0);
-    // Nen thanh
+  for (var i = 0; i < 5; i++) {
+    var sw = w * tiLe[i] - (i < 4 ? 4 : 0);
     ctx.fillStyle = "#1e293b";
     veBoGoc(ctx, curX, y, sw, h, 8);
     ctx.fill();
-    // Phan con lai hoac da danh
     var tu = mocTruoc[i], den = mocSau[i];
     var daDanh = Math.max(0, Math.min(1, (tong - tu) / (den - tu)));
     var conLai = 1 - daDanh;
     if (conLai > 0) {
-      ctx.fillStyle = i === 0 ? "#f97316" : (i === 1 ? "#38bdf8" : "#eab308");
+      ctx.fillStyle = barCols[i];
       veBoGoc(ctx, curX, y, Math.max(8, sw * conLai), h, 8);
       ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.26)";
+      ctx.fillStyle = "rgba(255,255,255,0.28)";
       ctx.fillRect(curX + 4, y + 3, Math.max(0, sw * conLai - 8), h * 0.3);
     }
     ctx.strokeStyle = MAU_CAP[i];
@@ -670,7 +703,7 @@ function veThanhMau3Doan(x, y, w, h) {
     veBoGoc(ctx, curX, y, sw, h, 8);
     ctx.stroke();
 
-    veChu(TEN_CAP[i], curX + sw / 2, y + h / 2, laDoc ? 13 : 15, "#fff", "#0f172a", "center", sw - 6);
+    veChu(TEN_CAP[i], curX + sw / 2, y + h / 2, laDoc ? 11 : 13, "#fff", "#0f172a", "center", sw - 4);
     curX += sw + 4;
   }
 }
@@ -685,6 +718,31 @@ function veQuai(x, y, coGoc, hienBongThoai, anMung) {
     dx = Math.sin(st.quaiGiut * 45) * 16;
     dy = -st.quaiGiut * 14;
     goc = 0.16 * st.quaiGiut;
+  }
+  if (window.DoHoa && DoHoa.veBossCaoCap) {
+    DoHoa.veBossCaoCap(ctx, { ma: quaiHienTai.ma, x: x, y: y, co: co, t: st.t, cap: cap, giut: st.quaiGiut, flash: st.quaiFlash, anMung: anMung, chargeT: st.man === "do" ? Math.max(0, 1 - st.doR) : 0, mauDon: quaiHienTai.mauDon });
+    ctx.save();
+    ctx.translate(x + dx, y + dy);
+    if (anMung) {
+      veHinh3D("1f3c6", -co * 0.42, co * 0.14, co * 0.42, -0.15, false);
+      veHinh3D("1f31f", co * 0.4, -co * 0.35, co * 0.28, st.t * 2, false);
+    }
+    if (hienBongThoai && (anMung || (st.thoaiT % 6.5) < 3.6)) {
+      var cau = anMung ? "Xin lỗi hai bạn! Mình làm bạn hiền nhé, tặng cúp nè!" : quaiHienTai.cau[st.thoaiIdx % quaiHienTai.cau.length];
+      var cc = laDoc ? 18 : 23, benPhai = !laDoc && !anMung && st.man === "cho";
+      var bw = laDoc ? Math.min(W - 40, 330) : (benPhai ? Math.min(290, W - x - co * 0.42 - 40) : 380), dongs = chiaDong(cau, cc, bw - 34), bh = dongs.length * (cc + 7) + 24;
+      var bx = benPhai ? co * 0.44 + 16 : -bw / 2, by = benPhai ? -co * 0.42 : -co * 0.5 - bh - 6;
+      if (x + bx < 14) bx = 14 - x;
+      if (x + bx + bw > W - 14) bx = W - 14 - bw - x;
+      if (y + by < (laDoc ? 172 : 78)) by = (laDoc ? 172 : 78) - y;
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); if (benPhai) { ctx.moveTo(bx + 6, by + bh * 0.45); ctx.lineTo(bx - 20, by + bh * 0.75); ctx.lineTo(bx + 6, by + bh * 0.8); } else { ctx.moveTo(-12, by + bh - 4); ctx.lineTo(0, by + bh + 16); ctx.lineTo(16, by + bh - 4); } ctx.closePath(); ctx.fill(); ctx.stroke();
+      veBoGoc(ctx, bx, by, bw, bh, 18); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); if (benPhai) ctx.rect(bx + 2, by + bh * 0.45 + 2, 8, bh * 0.33); else ctx.rect(-10, by + bh - 6, 24, 6); ctx.fill();
+      for (var ln = 0; ln < dongs.length; ln++) veChu(dongs[ln], bx + bw / 2, by + 12 + (ln + 0.5) * (cc + 7), cc, "#0f172a", null, "center", bw - 22);
+    }
+    ctx.restore();
+    return;
   }
 
   ctx.save();
@@ -986,31 +1044,11 @@ function veTranDanh() {
   veQuai(p.qx, p.qy, p.qCo, anMung, anMung);
   veNhanVat(st.beHienTai, p.hx - st.heroGiut * 22, p.hy, p.hCo, nhun);
 
-  // Hieu ung don danh trong man dien
+  // Hieu ung don danh 3 pha sac net (Kiem / Cau Lua / Sam Set - 0 shadowBlur)
   if (st.man === "dien" && st.dienLoai === "danh") {
     var prog = Math.min(1, st.dienT / st.dienMax);
-    var don = DS_DON[st.dienDonIdx];
-    if (prog < 0.55) {
-      var k = prog / 0.55;
-      var ex = p.hx + (p.qx - p.hx) * k;
-      var ey = p.hy - p.hCo * 0.1 + (p.qy - p.hy) * k;
-      if (st.dienDonIdx === 2) {
-        // Sam set tu troi giang xuong
-        ctx.strokeStyle = "#fef08a";
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.moveTo(p.qx - 20, 40);
-        ctx.lineTo(p.qx + 22, p.qy * 0.5);
-        ctx.lineTo(p.qx - 16, p.qy * 0.78);
-        ctx.lineTo(p.qx, p.qy);
-        ctx.stroke();
-        veHinh3D("26a1", p.qx, p.qy - 20, p.qCo * 0.55, 0, false);
-      } else {
-        veHinh3D(don.ma, ex, ey, p.hCo * (0.55 + k * 0.3), k * 4, false);
-      }
-    } else if (prog < 0.85) {
-      var noSc = p.qCo * (0.5 + (prog - 0.55) * 1.6);
-      veHinh3D("1f4a5", p.qx, p.qy, noSc, 0, false);
+    if (window.DoHoa && DoHoa.veDonTanCong) {
+      DoHoa.veDonTanCong(ctx, { donIdx: st.dienDonIdx, k: prog, hx: p.hx, hy: p.hy, qx: p.qx, qy: p.qy, qCo: p.qCo, chiMang: st.dienChiMang, W: W, H: H });
     }
   }
 
@@ -1145,19 +1183,12 @@ function veDoDon(p) {
   var rChuan = laDoc ? 42 : 52;
   var rHien = rChuan * (0.45 + st.doR * 2.1);
 
-  // Vung do chuan mau xanh
-  ctx.strokeStyle = "rgba(74,222,128,0.85)";
-  ctx.lineWidth = 10;
-  ctx.beginPath();
-  ctx.arc(sx, sy, rChuan, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Vong thu nho
-  ctx.strokeStyle = "#fde047";
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.arc(sx, sy, rHien, 0, Math.PI * 2);
-  ctx.stroke();
+  if (window.DoHoa && DoHoa.veKhienNangLuong) {
+    DoHoa.veKhienNangLuong(ctx, sx, sy, rChuan, rHien, st.doThanhCong);
+  } else {
+    ctx.strokeStyle = "rgba(74,222,128,0.85)"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(sx, sy, rChuan, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(sx, sy, rHien, 0, Math.PI * 2); ctx.stroke();
+  }
 
   veHinh3D("1f6e1", sx, sy, rChuan * 1.15, 0, false);
 
@@ -1444,6 +1475,7 @@ function ketThucTran() {
 function capNhat(dt) {
   if (window.HoiDap && HoiDap.dangMo) return;
   if (choChonBe) return;
+  if (st.hitstop > 0) { st.hitstop = Math.max(0, st.hitstop - dt); return; }
 
   st.t += dt;
   st.thoaiT += dt;
@@ -1504,12 +1536,13 @@ function capNhat(dt) {
       if (prog < 0.4) st.heroX = (prog / 0.4) * (laDoc ? 44 : 90);
       else st.heroX = Math.max(0, (1 - (prog - 0.4) / 0.4) * (laDoc ? 44 : 90));
 
-      // Thoi diem don trung quai
-      if (truoc < st.dienMax * 0.52 && st.dienT >= st.dienMax * 0.52) {
+      // Thoi diem don trung quai (khop pha no 0.62 + dung khung hitstop tao cam giac danh cuc da!)
+      if (truoc < st.dienMax * 0.62 && st.dienT >= st.dienMax * 0.62) {
         st.quaiGiut = 1.0;
         st.quaiFlash = 1.0;
+        st.hitstop = st.dienChiMang ? 0.08 : 0.05;
         tieng("trung-don"); tieng("quai-dau", {sau: 0.06, to: st.dienChiMang ? 1 : 0.8});
-        st.rung = st.dienChiMang ? 0.7 : 0.4;
+        st.rung = st.dienChiMang ? 0.92 : 0.55;
         var mauH = [DS_DON[st.dienDonIdx].mau, "#fde047", "#ffffff"];
         themHat(p.qx, p.qy, st.dienChiMang ? 24 : 14, mauH, st.dienChiMang ? 300 : 210);
         var txt = (st.dienChiMang ? "CHÍ MẠNG -" : "-") + st.dienDmg;
@@ -1531,12 +1564,15 @@ function ve() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.save();
   if (st.rung > 0) {
-    var rx = (Math.random() - 0.5) * 18 * st.rung;
-    var ry = (Math.random() - 0.5) * 14 * st.rung;
-    ctx.translate(rx, ry);
+    var rk = (window.DoHoa && DoHoa.tinhRungLoXo) ? DoHoa.tinhRungLoXo(st.rung, st.t) : { x: (Math.random() - 0.5) * 18 * st.rung, y: (Math.random() - 0.5) * 14 * st.rung };
+    ctx.translate(rk.x, rk.y);
   }
 
   ctx.drawImage(bgCanvas, 0, 0, W, H);
+  if (window.DoHoa && DoHoa.veHatNen) {
+    if (!st._hatNen) st._hatNen = DoHoa.taoHatNen("domdom", W, H);
+    DoHoa.veHatNen(ctx, st._hatNen, 0.016, W, H, st.t);
+  }
 
   if (st.man === "cho") vePhongCho();
   else if (st.man === "bst") veBoSuuTap();

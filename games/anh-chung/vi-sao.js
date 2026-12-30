@@ -45,6 +45,7 @@
     nongtrai: function (c) { return Math.floor(((rd("nongtrai_" + c) || {}).cap || 1) / 3); },
     phocho: function (c) { return (rd("phocho_" + c) || {}).cup || 0; },
     kynang: function (c) { return (rd("kynang_" + c) || {}).cup || 0; },
+    duathuyen: function (c) { return (rd("duaThuyen_" + c) || {}).dongDoi || 0; },
     duoihinh: function (c) { return Math.floor(((rd("dhbc_" + c) || {}).giai || []).length / 10); }
   };
 

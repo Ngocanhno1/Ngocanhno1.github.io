@@ -107,112 +107,50 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  // BỘ 3 BANNER CỔNG GAME LỚN CỐ ĐỊNH VĨNH VIỄN (V11 — Không bao giờ tự ẩn, luôn nổi bật trên TV LG & iPhone, hỗ trợ điều khiển Lên/Xuống/Trái/Phải)
-  if ((location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) && location.pathname.indexOf("/games/") === -1 && !/thanh-tich|trang-thai|theo-doi/.test(location.pathname)) {   // chỉ trang chủ, không chèn vào trong game
-    function chenCongGameOnThiHK1() {
-      // Xóa trạng thái ẩn cũ để đảm bảo 3 banner luôn hiện cố định
-      try { localStorage.removeItem("ll_an_onthi_hk1"); } catch (e) {}
-
-      if (!document.getElementById("ll-portal-onthi-css")) {
+  // GÓC NHỎ LƯU TRỮ: ÔN TẬP HỌC KỲ (gọn 1 hàng cuối trang chủ, không chiếm màn hình đầu trang)
+  if ((location.pathname === "/" || /\/index\.html$/i.test(location.pathname)) && location.pathname.indexOf("/games/") === -1 && !/thanh-tich|trang-thai|theo-doi/.test(location.pathname)) {
+    function chenGocOnTapHocKy() {
+      var oldPortal = document.getElementById("ll-portal-onthi-hk1");
+      if (oldPortal && oldPortal.parentNode) oldPortal.parentNode.removeChild(oldPortal);
+      if (!document.getElementById("ll-goc-on-tap-hk-css")) {
         var st = document.createElement("style");
-        st.id = "ll-portal-onthi-css";
+        st.id = "ll-goc-on-tap-hk-css";
         st.textContent = [
-          "#ll-portal-onthi-hk1 { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 25 !important; max-width: 1280px; margin: 12px auto 18px; padding: 20px 22px; border-radius: 28px; background: linear-gradient(145deg, #0f172a, #1e1b4b 55%, #1e3a8a); border: 4px solid #facc15; box-shadow: 0 18px 44px rgba(0,0,0,0.48); font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; }",
-          "#ll-portal-onthi-hk1 .pt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }",
-          "#ll-portal-onthi-hk1 .pt-title { font-size: clamp(21px, 2.4vw, 30px); font-weight: 900; color: #fef08a; letter-spacing: 0.3px; text-shadow: 0 3px 10px rgba(0,0,0,0.5); }",
-          "#ll-portal-onthi-hk1 .pt-badge { background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 900; border: 2px solid #fde047; }",
-          "#ll-portal-onthi-hk1 .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }",
-          "@media (max-width: 820px) { #ll-portal-onthi-hk1 .pt-grid { grid-template-columns: 1fr; } #ll-portal-onthi-hk1 { padding: 16px; } }",
-          "#ll-portal-onthi-hk1 a.pt-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 205px; padding: 20px 22px; border-radius: 24px; text-decoration: none; color: #fff; border: 3px solid rgba(255,255,255,0.45); box-shadow: 0 12px 28px rgba(0,0,0,0.42); transition: transform 0.16s ease, box-shadow 0.16s ease; }",
-          "#ll-portal-onthi-hk1 a.pt-card.c-lucie { background: linear-gradient(145deg, #be185d, #db2777 52%, #7e22ce); border-color: #f9a8d4; }",
-          "#ll-portal-onthi-hk1 a.pt-card.c-lucas { background: linear-gradient(145deg, #0369a1, #0284c7 52%, #0d9488); border-color: #7dd3fc; }",
-          "#ll-portal-onthi-hk1 a.pt-card.c-exam  { background: linear-gradient(145deg, #b45309, #dc2626 52%, #7c2d12); border-color: #fde047; }",
-          "#ll-portal-onthi-hk1 a.pt-card:focus, #ll-portal-onthi-hk1 a.pt-card:focus-visible, #ll-portal-onthi-hk1 a.pt-card:hover { outline: 6px solid #fde047 !important; outline-offset: 4px !important; transform: scale(1.045) !important; box-shadow: 0 0 0 12px rgba(250,204,21,0.38), 0 18px 40px rgba(0,0,0,0.6) !important; z-index: 30; }",
-          "#ll-portal-onthi-hk1 .pt-row { display: flex; align-items: center; gap: 14px; }",
-          "#ll-portal-onthi-hk1 .pt-av { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #fde047; flex-shrink: 0; background: #0f172a; display:flex; align-items:center; justify-content:center; font-size:38px; }",
-          "#ll-portal-onthi-hk1 .pt-name { font-size: clamp(20px, 2vw, 25px); font-weight: 900; line-height: 1.2; }",
-          "#ll-portal-onthi-hk1 .pt-sub { font-size: clamp(13.5px, 1.25vw, 16px); opacity: 0.96; line-height: 1.4; font-weight: 600; margin-top: 4px; }",
-          "#ll-portal-onthi-hk1 .pt-cta { display: inline-block; align-self: flex-start; background: #fef08a; color: #1e1b4b; font-weight: 900; padding: 10px 18px; border-radius: 14px; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }"
+          "#ll-goc-on-tap-hk { max-width: 1280px; margin: 22px auto 6px; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,0.95); border: 2px solid #cbd5e1; box-shadow: 0 4px 0 #cbd5e1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: 'Baloo 2', 'Segoe UI', system-ui, sans-serif; color: #1e293b; }",
+          "#ll-goc-on-tap-hk .hk-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }",
+          "#ll-goc-on-tap-hk .hk-tag { display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 800; }",
+          "#ll-goc-on-tap-hk .hk-title { font-size: 17px; font-weight: 800; color: #1e1b4b; }",
+          "#ll-goc-on-tap-hk .hk-sub { font-size: 13.5px; color: #64748b; font-weight: 600; }",
+          "#ll-goc-on-tap-hk .hk-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
+          "#ll-goc-on-tap-hk a.hk-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 800; color: #fff; transition: transform 0.12s ease; }",
+          "#ll-goc-on-tap-hk a.hk-btn.c-lucie { background: linear-gradient(135deg, #db2777, #9333ea); box-shadow: 0 3px 0 #831843; }",
+          "#ll-goc-on-tap-hk a.hk-btn.c-lucas { background: linear-gradient(135deg, #0284c7, #0d9488); box-shadow: 0 3px 0 #075985; }",
+          "#ll-goc-on-tap-hk a.hk-btn.c-battle { background: linear-gradient(135deg, #d97706, #dc2626); box-shadow: 0 3px 0 #991b1b; }",
+          "#ll-goc-on-tap-hk a.hk-btn:hover, #ll-goc-on-tap-hk a.hk-btn:focus { outline: 4px solid #facc15; outline-offset: 2px; transform: translateY(-1px); }"
         ].join("\n");
         (document.head || document.documentElement).appendChild(st);
       }
-
-      var existing = document.getElementById("ll-portal-onthi-hk1");
-      if (existing) return;
-
-      var wrap = document.createElement("section");
-      wrap.id = "ll-portal-onthi-hk1";
-      wrap.innerHTML = [
-        '<div class="pt-head">',
-        '  <div class="pt-title">🏆 ĐẤU TRƯỜNG ÔN THI HỌC KÌ I — V3 (ĐÁNH BOSS &amp; XU CIECAS)</div>',
-        '  <span class="pt-badge">🔥 MỚI: ĐẤU 2 NGƯỜI &amp; TOÁN VÔ HẠN</span>',
-        '</div>',
-        '<div class="pt-grid">',
-        '  <a class="pt-card c-lucie" tabindex="0" href="/games/on-thi-hk1/index.html?be=lucie">',
-        '    <div class="pt-row"><img class="pt-av" src="/img/lucie.webp" alt="Lucie"><div><div class="pt-name">🐉 ÔN THI LỚP 3 — LUCIE</div><div class="pt-sub">Đánh Boss 4 môn • Toán Vô Hạn • 6 bài đọc &amp; TLV • Cộng Xu CIECAS</div></div></div>',
-        '    <span class="pt-cta">▶ Vào đấu trường Lucie</span>',
-        '  </a>',
-        '  <a class="pt-card c-lucas" tabindex="0" href="/games/on-thi-hk1/index.html?be=lucas">',
-        '    <div class="pt-row"><img class="pt-av" src="/img/lucas.webp" alt="Lucas"><div><div class="pt-name">🚀 ÔN THI LỚP 1 — LUCAS</div><div class="pt-sub">Đánh Boss 6 môn • Toán Vô Hạn • Global Success 1 • Cộng Xu CIECAS</div></div></div>',
-        '    <span class="pt-cta">▶ Vào đấu trường Lucas</span>',
-        '  </a>',
-        '  <a class="pt-card c-exam" tabindex="0" href="/games/on-thi-hk1/index.html?mode=battle">',
-        '    <div class="pt-row"><div class="pt-av">⚔️</div><div><div class="pt-name">⚔️ ĐẤU TRƯỜNG CHỊ EM</div><div class="pt-sub">Lucie (Lớp 3) đấu Lucas (Lớp 1) ngay trên TV • Giành Vương Miện + Xu!</div></div></div>',
-        '    <span class="pt-cta">🔥 Thi đấu 2 người ngay</span>',
-        '  </a>',
-        '</div>'
-      ].join("");
-
-      // Luôn đặt ngay phía trên #grid (sau #ll-dai-nhiem-vu nếu có) để không bị đẩy xuống hay ẩn mất
-      var gridEl = document.getElementById("grid") || document.querySelector("main, .grid");
-      if (gridEl && gridEl.parentNode) gridEl.parentNode.insertBefore(wrap, gridEl);
-      else if (document.body) document.body.insertBefore(wrap, document.body.firstChild);
-
-      // Giữ trọng tâm đầu trang để trên TV LG vừa mở là thấy ngay 3 Banner lớn và chọn được bằng Remote
-      setTimeout(function () {
-        var firstCard = wrap.querySelector("a.pt-card");
-        if (firstCard && (document.documentElement.classList.contains("che-do-tv") || window.innerWidth >= 1100)) {
-          try { firstCard.focus({ preventScroll: false }); window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) {}
-        }
-      }, 450);
-
-      // Điều hướng Remote TV 2 chiều hoàn chỉnh giữa 3 Banner và #grid phía dưới
-      if (!window.__llPortalKeyBound) {
-        window.__llPortalKeyBound = true;
-        document.addEventListener("keydown", function (e) {
-          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
-          var portal = document.getElementById("ll-portal-onthi-hk1");
-          if (!portal) return;
-          var cards = Array.prototype.slice.call(portal.querySelectorAll("a.pt-card"));
-          if (!cards.length) return;
-          var active = document.activeElement;
-          var idx = cards.indexOf(active);
-
-          if (idx !== -1) {
-            if (e.key === "ArrowRight" && idx < cards.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); cards[idx + 1].focus(); }
-            else if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); e.stopImmediatePropagation(); cards[idx - 1].focus(); }
-            else if (e.key === "ArrowDown") {
-              var firstGame = document.querySelector("#grid a, #grid button, main a");
-              if (firstGame) { e.preventDefault(); e.stopImmediatePropagation(); firstGame.focus(); firstGame.scrollIntoView({ behavior: "smooth", block: "center" }); }
-            }
-            return;
-          }
-          // Khi đang ở hàng đầu của #grid mà bấm Lên -> nhảy thẳng lên 3 Banner Ôn Thi
-          if (e.key === "ArrowUp" && active && active.closest && active.closest("#grid")) {
-            var r = active.getBoundingClientRect();
-            var pr = portal.getBoundingClientRect();
-            if (r.top - pr.bottom < 220) {
-              e.preventDefault(); e.stopImmediatePropagation();
-              cards[0].focus();
-              portal.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          }
-        }, true);
-      }
+      if (document.getElementById("ll-goc-on-tap-hk")) return;
+      var sec = document.createElement("section");
+      sec.id = "ll-goc-on-tap-hk";
+      sec.setAttribute("aria-label", "Góc lưu trữ Ôn tập Học kỳ");
+      sec.innerHTML =
+        '<div class="hk-info">' +
+          '<span class="hk-tag">📚 Góc lưu trữ</span>' +
+          '<span class="hk-title">Ôn tập Học kỳ</span>' +
+          '<span class="hk-sub">Lưu trọn bộ đề cương, Toán vô hạn &amp; Đấu 2 người (giữ nguyên sao &amp; huy hiệu)</span>' +
+        '</div>' +
+        '<div class="hk-links">' +
+          '<a class="hk-btn c-lucie" tabindex="0" href="/games/on-thi-hk1/index.html?be=lucie">Lucie lớp 3</a>' +
+          '<a class="hk-btn c-lucas" tabindex="0" href="/games/on-thi-hk1/index.html?be=lucas">Lucas lớp 1</a>' +
+          '<a class="hk-btn c-battle" tabindex="0" href="/games/on-thi-hk1/index.html?mode=battle">⚔️ Đấu chị em</a>' +
+        '</div>';
+      var footer = document.querySelector("footer");
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
+      else if (document.body) document.body.appendChild(sec);
     }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chenCongGameOnThiHK1);
-    else chenCongGameOnThiHK1();
-    window.addEventListener("load", chenCongGameOnThiHK1);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chenGocOnTapHocKy);
+    else chenGocOnTapHocKy();
+    window.addEventListener("load", chenGocOnTapHocKy);
   }
 })();

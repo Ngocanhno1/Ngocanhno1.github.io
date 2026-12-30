@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script src="/games/anh-chung/tuong-thich.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nhật Ký & Tiến Độ Tự Động — ngocanhno1.github.io</title>
@@ -26,6 +27,9 @@
     .chip.part { background: #92400e; color: #fde68a; }
     .logbox { background: #020617; border-radius: 12px; padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.55; max-height: 360px; overflow: auto; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
   </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 </head>
 <body>
   <div class="wrap">
@@ -80,14 +84,16 @@
         var kn = Array.isArray(res[1]) ? res[1] : [];
         var nk = res[2];
 
-        var stTot = (nk && nk.tong_sach_truyen) || 183;
-        var knTot = (nk && nk.tong_ky_nang) || 30;
+        var stTot = Math.max((nk && nk.tong_sach_truyen) || 280, st.length);
+        var knTot = Math.max((nk && nk.tong_ky_nang) || 91, kn.length);
+        var stPct = stTot ? Math.min(100, Math.round(st.length * 100 / stTot)) : 0;
+        var knPct = knTot ? Math.min(100, Math.round(kn.length * 100 / knTot)) : 0;
         document.getElementById("v-st").textContent = st.length + " / " + stTot;
-        document.getElementById("b-st").style.width = Math.min(100, Math.round(st.length * 100 / stTot)) + "%";
-        document.getElementById("s-st").textContent = Math.round(st.length * 100 / stTot) + "% hoàn thành";
+        document.getElementById("b-st").style.width = stPct + "%";
+        document.getElementById("s-st").textContent = stPct + "% hoàn thành";
 
         document.getElementById("v-kn").textContent = kn.length + " / " + knTot;
-        document.getElementById("b-kn").style.width = Math.min(100, Math.round(kn.length * 100 / knTot)) + "%";
+        document.getElementById("b-kn").style.width = knPct + "%";
         document.getElementById("s-kn").textContent = kn.length > 0 ? (kn.length + " clip AI") : "Đang dùng ảnh sắc nét + Ken Burns";
 
         // Nhóm theo tuần

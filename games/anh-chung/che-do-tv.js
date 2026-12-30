@@ -118,9 +118,17 @@
   }
   if (cheDoTV) { setInterval(ghiSoDo, 90000); window.addEventListener("pagehide", ghiSoDo); }
 
-  // 3. Giới hạn requestAnimationFrame tối đa 30 hình/giây (bỏ qua khung khi chưa đủ 33ms)
+  // 3. Giới hạn requestAnimationFrame tối đa 30 hình/giây + đồng bộ TV_DPR & tắt hiệu ứng nặng GPU trên toàn bộ 20 game
   function gioiHanFPS() {
     if (!cheDoTV || !window.requestAnimationFrame) return;
+    window.__cheDoTvRaf = true;
+    window.TV_DPR = Math.min(1, 1280 / Math.max(1280, window.innerWidth || 1280));
+    if (document.head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
+      var lk = document.createElement("link");
+      lk.rel = "stylesheet";
+      lk.href = "/games/anh-chung/toi-uu-tv-muot.css";
+      document.head.appendChild(lk);
+    }
 
     var origRAF = window.requestAnimationFrame.bind(window);
     var origCancelRAF = (window.cancelAnimationFrame || function () {}).bind(window);

@@ -257,15 +257,13 @@
   html.tv-nhe #ll-dai-nhiem-vu > span:first-child { display: none; }
   html.tv-nhe .filter-bar { margin: 4px auto !important; padding: 2px 0 !important; }
   html.tv-nhe .filter-bar button { font-size: 17px !important; padding: 6px 16px !important; min-height: 42px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 { margin: 6px auto 12px !important; padding: 10px 14px 14px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-head { margin-bottom: 8px !important; flex-wrap: nowrap !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-title { font-size: 23px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-badge { font-size: 15px !important; white-space: nowrap; }
-  html.tv-nhe #ll-portal-onthi-hk1 a.pt-card { min-height: 0 !important; padding: 12px 14px !important; gap: 8px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-av { width: 58px !important; height: 58px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-name { font-size: 21px !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-sub { display: none !important; }
-  html.tv-nhe #ll-portal-onthi-hk1 .pt-cta { padding: 6px 14px !important; font-size: 17px !important; }
+  html.tv-nhe #ll-goc-on-tap-hk { margin: 14px auto 4px !important; padding: 10px 14px !important; box-shadow: none !important; }
+  html.tv-nhe #ll-goc-on-tap-hk .hk-sub { display: none !important; }
+  html.tv-nhe #ll-goc-on-tap-hk a.hk-btn { font-size: 17px !important; padding: 8px 16px !important; }
+  a.game { border: 2px solid rgba(255,255,255,0.85) !important; box-shadow: 0 6px 0 rgba(30,27,75,0.14), 0 10px 22px rgba(30,27,75,0.09) !important; transition: transform .14s ease !important; }
+  a.game:hover { transform: translateY(-4px) !important; }
+  html.tv-nhe a.game { box-shadow: 0 5px 0 rgba(15,23,42,0.22) !important; }
+  html.tv-nhe a.game:focus { outline: none !important; transform: scale(1.03) !important; box-shadow: 0 0 0 4px #1e1b4b, 0 0 0 10px #facc15 !important; }
   html.tv-nhe a.game .tags { display: none !important; }
   html.tv-nhe .art { height: 186px !important; }
   html.tv-nhe .cupRow { font-size: 16px !important; }
@@ -274,7 +272,7 @@
   html.tv-nhe a.game .body p { font-size: 18px !important; flex: none !important; max-height: 2.65em; }
   html.tv-nhe a.game .play { margin-top: auto !important; }
   html.tv-nhe.che-do-tv body a.game:focus, html.tv-nhe body a.game:focus { outline: none !important; border-color: #ffd54a !important; box-shadow: 0 0 0 4px #1b1140, 0 0 0 12px #ffd54a, 0 0 0 15px #1b1140 !important; }
-  html.tv-nhe body #ll-portal-onthi-hk1 a.pt-card:focus { outline: none !important; box-shadow: 0 0 0 4px #1b1140, 0 0 0 11px #ffd54a !important; }
+  html.tv-nhe body #ll-goc-on-tap-hk a:focus { outline: none !important; box-shadow: 0 0 0 3px #1b1140, 0 0 0 8px #ffd54a !important; }
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#7c4dff"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
@@ -323,8 +321,10 @@ const CUPS = {
     return { n, icons: Array(Math.min(n, 12)).fill("🏮"), note: n + " cúp 3 sao" + (o.best ? " · nhiều nhất đúng " + o.best + "/25 câu" : "") }; },
   daokhobau: c => { const o = (readJSON("daoKhoBauToanHoc_v1") || {})[c] || {}, n = o.wins || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("💎"), note: n + " lần tìm ra kho báu" + (o.island ? " · đang ở Đảo " + (o.island + 1) + "/5" : "") }; },
-  flyers: c => { const o = readJSON("flyers_" + c) || {}, n = o.khien || 0;
-    return { n, icons: Array(Math.min(n, 15)).fill("🛡️"), note: n + "/15 khiên · " + (o.bai || 0) + "/56 bài · " + (o.xp || 0) + " XP" }; },
+  flyers: c => { const o = readJSON("flyers_" + c) || {}; let n = o.khien || 0, bai = o.bai || 0, xp = o.xp || 0;
+    if (!n && !bai && !xp) { const hub = readJSON("fff_tv_hub_state_v1"), ten = c === "lucie" ? "Lucie" : "Lucas", p = hub && hub.profiles && hub.profiles[ten];
+      if (p) { xp = p.xp || 0; bai = Array.isArray(p.completedUnits) ? p.completedUnits.length : 0; n = Math.min(15, (p.bonusShields || 0) + Math.floor(bai / 4)); } }
+    return { n, icons: Array(Math.min(n, 15)).fill("🛡️"), note: n + "/15 khiên · " + bai + "/56 bài · " + xp + " XP" }; },
   thomo: c => { const n = Object.keys(readJSON("thomo_cup_" + c) || {}).length, o = readJSON("thomo_" + c) || {};
     return { n, icons: Array(Math.min(n, 12)).fill("🏆"), note: n + "/31 cúp" + (o.luot ? " · " + o.luot + " lần tới kho báu" : "") }; },
   sachtruyen: c => { const o = readJSON("sachtruyen_" + c) || {}, nt = Object.keys(o.truyen || {}).length, n = o.sao || 0;
@@ -454,7 +454,7 @@ const GAMES = [
           <img class="face pink" src="${F.lucie}" style="left:8%;top:70px;width:96px;height:96px" alt="Lucie">
           <img class="face blue" src="${F.lucas}" style="right:8%;top:70px;width:96px;height:96px" alt="Lucas">
           <span class="em" style="font-size:36px;left:24%;top:22px">⭐</span><span class="em" style="font-size:36px;right:24%;top:22px">📈</span>` },
-  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", isNew: true, cups: "vi",
+  { href: "games/cua-hang/", name: "Cửa hàng CIECAS", cups: "vi",
     desc: "Đồng CIECAS kiếm được ở mọi trò chơi đổi lấy quà thật bố mẹ đặt: đi công viên, truyện mới, que kem... Chọn mục tiêu, tích đủ CIECAS rồi xin bố mẹ duyệt nhé!",
     tags: ["Lucie", "Lucas", "Đổi quà", "Bố mẹ duyệt"], bg: "radial-gradient(circle at 50% 30%,#fff3bf 0,#ffd43b 40%,#ff8fc7 100%)",
     art: `<img src="games/anh-chung/xu-ciecas.webp" alt="" style="position:absolute;width:150px;top:22px;z-index:1"><span class="big" style="font-size:40px;left:26%;top:40px">🎡</span><span class="big" style="font-size:44px;right:8%;top:22px">📚</span>
@@ -526,7 +526,7 @@ hienHero(0);
 window.addEventListener("keydown", e => {
   const h = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = document.activeElement;
   if (!h || !a || a === document.body || a.closest("#grid")) return;
-  if (a.closest("#ll-portal-onthi-hk1") && e.key !== "ArrowUp") return;
+  /* goc-on-tap-hk: dieu huong TV mac dinh */
   const noi = x => { for (; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).position === "fixed") return true; return false; };
   if (noi(a)) return;                                   // đang ở trong hộp thoại nổi: để hộp thoại tự lo
   const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let tot = null, it = 1e9;

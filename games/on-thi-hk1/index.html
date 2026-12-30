@@ -7,7 +7,7 @@
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Đấu Trường Ôn Thi HKI V3 — Ngôi Sao Chu Văn An</title>
+<title>Ôn Tập Học Kỳ — Ngôi Sao Chu Văn An</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/vi-sao.js"></script>
@@ -15,7 +15,7 @@
 <script src="../anh-chung/anh-that.js"></script>
 <script src="../anh-chung/giong-noi.js"></script>
 <script src="../anh-chung/nhac-nen.js"
-  data-ten="Ôn Thi Học Kì I"
+  data-ten="Ôn Tập Học Kỳ"
   data-vitri="right:14px;bottom:58px"></script>
 <style>
 :root {
@@ -310,7 +310,7 @@ button:focus, button:focus-visible, a:focus, a:focus-visible, [tabindex]:focus {
 <canvas id="confetti-canvas"></canvas>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🏆 Đấu Trường Ôn Thi HKI V3</div>
+    <div class="brand">📚 Ôn Tập Học Kỳ</div>
     <div class="topbar-right">
       <span id="hudCiecas" class="pill pill-ciecas hide">🪙 0 CIECAS</span>
       <span id="hudCombo" class="pill pill-fire hide">🔥 Combo x2</span>
@@ -364,7 +364,7 @@ const BANK = {};
         svg: (item.s && SVG_BANK[item.s]) ? SVG_BANK[item.s] : ""
       });
     });
-    return { id: s.id, name: s.name, icon: s.icon || "📘", date: s.date || s.lich || "HKI" };
+    return { id: s.id, name: s.name, icon: s.icon || "📘", date: s.date || s.lich || "Học kỳ" };
   });
   BANK[kid] = {
     name: g.meta.ten,
@@ -400,7 +400,7 @@ function getBossFor(subjName) {
 }
 
 const BADGES_DEF = [
-  { id: "start10",   ico: "🌟", name: "Khởi Hành HKI",      desc: "Trả lời đúng 10 câu" },
+  { id: "start10",   ico: "🌟", name: "Khởi Hành Học Kỳ",      desc: "Trả lời đúng 10 câu" },
   { id: "combo5",    ico: "🔥", name: "Bàn Tay Lửa",         desc: "Chuỗi 5 câu đúng liên tiếp" },
   { id: "fast4",     ico: "⚡", name: "Tia Chớp Siêu Tốc",   desc: "Trả lời đúng dưới 4 giây" },
   { id: "boss1",     ico: "🐉", name: "Thợ Săn Boss",        desc: "Hạ gục 1 Boss môn học" },
@@ -417,7 +417,7 @@ const BADGES_DEF = [
 const RANKS = [
   { min: 0,   name: "🌱 Chiến Binh Khởi Hành" },
   { min: 25,  name: "⭐ Học Sinh Chăm Chỉ" },
-  { min: 60,  name: "🚀 Cao Thủ Ôn Thi" },
+  { min: 60,  name: "🚀 Cao Thủ Ôn Tập" },
   { min: 110, name: "👑 Thủ Khoa Nhí" },
   { min: 180, name: "🏆 Siêu Sao Chu Văn An" }
 ];
@@ -514,7 +514,7 @@ function awardCiecas(kid, amount, reason) {
   saveStore(kid, st);
   try {
     if (window.ViSao && window.ViSao.cong) {
-      window.ViSao.cong(kid, canGive, reason || "Ôn thi HKI");
+      window.ViSao.cong(kid, canGive, reason || "Ôn tập Học kỳ");
     }
   } catch (e) {}
   updateCiecasHud(kid);
@@ -682,7 +682,7 @@ function showPick() {
   updateComboHud(0); updateCiecasHud(null);
   document.getElementById("view").innerHTML = `
     <div class="hero-box">
-      <h1>🏆 ĐẤU TRƯỜNG ÔN THI HỌC KÌ I — V3</h1>
+      <h1>📚 ÔN TẬP HỌC KỲ — LUCIE &amp; LUCAS</h1>
       <p>Đánh Boss nhận Cúp • Đấu Trường Chị Em 2 Người • Toán Biến Hóa Vô Hạn • Thưởng Xu CIECAS Thật!</p>
     </div>
     <div class="kid-grid">
@@ -727,7 +727,7 @@ function selectKid(kid) {
       <div class="subj-card">
         <div class="subj-top">
           <div class="subj-name">${s.icon || "📘"} ${s.name}</div>
-          <span class="subj-date">${defeated ? "🏆 Đã hạ Boss" : (s.date || "HKI")}</span>
+          <span class="subj-date">${defeated ? "🏆 Đã hạ Boss" : (s.date || "Học kỳ")}</span>
         </div>
         <div style="font-size:14px;color:#cbd5e1;">Đã làm: <b>${doneN}/${qs.length}</b> câu (${pct}%)</div>
         <div class="subj-bar"><div style="width:${pct}%"></div></div>
@@ -799,7 +799,7 @@ function startExam() {
   const pool = shuffle(BANK[curKid].questions).slice(0, 12);
   const extra = genInfiniteMathSet(curKid, 3);
   const qs = shuffle(pool.concat(extra));
-  beginQuiz({ mode: "exam", title: "📝 Thi Thử Tổng Hợp HKI", qs, idx: 0, score: 0, combo: 0, answered: false, timeLeft: 600, qStart: Date.now() });
+  beginQuiz({ mode: "exam", title: "📝 Ôn Tập Tổng Hợp Học Kỳ", qs, idx: 0, score: 0, combo: 0, answered: false, timeLeft: 600, qStart: Date.now() });
 }
 function startRedBook() {
   const st = getStore(curKid);
@@ -962,7 +962,7 @@ function renderQuiz() {
     ${topArena}
     <div class="q-card">
       <div class="q-meta">
-        <span class="q-tag">${q.subject || session.subject || "Ôn thi HKI"}</span>
+        <span class="q-tag">${q.subject || session.subject || "Ôn tập Học kỳ"}</span>
         <button class="btn btn-ghost" style="padding:6px 12px;font-size:14px;color:#0f172a;background:#f1f5f9;border-color:#cbd5e1;" onclick="speak(session.curQ.q)">🔊 Đọc câu hỏi</button>
       </div>
       <div class="q-text">${q.q}</div>
@@ -989,6 +989,15 @@ function answerQ(choice) {
     else b.classList.add("dim");
   });
 
+  try {
+    var rawS = (q && q.subject) || (session && session.subject) || "Ôn tập";
+    var monLog = /toán/i.test(rawS) ? "Toán" : /tiếng việt|đọc|tập làm văn/i.test(rawS) ? "Tiếng Việt" : /anh|english/i.test(rawS) ? "Tiếng Anh" : /tn&?xh|tự nhiên/i.test(rawS) ? "TN&XH" : /tin học/i.test(rawS) ? "Tin học" : /công nghệ/i.test(rawS) ? "Công nghệ" : rawS;
+    var logArr = JSON.parse(localStorage.getItem("giaDinh_nhatKy") || "[]");
+    if (!Array.isArray(logArr)) logArr = [];
+    logArr.push({ t: Date.now(), g: "onthi", c: activeKid, s: monLog, q: String((q && q.q) || "").slice(0, 140), ok: !!ok, m: localStorage.getItem("cuaHang_may") || "" });
+    if (logArr.length > 2000) logArr = logArr.slice(-2000);
+    localStorage.setItem("giaDinh_nhatKy", JSON.stringify(logArr));
+  } catch (e) {}
   const st = getStore(activeKid);
   if (ok) {
     session.score = (session.score || 0) + 1;
@@ -1141,7 +1150,7 @@ function finishQuiz() {
     const pct = total ? Math.round((session.score / total) * 100) : 0;
     title = `🌟 ĐẠT ${session.score}/${total} CÂU (${pct}%)!`;
     if (session.mode === "exam" && pct >= 80) {
-      awardCiecas(curKid, 5, "Thi thử HKI đạt " + pct + "%");
+      awardCiecas(curKid, 5, "Ôn tập Học kỳ đạt " + pct + "%");
       if (pct === 100) unlockBadge(curKid, "exam100");
       rewardHtml = `<div class="pill pill-ciecas" style="font-size:17px;padding:10px 18px;">🪙 Tuyệt đỉnh! +5 Xu CIECAS đã vào ví!</div>`;
     }

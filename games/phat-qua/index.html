@@ -8,12 +8,16 @@
 <script src="../anh-chung/che-do-tv.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/giong-noi.js"></script>
 <script src="../anh-chung/mat-that.js"></script>
 <script src="../anh-chung/vi-sao.js"></script>
 <script src="../anh-chung/hoi-dap.js"></script>
 <script src="../anh-chung/hinh-3d.js"></script>
+<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
+<script src="../anh-chung/do-hoa-cao-cap.js"></script>
+<script>if(window.DoHoa)DoHoa.taiAnh("nen_phatqua","anh/dem-dong-tuyet.jpg");</script>
 <title>Xe Trượt Phát Quà</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -96,7 +100,7 @@ window.addEventListener("resize",resize);
 
 function docLuu(b){
   var d={man:1,sao:{},cup:0};
-  try{var raw=localStorage.getItem(MA+"_"+b);if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object"){d.man=Math.max(1,Math.min(30,o.man||1));d.sao=o.sao||{};d.cup=o.cup||0;}}}catch(e){}
+  try{var raw=localStorage.getItem(MA+"_"+b);if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object"){d.man=Math.max(1,Math.min(50,o.man||1));d.sao=o.sao||{};d.cup=o.cup||0;}}}catch(e){}
   return d;
 }
 function ghiLuu(){
@@ -126,10 +130,10 @@ function capHud(){
 function moChonMan(){
   dangChoi=false;dangChonMan=true;
   var box=document.getElementById("man-chon"),grid=document.getElementById("luoi-man");
-  document.getElementById("td-chon").textContent=(be==="lucas"?"Lucas":"Lucie")+" - Chọn Màn (Cúp: "+luu.cup+"/30)";
+  document.getElementById("td-chon").textContent=(be==="lucas"?"Lucas":"Lucie")+" - Chọn Màn (Cúp: "+luu.cup+"/50)";
   grid.innerHTML="";
   if(manChon>luu.man)manChon=luu.man;
-  for(var i=1;i<=30;i++){
+  for(var i=1;i<=50;i++){
     var bt=document.createElement("button");bt.type="button";
     var mo=i<=luu.man,s=luu.sao[i]||0;
     bt.className="o-man"+(mo?"":" khoa")+(i===manChon?" chon":"");
@@ -217,14 +221,16 @@ function ketThucMan(){
   var p=st.daPhat,n=st.mucTieu;
   var sao=p>=n?3:(p>=Math.ceil(n*0.65)?2:(p>=Math.ceil(n*0.35)?1:0));
   if(sao>=(luu.sao[st.man]||0))luu.sao[st.man]=sao;
-  if(sao>=1&&st.man>=luu.man&&luu.man<30)luu.man=st.man+1;
+  if(sao>=1&&st.man>=luu.man&&luu.man<50)luu.man=st.man+1;
   ghiLuu();
+  if(sao>=1&&window.NhacNen&&NhacNen.chucMung)NhacNen.chucMung();
+  if(sao>=1&&st.man%5===0&&window.ViSao&&ViSao.cong){try{ViSao.cong(be,st.man===50?40:10,"Vượt mốc màn "+st.man+" Phát Quà");}catch(e){}}
   if(window.HoiDap&&HoiDap.tieng&&sao>=1)HoiDap.tieng("chuong-xe",{sau:0.3});
-  var nut=st.man<30?["Màn tiếp theo","Chơi lại","Chọn màn","Trang chủ"]:["Chơi lại","Chọn màn","Trang chủ"];
+  var nut=st.man<50?["Màn tiếp theo","Chơi lại","Chọn màn","Trang chủ"]:["Chơi lại","Chọn màn","Trang chủ"];
   if(!window.HoiDap){moChonMan();return;}
   HoiDap.ketQua({be:be,sao:sao,tieuDe:sao>=1?"Tuyệt vời! Xong màn "+st.man:"Cố lên nhé! Màn "+st.man,
     dong:["Phát trúng: "+p+"/"+n+" gói quà","Tổng điểm: "+st.diem+" điểm"],noi:sao>=1?"Tuyệt vời! Con đã phát quà xong màn "+st.man+"!":"Cố lên nhé! Mình thử lại lần nữa nào!",nut:nut}).then(function(idx){
-    if(st.man<30){
+    if(st.man<50){
       if(idx===0){manChon=Math.min(luu.man,st.man+1);batDauMan(manChon);}
       else if(idx===1)batDauMan(st.man);
       else if(idx===2)moChonMan();
@@ -334,6 +340,7 @@ function capNhat(dt){
 }
 
 function veNen(){
+  if(window.DoHoa&&DoHoa.veNenPhatQua&&DoHoa.veNenPhatQua(ctx,W,H,H-72,st.gioBay*90,st.gioBay,chuDe))return;
   var g=ctx.createLinearGradient(0,0,0,H);
   if(chuDe==="ngay"){g.addColorStop(0,"#38bdf8");g.addColorStop(0.65,"#bae6fd");g.addColorStop(1,"#dcfce7");}
   else if(chuDe==="tet"){g.addColorStop(0,"#2a0826");g.addColorStop(0.55,"#5b133a");g.addColorStop(1,"#1c1936");}
@@ -372,6 +379,7 @@ function veNha(n){
   if(n.cay)h3(n.cay,n.x-22,datY-36,68);
   if(chuDe==="tet")h3("1f3ee",n.x+n.w+14,datY-58,34,Math.sin(st.gioBay*3+n.pha)*0.12);
   if(chuDe==="noel"&&n.pha>4)h3("26c4",n.x+n.w+18,datY-26,46);
+  if(window.DoHoa&&DoHoa.veNhaMuaDong){DoHoa.veNhaMuaDong(ctx,n,datY,st.gioBay,chuDe,st.mauQua);return;}
 
   var okX=n.x+n.okOff+Math.sin(st.gioBay*2+n.pha)*n.rung;
   ctx.fillStyle=n.sang>0?"#facc15":"#991b1b";
@@ -420,6 +428,10 @@ function veDuongRoi(){
 
 function veNhanVat(){
   var kidH=H*0.18,x=st.px,y=st.py+Math.sin(st.gioBay*4)*5;
+  if(chuDe!=="ngay"&&window.DoHoa&&DoHoa.veXeTruotCaoCap){
+    DoHoa.veXeTruotCaoCap(ctx,{x:x,y:y,be:be,t:st.gioBay,sc:Math.max(0.75,Math.min(1.25,kidH/112)),tilt:Math.sin(st.gioBay*4)*0.035,matImg:matSan?anhMat:null});
+    return;
+  }
   var rMat=kidH*0.33,sledY=y+kidH*0.34;
   ctx.strokeStyle="#ffd84d";ctx.lineWidth=2.5;
   if(chuDe==="ngay"){
@@ -448,7 +460,7 @@ function veNhanVat(){
 
 function veQua(g){
   ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.xoay);
-  if(g.vang){ctx.shadowColor="#ffd84d";ctx.shadowBlur=16;}
+  if(g.vang&&window.DoHoa&&DoHoa.veQuang){DoHoa.veQuang(ctx,0,0,34,"255,216,77",0.78);}
   if(chuDe==="tet"&&!g.vang){
     if(g.mau===0)h3("1f9e7",0,0,38);
     else{ctx.fillStyle="#16a34a";ctx.fillRect(-15,-15,30,30);ctx.strokeStyle="#fef08a";ctx.lineWidth=3;ctx.strokeRect(-15,-15,30,30);ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(0,15);ctx.moveTo(-15,0);ctx.lineTo(15,0);ctx.stroke();}

@@ -7,12 +7,15 @@
 <script src="../anh-chung/che-do-tv.js"></script>
 <script src="/games/anh-chung/dem-gio.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="../anh-chung/thong-tin.js"></script>
 <script src="../anh-chung/giong-noi.js"></script>
 <script src="../anh-chung/mat-that.js"></script>
 <script src="../anh-chung/vi-sao.js"></script>
 <script src="../anh-chung/hoi-dap.js"></script>
 <script src="../anh-chung/hinh-3d.js"></script>
+<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
+<script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <title>Hội Chợ Tết</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -63,7 +66,11 @@ var DO_TRANG_TRI=[
   {id:"duahau",ten:"Dưa hấu",gia:25,ma:"1f349"},
   {id:"quat",ten:"Chậu quất",gia:45,ma:"1f34a"},
   {id:"meo",ten:"Mèo ngủ",gia:60,ma:"1f431"},
-  {id:"de",ten:"Dê năm Mùi",gia:80,ma:"1f411"}
+  {id:"de",ten:"Dê năm Mùi",gia:80,ma:"1f411"},
+  {id:"lan",ten:"Đầu Lân Xuân",gia:90,ma:"1f981"},
+  {id:"banhtet",ten:"Đòn bánh tét",gia:55,ma:"1f361"},
+  {id:"phaohoa",ten:"Pháo hoa vàng",gia:100,ma:"1f386"},
+  {id:"rongvang",ten:"Rồng Vàng Tết",gia:120,ma:"1f409"}
 ];
 var GIAN_DS=[
   {id:"banh",ten:"Gói Bánh Chưng",mau:"#2e7d32",mai:"#43a047",ma:"1f343"},
@@ -321,6 +328,7 @@ function veSao(c,x,y,r,day){
   c.restore();
 }
 function veBe(c,be,x,y,sc,luc){
+  if(window.DoHoa&&DoHoa.veBeAoDai){DoHoa.veBeAoDai(c,{be:be,x:x,y:y,sc:sc,t:luc});return;}
   c.save();c.translate(x,y);c.scale(sc,sc);
   var bob=Math.sin(luc*3.2+(be==="lucie"?0:1.5))*3;
   var vay=Math.sin(luc*5+(be==="lucie"?0:2))*0.35;
@@ -455,6 +463,11 @@ function veHat(c){
 function taoNenCho(){
   nenCho.width=W;nenCho.height=H;
   var c=nenCho.getContext("2d");
+  if(window.DoHoa){
+    DoHoa.taiAnh("nen_tet","anh/nen-cho-tet.jpg",function(){if(W>0&&H>0)taoNenCho();});
+    var imT=DoHoa.sanSang("nen_tet");
+    if(imT){DoHoa.veAnhCover(c,imT,W,H,null,0,0.14);return;}
+  }
   var gr=c.createLinearGradient(0,0,0,H);
   gr.addColorStop(0,"#ffe6a7");gr.addColorStop(0.38,"#ffb894");gr.addColorStop(0.68,"#ffdfc0");gr.addColorStop(1,"#e08d58");
   c.fillStyle=gr;c.fillRect(0,0,W,H);
@@ -639,13 +652,13 @@ function veManCho(){
       var sc=1+Math.sin(tg*5)*0.02;
       ctx.translate(r.x+r.w/2,r.y+r.h/2);ctx.scale(sc,sc);ctx.translate(-(r.x+r.w/2),-(r.y+r.h/2));
     }
-    ctx.fillStyle="rgba(0,0,0,0.2)";rr(ctx,r.x+4,r.y+8,r.w,r.h,16);ctx.fill();
-    ctx.fillStyle="#fff3e0";rr(ctx,r.x,r.y+18,r.w,r.h-18,14);ctx.fill();
-    ctx.fillStyle="#6d4c41";ctx.fillRect(r.x+10,r.y+28,10,r.h-34);ctx.fillRect(r.x+r.w-20,r.y+28,10,r.h-34);
-    ctx.fillStyle=g.mai;
-    ctx.beginPath();ctx.moveTo(r.x-8,r.y+34);ctx.lineTo(r.x+16,r.y);ctx.lineTo(r.x+r.w-16,r.y);ctx.lineTo(r.x+r.w+8,r.y+34);ctx.closePath();ctx.fill();
-    ctx.strokeStyle="#ffd54f";cStroke(ctx,3);ctx.stroke();
-    ctx.fillStyle=g.mau;rr(ctx,r.x+12,r.y+32,r.w-24,docMan?28:34,8);ctx.fill();
+    if(window.DoHoa&&DoHoa.veKhungGianTet){
+      DoHoa.veKhungGianTet(ctx,r,g,sel,docMan,tg);
+    }else{
+      ctx.fillStyle="rgba(0,0,0,0.2)";rr(ctx,r.x+4,r.y+8,r.w,r.h,16);ctx.fill();
+      ctx.fillStyle="#fff3e0";rr(ctx,r.x,r.y+18,r.w,r.h-18,14);ctx.fill();
+      ctx.fillStyle=g.mau;rr(ctx,r.x+12,r.y+32,r.w-24,docMan?28:34,8);ctx.fill();
+    }
     veChuVua(ctx,g.ten,r.x+r.w/2,r.y+(docMan?46:49),r.w-32,docMan?17:21,"#ffe082","#3e1000");
     var iconSz=(k===4)?(docMan?50:66):(docMan?56:76);
     var iconY=(k===4)?r.y+r.h*0.64:r.y+r.h*0.56;
@@ -655,7 +668,7 @@ function veManCho(){
       for(var b=0;b<3;b++)veSao(ctx,r.x+r.w/2+(b-1)*(sr*2.35),sy,sr,b<s);
     }else{
       var soDo=dl[cheDo==="ca"?"lucie":cheDo].do.length;
-      veChuVua(ctx,"Trang trí: "+soDo+"/12 món",r.x+r.w/2,r.y+r.h-18,r.w-30,docMan?16:20,"#b71c1c","#fff");
+      veChuVua(ctx,"Trang trí: "+soDo+"/"+DO_TRANG_TRI.length+" món",r.x+r.w/2,r.y+r.h-18,r.w-30,docMan?16:20,"#b71c1c","#fff");
     }
     if(sel){
       ctx.strokeStyle="#ffe600";ctx.lineWidth=6;rr(ctx,r.x-4,r.y-4,r.w+8,r.h+8,18);ctx.stroke();
