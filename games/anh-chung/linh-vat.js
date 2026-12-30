@@ -144,8 +144,8 @@
   if (BE_CUR !== "lucas") BE_CUR = "lucie";
 
   var PHIEN = {
-    lucie: { khienCon: -1, no: 1, demDung: 0 },
-    lucas: { khienCon: -1, no: 1, demDung: 0 }
+    lucie: { khienCon: -1, no: 1, demDung: 0, fusionNo: 2 },
+    lucas: { khienCon: -1, no: 1, demDung: 0, fusionNo: 2 }
   };
 
   function homNay() {
@@ -337,6 +337,92 @@
     var info = thongTinBuff(b);
     PHIEN[b].khienCon = info.khienMax;
     if (PHIEN[b].no < (info.goiY ? 2 : 1)) PHIEN[b].no = info.goiY ? 2 : 1;
+    PHIEN[b].fusionNo = Math.max(2, PHIEN[b].fusionNo || 0);
+  }
+
+  function thongTinHopThe(be) {
+    var b = be === "lucas" ? "lucas" : "lucie";
+    var info = thongTinBuff(b);
+    var ph = PHIEN[b];
+    if (typeof ph.fusionNo !== "number") ph.fusionNo = 2;
+    var a = info.lv, p = info.lvPhu;
+    var laSong = !!p;
+    var laSieu = !!(p && info.cap >= 5 && info.capPhu >= 5);
+    var ten = laSong ? ("Hợp Thể " + a.ten.split(" ").slice(0, 2).join(" ") + " × " + p.ten.split(" ").slice(0, 2).join(" ")) : ("Hóa Thần " + a.ten);
+    var mau1 = a.mau1, mau2 = p ? p.mau1 : "#fde047";
+    var ids = a.id + "|" + (p ? p.id : "");
+    if (laSong) {
+      if ((ids.indexOf("rong_lua") >= 0 && ids.indexOf("phuong_hoang") >= 0) || (ids.indexOf("phuong_hoang_hk") >= 0 && ids.indexOf("phuong_hoang") >= 0)) {
+        ten = "Bão Băng Hỏa Lưỡng Cực"; mau1 = "#f97316"; mau2 = "#38bdf8";
+      } else if (ids.indexOf("dai_bang_set") >= 0 || ids.indexOf("bach_ho") >= 0) {
+        ten = "Thiên Lôi Kim Cương Phá Thiên"; mau1 = "#facc15"; mau2 = "#38bdf8";
+      } else if (ids.indexOf("rong_thoi_khong") >= 0 || ids.indexOf("rong_vu_tru") >= 0) {
+        ten = "Hỗn Nguyên Vũ Trụ Hợp Nhất"; mau1 = "#a855f7"; mau2 = "#fde047";
+      } else if (ids.indexOf("ky_lan_as") >= 0 || ids.indexOf("rua_than") >= 0) {
+        ten = "Thánh Quang Ngọc Bích Trấn Thiên"; mau1 = "#fde047"; mau2 = "#34d399";
+      }
+    }
+    var mult = laSieu ? 4.8 : (laSong ? 3.5 : 2.5);
+    return {
+      ten: ten, mau1: mau1, mau2: mau2, laSong: laSong, laSieu: laSieu, mult: mult,
+      no: ph.fusionNo, noCan: 3, sanSang: ph.fusionNo >= 3
+    };
+  }
+
+  function dungHopThe(be) {
+    var b = be === "lucas" ? "lucas" : "lucie";
+    var ht = thongTinHopThe(b);
+    if (!ht.sanSang) return { ok: false, thieu: ht.noCan - ht.no };
+    PHIEN[b].fusionNo = 0;
+    PHIEN[b].khienCon = Math.min(6, (PHIEN[b].khienCon || 0) + 1);
+    try {
+      if (root.HoiDap && root.HoiDap.tieng) root.HoiDap.tieng("len-cap");
+      if (root.HoiDap && root.HoiDap.noi) {
+        root.HoiDap.noi((b === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " kích hoạt Hợp Thể Song Thần Thú: " + ht.ten + "!");
+      }
+    } catch (e) {}
+    return { ok: true, ten: ht.ten, mau1: ht.mau1, mau2: ht.mau2, mult: ht.mult, laSong: ht.laSong, laSieu: ht.laSieu };
+  }
+
+  function veHopThe3D(ctx, fx, W, H) {
+    if (!ctx || !fx || fx.t <= 0) return;
+    var p = 1 - Math.max(0, fx.t / (fx.maxT || 1.6));
+    var dir = fx.dir === -1 ? -1 : 1;
+    var x0 = dir === 1 ? W * 0.2 : W * 0.8;
+    var x1 = dir === 1 ? W * 0.78 : W * 0.22;
+    var yc = H * 0.48;
+    ctx.save();
+    // Nền vũ trụ lóe sáng lưỡng cực
+    ctx.fillStyle = "rgba(15,23,42," + ((1 - p) * 0.48) + ")";
+    ctx.fillRect(0, 0, W, H);
+    // 2 dòng năng lượng xoắn ốc kép 3D quấn lấy nhau lao sang mục tiêu!
+    var steps = root.CHE_DO_TV ? 18 : 30;
+    var reach = Math.min(1, p * 1.45);
+    for (var s = 0; s < 2; s++) {
+      ctx.strokeStyle = s === 0 ? (fx.mau1 || "#f97316") : (fx.mau2 || "#38bdf8");
+      ctx.lineWidth = s === 0 ? 16 : 12;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for (var i = 0; i <= steps; i++) {
+        var u = (i / steps) * reach;
+        var px = x0 + (x1 - x0) * u;
+        var amp = Math.sin(u * Math.PI) * 54;
+        var py = yc + Math.sin(u * 14 + p * 16 + s * Math.PI) * amp;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    // Lõi ánh sáng trắng ở giữa + vụ nổ sao băng cầu vồng khi chạm đích
+    var curX = x0 + (x1 - x0) * reach;
+    if (root.DoHoa && root.DoHoa.veQuang) root.DoHoa.veQuang(ctx, curX, yc, 120 + p * 90, "253,224,71", Math.max(0.2, 1 - p * 0.6));
+    if (p > 0.45) {
+      var ep = (p - 0.45) / 0.55;
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = Math.max(2, 14 * (1 - ep));
+      ctx.beginPath(); ctx.arc(x1, yc, 30 + ep * 210, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fx.mau1 || "#ec4899"; ctx.lineWidth = Math.max(2, 10 * (1 - ep));
+      ctx.beginPath(); ctx.arc(x1, yc, 18 + ep * 155, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function dungKhien(be) {
@@ -396,6 +482,7 @@
       }
       luuState(b, st);
       ph.no = Math.min(infoTruoc.noMax, ph.no + 1);
+      ph.fusionNo = Math.min(4, (ph.fusionNo || 0) + 1);
       ph.demDung++;
 
       if (infoTruoc.hoiTim > 0 && ph.demDung % infoTruoc.hoiTim === 0) {
@@ -1187,11 +1274,14 @@
         theBe("lucie", lvL, "#f472b6") +
         theBe("lucas", lvM, "#38bdf8") +
       '</div>' +
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '<button type="button" id="ll-home-evo-btn" style="border:0;border-radius:14px;padding:9px 14px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font:900 14px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #701a75;">⚡ Tiến Hóa &amp; Skill</button>' +
-        '<button type="button" id="ll-home-lv-btn" style="border:0;border-radius:14px;padding:9px 14px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;font:900 14px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #b45309;">🐉 12 Thần Thú</button>' +
-        '<button type="button" id="ll-home-q7-btn" style="border:0;border-radius:14px;padding:9px 14px;background:linear-gradient(135deg,#ec4899,#e11d48);color:#fff;font:900 14px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #9f1239;">🎁 Quà 7 Ngày' +
-          (tongQua > 0 ? ' <span style="background:#fde047;color:#1e1b4b;border-radius:999px;padding:1px 7px;margin-left:4px;font-size:12px;">+' + tongQua + '</span>' : '') +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+        '<button type="button" id="ll-home-evo-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #701a75;">⚡ Tiến Hóa</button>' +
+        '<button type="button" id="ll-home-tb-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #1e3a8a;">⚒️ Rèn Đồ &amp; Học Viện</button>' +
+        '<button type="button" id="ll-home-lv-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #b45309;">🐉 12 Thần Thú</button>' +
+        '<button type="button" id="ll-home-thap-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #991b1b;">🗼 Tháp 100 Tầng</button>' +
+        '<button type="button" id="ll-home-dt-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #065f46;">⚔️ Đấu Trường 2 Bé</button>' +
+        '<button type="button" id="ll-home-q7-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#ec4899,#e11d48);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #9f1239;">🎁 Quà 7 Ngày' +
+          (tongQua > 0 ? ' <span style="background:#fde047;color:#1e1b4b;border-radius:999px;padding:1px 6px;margin-left:3px;font-size:11.5px;">+' + tongQua + '</span>' : '') +
         '</button>' +
       '</div>';
 
@@ -1202,6 +1292,18 @@
     var bEvo = document.getElementById("ll-home-evo-btn");
     if (bEvo) bEvo.onclick = function () {
       if (root.TienHoaNV && typeof root.TienHoaNV.moDienTienHoa === "function") root.TienHoaNV.moDienTienHoa(BE_CUR);
+    };
+    var bTb = document.getElementById("ll-home-tb-btn");
+    if (bTb) bTb.onclick = function () {
+      if (root.TrangBi3D && typeof root.TrangBi3D.moXuongRen === "function") root.TrangBi3D.moXuongRen(BE_CUR);
+    };
+    var bThap = document.getElementById("ll-home-thap-btn");
+    if (bThap) bThap.onclick = function () {
+      if (root.ThapVaDauTruong && typeof root.ThapVaDauTruong.moThap === "function") root.ThapVaDauTruong.moThap(BE_CUR);
+    };
+    var bDt = document.getElementById("ll-home-dt-btn");
+    if (bDt) bDt.onclick = function () {
+      if (root.ThapVaDauTruong && typeof root.ThapVaDauTruong.moDauTruong === "function") root.ThapVaDauTruong.moDauTruong();
     };
     var bLv = document.getElementById("ll-home-lv-btn");
     if (bLv) bLv.onclick = function () { moThanhDien(BE_CUR); };
@@ -1237,6 +1339,9 @@
     resetTran: resetTran,
     dungKhien: dungKhien,
     dungGoiY: dungGoiY,
+    thongTinHopThe: thongTinHopThe,
+    dungHopThe: dungHopThe,
+    veHopThe3D: veHopThe3D,
     khiTraLoi: khiTraLoi,
     veHtml: veHtml,
     veTrongGame: veTrongGame,
