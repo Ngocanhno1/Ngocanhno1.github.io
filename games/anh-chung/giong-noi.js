@@ -364,7 +364,7 @@
     goSuKienAudio();
     dungWebAudio();
     choMoKhoa = null;
-    hang = null; dangDoc = false; dangPhat = null;
+    hang = null; dangDoc = false; window.__dangDocGiong = false; dangPhat = null;
     try { job.u.dispatchEvent(new Event("end")); } catch (e) {}
   }
 
@@ -620,7 +620,7 @@
 
     if (!coFile) return goc.speak(u);
     ss.cancel();
-    var job = { u: u, ds: ds }; hang = job; dangDoc = true;
+    var job = { u: u, ds: ds }; hang = job; dangDoc = true; window.__dangDocGiong = true;
     try { u.dispatchEvent(new Event("start")); } catch (e) {}
     tiep(job);
   }
@@ -636,7 +636,7 @@
     luotCho++;
     xoaHenGio();
     choMoKhoa = null;
-    var j = hang; hang = null; dangDoc = false;
+    var j = hang; hang = null; dangDoc = false; window.__dangDocGiong = false;
     goSuKienAudio();
     dungWebAudio();
     try { if (dangPhat) { dangPhat.pause(); } } catch (e) {}
