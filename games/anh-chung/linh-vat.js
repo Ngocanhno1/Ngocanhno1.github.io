@@ -873,7 +873,7 @@
       el = document.createElement("div");
       el.id = "ll-lv-badge-game";
       el.setAttribute("data-giu-icon", "");
-      el.style.cssText = "position:fixed;right:12px;bottom:14px;z-index:9950;display:flex;align-items:center;gap:7px;background:rgba(15,23,42,.86);color:#fff;padding:5px 11px 5px 6px;border-radius:999px;border:2px solid #fde047;pointer-events:none;font:800 12px/1.15 'Baloo 2',system-ui,sans-serif;";
+      el.style.cssText = "position:fixed;right:12px;bottom:68px;z-index:9950;display:flex;align-items:center;gap:7px;background:rgba(15,23,42,.86);color:#fff;padding:5px 11px 5px 6px;border-radius:999px;border:2px solid #fde047;pointer-events:none;font:800 12px/1.15 'Baloo 2',system-ui,sans-serif;";
       document.body.appendChild(el);
     }
     el.innerHTML = veHtml(info.lv, info.cap, 36) +

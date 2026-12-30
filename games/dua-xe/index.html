@@ -2191,6 +2191,7 @@ document.querySelectorAll(".char").forEach(b => b.onclick = () => {
     startRace2();
   } else {
     G.child = b.dataset.c;
+    if (window.LinhVat && LinhVat.ganTheTrongGame) LinhVat.ganTheTrongGame(G.child);
     startRace();
   }
 });
@@ -2214,6 +2215,7 @@ requestAnimationFrame(loop);
 </script>
 <script src="ipad-tv.js"></script>
 <script src="../anh-chung/anh-that.js"></script>
+<script src="../anh-chung/linh-vat.js?v=20261230v3" defer></script>
 <!--NHAC--><script src="../anh-chung/nhac-nen.js" data-ten="Đua Xe Tia Chớp Lucie & Lucas" data-vitri="left:10px;top:44%"></script>
 </body>
 </html>
