@@ -482,16 +482,28 @@
     '</div>';
   }
 
-  // ==================== VẼ LINH VẬT BAY TRỰC TIẾP TRONG CANVAS 2D GAME ====================
+  // ==================== VẼ LINH VẬT BAY UỐN LƯỢN 3D (SỐ 8 CHIỀU SÂU + NGHIÊNG CÁNH + DẢI ÁNH SÁNG 3D) ====================
   function veTrongGame(ctx, opts) {
     if (!ctx || !opts) return;
     var info = thongTinBuff(opts.be || "lucie");
     var lv = info.lv;
     var x = opts.x || 0, y = opts.y || 0, co = opts.co || 56, t = opts.t || 0;
     var attackT = opts.attackT || 0;
-    var bob = Math.sin(t * 4.8) * 6;
-    var px = x + (attackT > 0 ? Math.sin(attackT * Math.PI) * 34 : 0);
-    var py = y + bob - (attackT > 0 ? Math.sin(attackT * Math.PI) * 14 : 0);
+
+    // Quỹ đạo uốn lượn 3D hình số 8 (Lissajous 3D) thay cho bay thẳng 2D đơn điệu!
+    var orbX = Math.sin(t * 2.15) * (co * 0.44);
+    var orbY = Math.sin(t * 4.3) * (co * 0.2);
+    var orbZ = Math.cos(t * 2.15); // -1 (xa) -> +1 (gần màn hình)
+    var vx = Math.cos(t * 2.15);   // tốc độ lượn ngang để tính góc nghiêng 3D (banking)
+    var zScale = 0.86 + (orbZ + 1) * 0.13; // phóng to/thu nhỏ theo chiều sâu 3D
+
+    // Khi tấn công: lao xoắn ốc 3D vọt về phía trước đầy uy lực!
+    var atkArcX = attackT > 0 ? Math.sin(attackT * Math.PI) * (co * 0.85) : 0;
+    var atkArcY = attackT > 0 ? -Math.sin(attackT * Math.PI * 1.1) * (co * 0.36) : 0;
+    var atkSc = attackT > 0 ? (1 + Math.sin(attackT * Math.PI) * 0.26) : 1;
+    var px = x + orbX + atkArcX;
+    var py = y + orbY + atkArcY;
+    var scFinal = zScale * atkSc;
 
     // Tai anh 3D Pixar va tu dong tach nen trang qua DoHoa.taiSprite
     var spKey = "lv_sp_" + lv.id;
@@ -501,29 +513,63 @@
       sp = root.DoHoa.sanSang(spKey);
     }
 
+    // 1. Dải ánh sáng uốn lượn 3D đuôi theo đường bay số 8 (5 điểm mềm mượt, 0 shadowBlur!)
+    ctx.save();
+    for (var tr = 5; tr >= 1; tr--) {
+      var tt = t - tr * 0.09;
+      var tx = x + Math.sin(tt * 2.15) * (co * 0.44) + atkArcX * (1 - tr * 0.14);
+      var ty = y + Math.sin(tt * 4.3) * (co * 0.2) + atkArcY * (1 - tr * 0.14);
+      var tz = 0.86 + (Math.cos(tt * 2.15) + 1) * 0.13;
+      ctx.globalAlpha = (6 - tr) * 0.085;
+      ctx.fillStyle = tr % 2 ? lv.mau3 : lv.mau1;
+      ctx.beginPath();
+      ctx.arc(tx, ty, co * (0.28 - tr * 0.036) * tz, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Bóng tiếp đất 3D co giãn theo độ cao & chiều sâu
+    ctx.save();
+    var shW = co * 0.44 * zScale * (1 - orbY / (co * 1.8));
+    ctx.fillStyle = "rgba(15,23,42," + (0.22 + (orbZ + 1) * 0.07).toFixed(2) + ")";
+    ctx.beginPath();
+    ctx.ellipse(px, y + co * 0.68, Math.max(8, shW), Math.max(3, shW * 0.28), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
     ctx.save();
     ctx.translate(px, py);
 
     // Quầng hào quang nguyên tố pre-baked (0 shadowBlur!)
     if (root.DoHoa && root.DoHoa.veQuang) {
-      root.DoHoa.veQuang(ctx, 0, 0, co * (attackT > 0 ? 1.15 : 0.78), lv.quang, attackT > 0 ? 0.85 : 0.55);
+      root.DoHoa.veQuang(ctx, 0, 0, co * scFinal * (attackT > 0 ? 1.2 : 0.82), lv.quang, attackT > 0 ? 0.88 : 0.56);
     }
 
-    // Vòng hào quang tiến hóa Cấp 3+
-    if (info.cap >= 3) {
+    // Vòng hào quang 3D nghiêng mặt phẳng (elip phối cảnh xoay quanh thần thú!)
+    if (info.cap >= 2) {
+      ctx.save();
+      ctx.rotate(vx * 0.22);
       ctx.strokeStyle = info.cap >= 5 ? "#fde047" : lv.mau3;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(0, 0, co * 0.56, t * 2, t * 2 + Math.PI * 1.4);
+      ctx.ellipse(0, co * 0.14 * scFinal, co * 0.62 * scFinal, co * 0.2 * scFinal, 0, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.restore();
     }
+
+    // Biến đổi phối cảnh 3D (banking nghiêng cánh + thu hẹp góc quay yaw tự nhiên!)
+    ctx.save();
+    var yawSquash = 0.86 + 0.14 * Math.abs(vx);
+    var bankAngle = vx * 0.22 + (attackT > 0 ? 0.26 * Math.sin(attackT * Math.PI) : 0);
+    var shearY = vx * 0.1;
+    ctx.rotate(bankAngle);
+    ctx.transform(scFinal * yawSquash, shearY * scFinal, 0, scFinal, 0, 0);
 
     if (sp) {
-      ctx.rotate(Math.sin(t * 3.5) * 0.06);
       ctx.drawImage(sp, -co * 0.58, -co * 0.58, co * 1.16, co * 1.16);
     } else {
       // Ve vector 2.5D sieu muot khi chua co tep .jpg
-      var wingFlap = Math.sin(t * 11) * (co * 0.12);
+      var wingFlap = Math.sin(t * 12) * (co * 0.14);
       ctx.fillStyle = lv.mau2;
       ctx.strokeStyle = "#1e1b4b";
       ctx.lineWidth = 2;
@@ -539,14 +585,12 @@
       ctx.fillStyle = rg;
       ctx.beginPath(); ctx.arc(0, 0, co * 0.38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-      // Mat long lanh + ma hong
       ctx.fillStyle = "#0f172a";
       ctx.beginPath(); ctx.arc(-co * 0.12, -co * 0.04, co * 0.07, 0, Math.PI * 2); ctx.arc(co * 0.12, -co * 0.04, co * 0.07, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.beginPath(); ctx.arc(-co * 0.1, -co * 0.06, co * 0.028, 0, Math.PI * 2); ctx.arc(co * 0.14, -co * 0.06, co * 0.028, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fda4af";
       ctx.beginPath(); ctx.ellipse(-co * 0.2, co * 0.06, co * 0.06, co * 0.035, 0, 0, Math.PI * 2); ctx.ellipse(co * 0.2, co * 0.06, co * 0.06, co * 0.035, 0, 0, Math.PI * 2); ctx.fill();
-      // Vuong mien tien hoa Cap 2+
       if (info.cap >= 2) {
         ctx.fillStyle = "#fde047"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -555,6 +599,7 @@
         ctx.closePath(); ctx.fill(); ctx.stroke();
       }
     }
+    ctx.restore();
 
     // Bieu tuong Khien Ho Menh neu dang con khien
     if (info.khienCon > 0) {
@@ -562,25 +607,25 @@
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(co * 0.42, -co * 0.36, 11, 0, Math.PI * 2);
+      ctx.arc(co * 0.44 * scFinal, -co * 0.38 * scFinal, 11, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#0f172a";
       ctx.font = "900 11px 'Baloo 2',system-ui,sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(String(info.khienCon), co * 0.42, -co * 0.35);
+      ctx.fillText(String(info.khienCon), co * 0.44 * scFinal, -co * 0.37 * scFinal);
     }
 
     // Nhan ten + Cap sieu gon phia duoi
-    ctx.fillStyle = "rgba(15,23,42,0.78)";
+    ctx.fillStyle = "rgba(15,23,42,0.8)";
     var tw = Math.max(66, co * 1.28);
     ctx.beginPath();
-    ctx.rect(-tw / 2, co * 0.46, tw, 18);
+    ctx.rect(-tw / 2, co * 0.52 * scFinal, tw, 18);
     ctx.fill();
     ctx.strokeStyle = lv.mau3; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = "#fde047";
     ctx.font = "800 11px 'Baloo 2',system-ui,sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("Lv." + info.cap + " +" + info.dmgPct + "%", 0, co * 0.46 + 9);
+    ctx.fillText("Lv." + info.cap + " +" + info.dmgPct + "%", 0, co * 0.52 * scFinal + 9);
     ctx.restore();
   }
 
