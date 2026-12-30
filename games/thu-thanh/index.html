@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="/games/anh-chung/tuong-thich.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="author" content="Nguyễn Hoàng Ngọc Anh">
+<meta name="keywords" content="Ban Tuyên giáo Trung ương">
+<script src="/games/anh-chung/dong-bo.js"></script>
+<script src="../anh-chung/che-do-tv.js"></script>
+<script src="/games/anh-chung/dem-gio.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
+<script src="../anh-chung/thong-tin.js"></script>
+<script src="../anh-chung/giong-noi.js"></script>
+<script src="../anh-chung/mat-that.js"></script>
+<script src="../anh-chung/vi-sao.js"></script>
+<script src="../anh-chung/hoi-dap.js"></script>
+<script src="../anh-chung/do-hoa-cao-cap.js"></script>
+<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
+<title>Cặp Đôi Siêu Nhân Thủ Thành — Lucie &amp; Lucas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #141132; font-family: "Baloo 2", "Segoe UI", system-ui, sans-serif; color: #fff; }
+  #cv { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hudTop { position: fixed; top: 10px; left: 74px; right: 14px; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+  .pill { background: rgba(15,23,42,.86); border: 2.5px solid #fde047; border-radius: 16px; padding: 6px 14px; font-weight: 800; font-size: clamp(14px, 1.8vw, 20px); display: flex; align-items: center; gap: 8px; }
+  #nutNha { position: fixed; left: 12px; top: 10px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(180deg,#ff9f43,#ee5253); border: 3px solid #fff; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 25; box-shadow: 0 4px 0 #b33939; }
+  #barDuoi { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btnAct { border: 3px solid #fff; border-radius: 20px; padding: 12px 24px; font: 900 clamp(17px, 2.2vw, 25px)/1.1 "Baloo 2", system-ui, sans-serif; color: #fff; cursor: pointer; touch-action: manipulation; }
+  .btnAct.ban { background: linear-gradient(180deg,#38bdf8,#2563eb); box-shadow: 0 5px 0 #1e3a8a; }
+  .btnAct.lua { background: linear-gradient(180deg,#fb923c,#ea580c); box-shadow: 0 5px 0 #9a3412; }
+  .btnAct.sieu { background: linear-gradient(180deg,#fde047,#eab308); color: #1e1b4b; border-color: #fef08a; box-shadow: 0 5px 0 #a16207; }
+  .btnAct:disabled { opacity: .45; cursor: not-allowed; }
+  .btnAct:focus { outline: 5px solid #fde047; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<a id="nutNha" href="/" aria-label="Trang chủ">Nhà</a>
+<div id="hudTop">
+  <div class="pill" id="pDot">🛡️ Đợt 1/15</div>
+  <div class="pill" id="pMau">🏰 Lâu Đài: ❤️❤️❤️❤️❤️</div>
+  <div class="pill" id="pHopLuc">⚡ Hợp Lực: 0/3</div>
+  <div class="pill" id="pDiem">⭐ Điểm: 0</div>
+</div>
+<div id="barDuoi">
+  <button type="button" id="btnBan1" class="btnAct ban">❄️ Chị Lucie Bắn Pháo Băng! (OK)</button>
+  <button type="button" id="btnBan2" class="btnAct lua" style="display:none;">🔥 Em Lucas Bắn Pháo Lửa! (Phím 2)</button>
+  <button type="button" id="btnSieu" class="btnAct sieu" disabled>⚡ ĐẠI PHÁO HỢP LỰC (0/3)</button>
+</div>
+<script>
+(function () {
+  "use strict";
+  var MA = "thuthanh";
+  var cv = document.getElementById("cv");
+  var ctx = cv.getContext("2d");
+  var W = 1280, H = 720, dpr = 1;
+  var TV = !!window.CHE_DO_TV;
+
+  var matImg = { lucie: null, lucas: null };
+  ["lucie", "lucas"].forEach(function (c) {
+    var im = new Image();
+    im.onload = function () { matImg[c] = im; };
+    im.src = "/img/" + c + "-3d.jpg";
+  });
+
+  var LOAI_QUAI = [
+    { ten: "Slime Kẹo", mau: "#4ade80", vien: "#15803d", r: 24, hp: 30, toc: 34, ic: "🟢" },
+    { ten: "Gấu Buồn Ngủ", mau: "#fbbf24", vien: "#92400e", r: 27, hp: 46, toc: 28, ic: "🐻" },
+    { ten: "Rô-bốt Lò Xo", mau: "#60a5fa", vien: "#1d4ed8", r: 25, hp: 40, toc: 42, ic: "🤖" },
+    { ten: "Bí Ngô Cười", mau: "#fb923c", vien: "#9a3412", r: 26, hp: 52, toc: 32, ic: "🎃" },
+    { ten: "Ma Kẹo Bông", mau: "#f472b6", vien: "#9d174d", r: 25, hp: 45, toc: 38, ic: "👻" },
+    { ten: "BOSS RỒNG KẸO", mau: "#a855f7", vien: "#fde047", r: 44, hp: 165, toc: 21, boss: true, ic: "🐉" }
+  ];
+
+  var G = {
+    cheDo: "ca", // lucie | lucas | ca
+    luotBe: "lucie",
+    dot: 1,
+    maxDot: 15,
+    tim: 5,
+    diem: 0,
+    hopLuc: 0,
+    dangChoi: false,
+    dangHoi: false,
+    t: 0,
+    spawnCon: 0,
+    spawnCd: 0,
+    quai: [],
+    dan: [],
+    hat: [],
+    chu: [],
+    flash: 0,
+    rung: 0
+  };
+
+  function rdJson(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function wrJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function tieng(k, o) { try { if (window.HoiDap && HoiDap.tieng) HoiDap.tieng(k, o); } catch (e) {} }
+  function noi(s) { try { if (window.HoiDap && HoiDap.noi) HoiDap.noi(s); } catch (e) {} }
+
+  function resize() {
+    W = window.innerWidth || 1280;
+    H = window.innerHeight || 720;
+    dpr = TV ? Math.min(1, 1280 / Math.max(1280, W)) : Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function capHud() {
+    var timStr = "";
+    for (var i = 0; i < 5; i++) timStr += (i < G.tim ? "❤️" : "🖤");
+    document.getElementById("pDot").textContent = "🛡️ Đợt " + G.dot + "/" + G.maxDot;
+    document.getElementById("pMau").textContent = "🏰 Lâu Đài: " + timStr;
+    document.getElementById("pHopLuc").textContent = "⚡ Hợp Lực: " + G.hopLuc + "/3";
+    document.getElementById("pDiem").textContent = "⭐ Điểm: " + G.diem;
+
+    var b1 = document.getElementById("btnBan1");
+    var b2 = document.getElementById("btnBan2");
+    var bS = document.getElementById("btnSieu");
+    if (G.cheDo === "ca") {
+      b1.style.display = "inline-block";
+      b2.style.display = "inline-block";
+      b1.textContent = "❄️ Chị Lucie Bắn Băng (Phím 1)";
+      b2.textContent = "🔥 Em Lucas Bắn Lửa (Phím 2)";
+    } else if (G.cheDo === "lucie") {
+      b1.style.display = "inline-block";
+      b2.style.display = "none";
+      b1.textContent = "❄️ Chị Lucie Bắn Pháo Băng! (OK)";
+    } else {
+      b1.style.display = "none";
+      b2.style.display = "inline-block";
+      b2.textContent = "🔥 Em Lucas Bắn Pháo Lửa! (OK)";
+    }
+    bS.disabled = G.hopLuc < 3;
+    bS.textContent = G.hopLuc >= 3 ? "⚡ BẮN ĐẠI PHÁO HỢP LỰC! (Phím 3)" : ("⚡ Đại Pháo Hợp Lực (" + G.hopLuc + "/3)");
+  }
+
+  function themHat(x, y, mau, so) {
+    var maxH = TV ? 28 : 70;
+    for (var i = 0; i < so; i++) {
+      if (G.hat.length >= maxH) G.hat.shift();
+      var a = Math.random() * 6.28, v = 60 + Math.random() * 170;
+      G.hat.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, r: 4 + Math.random() * 5, mau: mau, life: 0.65 + Math.random() * 0.45 });
+    }
+  }
+  function themChu(x, y, text, mau) {
+    G.chu.push({ x: x, y: y, text: text, mau: mau || "#fde047", life: 1.3 });
+  }
+
+  function batDauDot(soDot) {
+    G.dot = soDot;
+    G.spawnCon = 3 + Math.min(7, Math.floor(soDot * 0.6));
+    if (soDot % 5 === 0) G.spawnCon += 1; // Co BOSS!
+    G.spawnCd = 0.6;
+    themChu(W * 0.5, H * 0.28, soDot % 5 === 0 ? ("⚠️ BOSS ĐỢT " + soDot + " XUẤT HIỆN!") : ("🛡️ ĐỢT QUÁI " + soDot + "/15!"), "#fde047");
+    tieng("trong-tran");
+    capHud();
+  }
+
+  function sinhQuai() {
+    var laBoss = (G.dot % 5 === 0 && G.spawnCon === 1);
+    var loai = laBoss ? LOAI_QUAI[5] : LOAI_QUAI[Math.floor(Math.random() * 5)];
+    var lan = Math.random() < 0.5 ? 0 : 1;
+    var yLan = lan === 0 ? H * 0.42 : H * 0.63;
+    var hsHp = 1 + (G.dot - 1) * 0.14;
+    var hpMax = Math.round(loai.hp * hsHp);
+    G.quai.push({
+      loai: loai, x: W + 45, y: yLan, lan: lan,
+      hp: hpMax, hpMax: hpMax,
+      toc: loai.toc * (1 + Math.min(0.45, G.dot * 0.025)) * (W / 1280),
+      cham: 0, giut: 0, pha: Math.random() * 6.28
+    });
+  }
+
+  function banPhao(be, sieuCap) {
+    var laChi = be === "lucie";
+    var sx = W * 0.18, sy = laChi ? H * 0.40 : H * 0.61;
+    var mult = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(be).dmgMult : 1;
+    var dmg = Math.round((sieuCap ? 130 : 42) * mult * (1 + (G.dot - 1) * 0.1));
+
+    if (sieuCap) {
+      G.flash = 0.7; G.rung = 0.45;
+      tieng("set"); tieng("reo-to", { to: 0.7 });
+      for (var i = 0; i < G.quai.length; i++) {
+        var q = G.quai[i];
+        q.hp -= dmg; q.giut = 1; q.cham = 3.5;
+        themHat(q.x, q.y, "#fde047", 12);
+        themChu(q.x, q.y - 36, "-" + dmg + " ⚡", "#fde047");
+      }
+      themChu(W * 0.5, H * 0.35, "⚡ ĐẠI PHÁO HỢP LỰC CHỊ EM! ⚡", "#fde047");
+      return;
+    }
+
+    // Chon toi da 2 muc tieu gan lau dai nhat
+    var mucTieu = G.quai.slice().sort(function (a, b) { return a.x - b.x; }).slice(0, 2);
+    if (!mucTieu.length) {
+      G.dan.push({ x: sx, y: sy, tx: W * 0.75, ty: sy, be: be, dmg: dmg, k: 0, target: null });
+      tieng(laChi ? "lap-lanh" : "lua");
+      return;
+    }
+    for (var m = 0; m < mucTieu.length; m++) {
+      G.dan.push({ x: sx, y: sy, sx: sx, sy: sy, target: mucTieu[m], be: be, dmg: dmg, k: 0 });
+    }
+    tieng(laChi ? "lap-lanh" : "lua");
+  }
+
+  function kichHoatBan(be) {
+    if (!G.dangChoi || G.dangHoi || (window.HoiDap && HoiDap.dangMo)) return;
+    G.dangHoi = true;
+    G.luotBe = be;
+    var ten = be === "lucie" ? "Chị Lucie · Pháo Băng" : "Em Lucas · Pháo Lửa";
+    if (window.HoiDap && HoiDap.hoi) {
+      HoiDap.hoi({ be: be, game: MA, tieuDe: ten + " (Đợt " + G.dot + "/15)" }).then(function (kq) {
+        G.dangHoi = false;
+        if (kq && kq.dung) {
+          G.hopLuc = Math.min(3, G.hopLuc + 1);
+          G.diem += 20;
+          banPhao(be, false);
+          if (G.hopLuc >= 3) themChu(W * 0.5, H * 0.22, "⚡ ĐẠI PHÁO HỢP LỰC ĐÃ SẴN SÀNG!", "#fde047");
+        } else {
+          // Tra loi chua dung van ban 1 tia yeu de be khong nan
+          banPhao(be, false);
+          themChu(W * 0.26, H * 0.34, "Pháo dự phòng khai hỏa!", "#93c5fd");
+        }
+        capHud();
+      });
+    } else {
+      G.dangHoi = false;
+      banPhao(be, false);
+    }
+  }
+
+  function kichHoatSieuPhao() {
+    if (!G.dangChoi || G.dangHoi || G.hopLuc < 3) return;
+    G.hopLuc = 0;
+    G.diem += 60;
+    banPhao(G.luotBe, true);
+    capHud();
+  }
+
+  function luuThanhTich(thang) {
+    var ds = G.cheDo === "ca" ? ["lucie", "lucas"] : [G.cheDo];
+    for (var i = 0; i < ds.length; i++) {
+      var b = ds[i];
+      var sv = rdJson("thuthanh_" + b, { dotMax: 0, cup: 0, tran: 0 });
+      sv.tran = (sv.tran || 0) + 1;
+      if (G.dot > (sv.dotMax || 0)) sv.dotMax = G.dot;
+      if (thang) sv.cup = (sv.cup || 0) + 1;
+      wrJson("thuthanh_" + b, sv);
+      try {
+        var kl = rdJson("ll_kyluc_" + b, {});
+        if (G.dot > (kl.thuThanhMax || 0)) { kl.thuThanhMax = G.dot; wrJson("ll_kyluc_" + b, kl); }
+      } catch (e) {}
+      if (window.ViSao && ViSao.cong && (thang || G.dot >= 5)) {
+        var mult = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(b).xuMult : 1;
+        var thuong = Math.round((thang ? 45 : G.dot * 2) * mult);
+        try { ViSao.cong(b, thuong, "Thủ Thành Lâu Đài Đợt " + G.dot); } catch (e) {}
+      }
+    }
+  }
+
+  function ketThuc(thang) {
+    G.dangChoi = false;
+    luuThanhTich(thang);
+    if (thang && window.NhacNen && NhacNen.chucMung) NhacNen.chucMung();
+    var sao = thang ? 3 : (G.dot >= 10 ? 2 : (G.dot >= 5 ? 1 : 0));
+    if (window.HoiDap && HoiDap.ketQua) {
+      HoiDap.ketQua({
+        be: G.cheDo,
+        sao: sao,
+        tieuDe: thang ? "CHIẾN THẮNG! BẢO VỆ LÂU ĐÀI THÀNH CÔNG!" : ("HOÀN THÀNH ĐỢT " + G.dot + "/15!"),
+        dong: [
+          "Tổng điểm phòng thủ: " + G.diem + " điểm",
+          thang ? "Hai chị em đã đánh bại cả 3 Boss Rồng Kẹo!" : "Lâu Đài đã cố gắng hết sức, chơi lại thắng chắc!"
+        ],
+        noi: thang ? "Chúc mừng! Con đã bảo vệ thành công Lâu Đài Kẹo Ngọt!" : "Cố lên nhé! Lần sau chắc chắn thắng!",
+        nut: ["Chơi lại", "Đổi chế độ", "Trang chủ"]
+      }).then(function (idx) {
+        if (idx === 0) batDauGame(G.cheDo);
+        else if (idx === 1) moChonCheDo();
+      });
+    }
+  }
+
+  function batDauGame(cheDo) {
+    G.cheDo = cheDo || "ca";
+    G.luotBe = cheDo === "lucas" ? "lucas" : "lucie";
+    G.dot = 1; G.tim = 5; G.diem = 0; G.hopLuc = 1;
+    G.quai = []; G.dan = []; G.hat = []; G.chu = [];
+    G.dangChoi = true; G.dangHoi = false;
+    if (window.LinhVat && LinhVat.resetTran) { LinhVat.resetTran("lucie"); LinhVat.resetTran("lucas"); }
+    batDauDot(1);
+    document.getElementById(G.cheDo === "lucas" ? "btnBan2" : "btnBan1").focus();
+  }
+
+  function moChonCheDo() {
+    G.dangChoi = false;
+    if (window.HoiDap && HoiDap.chonBe) {
+      HoiDap.chonBe({
+        ten: "Cặp Đôi Siêu Nhân Thủ Thành",
+        moTa: "Chị Lucie bắn Pháo Băng (Lớp 3), em Lucas bắn Pháo Lửa (Lớp 1) bảo vệ Lâu Đài Kẹo Ngọt qua 15 đợt quái!",
+        hai: "Hợp lực 2 chị em!"
+      }).then(function (kq) {
+        batDauGame(kq || "ca");
+      });
+    } else {
+      batDauGame("ca");
+    }
+  }
+
+  function capNhat(dt) {
+    G.t += dt;
+    if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 1.8);
+    if (G.rung > 0) G.rung = Math.max(0, G.rung - dt * 2.5);
+
+    for (var hi = G.hat.length - 1; hi >= 0; hi--) {
+      var h = G.hat[hi];
+      h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 260 * dt; h.life -= dt;
+      if (h.life <= 0) G.hat.splice(hi, 1);
+    }
+    for (var ci = G.chu.length - 1; ci >= 0; ci--) {
+      var c = G.chu[ci]; c.y -= 36 * dt; c.life -= dt;
+      if (c.life <= 0) G.chu.splice(ci, 1);
+    }
+
+    if (!G.dangChoi || G.dangHoi || (window.HoiDap && HoiDap.dangMo)) return;
+
+    // Sinh quai theo dot
+    if (G.spawnCon > 0) {
+      G.spawnCd -= dt;
+      if (G.spawnCd <= 0) {
+        sinhQuai();
+        G.spawnCon--;
+        G.spawnCd = Math.max(1.4, 2.9 - G.dot * 0.08);
+      }
+    }
+
+    // Cap nhat dan phao
+    for (var di = G.dan.length - 1; di >= 0; di--) {
+      var d = G.dan[di];
+      d.k += dt * 2.8;
+      var tx = d.target ? d.target.x : d.tx;
+      var ty = d.target ? d.target.y : d.ty;
+      d.x = d.sx + (tx - d.sx) * Math.min(1, d.k);
+      d.y = d.sy + (ty - d.sy) * Math.min(1, d.k) - Math.sin(Math.min(1, d.k) * Math.PI) * 55;
+      if (d.k >= 1) {
+        if (d.target) {
+          d.target.hp -= d.dmg;
+          d.target.giut = 1;
+          if (d.be === "lucie") {
+            d.target.cham = 4.0; // Phao Bang lam cham quai!
+            themHat(d.target.x, d.target.y, "#67e8f9", 10);
+            themChu(d.target.x, d.target.y - 28, "-" + d.dmg + " ❄️", "#67e8f9");
+          } else {
+            // Phao Lua no lan quai gan do!
+            themHat(d.target.x, d.target.y, "#fb923c", 14);
+            themChu(d.target.x, d.target.y - 28, "-" + d.dmg + " 🔥", "#fde047");
+            for (var qi = 0; qi < G.quai.length; qi++) {
+              if (G.quai[qi] !== d.target && Math.abs(G.quai[qi].x - d.target.x) < 120) {
+                G.quai[qi].hp -= Math.round(d.dmg * 0.45);
+                G.quai[qi].giut = 0.7;
+              }
+            }
+          }
+          tieng("trung-don");
+        }
+        G.dan.splice(di, 1);
+      }
+    }
+
+    // Cap nhat quai di chuyen ve Lau Dai
+    var tuongX = W * 0.21;
+    for (var i = G.quai.length - 1; i >= 0; i--) {
+      var q = G.quai[i];
+      if (q.giut > 0) q.giut = Math.max(0, q.giut - dt * 3);
+      if (q.cham > 0) q.cham = Math.max(0, q.cham - dt);
+      if (q.hp <= 0) {
+        G.diem += q.loai.boss ? 120 : 25;
+        themHat(q.x, q.y, "#fde047", q.loai.boss ? 24 : 12);
+        themChu(q.x, q.y - 34, q.loai.boss ? "🎉 HẠ BOSS +120!" : "+25 ⭐", "#4ade80");
+        tieng(q.loai.boss ? "len-cap" : "xu");
+        G.quai.splice(i, 1);
+        capHud();
+        continue;
+      }
+      q.x -= q.toc * (q.cham > 0 ? 0.42 : 1) * dt;
+      if (q.x <= tuongX) {
+        G.quai.splice(i, 1);
+        var kh = (window.LinhVat && LinhVat.dungKhien) ? LinhVat.dungKhien(G.luotBe) : { ok: false };
+        if (kh && kh.ok) {
+          themChu(tuongX + 30, q.y - 24, "❄️ KHIÊN LINH VẬT CHẮN QUÁI!", "#38bdf8");
+          themHat(tuongX, q.y, "#38bdf8", 14);
+          tieng("do-don");
+        } else {
+          G.tim = Math.max(0, G.tim - 1);
+          G.rung = 0.45;
+          themChu(tuongX + 20, q.y - 24, "-1 TIM!", "#f87171");
+          tieng("sai");
+          capHud();
+          if (G.tim <= 0) { ketThuc(false); return; }
+        }
+      }
+    }
+
+    // Chuyen dot moi khi quai sach
+    if (G.spawnCon <= 0 && G.quai.length === 0) {
+      if (G.dot >= G.maxDot) { ketThuc(true); return; }
+      if (G.dot % 5 === 0 && window.NhacNen && NhacNen.chucMung) NhacNen.chucMung();
+      batDauDot(G.dot + 1);
+    }
+  }
+
+  function veMat(be, x, y, r, mauVien) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.clip();
+    if (matImg[be]) ctx.drawImage(matImg[be], x - r, y - r, r * 2, r * 2);
+    else { ctx.fillStyle = be === "lucie" ? "#f472b6" : "#38bdf8"; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+    ctx.restore();
+    ctx.strokeStyle = mauVien; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.stroke();
+  }
+
+  function ve() {
+    ctx.save();
+    if (G.rung > 0) ctx.translate((Math.random() - 0.5) * 12 * G.rung, (Math.random() - 0.5) * 10 * G.rung);
+
+    // Nen troi dem phep thuat + doi co keo ngot
+    var sg = ctx.createLinearGradient(0, 0, 0, H);
+    sg.addColorStop(0, "#1e1b4b"); sg.addColorStop(0.55, "#312e81"); sg.addColorStop(1, "#4c1d95");
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+
+    // 2 lan duong di cua quai
+    ctx.fillStyle = "#166534"; ctx.fillRect(0, H * 0.30, W, H * 0.70);
+    ctx.fillStyle = "#15803d"; ctx.fillRect(0, H * 0.30, W, H * 0.24);
+    ctx.fillStyle = "#fef3c7"; ctx.globalAlpha = 0.24;
+    ctx.fillRect(W * 0.16, H * 0.37, W * 0.84, H * 0.10);
+    ctx.fillRect(W * 0.16, H * 0.58, W * 0.84, H * 0.10);
+    ctx.globalAlpha = 1;
+
+    // Lau Dai Keo Ngot ben trai
+    var lx = W * 0.04, lw = W * 0.15, ly = H * 0.26, lh = H * 0.50;
+    ctx.fillStyle = "#fce7f3"; ctx.strokeStyle = "#9d174d"; ctx.lineWidth = 4;
+    ctx.fillRect(lx, ly, lw, lh); ctx.strokeRect(lx, ly, lw, lh);
+    // Mai nhon Lau Dai
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.moveTo(lx - 10, ly); ctx.lineTo(lx + lw * 0.5, ly - 58); ctx.lineTo(lx + lw + 10, ly); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // 2 Thap Phao + Mat 3D + Linh Vat bay ho tro!
+    var showLucie = G.cheDo !== "lucas";
+    var showLucas = G.cheDo !== "lucie";
+    if (showLucie) {
+      ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+      ctx.fillRect(lx + lw - 12, H * 0.38, 44, 24); ctx.strokeRect(lx + lw - 12, H * 0.38, 44, 24);
+      veMat("lucie", lx + lw * 0.52, H * 0.40, Math.min(34, W * 0.03), "#f472b6");
+      if (window.LinhVat && LinhVat.veTrongGame) LinhVat.veTrongGame(ctx, { be: "lucie", x: lx + lw * 0.95, y: H * 0.31, co: 46, t: G.t, attackT: 0 });
+    }
+    if (showLucas) {
+      ctx.fillStyle = "#f97316"; ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3;
+      ctx.fillRect(lx + lw - 12, H * 0.59, 44, 24); ctx.strokeRect(lx + lw - 12, H * 0.59, 44, 24);
+      veMat("lucas", lx + lw * 0.52, H * 0.61, Math.min(34, W * 0.03), "#38bdf8");
+      if (window.LinhVat && LinhVat.veTrongGame) LinhVat.veTrongGame(ctx, { be: "lucas", x: lx + lw * 0.95, y: H * 0.53, co: 46, t: G.t, attackT: 0 });
+    }
+
+    // Ve dan bay
+    for (var di = 0; di < G.dan.length; di++) {
+      var d = G.dan[di];
+      var col = d.be === "lucie" ? "#67e8f9" : "#fb923c";
+      if (window.DoHoa && DoHoa.veQuang) DoHoa.veQuang(ctx, d.x, d.y, 28, d.be === "lucie" ? "56,189,248" : "251,146,60", 0.8);
+      ctx.fillStyle = col; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(d.x, d.y, 13, 0, 6.28); ctx.fill(); ctx.stroke();
+    }
+
+    // Ve doan quai vat ngo nghinh
+    for (var i = 0; i < G.quai.length; i++) {
+      var q = G.quai[i];
+      var bob = Math.abs(Math.sin(G.t * 6 + q.pha)) * 8;
+      var r = q.loai.r * Math.min(1.15, Math.max(0.75, W / 1150));
+      ctx.save();
+      ctx.translate(q.x, q.y - bob);
+      // Bong dat
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(0, r + bob - 4, r * 0.85, 7, 0, 0, 6.28); ctx.fill();
+      // Than quai (doi xanh bang neu bi dong bang!)
+      ctx.fillStyle = q.giut > 0.3 ? "#ffffff" : (q.cham > 0 ? "#38bdf8" : q.loai.mau);
+      ctx.strokeStyle = q.loai.vien; ctx.lineWidth = q.loai.boss ? 4.5 : 3;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.28); ctx.fill(); ctx.stroke();
+      // Vuong mien cho Boss
+      if (q.loai.boss) {
+        ctx.fillStyle = "#fde047"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-22, -r + 4); ctx.lineTo(-14, -r - 22); ctx.lineTo(0, -r - 6); ctx.lineTo(14, -r - 22); ctx.lineTo(22, -r + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      // Mat & mieng ngo nghinh
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-r * 0.32, -r * 0.14, r * 0.24, 0, 6.28); ctx.arc(r * 0.32, -r * 0.14, r * 0.24, 0, 6.28); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-r * 0.36, -r * 0.14, r * 0.12, 0, 6.28); ctx.arc(r * 0.28, -r * 0.14, r * 0.12, 0, 6.28); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.arc(0, r * 0.18, r * 0.28, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+      // Thanh mau quai
+      var bw = r * 2.1, pct = Math.max(0, q.hp / q.hpMax);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(-bw / 2, -r - 16, bw, 9);
+      ctx.fillStyle = q.loai.boss ? "#fde047" : "#4ade80"; ctx.fillRect(-bw / 2 + 1, -r - 15, (bw - 2) * pct, 7);
+      ctx.restore();
+    }
+
+    // Hat no & chu bay
+    for (var hi = 0; hi < G.hat.length; hi++) {
+      var h = G.hat[hi];
+      ctx.globalAlpha = Math.max(0, h.life); ctx.fillStyle = h.mau;
+      ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, 6.28); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.font = "900 22px 'Baloo 2',system-ui,sans-serif"; ctx.textAlign = "center";
+    for (var ci = 0; ci < G.chu.length; ci++) {
+      var c = G.chu[ci];
+      ctx.globalAlpha = Math.min(1, c.life);
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 5; ctx.strokeText(c.text, c.x, c.y);
+      ctx.fillStyle = c.mau; ctx.fillText(c.text, c.x, c.y);
+    }
+    ctx.globalAlpha = 1;
+
+    if (G.flash > 0) {
+      ctx.fillStyle = "rgba(254,240,138," + (G.flash * 0.45) + ")";
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+
+  document.getElementById("btnBan1").onclick = function () { kichHoatBan("lucie"); };
+  document.getElementById("btnBan2").onclick = function () { kichHoatBan("lucas"); };
+  document.getElementById("btnSieu").onclick = kichHoatSieuPhao;
+
+  window.addEventListener("keydown", function (e) {
+    if (!G.dangChoi || G.dangHoi || (window.HoiDap && HoiDap.dangMo)) return;
+    if (e.key === "1") { e.preventDefault(); kichHoatBan(G.cheDo === "lucas" ? "lucas" : "lucie"); }
+    else if (e.key === "2") { e.preventDefault(); kichHoatBan(G.cheDo === "lucie" ? "lucie" : "lucas"); }
+    else if (e.key === "3" && G.hopLuc >= 3) { e.preventDefault(); kichHoatSieuPhao(); }
+    else if (e.key === " " || e.key === "Enter") {
+      if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+      e.preventDefault();
+      if (G.hopLuc >= 3) kichHoatSieuPhao();
+      else kichHoatBan(G.cheDo === "ca" ? (G.luotBe === "lucie" ? "lucas" : "lucie") : G.cheDo);
+    }
+  });
+
+  var cuoi = 0;
+  function loop(ts) {
+    if (!cuoi) cuoi = ts;
+    var dt = Math.min(0.05, (ts - cuoi) / 1000);
+    cuoi = ts;
+    capNhat(dt);
+    ve();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  setTimeout(moChonCheDo, 220);
+})();
+</script>
+<script src="../anh-chung/nhac-nen.js" data-ten="Cặp Đôi Siêu Nhân Thủ Thành" data-bai="8bitboss"></script>
+</body>
+</html>

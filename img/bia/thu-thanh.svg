@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326">
+  <defs>
+    <linearGradient id="ttSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="48%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="ttHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <radialGradient id="ttBoom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#fb923c" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="326" fill="url(#ttSky)"/>
+  <!-- Starry sky -->
+  <g fill="#fef08a" opacity="0.75">
+    <circle cx="80" cy="48" r="3"/><circle cx="195" cy="34" r="4"/><circle cx="340" cy="52" r="3.5"/>
+    <circle cx="488" cy="36" r="4"/><circle cx="575" cy="64" r="3"/>
+  </g>
+  <!-- Rolling candy hills -->
+  <path d="M0,248 Q160,204 340,242 T640,236 V326 H0 Z" fill="url(#ttHill)"/>
+  <path d="M0,278 Q220,256 440,282 T640,270 V326 H0 Z" fill="#166534"/>
+  <!-- Sweet Castle on Left -->
+  <g transform="translate(120,192)">
+    <rect x="-74" y="-44" width="148" height="106" rx="10" fill="#fce7f3" stroke="#9d174d" stroke-width="4"/>
+    <rect x="-90" y="-76" width="44" height="138" rx="6" fill="#fbcfe8" stroke="#9d174d" stroke-width="4"/>
+    <rect x="46" y="-76" width="44" height="138" rx="6" fill="#fbcfe8" stroke="#9d174d" stroke-width="4"/>
+    <polygon points="-98,-76 -68,-132 -38,-76" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5"/>
+    <polygon points="38,-76 68,-132 98,-76" fill="#f97316" stroke="#9a3412" stroke-width="3.5"/>
+    <polygon points="-32,-44 0,-118 32,-44" fill="#fde047" stroke="#b45309" stroke-width="3.5"/>
+    <!-- Gate -->
+    <path d="M-24,62 V14 A24,24 0 0,1 24,14 V62 Z" fill="#4c1d95" stroke="#fde047" stroke-width="4"/>
+    <!-- Ice & Fire Cannons -->
+    <rect x="64" y="-58" width="52" height="22" rx="8" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+    <rect x="64" y="-4" width="52" height="22" rx="8" fill="#f97316" stroke="#fde047" stroke-width="3"/>
+  </g>
+  <!-- Ice Beam + Fireball Flying Across -->
+  <path d="M236,144 Q338,118 440,148" fill="none" stroke="#67e8f9" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+  <path d="M236,144 Q338,118 440,148" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M236,198 Q336,178 442,206" fill="none" stroke="#fb923c" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <path d="M236,198 Q336,178 442,206" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Rainbow Explosion -->
+  <circle cx="458" cy="178" r="66" fill="url(#ttBoom)"/>
+  <!-- Cute Monster Boss on Right -->
+  <g transform="translate(515,198)">
+    <ellipse cx="0" cy="54" rx="52" ry="14" fill="rgba(0,0,0,0.3)"/>
+    <circle cx="0" cy="0" r="52" fill="#a855f7" stroke="#fef08a" stroke-width="4"/>
+    <polygon points="-28,-44 -16,-78 0,-50 16,-78 28,-44" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+    <circle cx="-18" cy="-8" r="12" fill="#fff"/><circle cx="18" cy="-8" r="12" fill="#fff"/>
+    <circle cx="-20" cy="-8" r="6" fill="#0f172a"/><circle cx="16" cy="-8" r="6" fill="#0f172a"/>
+    <path d="M-20,18 Q0,34 20,18" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
