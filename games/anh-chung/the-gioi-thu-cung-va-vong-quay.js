@@ -786,6 +786,7 @@
     moVongQuay: moVongQuayModal,
     moThuCung: moTuThuCungModal,
     moHuanChuong: function () { moTuThuCungModal("huan_chuong"); },
+    soHuanChuong: function (be) { return demThuongChoNhan(be === "lucas" ? "lucas" : "lucie").daDat; },
     phaoHoa: banPhaoHoa
   };
 

@@ -289,8 +289,9 @@
     }, true);
   }
 
-  // Điều khiển từ xa dùng chung cho mọi trang
+  // Điều khiển từ xa & Hệ thống 8 Linh Vật Thần Thú dùng chung cho mọi trang
   if (!window.__dieuKhienTV && !document.querySelector('script[src*="dieu-khien-tv.js"]')) { var dk = document.createElement("script"); dk.src = "/games/anh-chung/dieu-khien-tv.js"; dk.async = true; (document.head || document.documentElement).appendChild(dk); }
+  if (!window.LinhVat && !document.querySelector('script[src*="linh-vat.js"]')) { var lvSc = document.createElement("script"); lvSc.src = "/games/anh-chung/linh-vat.js?v=20261230v3"; lvSc.defer = true; (document.head || document.documentElement).appendChild(lvSc); }
 
   // Khởi chạy ngay lập tức
   bocThreeRenderer();

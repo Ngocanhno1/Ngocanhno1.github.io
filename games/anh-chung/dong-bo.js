@@ -660,7 +660,7 @@ return tinf_uncompress;
     var wrap = document.createElement("div");
     wrap.id = "ll-pin-global";
     wrap.setAttribute("data-giu-icon", "");
-    wrap.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;padding:14px;";
+    wrap.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483600;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;padding:14px;";
     var nhap = "";
     function dong() {
       document.removeEventListener("keydown", onKey, true);

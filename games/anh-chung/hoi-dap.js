@@ -172,25 +172,74 @@
   function hoi(o) {
     var be = o.be === "lucas" ? "lucas" : "lucie";
     return tai(be).then(function (ds) {
-      var q = chon(be, ds, o.mon), dap = tron([q[3], q[4], q[5], q[6]].filter(Boolean)), xong = false, luc = Date.now();
+      var q = chon(be, ds, o.mon), dap = tron([q[3], q[4], q[5], q[6]].filter(Boolean)), xong = false, luc = Date.now(), daGoiY = false;
+      var lvInfo = (window.LinhVat && typeof LinhVat.thongTinBuff === "function") ? LinhVat.thongTinBuff(be) : null;
+      var lvHead = "";
+      if (lvInfo) {
+        var btnGy = lvInfo.sanGoiY
+          ? '<button type="button" class="hdGoiY" style="background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;border:2px solid #fff;padding:6px 12px;font-size:15px;border-radius:999px;box-shadow:0 3px 0 #b45309;white-space:nowrap;">⚡ Gợi ý 50/50</button>'
+          : '<span style="background:#1e1b4b;color:#fde047;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;">⚡ Nộ ' + lvInfo.no + '/' + lvInfo.noMax + '</span>';
+        lvHead = '<span style="display:inline-flex;align-items:center;gap:6px;">' + LinhVat.veHtml(lvInfo.lv, lvInfo.cap, 38) + btnGy + '</span>';
+      }
       return new Promise(function (tra) {
-        var h = mo('<div class="hdDau ' + be + '"><img src="' + mat(be) + '" alt=""><span class="g">' + esc(o.tieuDe || TEN[be]) + " · " + esc(q[0]) + (chuoi[be] > 1 ? " · Chuỗi đúng " + chuoi[be] : "") + '</span><button type="button" class="hdDoc">🔊 Đọc</button></div><div class="hdCau">' + esc(q[2]) + '</div><div class="hdDs">' +
+        var h = mo('<div class="hdDau ' + be + '"><img src="' + mat(be) + '" alt=""><span class="g">' + esc(o.tieuDe || TEN[be]) + " · " + esc(q[0]) + (chuoi[be] > 1 ? " · Chuỗi đúng " + chuoi[be] : "") + '</span>' + lvHead + '<button type="button" class="hdDoc">🔊 Đọc</button></div><div class="hdCau">' + esc(q[2]) + '</div><div class="hdDs">' +
           dap.map(function (d, i) { return '<button type="button" data-i="' + i + '"><b>' + (i + 1) + "</b><span>" + esc(d) + "</span></button>"; }).join("") + '</div><div class="hdLoi" aria-live="polite"></div>', function (e) {
             var m = /^[1-4]$/.exec(e.key) || (e.keyCode >= 49 && e.keyCode <= 52 ? [String(e.keyCode - 48)] : null);
-            if (m && !xong && nut[+m[0] - 1]) { dapAn(+m[0] - 1); return true; }
+            if (m && !xong && nut[+m[0] - 1] && !nut[+m[0] - 1].disabled) { dapAn(+m[0] - 1); return true; }
+            if ((e.key === "5" || e.key === "g" || e.key === "G") && !xong && !daGoiY) { kichGoiY(); return true; }
           });
         var nut = [].slice.call(h.n.querySelectorAll(".hdDs button")), loi = h.n.querySelector(".hdLoi");
+        function kichGoiY() {
+          if (xong || daGoiY || !window.LinhVat || typeof LinhVat.dungGoiY !== "function") return;
+          var rGy = LinhVat.dungGoiY(be);
+          if (!rGy || !rGy.ok) return;
+          daGoiY = true;
+          tieng("gioi");
+          var saiIdx = [];
+          for (var k = 0; k < dap.length; k++) if (dap[k] !== q[3]) saiIdx.push(k);
+          tron(saiIdx);
+          var bo = saiIdx.slice(0, Math.min(2, saiIdx.length - 1));
+          for (var b0 = 0; b0 < bo.length; b0++) {
+            nut[bo[b0]].disabled = true;
+            nut[bo[b0]].classList.add("mo");
+            nut[bo[b0]].style.textDecoration = "line-through";
+          }
+          var gyBtn = h.n.querySelector(".hdGoiY");
+          if (gyBtn) { gyBtn.disabled = true; gyBtn.style.opacity = "0.5"; gyBtn.textContent = "⚡ Đã kích hoạt!"; }
+          loi.innerHTML = '<div style="color:#d97706;">⚡ <b>' + esc(rGy.ten) + '</b> vừa phóng tia sét gạch bỏ 2 đáp án sai!</div>';
+          for (var f0 = 0; f0 < nut.length; f0++) if (!nut[f0].disabled) { nut[f0].focus(); break; }
+        }
+        var gyEl = h.n.querySelector(".hdGoiY");
+        if (gyEl) gyEl.onclick = kichGoiY;
         function doc() { choNoi++; noi(q[2]); }
         function dapAn(i) {
           if (xong || Date.now() - luc < 350) return; xong = true; choNoi++;      // chống bấm nhầm khi hộp vừa hiện
-          var ok = dap[i] === q[3]; ghi(be, o.game, q, ok); tieng(ok ? "dung" : "sai", ok ? { toc: 1 + 0.05 * Math.min(5, chuoi[be] - 1) } : null);   // đúng liên tiếp: tiếng cao dần
+          var ok = dap[i] === q[3];
+          var chuoiTruoc = chuoi[be] || 0;
+          ghi(be, o.game, q, ok);
+          var lvMsg = "";
+          if (window.LinhVat && typeof LinhVat.khiTraLoi === "function") {
+            var lvKq = LinhVat.khiTraLoi(be, ok, q[0]);
+            if (lvKq) {
+              if (lvKq.khienCuu) {
+                chuoi[be] = chuoiTruoc;
+                lvMsg = '<div style="color:#0284c7;font-size:.88em;margin-top:4px;">❄️ Khiên Hộ Mệnh của ' + esc(lvKq.lv.ten) + ' đã bảo vệ chuỗi Combo!</div>';
+              } else {
+                var bits = [];
+                if (lvKq.lenCap) bits.push("🌟 " + esc(lvKq.lv.ten) + " TIẾN HÓA CẤP " + lvKq.capMoi + "!");
+                if (lvKq.xuThuong > 0) bits.push("💎 Thưởng nóng +" + lvKq.xuThuong + " xu CIECAS!");
+                if (bits.length) lvMsg = '<div style="color:#d97706;font-size:.88em;margin-top:4px;">' + bits.join(" · ") + '</div>';
+              }
+            }
+          }
+          tieng(ok ? "dung" : "sai", ok ? { toc: 1 + 0.05 * Math.min(5, chuoi[be] - 1) } : null);   // đúng liên tiếp: tiếng cao dần
           nut.forEach(function (b, j) { b.disabled = true; b.classList.add(dap[j] === q[3] ? "dung" : j === i ? "sai" : "mo"); });
           var khen = ["Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!"][Math.floor(Math.random() * 4)];
-          loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + '</div><button type="button" class="hdNut">Chơi tiếp</button>';
+          loi.innerHTML = "<div>" + (ok ? "🎉 " + khen : "Đáp án đúng là: <b>" + esc(q[3]) + "</b>") + (q[7] && !ok ? "<br>" + esc(q[7]) : "") + "</div>" + lvMsg + '<button type="button" class="hdNut">Chơi tiếp</button>';
           var b = loi.querySelector("button"), het = false; b.focus();
           noi(ok ? khen : (laAnh(q[3]) ? "Cố lên con nhé!" : "Đáp án đúng là: " + q[3]));
           function tiep() { if (het) return; het = true; clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
-          var hen = setTimeout(tiep, ok ? 1700 : 6500); b.onclick = tiep;
+          var hen = setTimeout(tiep, ok ? (lvMsg ? 2400 : 1700) : 6500); b.onclick = tiep;
         }
         nut.forEach(function (b, i) { b.onclick = function () { dapAn(i); }; });
         h.n.querySelector(".hdDoc").onclick = doc; nut[0].focus(); tieng("mo-hoi"); if (be === "lucas" || o.doc) noiSau(q[2], 250);
