@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucie và Lucas phiêu lưu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Comic Sans MS", Arial, sans-serif; background: #8fd3ff; overflow: hidden; height: 100vh; user-select: none; }
+  .screen { position: fixed; inset: 0; display: none; }
+  .screen.active { display: flex; }
+  button { font-family: inherit; }
+
+  /* ===== MÀN HÌNH 1: CHỌN NHÂN VẬT ===== */
+  #startScreen { flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: linear-gradient(135deg, #ffdeeb 0%, #e3f8ff 50%, #d3f9d8 100%); padding: 20px; }
+  #startScreen h1 { font-size: clamp(32px, 6vw, 58px); color: #ff6b6b; text-shadow: 3px 3px 0 #fff; text-align: center; }
+  .hint { font-size: 24px; color: #355; text-align: center; }
+  .chars { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; }
+  .charCard { background: #fff; border-radius: 30px; padding: 22px 40px; text-align: center; cursor: pointer; box-shadow: 0 8px 0 #c9d6df; transition: transform .2s; border: 6px solid transparent; width: 300px; }
+  .charCard:hover { transform: translateY(-8px) scale(1.05); }
+  .charCard.lucie { border-color: #ff8fc8; background: #fff0f6; }
+  .charCard.lucas { border-color: #5bb8ff; background: #e7f5ff; }
+  .charCard h2 { font-size: 40px; color: #333; }
+  .charCard p { font-size: 22px; color: #666; }
+  .charCard .prog { margin-top: 8px; font-size: 20px; color: #e8590c; font-weight: bold; min-height: 26px; }
+
+  /* ===== MÀN HÌNH 2: CHỌN LEVEL ===== */
+  #levelScreen { flex-direction: column; align-items: center; padding: 20px; gap: 18px; overflow-y: auto; }
+  #levelScreen.lucas { background: linear-gradient(#a5d8ff, #e7f5ff); }
+  #levelScreen.lucie { background: linear-gradient(#ffdeeb, #fff0f6); }
+  .lvTop { width: min(1100px, 100%); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lvTop h1 { font-size: clamp(26px, 4.5vw, 44px); color: #333; text-shadow: 2px 2px 0 #fff; }
+  .btn { font-size: 22px; border: none; background: #fff; border-radius: 20px; padding: 10px 18px; cursor: pointer; box-shadow: 0 4px 0 #bbb; font-weight: bold; color: #333; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #bbb; }
+  .lvGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: min(1100px, 100%); }
+  @media (max-width: 800px) { .lvGrid { grid-template-columns: repeat(2, 1fr); } }
+  .biomeHead { grid-column: 1 / -1; border-radius: 18px; padding: 10px 18px; font-size: 22px; font-weight: 900; color: #fff; text-shadow: 1px 2px 0 rgba(0,0,0,.35); margin-top: 6px; }
+  .lvTile { background: #fff; border-radius: 24px; padding: 14px 8px; text-align: center; cursor: pointer; box-shadow: 0 6px 0 #c9d6df; border: 5px solid #ffd43b; transition: transform .15s; }
+  .lvTile:hover { transform: scale(1.06); }
+  .lvTile .num { font-size: 22px; font-weight: 900; color: #e8590c; }
+  .lvTile .ico { font-size: 46px; }
+  .lvTile .nm { font-size: 18px; font-weight: bold; color: #333; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+  .lvTile .st { font-size: 26px; letter-spacing: 2px; }
+  .lvTile.locked { background: #e9ecef; border-color: #ced4da; filter: grayscale(1); opacity: .7; }
+  .lvTile.next { animation: pulse .6s infinite alternate; border-color: #51cf66; }
+  #carPicker { display: none; align-items: center; gap: 16px; background: rgba(255,255,255,.85); border-radius: 26px; padding: 10px 22px; box-shadow: 0 5px 0 #c9d6df; flex-wrap: wrap; justify-content: center; }
+  #carPicker.show { display: flex; }
+  #carPicker .prev { width: 200px; height: 113px; }
+  #carPicker .lbl { font-size: 22px; font-weight: bold; color: #333; }
+  .sw { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #fff; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.2); transition: transform .15s; }
+  .sw:hover { transform: scale(1.15); }
+  .sw.on { outline: 4px solid #f76707; transform: scale(1.15); }
+  #carPicker .bdg { font-size: 20px; color: #e8590c; font-weight: bold; margin-top: 6px; }
+  .parentBtn { font-size: 16px; background: transparent; border: none; color: #868e96; cursor: pointer; text-decoration: underline; margin-top: 6px; }
+
+  /* ===== MÀN HÌNH 3: CHƠI GAME ===== */
+  #gameScreen { flex-direction: column; }
+  #world { position: absolute; inset: 0; overflow: hidden; --side: #7ed957; --road: #6b6b6b; --lane: #ffffff; }
+  .cloud { position: absolute; font-size: 70px; animation: drift linear infinite; opacity: .9; }
+  @keyframes drift { from { transform: translateX(110vw); } to { transform: translateX(-200px); } }
+  #deco { position: absolute; top: 140px; right: 60px; font-size: 90px; }
+  #scenery { position: absolute; left: 0; bottom: 30%; height: 100px; width: 100%; will-change: transform; }
+  .scn { position: absolute; bottom: -4px; font-size: 76px; }
+  #ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(var(--side) 0 18%, var(--road) 18% 100%); }
+  #lane { position: absolute; left: 0; right: 0; top: 62%; height: 10px; background: repeating-linear-gradient(90deg, var(--lane) 0 60px, transparent 60px 130px); opacity: .85; }
+  #track { position: absolute; left: 0; bottom: 14%; height: 120px; width: 100%; will-change: transform; z-index: 2; }
+  .obstacle { position: absolute; bottom: 0; font-size: 95px; line-height: 1; transition: transform .5s, opacity .6s; }
+  .obstacle.boss { font-size: 150px; animation: bossBreath 1s infinite alternate; }
+  @keyframes bossBreath { to { transform: scale(1.1); } }
+  .obstacle.boom { transform: scale(2) rotate(25deg) translateY(-40px) !important; opacity: 0; animation: none; }
+  .coin { position: absolute; bottom: 90px; font-size: 48px; animation: spin .8s infinite alternate; transition: transform .6s, opacity .6s; }
+  @keyframes spin { to { transform: translateY(-14px) scaleX(.6); } }
+  .coin.got { transform: translateY(-180px) scale(1.6); opacity: 0; animation: none; }
+  #player { position: absolute; left: 110px; bottom: 13%; z-index: 3; }
+  #player.lucas { width: 230px; height: 130px; }
+  #player.lucie { width: 218px; height: 215px; }
+  .hero { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
+  .hero .wheel { transform-box: fill-box; transform-origin: center; }
+  #player.drive .wheel { animation: wheel .35s linear infinite; }
+  @keyframes wheel { to { transform: rotate(360deg); } }
+  .hero .skirt { transform-box: fill-box; transform-origin: 50% 0; }
+  #player.walk .skirt { animation: swish .35s ease-in-out infinite alternate; }
+  @keyframes swish { from { transform: scaleX(.97); } to { transform: scaleX(1.03); } }
+  .hero .bear { transform-box: fill-box; transform-origin: 50% 100%; }
+  #player.walk .bear { animation: bearHop .35s ease-in-out infinite alternate-reverse; }
+  @keyframes bearHop { to { transform: translateY(-8px) rotate(-3deg); } }
+  .hero .wand { transform-box: fill-box; transform-origin: 0% 100%; animation: wave 1.2s ease-in-out infinite alternate; }
+  @keyframes wave { to { transform: rotate(-14deg); } }
+  #player .trail { position: absolute; left: -46px; bottom: 14px; font-size: 42px; opacity: 0; }
+  .faceImg { width: 150px; height: 150px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.25); object-fit: cover; display: block; margin: 0 auto; }
+  .heroWrap { display: block; margin: 0 auto; animation: bob 1s infinite alternate; }
+  .lucie .heroWrap { width: 190px; height: 187px; }
+  .lucas .heroWrap { width: 220px; height: 125px; margin-top: 40px; margin-bottom: 20px; }
+  .titleFace { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fff; vertical-align: middle; object-fit: cover; margin-right: 8px; }
+  .winFace { width: 130px; height: 130px; border-radius: 50%; border: 6px solid #ffd43b; object-fit: cover; vertical-align: middle; }
+  #player.drive { animation: vib .12s infinite alternate; }
+  #player.walk { animation: bob .35s infinite alternate; }
+  #player.drive .trail, #player.walk .trail { opacity: .85; animation: puff .3s infinite alternate; }
+  #player.jump { animation: jump .7s ease-out; }
+  @keyframes vib { to { transform: translateY(-4px); } }
+  @keyframes bob { to { transform: translateY(-16px); } }
+  @keyframes puff { to { transform: translateX(-10px) scale(1.2); opacity: .4; } }
+  @keyframes jump { 0% { transform: translateY(0); } 45% { transform: translateY(-160px) rotate(-12deg); } 100% { transform: translateY(0); } }
+
+  .hud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 10px; flex-wrap: wrap; }
+  .hud .group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hud .box { background: #fff; border-radius: 20px; padding: 8px 16px; font-size: 22px; font-weight: bold; box-shadow: 0 4px 0 #bbb; color: #333; }
+  #comboBox.hot { background: #ffe066; animation: pulse .6s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.07); } }
+
+  #map { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.9); padding: 6px 16px; border-radius: 30px; box-shadow: 0 4px 0 #bbb; white-space: nowrap; }
+  #map .lvName { font-size: 20px; font-weight: bold; margin-right: 10px; color: #333; }
+  .node { width: 38px; height: 38px; border-radius: 50%; background: #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; color: #868e96; flex-shrink: 0; }
+  .node.done { background: #51cf66; color: #fff; }
+  .node.now { background: #ffd43b; color: #333; animation: pulse .5s infinite alternate; }
+  .node.bossNode { font-size: 22px; }
+  .line { width: 16px; height: 5px; background: #dee2e6; border-radius: 3px; }
+  .line.done { background: #51cf66; }
+
+  #zoneBanner { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%); z-index: 8; background: #fff; border: 6px solid #ffb703; border-radius: 30px; padding: 18px 36px; font-size: clamp(26px, 5vw, 46px); font-weight: 900; color: #e8590c; display: none; text-align: center; white-space: nowrap; }
+  #zoneBanner.show { display: block; animation: banner 2.4s forwards; }
+  @keyframes banner { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 0; } 15% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+  /* ===== POP-UP CÂU HỎI ===== */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 10; padding: 12px; }
+  .overlay.show { display: flex; }
+  .card { background: #fffdf3; border-radius: 30px; padding: 24px; width: min(860px, 96vw); border: 7px solid #ffb703; animation: pop .35s; max-height: 96vh; overflow-y: auto; }
+  .card.bossCard { border-color: #7b5ea7; background: #f8f0ff; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .quizTop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .stageTag { font-size: 22px; font-weight: bold; color: #555; }
+  .subject { display: inline-block; padding: 8px 20px; border-radius: 20px; color: #fff; font-size: 22px; font-weight: bold; }
+  .timerNum { font-size: 26px; font-weight: 900; color: #2b8a3e; background: #fff; border-radius: 20px; padding: 6px 16px; box-shadow: 0 3px 0 #ced4da; min-width: 96px; text-align: center; }
+  .timerNum.warn { color: #e67700; } .timerNum.hot { color: #e03131; animation: pulse .3s infinite alternate; }
+  .timerBar { height: 16px; background: #e9ecef; border-radius: 10px; margin-top: 14px; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,.12); }
+  .timerFill { height: 100%; width: 100%; border-radius: 10px; background: linear-gradient(90deg,#69db7c,#2f9e44); transition: width .1s linear; }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 50; background: #fff; border: 4px solid #ffb703; border-radius: 20px; padding: 12px 22px; font-size: 22px; font-weight: bold; color: #333; box-shadow: 0 6px 16px rgba(0,0,0,.2); white-space: nowrap; }
+  /* Cúp */
+  .cupPop { text-align: center; }
+  .cupPop h2 { font-size: clamp(28px, 5vw, 42px); color: #e8590c; }
+  .cupPop p { font-size: 24px; color: #333; margin: 6px 0; }
+  .cupPop .cupBig { width: 190px; height: 190px; margin: 6px auto; animation: cupIn .8s cubic-bezier(.2,1.6,.4,1); }
+  .cupPop .cupBig svg { width: 100%; height: 100%; }
+  @keyframes cupIn { from { transform: scale(.2) rotate(-30deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  .cupPop button { font-size: 24px; border: none; border-radius: 20px; padding: 12px 26px; margin-top: 12px; cursor: pointer; color: #fff; font-weight: bold; background: #f76707; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+  .cupGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 700px) { .cupGrid { grid-template-columns: repeat(3, 1fr); } }
+  .cupCell { text-align: center; background: #fff; border-radius: 18px; padding: 10px 4px; box-shadow: 0 4px 0 #e9ecef; }
+  .cupCell svg { width: 96px; height: 96px; }
+  .cupCell .cn { font-size: 15px; font-weight: bold; color: #333; min-height: 38px; }
+  .cupCell.locked svg { filter: grayscale(1) brightness(1.3); opacity: .45; }
+  .shine { animation: shine 2.4s ease-in-out infinite; }
+  @keyframes shine { 0%,100% { opacity: .25; } 50% { opacity: .95; } }
+  .qtext { font-size: clamp(24px, 4vw, 38px); margin: 18px 0 4px; line-height: 1.4; color: #333; font-weight: bold; text-align: center; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opt { font-size: clamp(20px, 3.2vw, 30px); padding: 18px 12px; border-radius: 22px; border: none; cursor: pointer; color: #fff; font-weight: bold; box-shadow: 0 6px 0 rgba(0,0,0,.2); transition: transform .15s; }
+  .opt:hover { transform: scale(1.04); }
+  .opt:nth-child(1) { background: #ff6b6b; } .opt:nth-child(2) { background: #4dabf7; }
+  .opt:nth-child(3) { background: #40c057; } .opt:nth-child(4) { background: #b57edc; }
+  .opt.wrong { opacity: .3; pointer-events: none; }
+  .opt.right { outline: 7px solid #ffd43b; transform: scale(1.06); }
+  .message { font-size: 26px; text-align: center; min-height: 40px; margin-top: 14px; font-weight: bold; }
+  .shake { animation: shake .5s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-16px); } 40%,80% { transform: translateX(16px); } }
+
+  #praise { position: fixed; top: 22%; left: 50%; transform: translateX(-50%); font-size: clamp(50px, 10vw, 100px); font-weight: 900; color: #ffd43b; text-shadow: 4px 4px 0 #e8590c, -2px -2px 0 #fff; z-index: 30; display: none; pointer-events: none; white-space: nowrap; }
+  #praise.show { display: block; animation: praiseAnim 1.3s forwards; }
+  @keyframes praiseAnim { 0% { transform: translateX(-50%) scale(.3); } 30% { transform: translateX(-50%) scale(1.15); } 100% { transform: translateX(-50%) scale(1) translateY(-40px); opacity: 0; } }
+
+  /* ===== HOÀN THÀNH LEVEL ===== */
+  .win { text-align: center; }
+  .win h2 { font-size: clamp(28px, 5vw, 44px); color: #e8590c; }
+  .win .big { font-size: 90px; }
+  .win .stars { font-size: 70px; letter-spacing: 10px; }
+  .win .stars span { display: inline-block; animation: pop .5s backwards; }
+  .win p { font-size: 24px; margin: 8px 0; color: #333; }
+  .win .record { color: #e8590c; font-weight: bold; }
+  .win button { font-size: 24px; border: none; border-radius: 20px; padding: 14px 24px; margin: 12px 6px 0; cursor: pointer; color: #fff; font-weight: bold; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+
+  #tapStart { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; cursor: pointer;
+              background: radial-gradient(circle at 50% 40%, #fff0f6 0%, #d0ebff 55%, #b2f2bb 100%); }
+  .tapBox { text-align: center; padding: 20px; }
+  .tapTitle { font-size: clamp(32px, 7vw, 64px); font-weight: 900; color: #ff6b6b; text-shadow: 3px 3px 0 #fff; }
+  .tapHeroes { display: flex; gap: 30px; justify-content: center; align-items: flex-end; margin: 24px 0; }
+  .tapHero { width: 170px; height: 168px; animation: bob 1s infinite alternate; }
+  .tapHero.car { width: 230px; height: 130px; animation-delay: .5s; }
+  .tapBtn { display: inline-block; font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; color: #fff; background: linear-gradient(#ff922b, #f76707);
+            padding: 18px 36px; border-radius: 40px; box-shadow: 0 8px 0 #c2410c; animation: pulse .7s infinite alternate; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 25; }
+</style>
+</head>
+<body>
+
+<!-- Trình duyệt / iPad chỉ cho phát tiếng sau lần chạm đầu tiên, nên có màn chạm để vào game -->
+<div id="tapStart" onclick="tapToStart()">
+  <div class="tapBox">
+    <div class="tapTitle">🌈 Lucie &amp; Lucas phiêu lưu 🌈</div>
+    <div class="tapHeroes"><div class="tapHero" data-hero="lucie"></div><div class="tapHero car" data-hero="lucas"></div></div>
+    <div class="tapBtn">👆 Chạm vào đây để bắt đầu 🎵</div>
+  </div>
+</div>
+
+<!-- ============ MÀN HÌNH 1: CHỌN NHÂN VẬT ============ -->
+<div id="startScreen" class="screen active">
+  <h1>🌈 Lucie &amp; Lucas phiêu lưu 🌈</h1>
+  <div class="hint">Mỗi bạn có 30 level qua 6 vùng đất. Trả lời đúng để vượt chướng ngại vật nhé!<br>Hôm nay ai chơi nào?</div>
+  <div class="chars">
+    <div class="charCard lucie" onclick="openLevels('lucie')">
+      <div class="heroWrap" data-hero="lucie"></div><h2>Lucie</h2><p>Lớp 3 • Công chúa phiêu lưu</p>
+      <div class="prog" id="prog-lucie"></div>
+    </div>
+    <div class="charCard lucas" onclick="openLevels('lucas')">
+      <div class="heroWrap" data-hero="lucas"></div><h2>Lucas</h2><p>Lớp 1 • Đua xe tốc độ</p>
+      <div class="prog" id="prog-lucas"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MÀN HÌNH 2: CHỌN LEVEL ============ -->
+<div id="levelScreen" class="screen">
+  <div class="lvTop">
+    <button class="btn" onclick="goHome()">⬅ Đổi nhân vật</button>
+    <h1 id="lvTitle"></h1>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cupBtn" onclick="openCups()">🏆 Phòng cúp</button><button class="btn" id="musicBtn2" onclick="toggleMusic()">🔇 Tắt nhạc</button></div>
+  </div>
+  <div id="carPicker"></div>
+  <div class="lvGrid" id="lvGrid"></div>
+  <button class="parentBtn" onclick="unlockAll()">🔓 Mở khóa tất cả level (dành cho bố mẹ)</button>
+</div>
+
+<!-- ============ MÀN HÌNH 3: CHƠI GAME ============ -->
+<div id="gameScreen" class="screen">
+  <div id="world">
+    <div id="deco">🌞</div>
+    <div class="cloud" style="top:170px;animation-duration:40s">☁️</div>
+    <div class="cloud" style="top:240px;animation-duration:55s;animation-delay:-20s">☁️</div>
+    <div class="cloud" style="top:140px;animation-duration:70s;animation-delay:-45s">☁️</div>
+    <div id="scenery"></div>
+    <div id="ground"><div id="lane"></div></div>
+    <div id="track"></div>
+    <div id="player"><span class="trail">💨</span><div id="heroBox"></div></div>
+  </div>
+  <div class="hud">
+    <div class="group">
+      <div class="box">⭐ Điểm: <span id="score">0</span></div>
+      <div class="box" id="comboBox">🔥 Combo: <span id="combo">0</span> <span id="mult"></span></div>
+      <div class="box"><span id="collectIcon">🪙</span> <span id="coins">0</span></div>
+    </div>
+    <div class="group">
+      <button class="btn" id="musicBtn" onclick="toggleMusic()">🔇 Tắt nhạc</button>
+      <button class="btn" onclick="backToLevels()">🗺️ Chọn level</button>
+    </div>
+  </div>
+  <div id="map"></div>
+  <div id="zoneBanner"></div>
+</div>
+
+<!-- ============ POP-UP CÂU HỎI ============ -->
+<div id="quizOverlay" class="overlay">
+  <div class="card" id="quizCard">
+    <div class="quizTop">
+      <span class="stageTag" id="qStage"></span>
+      <span class="subject" id="qSubject">Toán</span>
+      <span class="timerNum" id="timerNum">⏱ 10</span>
+    </div>
+    <div class="qtext" id="qText"></div>
+    <div class="timerBar"><div class="timerFill" id="timerFill"></div></div>
+    <div class="options" id="qOptions" style="margin-top:16px"></div>
+    <div class="message" id="qMessage"></div>
+  </div>
+</div>
+
+<!-- ============ HOÀN THÀNH LEVEL ============ -->
+<div id="winOverlay" class="overlay">
+  <div class="card win">
+    <div class="big" id="winBig">🏆</div>
+    <h2 id="winTitle">Hoàn thành!</h2>
+    <div class="stars" id="winStars"></div>
+    <p id="winScore"></p>
+    <p id="winDetail"></p>
+    <p class="record" id="winRecord"></p>
+    <button id="nextBtn" style="background:#f76707" onclick="startLevel(state.char, state.level + 1)">▶ Level tiếp theo</button>
+    <button style="background:#40c057" onclick="startLevel(state.char, state.level)">🔁 Chơi lại</button>
+    <button style="background:#4dabf7" onclick="backToLevels()">🗺️ Chọn level</button>
+  </div>
+</div>
+
+<div id="cupOverlay" class="overlay" style="z-index:22"></div>
+
+<div id="praise"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ẢNH MẶT LUCIE VÀ LUCAS — đã nhúng sẵn trong file, KHÔNG CẦN SỬA */
+const FACES = {
+  lucas: "data:image/webp;base64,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",
+  lucie: "data:image/webp;base64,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"
+};
+</script>
+<script>
+/* =====================================================================
+   NGÂN HÀNG CÂU HỎI — ANH CHỈ CẦN SỬA / THÊM Ở ĐÂY
+   ---------------------------------------------------------------------
+   - "lucie" = câu hỏi cho Lucie (Lớp 3)   - "lucas" = câu hỏi cho Lucas (Lớp 1)
+   Mỗi câu hỏi nằm trên 1 dòng, dạng { ... }, các câu cách nhau bằng DẤU PHẨY:
+     id           : số thứ tự (không trùng nhau)
+     level        : câu này thuộc level nào (từ 1 đến 10)
+     subject      : "Toán" hoặc "Tiếng Việt" hoặc "Tiếng Anh"
+     question     : nội dung câu hỏi (đặt trong dấu ngoặc kép)
+     readAloud    : (KHÔNG bắt buộc) câu để loa đọc thay cho question,
+                    dùng khi câu hỏi có ký hiệu khó đọc như "7 × 8"
+     options      : 4 đáp án, đặt trong [ ], cách nhau bằng dấu phẩy
+     correctIndex : vị trí đáp án ĐÚNG, ĐẾM TỪ 0 (0 = A, 1 = B, 2 = C, 3 = D)
+   - Mỗi level lấy ngẫu nhiên 5 câu có cùng số level (xem CAU_MOI_LEVEL).
+     Anh thêm nhiều câu cho 1 level thì mỗi lần chơi lại sẽ khác nhau.
+   - Câu cuối cùng của mỗi level là "Trùm" (chướng ngại vật to).
+   - MẸO môn Tiếng Anh: từ tiếng Anh trong câu hỏi đặt giữa hai dấu nháy
+     đơn, ví dụ 'Hello', thì loa sẽ đọc bằng giọng tiếng Anh.
+   ===================================================================== */
+const questionsData = {
+  "lucas": [   // ======== LUCAS - LỚP 1 - ĐUA XE ========
+    // ----- Level 1 -----
+    { id: 1,  level: 1, subject: "Toán", question: "🚗🚗🚗 Có mấy chiếc xe?", readAloud: "Đếm xem có mấy chiếc xe ô tô?", options: ["2", "3", "4", "5"], correctIndex: 1 },
+    { id: 2,  level: 1, subject: "Toán", question: "1 + 1 = ?", readAloud: "1 cộng 1 bằng mấy?", options: ["1", "3", "2", "0"], correctIndex: 2 },
+    { id: 3,  level: 1, subject: "Tiếng Việt", question: "Chữ nào là chữ 'a'?", readAloud: "Chữ nào là chữ a?", options: ["o", "a", "e", "i"], correctIndex: 1 },
+    { id: 4,  level: 1, subject: "Tiếng Việt", question: "Tiếng 'bà' bắt đầu bằng chữ nào?", readAloud: "Tiếng bà bắt đầu bằng chữ nào?", options: ["b", "a", "c", "d"], correctIndex: 0 },
+    { id: 5,  level: 1, subject: "Tiếng Anh", question: "'One' là số mấy?", options: ["1", "2", "3", "4"], correctIndex: 0 },
+    // ----- Level 2 -----
+    { id: 6,  level: 2, subject: "Toán", question: "2 + 2 = ?", readAloud: "2 cộng 2 bằng mấy?", options: ["3", "4", "5", "2"], correctIndex: 1 },
+    { id: 7,  level: 2, subject: "Toán", question: "Số nào bé nhất?", options: ["5", "3", "1", "4"], correctIndex: 2 },
+    { id: 8,  level: 2, subject: "Tiếng Việt", question: "Tiếng nào có chữ 'c'?", readAloud: "Tiếng nào có chữ c?", options: ["cá", "bé", "hổ", "mẹ"], correctIndex: 0 },
+    { id: 9,  level: 2, subject: "Tiếng Việt", question: "🐔 con g _ — Chữ nào còn thiếu?", readAloud: "Con gà. Chữ nào còn thiếu?", options: ["e", "à", "ô", "i"], correctIndex: 1 },
+    { id: 10, level: 2, subject: "Tiếng Anh", question: "🔴 Màu đỏ tiếng Anh là gì?", options: ["Blue", "Green", "Red", "Yellow"], correctIndex: 2 },
+    // ----- Level 3 -----
+    { id: 11, level: 3, subject: "Toán", question: "5 − 2 = ?", readAloud: "5 trừ 2 bằng mấy?", options: ["2", "3", "4", "1"], correctIndex: 1 },
+    { id: 12, level: 3, subject: "Toán", question: "Số liền sau số 4 là số nào?", options: ["3", "6", "5", "4"], correctIndex: 2 },
+    { id: 13, level: 3, subject: "Tiếng Việt", question: "Tiếng nào có vần 'an'?", readAloud: "Tiếng nào có vần an?", options: ["bàn", "bút", "cô", "mẹ"], correctIndex: 0 },
+    { id: 14, level: 3, subject: "Tiếng Việt", question: "Tiếng nào có chữ 'ch'?", readAloud: "Tiếng nào có chữ chờ?", options: ["nhà", "chó", "gà", "thỏ"], correctIndex: 1 },
+    { id: 15, level: 3, subject: "Tiếng Anh", question: "'Hello' nghĩa là gì?", options: ["Tạm biệt", "Xin chào", "Cảm ơn", "Xin lỗi"], correctIndex: 1 },
+    // ----- Level 4 -----
+    { id: 16, level: 4, subject: "Toán", question: "3 + 4 = ?", readAloud: "3 cộng 4 bằng mấy?", options: ["6", "7", "8", "5"], correctIndex: 1 },
+    { id: 17, level: 4, subject: "Toán", question: "Quả bóng ⚽ có dạng hình gì?", readAloud: "Quả bóng có dạng hình gì?", options: ["Hình vuông", "Hình tròn", "Hình tam giác", "Hình chữ nhật"], correctIndex: 1 },
+    { id: 18, level: 4, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["ngỉ ngơi", "nghỉ ngơi", "nghỉ nghơi", "ngỉ nghơi"], correctIndex: 1 },
+    { id: 19, level: 4, subject: "Tiếng Việt", question: "Tiếng nào có vần 'on'?", readAloud: "Tiếng nào có vần on?", options: ["con", "cân", "cơm", "bé"], correctIndex: 0 },
+    { id: 20, level: 4, subject: "Tiếng Anh", question: "🐶 Con chó tiếng Anh là gì?", options: ["Cat", "Fish", "Dog", "Bird"], correctIndex: 2 },
+    // ----- Level 5 -----
+    { id: 21, level: 5, subject: "Toán", question: "8 − 3 = ?", readAloud: "8 trừ 3 bằng mấy?", options: ["4", "5", "6", "3"], correctIndex: 1 },
+    { id: 22, level: 5, subject: "Toán", question: "So sánh 7 và 5:", options: ["7 bé hơn 5", "7 lớn hơn 5", "7 bằng 5", "5 lớn hơn 7"], correctIndex: 1 },
+    { id: 23, level: 5, subject: "Tiếng Việt", question: "Tiếng nào có chữ 'nh'?", readAloud: "Tiếng nào có chữ nhờ?", options: ["nho", "no", "cho", "ngô"], correctIndex: 0 },
+    { id: 24, level: 5, subject: "Tiếng Việt", question: "Từ nào chỉ con vật?", options: ["cái bàn", "con mèo", "quả cam", "bông hoa"], correctIndex: 1 },
+    { id: 25, level: 5, subject: "Tiếng Anh", question: "'Cat' nghĩa là gì?", options: ["Con chó", "Con cá", "Con mèo", "Con gà"], correctIndex: 2 },
+    // ----- Level 6 -----
+    { id: 26, level: 6, subject: "Toán", question: "6 + 3 = ?", readAloud: "6 cộng 3 bằng mấy?", options: ["8", "9", "10", "7"], correctIndex: 1 },
+    { id: 27, level: 6, subject: "Toán", question: "Có 5 quả táo 🍎, ăn mất 2 quả. Còn mấy quả?", readAloud: "Có 5 quả táo, ăn mất 2 quả. Hỏi còn mấy quả?", options: ["2", "3", "4", "7"], correctIndex: 1 },
+    { id: 28, level: 6, subject: "Tiếng Việt", question: "Tiếng nào có vần 'em'?", readAloud: "Tiếng nào có vần em?", options: ["kim", "cam", "kem", "cơm"], correctIndex: 2 },
+    { id: 29, level: 6, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["cẻ vở", "kẻ vở", "kẻ vỡ", "quẻ vở"], correctIndex: 1 },
+    { id: 30, level: 6, subject: "Tiếng Anh", question: "🟡 Màu vàng tiếng Anh là gì?", options: ["Yellow", "Red", "Pink", "Blue"], correctIndex: 0 },
+    // ----- Level 7 -----
+    { id: 31, level: 7, subject: "Toán", question: "10 − 4 = ?", readAloud: "10 trừ 4 bằng mấy?", options: ["5", "7", "6", "4"], correctIndex: 2 },
+    { id: 32, level: 7, subject: "Toán", question: "Số nào lớn nhất?", options: ["9", "6", "10", "8"], correctIndex: 2 },
+    { id: 33, level: 7, subject: "Tiếng Việt", question: "Tiếng nào có vần 'at'?", readAloud: "Tiếng nào có vần at?", options: ["mát", "mắt", "mặt", "một"], correctIndex: 0 },
+    { id: 34, level: 7, subject: "Tiếng Việt", question: "Điền từ: Bé ... bóng.", readAloud: "Bé gì bóng? Chọn từ đúng.", options: ["đá", "ngủ", "uống", "ăn"], correctIndex: 0 },
+    { id: 35, level: 7, subject: "Tiếng Anh", question: "'Three' là số mấy?", options: ["1", "2", "4", "3"], correctIndex: 3 },
+    // ----- Level 8 -----
+    { id: 36, level: 8, subject: "Toán", question: "2 + 8 = ?", readAloud: "2 cộng 8 bằng mấy?", options: ["10", "9", "8", "11"], correctIndex: 0 },
+    { id: 37, level: 8, subject: "Toán", question: "9 − 9 = ?", readAloud: "9 trừ 9 bằng mấy?", options: ["9", "1", "0", "18"], correctIndex: 2 },
+    { id: 38, level: 8, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ươn'?", readAloud: "Tiếng nào có vần ươn?", options: ["vườn", "vần", "viên", "vòng"], correctIndex: 0 },
+    { id: 39, level: 8, subject: "Tiếng Việt", question: "Từ nào chỉ đồ dùng học tập?", options: ["quả bóng", "cái bút", "con cá", "bông hoa"], correctIndex: 1 },
+    { id: 40, level: 8, subject: "Tiếng Anh", question: "'Goodbye' nghĩa là gì?", options: ["Xin chào", "Cảm ơn", "Tạm biệt", "Chúc ngủ ngon"], correctIndex: 2 },
+    // ----- Level 9 -----
+    { id: 41, level: 9, subject: "Toán", question: "3 + 3 + 2 = ?", readAloud: "3 cộng 3 cộng 2 bằng mấy?", options: ["7", "8", "9", "6"], correctIndex: 1 },
+    { id: 42, level: 9, subject: "Toán", question: "Hình tam giác có mấy cạnh?", options: ["2", "4", "3", "5"], correctIndex: 2 },
+    { id: 43, level: 9, subject: "Tiếng Việt", question: "Tiếng nào có chữ 'gh'?", readAloud: "Tiếng nào có chữ gờ hát?", options: ["ghế", "gà", "gỗ", "ga"], correctIndex: 0 },
+    { id: 44, level: 9, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["con ghà", "con gà", "con gàa", "côn gà"], correctIndex: 1 },
+    { id: 45, level: 9, subject: "Tiếng Anh", question: "🍎 'Apple' là quả gì?", options: ["Quả cam", "Quả táo", "Quả chuối", "Quả nho"], correctIndex: 1 },
+    // ----- Level 10 -----
+    { id: 46, level: 10, subject: "Toán", question: "7 + 3 − 5 = ?", readAloud: "7 cộng 3 trừ 5 bằng mấy?", options: ["4", "5", "6", "10"], correctIndex: 1 },
+    { id: 47, level: 10, subject: "Toán", question: "10 = 6 + ?", readAloud: "10 bằng 6 cộng mấy?", options: ["3", "5", "4", "6"], correctIndex: 2 },
+    { id: 48, level: 10, subject: "Tiếng Việt", question: "Tiếng nào có vần 'uôi'?", readAloud: "Tiếng nào có vần uôi?", options: ["chuối", "chơi", "chai", "chuột"], correctIndex: 0 },
+    { id: 49, level: 10, subject: "Tiếng Việt", question: "Điền từ: Mẹ đi chợ mua ...", readAloud: "Mẹ đi chợ mua gì? Chọn từ đúng.", options: ["bảng", "rau", "trường", "lớp"], correctIndex: 1 },
+    { id: 50, level: 10, subject: "Tiếng Anh", question: "'Big' nghĩa là gì?", options: ["Nhỏ", "To", "Cao", "Đẹp"], correctIndex: 1 },
+    // ----- Level 11 -----
+    { id: 51, level: 11, subject: "Toán", question: "2 + 6 = ?", options: ["10", "11", "8", "5"], correctIndex: 2 },
+    { id: 52, level: 11, subject: "Toán", question: "5 − 4 = ?", options: ["3", "2", "4", "1"], correctIndex: 3 },
+    { id: 53, level: 11, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ai'?", options: ["mơ", "mũ", "mây", "mai"], correctIndex: 3 },
+    { id: 54, level: 11, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["con nghé", "con ngé", "con nghẽ", "côn nghé"], correctIndex: 0 },
+    { id: 55, level: 11, subject: "Tiếng Anh", question: "'Two' là số mấy?", options: ["2", "3", "4", "1"], correctIndex: 0 },
+    // ----- Level 12 -----
+    { id: 56, level: 12, subject: "Toán", question: "6 + 3 = ?", options: ["9", "12", "10", "11"], correctIndex: 0 },
+    { id: 57, level: 12, subject: "Toán", question: "9 − 2 = ?", options: ["7", "6", "4", "10"], correctIndex: 0 },
+    { id: 58, level: 12, subject: "Tiếng Việt", question: "Tiếng nào có vần 'oi'?", options: ["về", "vui", "vai", "voi"], correctIndex: 3 },
+    { id: 59, level: 12, subject: "Tiếng Việt", question: "Điền từ: Bé ... sách.", options: ["đọc", "bơi", "ngủ", "chạy"], correctIndex: 0 },
+    { id: 60, level: 12, subject: "Tiếng Anh", question: "'Five' là số mấy?", options: ["9", "6", "4", "5"], correctIndex: 3 },
+    // ----- Level 13 -----
+    { id: 61, level: 13, subject: "Toán", question: "2 + 7 = ?", options: ["11", "10", "9", "8"], correctIndex: 2 },
+    { id: 62, level: 13, subject: "Toán", question: "10 − 7 = ?", options: ["5", "0", "4", "3"], correctIndex: 3 },
+    { id: 63, level: 13, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ây'?", options: ["may", "mai", "mây", "mơ"], correctIndex: 2 },
+    { id: 64, level: 13, subject: "Tiếng Việt", question: "Từ nào chỉ hoa quả?", options: ["con gà", "bút chì", "quả cam", "cái ghế"], correctIndex: 2 },
+    { id: 65, level: 13, subject: "Tiếng Anh", question: "'Ten' là số mấy?", options: ["10", "2", "1", "7"], correctIndex: 0 },
+    // ----- Level 14 -----
+    { id: 66, level: 14, subject: "Toán", question: "? + 7 = 10. Số cần điền là:", options: ["5", "3", "2", "6"], correctIndex: 1 },
+    { id: 67, level: 14, subject: "Toán", question: "Số nào lớn hơn: 9 hay 8?", options: ["1", "9", "8", "17"], correctIndex: 1 },
+    { id: 68, level: 14, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ưa'?", options: ["mía", "mua", "mơ", "mưa"], correctIndex: 3 },
+    { id: 69, level: 14, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["ghì nhớ", "ghi nhớ", "gi nhớ", "gí nhớ"], correctIndex: 1 },
+    { id: 70, level: 14, subject: "Tiếng Anh", question: "Màu xanh lá cây tiếng Anh là gì?", options: ["Green", "Red", "Pink", "Blue"], correctIndex: 0 },
+    // ----- Level 15 -----
+    { id: 71, level: 15, subject: "Toán", question: "? + 8 = 9. Số cần điền là:", options: ["4", "1", "2", "3"], correctIndex: 1 },
+    { id: 72, level: 15, subject: "Toán", question: "Số nào lớn hơn: 1 hay 5?", options: ["5", "1", "6", "4"], correctIndex: 0 },
+    { id: 73, level: 15, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ong'?", options: ["bàng", "bông", "bóng", "bưng"], correctIndex: 2 },
+    { id: 74, level: 15, subject: "Tiếng Việt", question: "Con gì gáy 'ò ó o'?", options: ["con chó", "con mèo", "con gà trống", "con vịt"], correctIndex: 2 },
+    { id: 75, level: 15, subject: "Tiếng Anh", question: "'Pink' là màu gì?", options: ["Màu trắng", "Màu hồng", "Màu đen", "Màu tím"], correctIndex: 1 },
+    // ----- Level 16 -----
+    { id: 76, level: 16, subject: "Toán", question: "12 + 6 = ?", options: ["15", "19", "18", "16"], correctIndex: 2 },
+    { id: 77, level: 16, subject: "Toán", question: "13 − 1 = ?", options: ["12", "10", "14", "13"], correctIndex: 0 },
+    { id: 78, level: 16, subject: "Tiếng Việt", question: "Tiếng nào có vần 'anh'?", options: ["xăng", "xương", "xanh", "xinh"], correctIndex: 2 },
+    { id: 79, level: 16, subject: "Tiếng Việt", question: "Từ nào chỉ hoạt động?", options: ["cái bàn", "quét nhà", "quả bóng", "bông hoa"], correctIndex: 1 },
+    { id: 80, level: 16, subject: "Tiếng Anh", question: "'Bird' là con gì?", options: ["Con mèo", "Con chim", "Con bò", "Con cá"], correctIndex: 1 },
+    // ----- Level 17 -----
+    { id: 81, level: 17, subject: "Toán", question: "15 + 3 = ?", options: ["19", "21", "18", "15"], correctIndex: 2 },
+    { id: 82, level: 17, subject: "Toán", question: "14 − 2 = ?", options: ["11", "13", "12", "14"], correctIndex: 2 },
+    { id: 83, level: 17, subject: "Tiếng Việt", question: "Tiếng nào có vần 'inh'?", options: ["xanh", "xong", "xinh", "xung"], correctIndex: 2 },
+    { id: 84, level: 17, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["củ gừng", "củ ghừng", "cũ gừng", "củ ngừng"], correctIndex: 0 },
+    { id: 85, level: 17, subject: "Tiếng Anh", question: "'Fish' là con gì?", options: ["Con gà", "Con chim", "Con lợn", "Con cá"], correctIndex: 3 },
+    // ----- Level 18 -----
+    { id: 86, level: 18, subject: "Toán", question: "13 + 6 = ?", options: ["20", "19", "16", "18"], correctIndex: 1 },
+    { id: 87, level: 18, subject: "Toán", question: "16 − 4 = ?", options: ["14", "10", "13", "12"], correctIndex: 3 },
+    { id: 88, level: 18, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ươi'?", options: ["ngồi", "nguôi", "ngoài", "người"], correctIndex: 3 },
+    { id: 89, level: 18, subject: "Tiếng Việt", question: "Điền từ: Trời ... to.", options: ["đọc", "viết", "ăn", "mưa"], correctIndex: 3 },
+    { id: 90, level: 18, subject: "Tiếng Anh", question: "Con voi tiếng Anh là gì?", options: ["Tiger", "Elephant", "Monkey", "Lion"], correctIndex: 1 },
+    // ----- Level 19 -----
+    { id: 91, level: 19, subject: "Toán", question: "14 + 1 = ?", options: ["15", "13", "17", "18"], correctIndex: 0 },
+    { id: 92, level: 19, subject: "Toán", question: "14 − 2 = ?", options: ["15", "13", "10", "12"], correctIndex: 3 },
+    { id: 93, level: 19, subject: "Tiếng Việt", question: "Tiếng nào có vần 'uôn'?", options: ["mơn", "muốn", "màn", "mến"], correctIndex: 1 },
+    { id: 94, level: 19, subject: "Tiếng Việt", question: "Từ nào chỉ đồ dùng trong nhà?", options: ["cái nồi", "đám mây", "con bò", "cây tre"], correctIndex: 0 },
+    { id: 95, level: 19, subject: "Tiếng Anh", question: "'Ball' là gì?", options: ["Quả bóng", "Búp bê", "Cái bàn", "Cái mũ"], correctIndex: 0 },
+    // ----- Level 20 -----
+    { id: 96, level: 20, subject: "Toán", question: "12 + 3 = ?", options: ["12", "15", "16", "17"], correctIndex: 1 },
+    { id: 97, level: 20, subject: "Toán", question: "17 − 7 = ?", options: ["12", "13", "11", "10"], correctIndex: 3 },
+    { id: 98, level: 20, subject: "Tiếng Việt", question: "Tiếng nào có vần 'êt'?", options: ["tốt", "tết", "tít", "tất"], correctIndex: 1 },
+    { id: 99, level: 20, subject: "Tiếng Việt", question: "Từ nào viết đúng?", options: ["côn kiến", "kon kiến", "con ciến", "con kiến"], correctIndex: 3 },
+    { id: 100, level: 20, subject: "Tiếng Anh", question: "'Book' là gì?", options: ["Quyển sách", "Cái ghế", "Cái cặp", "Cái bút"], correctIndex: 0 },
+    // ----- Level 21 -----
+    { id: 101, level: 21, subject: "Toán", question: "Số gồm 6 chục và 9 đơn vị là:", options: ["96", "15", "69", "79"], correctIndex: 2 },
+    { id: 102, level: 21, subject: "Toán", question: "30 + 20 = ?", options: ["49", "51", "60", "50"], correctIndex: 3 },
+    { id: 103, level: 21, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ach'?", options: ["sục", "sếch", "sóc", "sách"], correctIndex: 3 },
+    { id: 104, level: 21, subject: "Tiếng Việt", question: "Điền từ: Mẹ ... cơm.", options: ["bay", "nấu", "đá", "bơi"], correctIndex: 1 },
+    { id: 105, level: 21, subject: "Tiếng Anh", question: "'Pencil' là gì?", options: ["Quyển vở", "Bút chì", "Cục tẩy", "Thước kẻ"], correctIndex: 1 },
+    // ----- Level 22 -----
+    { id: 106, level: 22, subject: "Toán", question: "Số gồm 6 chục và 5 đơn vị là:", options: ["56", "11", "65", "75"], correctIndex: 2 },
+    { id: 107, level: 22, subject: "Toán", question: "20 + 22 = ?", options: ["52", "41", "43", "42"], correctIndex: 3 },
+    { id: 108, level: 22, subject: "Tiếng Việt", question: "Tiếng nào có vần 'iêng'?", options: ["chuông", "chang", "chiêng", "chưng"], correctIndex: 2 },
+    { id: 109, level: 22, subject: "Tiếng Việt", question: "Từ nào chỉ người trong gia đình?", options: ["ông bà", "cây bàng", "cái bàn", "con mèo"], correctIndex: 0 },
+    { id: 110, level: 22, subject: "Tiếng Anh", question: "'Mom' là ai?", options: ["Anh", "Bà", "Bố", "Mẹ"], correctIndex: 3 },
+    // ----- Level 23 -----
+    { id: 111, level: 23, subject: "Toán", question: "Số gồm 5 chục và 8 đơn vị là:", options: ["58", "68", "85", "13"], correctIndex: 0 },
+    { id: 112, level: 23, subject: "Toán", question: "50 + 32 = ?", options: ["83", "92", "82", "81"], correctIndex: 2 },
+    { id: 113, level: 23, subject: "Tiếng Việt", question: "Tiếng nào có vần 'oa'?", options: ["hai", "hồ", "hè", "hoa"], correctIndex: 3 },
+    { id: 114, level: 23, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'to'?", options: ["lớn", "nhỏ", "dài", "cao"], correctIndex: 1 },
+    { id: 115, level: 23, subject: "Tiếng Anh", question: "'Dad' là ai?", options: ["Bố", "Em", "Mẹ", "Ông"], correctIndex: 0 },
+    // ----- Level 24 -----
+    { id: 116, level: 24, subject: "Toán", question: "Số gồm 2 chục và 9 đơn vị là:", options: ["92", "11", "39", "29"], correctIndex: 3 },
+    { id: 117, level: 24, subject: "Toán", question: "41 + 30 = ?", options: ["81", "70", "72", "71"], correctIndex: 3 },
+    { id: 118, level: 24, subject: "Tiếng Việt", question: "Tiếng nào có vần 'uyên'?", options: ["thuyền", "thuần", "than", "thiên"], correctIndex: 0 },
+    { id: 119, level: 24, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'nóng'?", options: ["nắng", "oi", "ấm", "lạnh"], correctIndex: 3 },
+    { id: 120, level: 24, subject: "Tiếng Anh", question: "'Thank you' nghĩa là gì?", options: ["Cảm ơn", "Xin lỗi", "Xin chào", "Tạm biệt"], correctIndex: 0 },
+    // ----- Level 25 -----
+    { id: 121, level: 25, subject: "Toán", question: "Số gồm 8 chục và 4 đơn vị là:", options: ["94", "48", "12", "84"], correctIndex: 3 },
+    { id: 122, level: 25, subject: "Toán", question: "51 + 11 = ?", options: ["72", "63", "62", "61"], correctIndex: 2 },
+    { id: 123, level: 25, subject: "Tiếng Việt", question: "Tiếng nào có vần 'oan'?", options: ["ngân", "ngon", "ngăn", "ngoan"], correctIndex: 3 },
+    { id: 124, level: 25, subject: "Tiếng Việt", question: "Câu nào viết đúng?", options: ["Bé ngoan lắm.", "bé Ngoan lắm", "bé ngoan lắm.", "Bé ngoan Lắm"], correctIndex: 0 },
+    { id: 125, level: 25, subject: "Tiếng Anh", question: "'Banana' là quả gì?", options: ["Quả táo", "Quả dưa", "Quả chuối", "Quả cam"], correctIndex: 2 },
+    // ----- Level 26 -----
+    { id: 126, level: 26, subject: "Toán", question: "69 − 15 = ?", options: ["54", "55", "64", "53"], correctIndex: 0 },
+    { id: 127, level: 26, subject: "Toán", question: "Lan có 15 cái kẹo, Lan cho bạn 3 cái. Lan còn mấy cái kẹo?", options: ["18", "11", "13", "12"], correctIndex: 3 },
+    { id: 128, level: 26, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ươc'?", options: ["nắc", "nước", "nóc", "nức"], correctIndex: 1 },
+    { id: 129, level: 26, subject: "Tiếng Việt", question: "Điền từ: Con cá sống ở dưới ...", options: ["mây", "nước", "cây", "trời"], correctIndex: 1 },
+    { id: 130, level: 26, subject: "Tiếng Anh", question: "'Car' là gì?", options: ["Ô tô", "Xe đạp", "Máy bay", "Tàu thủy"], correctIndex: 0 },
+    // ----- Level 27 -----
+    { id: 131, level: 27, subject: "Toán", question: "69 − 33 = ?", options: ["36", "35", "37", "46"], correctIndex: 0 },
+    { id: 132, level: 27, subject: "Toán", question: "Một tuần có mấy ngày?", options: ["7", "5", "6", "10"], correctIndex: 0 },
+    { id: 133, level: 27, subject: "Tiếng Việt", question: "Tiếng nào có vần 'uôt'?", options: ["chuột", "chuối", "chốt", "chát"], correctIndex: 0 },
+    { id: 134, level: 27, subject: "Tiếng Việt", question: "Từ nào chỉ màu sắc?", options: ["cái mũ", "con voi", "đỏ tươi", "chạy nhanh"], correctIndex: 2 },
+    { id: 135, level: 27, subject: "Tiếng Anh", question: "'Sun' là gì?", options: ["Ngôi sao", "Mặt trời", "Đám mây", "Mặt trăng"], correctIndex: 1 },
+    // ----- Level 28 -----
+    { id: 136, level: 28, subject: "Toán", question: "79 − 41 = ?", options: ["37", "39", "38", "48"], correctIndex: 2 },
+    { id: 137, level: 28, subject: "Toán", question: "Đồng hồ có kim ngắn chỉ số 3, kim dài chỉ số 12. Đồng hồ chỉ mấy giờ?", options: ["3 giờ", "12 giờ", "9 giờ", "6 giờ"], correctIndex: 0 },
+    { id: 138, level: 28, subject: "Tiếng Việt", question: "Tiếng nào có vần 'iêu'?", options: ["dao", "diều", "dâu", "dầu"], correctIndex: 1 },
+    { id: 139, level: 28, subject: "Tiếng Việt", question: "Đọc câu: 'Bé thả diều trên đê.' Bé làm gì?", options: ["Đá bóng", "Tưới cây", "Đọc sách", "Thả diều"], correctIndex: 3 },
+    { id: 140, level: 28, subject: "Tiếng Anh", question: "'Eyes' là gì?", options: ["Đôi tai", "Đôi mắt", "Cái miệng", "Cái mũi"], correctIndex: 1 },
+    // ----- Level 29 -----
+    { id: 141, level: 29, subject: "Toán", question: "88 − 25 = ?", options: ["73", "62", "64", "63"], correctIndex: 3 },
+    { id: 142, level: 29, subject: "Toán", question: "Rổ có 20 quả cam, mẹ bỏ thêm 10 quả. Rổ có tất cả bao nhiêu quả?", options: ["30", "21", "10", "40"], correctIndex: 0 },
+    { id: 143, level: 29, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ưu'?", options: ["cáu", "câu", "cứu", "cấu"], correctIndex: 2 },
+    { id: 144, level: 29, subject: "Tiếng Việt", question: "Đọc câu: 'Mèo con nằm sưởi nắng.' Con gì nằm sưởi nắng?", options: ["Mèo con", "Gà con", "Vịt con", "Chó con"], correctIndex: 0 },
+    { id: 145, level: 29, subject: "Tiếng Anh", question: "'Happy' nghĩa là gì?", options: ["Đói", "Vui vẻ", "Buồn", "Mệt"], correctIndex: 1 },
+    // ----- Level 30 -----
+    { id: 146, level: 30, subject: "Toán", question: "86 − 15 = ?", options: ["71", "70", "81", "72"], correctIndex: 0 },
+    { id: 147, level: 30, subject: "Toán", question: "Hôm nay là thứ Hai. Ngày mai là thứ mấy?", options: ["Thứ Năm", "Thứ Ba", "Chủ nhật", "Thứ Tư"], correctIndex: 1 },
+    { id: 148, level: 30, subject: "Tiếng Việt", question: "Tiếng nào có vần 'ênh'?", options: ["canh", "kênh", "cành", "kinh"], correctIndex: 1 },
+    { id: 149, level: 30, subject: "Tiếng Việt", question: "Đọc câu: 'Sáng nay, bố đưa Lan đi học.' Ai đưa Lan đi học?", options: ["Chị", "Ông", "Bố", "Mẹ"], correctIndex: 2 },
+    { id: 150, level: 30, subject: "Tiếng Anh", question: "'Good morning' nghĩa là gì?", options: ["Tạm biệt", "Cảm ơn", "Chúc ngủ ngon", "Chào buổi sáng"], correctIndex: 3 }
+    // ← Thêm câu mới cho Lucas: gõ dấu phẩy sau dấu } ở trên, rồi dán dòng { ... } mới vào đây
+  ],
+
+  "lucie": [   // ======== LUCIE - LỚP 3 - CÔNG CHÚA ========
+    // ----- Level 1 -----
+    { id: 1,  level: 1, subject: "Toán", question: "7 × 8 = ?", readAloud: "7 nhân 8 bằng bao nhiêu?", options: ["54", "56", "63", "48"], correctIndex: 1 },
+    { id: 2,  level: 1, subject: "Toán", question: "Số liền sau của 999 là số nào?", options: ["998", "1000", "9910", "1001"], correctIndex: 1 },
+    { id: 3,  level: 1, subject: "Tiếng Việt", question: "Từ nào là từ chỉ hoạt động?", options: ["Bàn ghế", "Xinh đẹp", "Chạy nhảy", "Quyển vở"], correctIndex: 2 },
+    { id: 4,  level: 1, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'chăm chỉ'?", readAloud: "Từ nào trái nghĩa với chăm chỉ?", options: ["Siêng năng", "Lười biếng", "Cần cù", "Chịu khó"], correctIndex: 1 },
+    { id: 5,  level: 1, subject: "Tiếng Anh", question: "Con mèo trong tiếng Anh là gì?", options: ["Dog", "Cat", "Bird", "Fish"], correctIndex: 1 },
+    // ----- Level 2 -----
+    { id: 6,  level: 2, subject: "Toán", question: "48 : 6 = ?", readAloud: "48 chia 6 bằng mấy?", options: ["6", "7", "9", "8"], correctIndex: 3 },
+    { id: 7,  level: 2, subject: "Toán", question: "1 giờ = ? phút", readAloud: "1 giờ bằng bao nhiêu phút?", options: ["30", "100", "60", "24"], correctIndex: 2 },
+    { id: 8,  level: 2, subject: "Tiếng Việt", question: "Câu 'Mẹ em là giáo viên.' thuộc kiểu câu nào?", readAloud: "Câu: Mẹ em là giáo viên. Thuộc kiểu câu nào?", options: ["Ai làm gì?", "Ai thế nào?", "Ai là gì?", "Khi nào?"], correctIndex: 2 },
+    { id: 9,  level: 2, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["xạch sẽ", "sạch sẽ", "sạch xẽ", "xạch xẽ"], correctIndex: 1 },
+    { id: 10, level: 2, subject: "Tiếng Anh", question: "'How old are you?' — Chọn câu trả lời đúng:", options: ["I am fine.", "I am eight years old.", "My name is Lucie.", "Thank you."], correctIndex: 1 },
+    // ----- Level 3 -----
+    { id: 11, level: 3, subject: "Toán", question: "6 × 7 = ?", readAloud: "6 nhân 7 bằng bao nhiêu?", options: ["42", "36", "48", "49"], correctIndex: 0 },
+    { id: 12, level: 3, subject: "Toán", question: "Số 'năm trăm linh tư' viết là:", readAloud: "Số năm trăm linh tư viết là số nào?", options: ["540", "504", "5004", "450"], correctIndex: 1 },
+    { id: 13, level: 3, subject: "Tiếng Việt", question: "Từ nào chỉ đặc điểm?", options: ["Hiền lành", "Cô giáo", "Đọc sách", "Cái cặp"], correctIndex: 0 },
+    { id: 14, level: 3, subject: "Tiếng Việt", question: "'Mặt trăng tròn như quả bóng.' — Sự vật nào được so sánh với quả bóng?", readAloud: "Mặt trăng tròn như quả bóng. Sự vật nào được so sánh với quả bóng?", options: ["Quả bóng", "Mặt trăng", "Bầu trời", "Ngôi sao"], correctIndex: 1 },
+    { id: 15, level: 3, subject: "Tiếng Anh", question: "Màu xanh da trời trong tiếng Anh là gì?", options: ["Red", "Blue", "Yellow", "Black"], correctIndex: 1 },
+    // ----- Level 4 -----
+    { id: 16, level: 4, subject: "Toán", question: "56 : 8 = ?", readAloud: "56 chia 8 bằng mấy?", options: ["6", "7", "8", "9"], correctIndex: 1 },
+    { id: 17, level: 4, subject: "Toán", question: "Gấp 6 lên 4 lần được bao nhiêu?", options: ["10", "24", "2", "20"], correctIndex: 1 },
+    { id: 18, level: 4, subject: "Tiếng Việt", question: "Từ nào cùng nghĩa với 'to lớn'?", readAloud: "Từ nào cùng nghĩa với to lớn?", options: ["Nhỏ bé", "Khổng lồ", "Thấp bé", "Xinh xắn"], correctIndex: 1 },
+    { id: 19, level: 4, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["chăng sáng", "trăng sáng", "trăng xáng", "chăng xáng"], correctIndex: 1 },
+    { id: 20, level: 4, subject: "Tiếng Anh", question: "'What is your name?' nghĩa là gì?", options: ["Bạn bao nhiêu tuổi?", "Bạn tên là gì?", "Bạn khỏe không?", "Đây là cái gì?"], correctIndex: 1 },
+    // ----- Level 5 -----
+    { id: 21, level: 5, subject: "Toán", question: "9 × 6 = ?", readAloud: "9 nhân 6 bằng bao nhiêu?", options: ["54", "56", "45", "63"], correctIndex: 0 },
+    { id: 22, level: 5, subject: "Toán", question: "1 m = ? cm", readAloud: "1 mét bằng bao nhiêu xăng ti mét?", options: ["10", "1000", "100", "50"], correctIndex: 2 },
+    { id: 23, level: 5, subject: "Tiếng Việt", question: "Từ nào chỉ sự vật?", options: ["Nhảy dây", "Dòng sông", "Vui vẻ", "Xanh biếc"], correctIndex: 1 },
+    { id: 24, level: 5, subject: "Tiếng Việt", question: "Câu nào là câu hỏi?", options: ["Em đi học.", "Em đi học à?", "Em đi học vui quá!", "Em đi học sớm."], correctIndex: 1 },
+    { id: 25, level: 5, subject: "Tiếng Anh", question: "'Pen' là gì?", options: ["Cái thước", "Cái bút", "Quyển sách", "Cái cặp"], correctIndex: 1 },
+    // ----- Level 6 -----
+    { id: 26, level: 6, subject: "Toán", question: "72 : 9 = ?", readAloud: "72 chia 9 bằng mấy?", options: ["7", "8", "9", "6"], correctIndex: 1 },
+    { id: 27, level: 6, subject: "Toán", question: "Số lớn nhất có ba chữ số là số nào?", options: ["999", "100", "990", "900"], correctIndex: 0 },
+    { id: 28, level: 6, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'sáng sủa'?", readAloud: "Từ nào trái nghĩa với sáng sủa?", options: ["Tối tăm", "Rực rỡ", "Sạch sẽ", "Tươi vui"], correctIndex: 0 },
+    { id: 29, level: 6, subject: "Tiếng Việt", question: "Trong câu 'Bé tưới cây.', từ chỉ hoạt động là:", readAloud: "Trong câu: Bé tưới cây. Từ chỉ hoạt động là từ nào?", options: ["Bé", "tưới", "cây", "Bé và cây"], correctIndex: 1 },
+    { id: 30, level: 6, subject: "Tiếng Anh", question: "'I have a ruler.' — 'ruler' là gì?", options: ["Cái thước", "Cục tẩy", "Cái bút", "Cái bàn"], correctIndex: 0 },
+    // ----- Level 7 -----
+    { id: 31, level: 7, subject: "Toán", question: "8 × 9 = ?", readAloud: "8 nhân 9 bằng bao nhiêu?", options: ["72", "81", "64", "63"], correctIndex: 0 },
+    { id: 32, level: 7, subject: "Toán", question: "Giảm 36 đi 4 lần được bao nhiêu?", options: ["32", "40", "9", "8"], correctIndex: 2 },
+    { id: 33, level: 7, subject: "Tiếng Việt", question: "Từ nào viết SAI chính tả?", options: ["lấp lánh", "nấp lánh", "long lanh", "nặng nề"], correctIndex: 1 },
+    { id: 34, level: 7, subject: "Tiếng Việt", question: "'Trẻ em như búp trên cành.' — Trẻ em được so sánh với gì?", readAloud: "Trẻ em như búp trên cành. Trẻ em được so sánh với gì?", options: ["Cái cành", "Búp trên cành", "Chiếc lá", "Bông hoa"], correctIndex: 1 },
+    { id: 35, level: 7, subject: "Tiếng Anh", question: "'Stand up, please!' nghĩa là gì?", options: ["Mời ngồi xuống!", "Đứng lên nào!", "Mở sách ra!", "Im lặng nào!"], correctIndex: 1 },
+    // ----- Level 8 -----
+    { id: 36, level: 8, subject: "Toán", question: "125 + 238 = ?", readAloud: "125 cộng 238 bằng bao nhiêu?", options: ["353", "363", "373", "263"], correctIndex: 1 },
+    { id: 37, level: 8, subject: "Toán", question: "Có 35 bông hoa cắm đều vào 5 lọ. Mỗi lọ có mấy bông?", options: ["5", "6", "7", "8"], correctIndex: 2 },
+    { id: 38, level: 8, subject: "Tiếng Việt", question: "Từ nào chỉ màu sắc?", options: ["Đỏ thắm", "Thơm ngát", "Ngọt lịm", "Mềm mại"], correctIndex: 0 },
+    { id: 39, level: 8, subject: "Tiếng Việt", question: "Cuối câu kể ta đặt dấu gì?", options: ["Dấu chấm hỏi", "Dấu chấm", "Dấu chấm than", "Dấu phẩy"], correctIndex: 1 },
+    { id: 40, level: 8, subject: "Tiếng Anh", question: "Chọn từ khác loại:", options: ["Red", "Blue", "Cat", "Green"], correctIndex: 2 },
+    // ----- Level 9 -----
+    { id: 41, level: 9, subject: "Toán", question: "500 − 125 = ?", readAloud: "500 trừ 125 bằng bao nhiêu?", options: ["375", "385", "475", "425"], correctIndex: 0 },
+    { id: 42, level: 9, subject: "Toán", question: "Một phần hai của 18 là bao nhiêu?", options: ["6", "9", "8", "36"], correctIndex: 1 },
+    { id: 43, level: 9, subject: "Tiếng Việt", question: "Từ nào gần nghĩa với 'chăm chỉ'?", readAloud: "Từ nào gần nghĩa với chăm chỉ?", options: ["Lười nhác", "Siêng năng", "Vội vàng", "Nhút nhát"], correctIndex: 1 },
+    { id: 44, level: 9, subject: "Tiếng Việt", question: "Câu 'Bầu trời xanh ngắt.' thuộc kiểu câu nào?", readAloud: "Câu: Bầu trời xanh ngắt. Thuộc kiểu câu nào?", options: ["Ai là gì?", "Ai làm gì?", "Ai thế nào?", "Ở đâu?"], correctIndex: 2 },
+    { id: 45, level: 9, subject: "Tiếng Anh", question: "'Can you swim?' — 'Yes, I ___.'", options: ["can", "cannot", "am", "is"], correctIndex: 0 },
+    // ----- Level 10 -----
+    { id: 46, level: 10, subject: "Toán", question: "9 × 7 + 7 = ?", readAloud: "9 nhân 7 cộng 7 bằng bao nhiêu?", options: ["70", "63", "77", "56"], correctIndex: 0 },
+    { id: 47, level: 10, subject: "Toán", question: "Mẹ mua 4 hộp bút, mỗi hộp 8 cái. Mẹ cho bạn 5 cái. Còn lại mấy cái?", options: ["37", "28", "27", "23"], correctIndex: 2 },
+    { id: 48, level: 10, subject: "Tiếng Việt", question: "Từ nào chỉ tình cảm gia đình?", options: ["Chạy nhảy", "Yêu thương", "Bàn học", "Xanh tươi"], correctIndex: 1 },
+    { id: 49, level: 10, subject: "Tiếng Việt", question: "Câu nào nói về tình anh em?", options: ["Ăn quả nhớ kẻ trồng cây", "Có công mài sắt có ngày nên kim", "Uống nước nhớ nguồn", "Anh em như thể tay chân"], correctIndex: 3 },
+    { id: 50, level: 10, subject: "Tiếng Anh", question: "'This is my sister.' — 'sister' là ai?", options: ["Anh trai", "Chị hoặc em gái", "Bố", "Mẹ"], correctIndex: 1 },
+    // ----- Level 11 -----
+    { id: 51, level: 11, subject: "Toán", question: "? × 5 = 25. Số cần điền là:", options: ["3", "5", "6", "4"], correctIndex: 1 },
+    { id: 52, level: 11, subject: "Toán", question: "18 : 3 = ?", options: ["6", "7", "8", "4"], correctIndex: 0 },
+    { id: 53, level: 11, subject: "Tiếng Việt", question: "Từ nào chỉ hoạt động?", options: ["sân trường", "quyển vở", "chăm ngoan", "tập thể dục"], correctIndex: 3 },
+    { id: 54, level: 11, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["xôi gấc", "sôi gấc", "sôi gất", "xôi gất"], correctIndex: 0 },
+    { id: 55, level: 11, subject: "Tiếng Anh", question: "'Goodbye. See you later.' nghĩa là gì?", options: ["Xin chào.", "Bạn khỏe không?", "Tạm biệt. Hẹn gặp lại.", "Cảm ơn bạn."], correctIndex: 2 },
+    // ----- Level 12 -----
+    { id: 56, level: 12, subject: "Toán", question: "? × 3 = 27. Số cần điền là:", options: ["10", "9", "11", "8"], correctIndex: 1 },
+    { id: 57, level: 12, subject: "Toán", question: "20 : 5 = ?", options: ["4", "6", "3", "5"], correctIndex: 0 },
+    { id: 58, level: 12, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'dũng cảm'?", options: ["gan dạ", "anh hùng", "hèn nhát", "can đảm"], correctIndex: 2 },
+    { id: 59, level: 12, subject: "Tiếng Việt", question: "Câu 'Bạn Lan đang quét lớp.' thuộc kiểu câu nào?", options: ["Ai là gì?", "Ai làm gì?", "Ai thế nào?", "Vì sao?"], correctIndex: 1 },
+    { id: 60, level: 12, subject: "Tiếng Anh", question: "'How are you?' — Chọn câu trả lời đúng:", options: ["I am fine, thank you.", "My name is Lucie.", "I am eight.", "It is a pen."], correctIndex: 0 },
+    // ----- Level 13 -----
+    { id: 61, level: 13, subject: "Toán", question: "? × 3 = 27. Số cần điền là:", options: ["9", "11", "8", "10"], correctIndex: 0 },
+    { id: 62, level: 13, subject: "Toán", question: "56 : 8 = ?", options: ["5", "7", "8", "6"], correctIndex: 1 },
+    { id: 63, level: 13, subject: "Tiếng Việt", question: "Từ nào cùng nghĩa với 'Tổ quốc'?", options: ["đất nước", "làng xóm", "gia đình", "trường học"], correctIndex: 0 },
+    { id: 64, level: 13, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["trăm xóc", "trăm sóc", "chăm sóc", "chăm xóc"], correctIndex: 2 },
+    { id: 65, level: 13, subject: "Tiếng Anh", question: "'This is my friend.' — 'friend' là gì?", options: ["Người bạn", "Anh trai", "Bố", "Cô giáo"], correctIndex: 0 },
+    // ----- Level 14 -----
+    { id: 66, level: 14, subject: "Toán", question: "1/5 của 15 là bao nhiêu?", options: ["3", "75", "4", "10"], correctIndex: 0 },
+    { id: 67, level: 14, subject: "Toán", question: "Tính: 45 + 4 × 2 = ?", options: ["53", "54", "49", "98"], correctIndex: 0 },
+    { id: 68, level: 14, subject: "Tiếng Việt", question: "'Hai bàn tay em như hoa đầu cành.' Bàn tay được so sánh với gì?", options: ["hoa đầu cành", "em bé", "cành cây", "đôi mắt"], correctIndex: 0 },
+    { id: 69, level: 14, subject: "Tiếng Việt", question: "Từ nào chỉ đặc điểm?", options: ["học sinh", "viết bài", "cái bảng", "thông minh"], correctIndex: 3 },
+    { id: 70, level: 14, subject: "Tiếng Anh", question: "Từ nào là đồ dùng học tập?", options: ["red", "apple", "dog", "eraser"], correctIndex: 3 },
+    // ----- Level 15 -----
+    { id: 71, level: 15, subject: "Toán", question: "1/5 của 15 là bao nhiêu?", options: ["75", "4", "3", "10"], correctIndex: 2 },
+    { id: 72, level: 15, subject: "Toán", question: "Tính: 33 + 9 × 4 = ?", options: ["168", "70", "60", "69"], correctIndex: 3 },
+    { id: 73, level: 15, subject: "Tiếng Việt", question: "Dấu chấm hỏi đặt ở cuối loại câu nào?", options: ["Câu khiến", "Câu kể", "Câu hỏi", "Câu cảm"], correctIndex: 2 },
+    { id: 74, level: 15, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["núa lếp", "lúa nếp", "lúa lếp", "núa nếp"], correctIndex: 1 },
+    { id: 75, level: 15, subject: "Tiếng Anh", question: "'Is this your school bag?' — 'Yes, it ___.'", options: ["do", "are", "is", "am"], correctIndex: 2 },
+    // ----- Level 16 -----
+    { id: 76, level: 16, subject: "Toán", question: "795 − 281 = ?", options: ["614", "504", "514", "524"], correctIndex: 2 },
+    { id: 77, level: 16, subject: "Toán", question: "174 : 6 = ?", options: ["39", "29", "30", "28"], correctIndex: 1 },
+    { id: 78, level: 16, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'ngắn'?", options: ["hẹp", "dài", "bé", "thấp"], correctIndex: 1 },
+    { id: 79, level: 16, subject: "Tiếng Việt", question: "Trong câu 'Chú mèo trèo lên cây cau.', từ chỉ hoạt động là:", options: ["trèo", "chú mèo", "cây cau", "lên"], correctIndex: 0 },
+    { id: 80, level: 16, subject: "Tiếng Anh", question: "'May I go out?' nghĩa là gì?", options: ["Em có thể ra ngoài không ạ?", "Đóng cửa lại.", "Em có thể vào không ạ?", "Mở sách ra."], correctIndex: 0 },
+    // ----- Level 17 -----
+    { id: 81, level: 17, subject: "Toán", question: "460 + 270 = ?", options: ["630", "730", "720", "740"], correctIndex: 1 },
+    { id: 82, level: 17, subject: "Toán", question: "28 × 3 = ?", options: ["87", "74", "84", "94"], correctIndex: 2 },
+    { id: 83, level: 17, subject: "Tiếng Việt", question: "Từ nào gần nghĩa với 'vui vẻ'?", options: ["hớn hở", "lo lắng", "buồn bã", "sợ hãi"], correctIndex: 0 },
+    { id: 84, level: 17, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["giản rị", "dản dị", "giản dị", "rản dị"], correctIndex: 2 },
+    { id: 85, level: 17, subject: "Tiếng Anh", question: "'Open your book, please.' nghĩa là gì?", options: ["Hãy mở sách ra.", "Hãy gấp sách lại.", "Hãy ngồi xuống.", "Hãy đứng lên."], correctIndex: 0 },
+    // ----- Level 18 -----
+    { id: 86, level: 18, subject: "Toán", question: "508 − 203 = ?", options: ["295", "315", "305", "405"], correctIndex: 2 },
+    { id: 87, level: 18, subject: "Toán", question: "78 : 6 = ?", options: ["14", "13", "12", "23"], correctIndex: 1 },
+    { id: 88, level: 18, subject: "Tiếng Việt", question: "Câu tục ngữ nào nói về lòng biết ơn?", options: ["Uống nước nhớ nguồn", "Nhanh như cắt", "Nước chảy đá mòn", "Chậm như rùa"], correctIndex: 0 },
+    { id: 89, level: 18, subject: "Tiếng Việt", question: "Câu nào là câu cảm?", options: ["Hãy tưới hoa đi.", "Ôi, bông hoa đẹp quá!", "Bông hoa màu đỏ.", "Bông hoa có đẹp không?"], correctIndex: 1 },
+    { id: 90, level: 18, subject: "Tiếng Anh", question: "'Nose' là bộ phận nào?", options: ["Cái tai", "Bàn tay", "Cái miệng", "Cái mũi"], correctIndex: 3 },
+    // ----- Level 19 -----
+    { id: 91, level: 19, subject: "Toán", question: "538 + 213 = ?", options: ["741", "751", "761", "651"], correctIndex: 1 },
+    { id: 92, level: 19, subject: "Toán", question: "45 × 4 = ?", options: ["170", "190", "180", "184"], correctIndex: 2 },
+    { id: 93, level: 19, subject: "Tiếng Việt", question: "Từ 'bác sĩ' là từ chỉ gì?", options: ["hoạt động", "đặc điểm", "người", "vật"], correctIndex: 2 },
+    { id: 94, level: 19, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["xương mầu", "sương mù", "sương mầu", "xương mù"], correctIndex: 1 },
+    { id: 95, level: 19, subject: "Tiếng Anh", question: "'Touch your ears.' — 'ears' là gì?", options: ["Đôi tai", "Đôi mắt", "Bàn chân", "Cái mũi"], correctIndex: 0 },
+    // ----- Level 20 -----
+    { id: 96, level: 20, subject: "Toán", question: "510 − 291 = ?", options: ["229", "219", "209", "319"], correctIndex: 1 },
+    { id: 97, level: 20, subject: "Toán", question: "92 : 4 = ?", options: ["33", "23", "22", "24"], correctIndex: 1 },
+    { id: 98, level: 20, subject: "Tiếng Việt", question: "Câu 'Ông mặt trời đỏ rực.' trả lời cho câu hỏi nào?", options: ["Ở đâu?", "Là gì?", "Thế nào?", "Làm gì?"], correctIndex: 2 },
+    { id: 99, level: 20, subject: "Tiếng Việt", question: "Từ nào chỉ sự vật?", options: ["chăm chỉ", "xinh xắn", "đi học", "con đường"], correctIndex: 3 },
+    { id: 100, level: 20, subject: "Tiếng Anh", question: "'What colour is it?' — 'It is ___.'", options: ["eight", "my friend", "green", "a pen"], correctIndex: 2 },
+    // ----- Level 21 -----
+    { id: 101, level: 21, subject: "Toán", question: "1 kg = ? g", options: ["10000", "100", "1000", "10"], correctIndex: 2 },
+    { id: 102, level: 21, subject: "Toán", question: "1 ngày có bao nhiêu giờ?", options: ["30", "60", "24", "12"], correctIndex: 2 },
+    { id: 103, level: 21, subject: "Tiếng Việt", question: "Từ nào là từ chỉ âm thanh?", options: ["nhỏ bé", "róc rách", "to lớn", "xanh mướt"], correctIndex: 1 },
+    { id: 104, level: 21, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["trung thực", "chung thực", "trung thựt", "chung thựt"], correctIndex: 0 },
+    { id: 105, level: 21, subject: "Tiếng Anh", question: "'I like football.' — Bạn ấy thích gì?", options: ["Bơi lội", "Bóng rổ", "Cầu lông", "Bóng đá"], correctIndex: 3 },
+    // ----- Level 22 -----
+    { id: 106, level: 22, subject: "Toán", question: "1 l = ? ml", options: ["100", "1000", "500", "10"], correctIndex: 1 },
+    { id: 107, level: 22, subject: "Toán", question: "29 : 4 = 7 dư bao nhiêu?", options: ["1", "2", "3", "0"], correctIndex: 0 },
+    { id: 108, level: 22, subject: "Tiếng Việt", question: "Từ nào trái nghĩa với 'siêng năng'?", options: ["cần cù", "lười biếng", "chịu khó", "chăm chỉ"], correctIndex: 1 },
+    { id: 109, level: 22, subject: "Tiếng Việt", question: "'Em yêu trường em.' — Từ 'yêu' chỉ gì?", options: ["màu sắc", "thời gian", "sự vật", "tình cảm"], correctIndex: 3 },
+    { id: 110, level: 22, subject: "Tiếng Anh", question: "'What is your hobby?' nghĩa là gì?", options: ["Bạn mấy tuổi?", "Bạn tên là gì?", "Đây là cái gì?", "Sở thích của bạn là gì?"], correctIndex: 3 },
+    // ----- Level 23 -----
+    { id: 111, level: 23, subject: "Toán", question: "3 m = ? cm", options: ["33", "300", "30", "3000"], correctIndex: 1 },
+    { id: 112, level: 23, subject: "Toán", question: "1 năm có bao nhiêu tháng?", options: ["24", "12", "7", "10"], correctIndex: 1 },
+    { id: 113, level: 23, subject: "Tiếng Việt", question: "Trong câu 'Chim hót trên cành cây.', bộ phận trả lời câu hỏi 'Ở đâu?' là:", options: ["chim hót", "hót", "chim", "trên cành cây"], correctIndex: 3 },
+    { id: 114, level: 23, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["quả nhảm", "quã nhãn", "quả nhãn", "quả nhản"], correctIndex: 2 },
+    { id: 115, level: 23, subject: "Tiếng Anh", question: "'Let us play chess.' — 'chess' là gì?", options: ["Cờ vua", "Trốn tìm", "Nhảy dây", "Bóng đá"], correctIndex: 0 },
+    // ----- Level 24 -----
+    { id: 116, level: 24, subject: "Toán", question: "1 cm = ? mm", options: ["1", "10", "1000", "100"], correctIndex: 1 },
+    { id: 117, level: 24, subject: "Toán", question: "Kim giờ chỉ số 8, kim phút chỉ số 6. Đồng hồ chỉ mấy giờ?", options: ["8 giờ 30 phút", "6 giờ 8 phút", "8 giờ", "6 giờ 40 phút"], correctIndex: 0 },
+    { id: 118, level: 24, subject: "Tiếng Việt", question: "'Mẹ như ngọn lửa sưởi ấm cả nhà.' Mẹ được so sánh với gì?", options: ["căn nhà", "ngọn lửa", "cả nhà", "mặt trời"], correctIndex: 1 },
+    { id: 119, level: 24, subject: "Tiếng Việt", question: "Từ nào gần nghĩa với 'xinh đẹp'?", options: ["xinh xắn", "xấu xí", "gầy gò", "cao lớn"], correctIndex: 0 },
+    { id: 120, level: 24, subject: "Tiếng Anh", question: "Số 'twenty' là số mấy?", options: ["12", "2", "20", "22"], correctIndex: 2 },
+    // ----- Level 25 -----
+    { id: 121, level: 25, subject: "Toán", question: "Một tuần lễ có 7 ngày. 3 tuần lễ có bao nhiêu ngày?", options: ["24", "14", "21", "10"], correctIndex: 2 },
+    { id: 122, level: 25, subject: "Toán", question: "2 kg = ? g", options: ["200", "2000", "1200", "20"], correctIndex: 1 },
+    { id: 123, level: 25, subject: "Tiếng Việt", question: "Câu nào đặt dấu phẩy đúng?", options: ["Sáng, nay em đi học.", "Sáng nay em, đi học.", "Sáng nay em đi, học.", "Sáng nay, em đi học."], correctIndex: 3 },
+    { id: 124, level: 25, subject: "Tiếng Việt", question: "Từ nào chỉ thời tiết?", options: ["chạy bộ", "sân bóng", "nắng ráo", "bút mực"], correctIndex: 2 },
+    { id: 125, level: 25, subject: "Tiếng Anh", question: "'How many books?' — 'Fifteen.' Có bao nhiêu quyển sách?", options: ["50", "13", "5", "15"], correctIndex: 3 },
+    // ----- Level 26 -----
+    { id: 126, level: 26, subject: "Toán", question: "Số liền sau của 9 999 là số nào?", options: ["10 000", "99 999", "9 998", "1 000"], correctIndex: 0 },
+    { id: 127, level: 26, subject: "Toán", question: "Hình chữ nhật dài 8 cm, rộng 5 cm. Chu vi là bao nhiêu?", options: ["40 cm", "13 cm", "26 cm", "21 cm"], correctIndex: 2 },
+    { id: 128, level: 26, subject: "Tiếng Việt", question: "Thành ngữ 'Chậm như rùa' dùng để nói gì?", options: ["rất chậm", "rất khỏe", "rất nhanh", "rất ngoan"], correctIndex: 0 },
+    { id: 129, level: 26, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["dực rỡ", "rực dỡ", "rực rỡ", "giực rỡ"], correctIndex: 2 },
+    { id: 130, level: 26, subject: "Tiếng Anh", question: "'Who is that?' — 'It is my mother.' Đó là ai?", options: ["Bà", "Mẹ", "Anh trai", "Bố"], correctIndex: 1 },
+    // ----- Level 27 -----
+    { id: 131, level: 27, subject: "Toán", question: "Làm tròn số 4 728 đến hàng nghìn được:", options: ["5 000", "4 800", "4 000", "4 700"], correctIndex: 0 },
+    { id: 132, level: 27, subject: "Toán", question: "Hình vuông cạnh 6 cm. Chu vi là bao nhiêu?", options: ["18 cm", "36 cm", "12 cm", "24 cm"], correctIndex: 3 },
+    { id: 133, level: 27, subject: "Tiếng Việt", question: "Từ nào chỉ nghề nghiệp?", options: ["trường học", "giáo viên", "tận tình", "giảng bài"], correctIndex: 1 },
+    { id: 134, level: 27, subject: "Tiếng Việt", question: "Câu 'Trường em là ngôi nhà thứ hai.' thuộc kiểu câu nào?", options: ["Ai là gì?", "Ai thế nào?", "Ai làm gì?", "Khi nào?"], correctIndex: 0 },
+    { id: 135, level: 27, subject: "Tiếng Anh", question: "Chọn từ khác loại:", options: ["father", "brother", "sister", "ruler"], correctIndex: 3 },
+    // ----- Level 28 -----
+    { id: 136, level: 28, subject: "Toán", question: "Số 'XII' (số La Mã) là số mấy?", options: ["7", "11", "21", "12"], correctIndex: 3 },
+    { id: 137, level: 28, subject: "Toán", question: "Hình chữ nhật dài 6 cm, rộng 4 cm. Diện tích là bao nhiêu?", options: ["24 cm", "20 cm²", "10 cm²", "24 cm²"], correctIndex: 3 },
+    { id: 138, level: 28, subject: "Tiếng Việt", question: "Câu nào là câu khiến?", options: ["Ôi, cửa đẹp quá!", "Cửa có đóng không?", "Cửa đã đóng.", "Em hãy đóng cửa lại."], correctIndex: 3 },
+    { id: 139, level: 28, subject: "Tiếng Việt", question: "Từ nào viết đúng chính tả?", options: ["sẳn sàng", "sẵn sàng", "xẵn sàng", "sẵn xàng"], correctIndex: 1 },
+    { id: 140, level: 28, subject: "Tiếng Anh", question: "'This is my house.' — 'house' là gì?", options: ["Phòng học", "Ngôi nhà", "Công viên", "Trường học"], correctIndex: 1 },
+    // ----- Level 29 -----
+    { id: 141, level: 29, subject: "Toán", question: "Số lớn nhất có năm chữ số là:", options: ["90 000", "10 000", "9 999", "99 999"], correctIndex: 3 },
+    { id: 142, level: 29, subject: "Toán", question: "Hình vuông cạnh 5 cm. Diện tích là bao nhiêu?", options: ["10 cm²", "20 cm²", "25 cm", "25 cm²"], correctIndex: 3 },
+    { id: 143, level: 29, subject: "Tiếng Việt", question: "Từ nào cùng nghĩa với 'bảo vệ'?", options: ["phá hoại", "bỏ đi", "làm hỏng", "giữ gìn"], correctIndex: 3 },
+    { id: 144, level: 29, subject: "Tiếng Việt", question: "'Mặt trăng như cái đĩa bạc.' Đây là so sánh:", options: ["âm thanh với âm thanh", "người với người", "hoạt động với hoạt động", "sự vật với sự vật"], correctIndex: 3 },
+    { id: 145, level: 29, subject: "Tiếng Anh", question: "'Where is the bed?' — 'It is in the ___.'", options: ["bedroom", "teacher", "seven", "pencil"], correctIndex: 0 },
+    // ----- Level 30 -----
+    { id: 146, level: 30, subject: "Toán", question: "Một cửa hàng có 1 250 kg gạo, đã bán 450 kg. Còn lại bao nhiêu ki-lô-gam gạo?", options: ["800 kg", "1 700 kg", "900 kg", "700 kg"], correctIndex: 0 },
+    { id: 147, level: 30, subject: "Toán", question: "Mỗi hộp có 6 cái bánh. 8 hộp như thế có bao nhiêu cái bánh?", options: ["42 cái", "48 cái", "56 cái", "14 cái"], correctIndex: 1 },
+    { id: 148, level: 30, subject: "Tiếng Việt", question: "Câu 'Có công mài sắt, có ngày nên kim' khuyên ta điều gì?", options: ["ngủ sớm", "kiên trì", "vui chơi", "ăn ngon"], correctIndex: 1 },
+    { id: 149, level: 30, subject: "Tiếng Việt", question: "Trong câu 'Hoa phượng nở đỏ rực.', từ chỉ đặc điểm là:", options: ["hoa phượng", "nở", "đỏ rực", "hoa"], correctIndex: 2 },
+    { id: 150, level: 30, subject: "Tiếng Anh", question: "'I have a doll.' — 'doll' là gì?", options: ["Ô tô", "Quả bóng", "Búp bê", "Con diều"], correctIndex: 2 }
+    // ← Thêm câu mới cho Lucie ở đây
+  ]
+};
+
+/* =====================================================================
+   NHẠC NỀN
+   - Để trống "" : game tự phát giai điệu có sẵn (Lucas: sôi động, Lucie: nhẹ nhàng).
+   - Muốn dùng nhạc riêng: chép file nhạc (vd: nhac-nen.mp3) vào CÙNG THƯ MỤC
+     với file game này, rồi sửa thành: const MUSIC_FILE = "nhac-nen.mp3";
+   ===================================================================== */
+const MUSIC_FILE = "";
+
+/* ===== CÀI ĐẶT KHÁC (có thể chỉnh) ===== */
+const CAU_MOI_LEVEL = 5;           // số câu hỏi (chướng ngại vật) mỗi level
+const COIN_POINTS = 2;             // điểm thưởng mỗi đồng xu / viên kim cương
+
+/* ===== XE CỦA LUCAS =====
+   SO_XE_LUCAS : con số in trên xe — anh đổi thành số bé thích (vd: 7, 10)
+   TEN_TREN_XE : chữ in trên thân xe
+   Màu xe: bé tự chọn ở màn hình chọn level (máy tự nhớ). */
+const SO_XE_LUCAS = 1;
+const TEN_TREN_XE = "LUCAS";
+const CAR_COLORS = [
+  { name: "Đỏ",        top: "#ff6b6b", bot: "#c92a2a", line: "#8f1d1d", f1: "#ffd43b", f2: "#ff922b" },
+  { name: "Xanh ngọc", top: "#3bc9db", bot: "#0b7285", line: "#095964", f1: "#ffd43b", f2: "#f76707" },
+  { name: "Cam",       top: "#ffa94d", bot: "#e8590c", line: "#a63f06", f1: "#fff3bf", f2: "#ffd43b" },
+  { name: "Vàng",      top: "#ffe066", bot: "#f59f00", line: "#a86b00", f1: "#ff922b", f2: "#e8590c" },
+  { name: "Tím",       top: "#b197fc", bot: "#6741d9", line: "#4c2fa8", f1: "#ffd43b", f2: "#ff8fc8" },
+  { name: "Xanh lá",   top: "#8ce99a", bot: "#2b8a3e", line: "#1f6b2e", f1: "#ffd43b", f2: "#f76707" },
+  { name: "Đen",       top: "#5c636a", bot: "#212529", line: "#000000", f1: "#ffd43b", f2: "#f76707" }
+];
+
+/* Nhân vật: speed = tốc độ chạy (số càng lớn càng nhanh) */
+const CHARS = {
+  lucas: { name: "Lucas", front: 215, flip: false, trail: "💨", move: "drive", speed: 300, gap: 640,
+           collect: "🪙", breakFx: "💥", title: "🏎️ Lucas – Xe Siêu Tốc",
+           finalIcon: "🏆", finalTitle: "🏆 Lucas là Vua Tốc Độ!" },
+  lucie: { name: "Lucie", front: 196, flip: false, trail: "✨", move: "walk", speed: 190, gap: 480,
+           collect: "💎", breakFx: "🦋", title: "👸 Công chúa Lucie phiêu lưu",
+           finalIcon: "👑", finalTitle: "👑 Công chúa Lucie đã giành lại vương miện!" }
+};
+
+/* 30 level = 6 vùng đất × 5 level. Cảnh vật, màu sắc tự đổi theo vùng.
+   road = màu đường đua (Lucas), path = màu đường đi (Lucie), bosses = 5 "Trùm" của 5 level trong vùng */
+const BIOMES = [
+  { name: "Rừng Đom Đóm",       icon: "🌲", sky: "linear-gradient(#1b2f4a,#3d6b5a)", side: "#2b8a3e", road: "#4e3b2f", path: "#8d6e63", lane: "#ffe066", deco: "🌙",
+    scenery: ["🌲", "✨", "🍄", "🦉", "🌳"], obs: ["🪵", "🍄", "🕸️", "🦔"], bosses: ["🦉", "🦔", "🦇", "🐗", "🐻"] },
+  { name: "Đại Dương San Hô",   icon: "🐠", sky: "linear-gradient(#0b7285,#99e9f2)", side: "#ffe8cc", road: "#1c7ed6", path: "#ffd8a8", lane: "#e3fafc", deco: "🫧",
+    scenery: ["🪸", "🐠", "🐚", "🐢", "🐟"], obs: ["🦀", "🐡", "🪼", "🐙"], bosses: ["🐢", "🐙", "🦑", "🐋", "🦈"] },
+  { name: "Đỉnh Núi Tuyết",     icon: "🏔️", sky: "linear-gradient(#a5d8ff,#f8f9fa)", side: "#ffffff", road: "#868e96", path: "#d0ebff", lane: "#74c0fc", deco: "❄️",
+    scenery: ["🏔️", "🌲", "⛄", "🦌", "❄️"], obs: ["🧊", "⛄", "🪨", "🐧"], bosses: ["🐧", "🦌", "🐺", "🦣", "🐻‍❄️"] },
+  { name: "Sa Mạc Kim Tự Tháp", icon: "🏜️", sky: "linear-gradient(#ffc078,#fff4e6)", side: "#f4c430", road: "#a07850", path: "#ffe8a3", lane: "#fff4e6", deco: "☀️",
+    scenery: ["🏜️", "🐪", "🌴", "🏺", "🌵"], obs: ["🌵", "🦂", "🏺", "🐍"], bosses: ["🦎", "🦂", "🐫", "🐊", "🦅"] },
+  { name: "Thành Phố Trên Mây", icon: "☁️", sky: "linear-gradient(#d0bfff,#fff0f6)", side: "#ffffff", road: "#9775fa", path: "#fcc2d7", lane: "#ffffff", deco: "🌈",
+    scenery: ["☁️", "🏰", "🎈", "🌈", "🪁"], obs: ["☁️", "⚡", "🎈", "🐦"], bosses: ["🦜", "🦚", "🦄", "🦅", "🐉"] },
+  { name: "Vũ Trụ Ngân Hà",     icon: "🪐", sky: "linear-gradient(#0b0d2a,#3b2a6b)", side: "#495057", road: "#212529", path: "#5f3dc4", lane: "#ffd43b", deco: "🪐",
+    scenery: ["🌟", "🛸", "🪐", "🌙", "💫"], obs: ["☄️", "🛰️", "🌑", "👾"], bosses: ["👾", "🛸", "🤖", "☄️", "👽"] }
+];
+const LEVELS_PER_BIOME = 5;
+function makeLevels(char) {
+  const out = [];
+  BIOMES.forEach((B, bi) => {
+    for (let j = 0; j < LEVELS_PER_BIOME; j++) {
+      out.push({ name: B.name + " " + (j + 1), biome: bi, icon: B.icon, sky: B.sky, side: B.side,
+                 road: char === "lucie" ? B.path : B.road, lane: B.lane, deco: B.deco,
+                 scenery: B.scenery, obs: B.obs, boss: B.bosses[j] });
+    }
+  });
+  return out;
+}
+const LEVELS = { lucas: makeLevels("lucas"), lucie: makeLevels("lucie") };
+
+/* ===== PHÒNG CÚP: cứ trả lời đúng liên tiếp 5 câu là mở thêm 1 cúp ===== */
+const TROPHIES = [
+  { name: "Cúp Tinh Anh",          icon: "🏆", c1: "#ffe066", c2: "#f08c00" },
+  { name: "Huy Chương Vàng",       icon: "🥇", c1: "#fff3bf", c2: "#fab005" },
+  { name: "Khiên Sấm Sét",         icon: "⚡", c1: "#a5d8ff", c2: "#1971c2" },
+  { name: "Vương Miện Thông Thái", icon: "👑", c1: "#ffd8a8", c2: "#e8590c" },
+  { name: "Ngôi Sao Sáng",         icon: "🌟", c1: "#fff9db", c2: "#f59f00" },
+  { name: "Kim Cương Trí Tuệ",     icon: "💎", c1: "#c5f6fa", c2: "#1098ad" },
+  { name: "Tên Lửa Tốc Độ",        icon: "🚀", c1: "#ffc9c9", c2: "#e03131" },
+  { name: "Sách Phép Thuật",       icon: "📖", c1: "#d0bfff", c2: "#6741d9" },
+  { name: "Rồng Vàng",             icon: "🐉", c1: "#d3f9d8", c2: "#2f9e44" },
+  { name: "Kỳ Lân Cầu Vồng",       icon: "🦄", c1: "#ffdeeb", c2: "#d6336c" },
+  { name: "Hành Tinh Bí Ẩn",       icon: "🪐", c1: "#e5dbff", c2: "#5f3dc4" },
+  { name: "Cầu Vồng Diệu Kỳ",      icon: "🌈", c1: "#fff0f6", c2: "#f76707" }
+];
+const COMBO_CUP = 5;               // đúng liên tiếp bao nhiêu câu thì được 1 cúp
+
+const PRAISES = ["Đúng rồi! Con giỏi quá!", "Chính xác! Tuyệt vời!", "Hay lắm! Con làm tốt lắm!",
+                 "Giỏi quá! Cứ thế phát huy nhé!", "Đúng rồi! Con thông minh quá!", "Xuất sắc! Đi tiếp thôi nào!"];
+const ENCOURAGE = ["Chưa đúng rồi, con thử lại nhé!", "Gần đúng rồi, con nghĩ thêm chút nữa nhé!", "Không sao đâu, con chọn lại nhé!"];
+const SUBJECT_COLORS = { "Toán": "#ff6b6b", "Tiếng Việt": "#4dabf7", "Tiếng Anh": "#2f9e44" };
+const PLAYER_X = 110;              // vị trí nhân vật trên màn hình (khớp với CSS #player left)
+
+/* =====================================================================
+   PHẦN DƯỚI ĐÂY LÀ LOGIC GAME — KHÔNG CẦN SỬA
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let state = { char: null, level: 1 };
+const streak = { lucas: 0, lucie: 0 };   // chuỗi đúng liên tiếp (tính xuyên suốt các level)
+let currentChar = null;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); $(id).classList.add("active"); }
+
+
+/* ---------- Màu xe & huy hiệu ---------- */
+function getCarColor() { try { const i = parseInt(localStorage.getItem("lucieLucas_carColor2")); if (CAR_COLORS[i]) return i; } catch (e) {} return 0; }
+function setCarColor(i) { try { localStorage.setItem("lucieLucas_carColor2", i); } catch (e) {} }
+function badgeCount(char) { return Object.keys(loadProg(char).stars).length; }   // số level đã qua
+
+/* ---------- VẼ NHÂN VẬT (ảnh mặt + thân vẽ bằng SVG) ---------- */
+function heroSVG(char, id) {
+  const face = FACES[char];
+  id = char + id;   // mã riêng cho từng hình, tránh trùng nhau
+  if (char === "lucie") return `
+<svg class="hero" viewBox="-78 0 218 215" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="fc${id}"><circle cx="70" cy="60" r="34"/></clipPath>
+    <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2df"/><stop offset=".55" stop-color="#ff7eb6"/><stop offset="1" stop-color="#e64980"/></linearGradient>
+    <linearGradient id="bd${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8cc6"/><stop offset="1" stop-color="#e64980"/></linearGradient>
+    <linearGradient id="gd${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#fab005"/></linearGradient>
+  </defs>
+  <!-- GẤU BẢO VỆ -->
+  <g class="bear">
+    <ellipse cx="-38" cy="209" rx="26" ry="4" fill="#000" opacity=".15"/>
+    <ellipse cx="-50" cy="201" rx="9" ry="7" fill="#9c6644"/><ellipse cx="-26" cy="201" rx="9" ry="7" fill="#9c6644"/>
+    <ellipse cx="-50" cy="203" rx="5" ry="3.5" fill="#f3d5b5"/><ellipse cx="-26" cy="203" rx="5" ry="3.5" fill="#f3d5b5"/>
+    <ellipse cx="-38" cy="178" rx="22" ry="25" fill="#b07d56"/>
+    <ellipse cx="-38" cy="183" rx="13" ry="15" fill="#f3d5b5"/>
+    <path d="M-58 168 Q-66 180 -60 190" stroke="#9c6644" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="-56" cy="128" r="9" fill="#b07d56"/><circle cx="-20" cy="128" r="9" fill="#b07d56"/>
+    <circle cx="-56" cy="128" r="4.5" fill="#f3d5b5"/><circle cx="-20" cy="128" r="4.5" fill="#f3d5b5"/>
+    <circle cx="-38" cy="144" r="21" fill="#b07d56"/>
+    <ellipse cx="-38" cy="151" rx="10" ry="7.5" fill="#f3d5b5"/>
+    <ellipse cx="-38" cy="147" rx="4" ry="3" fill="#3b2a1e"/>
+    <path d="M-42 153 Q-38 157 -34 153" stroke="#3b2a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="-46" cy="139" r="3" fill="#3b2a1e"/><circle cx="-30" cy="139" r="3" fill="#3b2a1e"/>
+    <circle cx="-45" cy="138" r="1" fill="#fff"/><circle cx="-29" cy="138" r="1" fill="#fff"/>
+    <circle cx="-51" cy="147" r="3" fill="#ffa8c5" opacity=".7"/><circle cx="-25" cy="147" r="3" fill="#ffa8c5" opacity=".7"/>
+    <path d="M-22 121 l-9 -5 v10z M-22 121 l9 -5 v10z" fill="#f06595"/><circle cx="-22" cy="121" r="2.6" fill="#c2255c"/>
+    <!-- khiên trái tim -->
+    <path d="M-18 160 h24 v14 q0 14 -12 20 q-12 -6 -12 -20z" fill="url(#gd${id})" stroke="#f08c00" stroke-width="1.6"/>
+    <path d="M-6 184 c-7 -5 -9 -9 -7 -12 c2 -3 6 -2 7 1 c1 -3 5 -4 7 -1 c2 3 0 7 -7 12z" fill="#f03e3e"/>
+    <path d="M-24 172 Q-20 166 -14 168" stroke="#9c6644" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- giày -->
+  <ellipse cx="58" cy="207" rx="9" ry="5" fill="#c2255c"/><ellipse cx="82" cy="207" rx="9" ry="5" fill="#c2255c"/>
+  <!-- váy xòe -->
+  <g class="skirt">
+    <path d="M70 116 C48 116 36 150 16 196 Q70 212 124 196 C104 150 92 116 70 116Z" fill="url(#sk${id})"/>
+    <path d="M70 116 C60 140 54 170 50 202 M70 116 C80 140 86 170 90 202" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+    <path d="M16.0 196.0 Q22.8 206.8 29.5 199.5 Q36.2 209.8 43.0 202.0 Q49.8 211.8 56.5 203.5 Q63.2 212.8 70.0 204.0 Q76.8 212.8 83.5 203.5 Q90.2 211.8 97.0 202.0 Q103.8 209.8 110.5 199.5 Q117.2 206.8 124.0 196.0" fill="none" stroke="#fff0f6" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#fff">
+      <path d="M40 170 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M96 160 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
+      <path d="M72 184 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><circle cx="58" cy="150" r="2"/><circle cx="86" cy="140" r="2"/>
+    </g>
+  </g>
+  <!-- tay trái -->
+  <path d="M52 104 Q40 116 44 132" stroke="#ffd8c2" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="44" cy="133" r="5" fill="#ffd8c2"/>
+  <!-- tay phải cầm đũa thần -->
+  <g class="wand"><path d="M108 104 L120 76" stroke="#fab005" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M121 64 l3.5 7.5 8 1 -6 5.5 1.6 8 -7.1 -4 -7.1 4 1.6 -8 -6 -5.5 8 -1z" fill="url(#gd${id})" stroke="#f08c00" stroke-width="1.2"/></g>
+  <path d="M88 104 Q100 112 108 104" stroke="#ffd8c2" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="108" cy="103" r="5" fill="#ffd8c2"/>
+  <!-- thân áo -->
+  <rect x="65" y="90" width="10" height="10" rx="3" fill="#ffd8c2"/>
+  <path d="M55 98 Q70 92 85 98 L81 120 L59 120Z" fill="url(#bd${id})"/>
+  <rect x="58" y="114" width="24" height="6" rx="3" fill="#ffd43b"/>
+  <path d="M70 117 l-8 -5 v10z M70 117 l8 -5 v10z" fill="#fff0f6"/><circle cx="70" cy="117" r="2.6" fill="#f06595"/>
+  <!-- tay áo bồng -->
+  <circle cx="52" cy="101" r="10" fill="#ffc2df"/><circle cx="88" cy="101" r="10" fill="#ffc2df"/>
+  <path d="M60 99 Q70 105 80 99" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="2 3"/>
+  <!-- khuôn mặt -->
+  <circle cx="70" cy="60" r="38" fill="#fff" stroke="#ffc2df" stroke-width="4"/>
+  <image href="${face}" x="36" y="26" width="68" height="68" clip-path="url(#fc${id})" preserveAspectRatio="xMidYMid slice"/>
+  <!-- vương miện -->
+  <path d="M46 30 L49 8 L60 20 L70 2 L80 20 L91 8 L94 30 Q70 22 46 30Z" fill="url(#gd${id})" stroke="#f08c00" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="49" cy="8" r="3.4" fill="#ff6b6b"/><circle cx="70" cy="3" r="4" fill="#4dabf7"/><circle cx="91" cy="8" r="3.4" fill="#ff6b6b"/>
+  <circle cx="70" cy="22" r="3.2" fill="#e64980"/><circle cx="58" cy="25" r="2.2" fill="#51cf66"/><circle cx="82" cy="25" r="2.2" fill="#51cf66"/>
+</svg>`;
+  const P = CAR_COLORS[getCarColor()], nb = Math.min(10, Math.floor(badgeCount("lucas") / 3));
+  let badges = "";
+  for (let k = 0; k < nb; k++) {
+    const bx = 8 + (k % 5) * 7.6, by = k < 5 ? 34 : 27;
+    badges += `<path transform="translate(${bx} ${by}) scale(.42)" d="M0 -8 l2.4 5 5.5 .8 -4 3.8 1 5.4 -4.9 -2.6 -4.9 2.6 1 -5.4 -4 -3.8 5.5 -.8z" fill="#ffd43b" stroke="#e67700" stroke-width="1.5"/>`;
+  }
+  return `
+<svg class="hero" viewBox="0 0 230 130" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="fc${id}"><circle cx="112" cy="40" r="24"/></clipPath>
+    <linearGradient id="cb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.top}"/><stop offset="1" stop-color="${P.bot}"/></linearGradient>
+    <linearGradient id="fl${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${P.f1}"/><stop offset="1" stop-color="${P.f2}"/></linearGradient>
+    <linearGradient id="hm${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+  </defs>
+  <ellipse cx="118" cy="124" rx="100" ry="5" fill="#000" opacity=".2"/>
+  <!-- cánh gió sau -->
+  <rect x="22" y="50" width="7" height="26" fill="#343a40"/>
+  <path d="M4 42 h40 l-4 12 h-36z" fill="url(#cb${id})" stroke="${P.line}" stroke-width="1.5"/>
+  ${badges}
+  <!-- tài xế: mũ bảo hiểm + mặt bé -->
+  <circle cx="112" cy="40" r="31" fill="url(#hm${id})"/>
+  <path d="M84 30 Q112 2 140 30" stroke="#fff3bf" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="112" cy="40" r="25" fill="#fff"/>
+  <image href="${face}" x="88" y="16" width="48" height="48" clip-path="url(#fc${id})" preserveAspectRatio="xMidYMid slice"/>
+  <!-- thân xe -->
+  <path d="M18 100 L26 72 Q30 66 40 66 L86 64 Q94 64 98 70 L126 70 Q132 70 136 66 L150 56 Q156 52 162 56 L178 70 L214 80 Q226 84 224 98 L222 102 Z" fill="url(#cb${id})" stroke="${P.line}" stroke-width="2" stroke-linejoin="round"/>
+  <!-- hoa văn ngọn lửa -->
+  <path d="M120 72 Q150 74 172 70 Q160 78 182 80 Q164 84 196 88 Q160 92 130 92 Q110 92 98 86 Q112 82 120 72Z" fill="url(#fl${id})"/>
+  <path d="M40 76 l2 4.5 5 .7 -3.6 3.4 .9 5 -4.3 -2.4 -4.3 2.4 .9 -5 -3.6 -3.4 5 -.7z" fill="#fff"/>
+  <!-- kính chắn gió -->
+  <path d="M140 66 L152 46 Q156 44 158 48 L162 66Z" fill="#d0ebff" stroke="#74c0fc" stroke-width="1.5" opacity=".9"/>
+  <!-- số xe -->
+  <circle cx="70" cy="78" r="12" fill="#fff" stroke="${P.line}" stroke-width="2"/>
+  <text x="70" y="84" text-anchor="middle" font-size="${String(SO_XE_LUCAS).length > 2 ? 10 : 15}" font-weight="900" font-family="Arial" fill="${P.bot}">${SO_XE_LUCAS}</text>
+  <!-- cánh gió trước -->
+  <path d="M196 104 h32 l-4 -8 h-24z" fill="#343a40"/>
+  <text x="118" y="99" text-anchor="middle" font-size="13" font-weight="900" font-family="Arial Black, Arial" letter-spacing="1.5"
+        fill="#fff" stroke="${P.line}" stroke-width="3" paint-order="stroke">${TEN_TREN_XE}</text>
+  <!-- bánh xe -->
+  <g class="wheel"><circle cx="54" cy="102" r="22" fill="#212529"/><circle cx="54" cy="102" r="11" fill="#ced4da"/>
+    <path d="M54 91 V113 M43 102 H65 M46 94 L62 110 M62 94 L46 110" stroke="#868e96" stroke-width="2.5"/><circle cx="54" cy="102" r="4" fill="#f76707"/></g>
+  <g class="wheel"><circle cx="180" cy="102" r="22" fill="#212529"/><circle cx="180" cy="102" r="11" fill="#ced4da"/>
+    <path d="M180 91 V113 M169 102 H191 M172 94 L188 110 M188 94 L172 110" stroke="#868e96" stroke-width="2.5"/><circle cx="180" cy="102" r="4" fill="#f76707"/></g>
+</svg>`;
+}
+
+/* ---------- Lưu tiến độ trên máy ---------- */
+function loadProg(char) {
+  try { const p = JSON.parse(localStorage.getItem("lucieLucas_v3_" + char)); if (p) return p; } catch (e) {}
+  return { unlocked: 1, stars: {}, best: {} };
+}
+function saveProg(char, p) { try { localStorage.setItem("lucieLucas_v3_" + char, JSON.stringify(p)); } catch (e) {} }
+function totalStars(p) { return Object.values(p.stars).reduce((a, b) => a + b, 0); }
+document.querySelectorAll("[data-hero]").forEach(el => el.innerHTML = heroSVG(el.dataset.hero, "c"));
+function showProgress() {
+  document.querySelectorAll("[data-hero]").forEach(el => el.innerHTML = heroSVG(el.dataset.hero, "c"));
+  ["lucie", "lucas"].forEach(c => {
+    const p = loadProg(c);
+    $("prog-" + c).textContent = "⭐ " + totalStars(p) + "/90 sao • Level " + Math.min(p.unlocked, 30) + "/30 • 🏆 " + (p.trophies || 0);
+  });
+}
+showProgress();
+
+/* ---------- Màn chọn level ---------- */
+function openLevels(char) {
+  getAudio();
+  currentChar = char;
+  state.char = char;
+  renderLevels();
+  showScreen("levelScreen");
+  if (musicOn) { stopMusic(); startMusic(); }
+}
+function renderLevels() {
+  const char = currentChar, p = loadProg(char);
+  $("levelScreen").className = "screen active " + char;
+  $("lvTitle").innerHTML = `<img class="titleFace" src="${FACES[char]}" alt="">` + CHARS[char].title;
+  renderCarPicker();
+  const grid = $("lvGrid"); grid.innerHTML = "";
+  LEVELS[char].forEach((L, i) => {
+    const lv = i + 1, locked = lv > p.unlocked, st = p.stars[lv] || 0;
+    if (i % LEVELS_PER_BIOME === 0) {
+      const B = BIOMES[L.biome], h = document.createElement("div");
+      h.className = "biomeHead"; h.style.background = B.sky;
+      h.textContent = B.icon + " Vùng " + (L.biome + 1) + ": " + B.name + " (Level " + lv + "–" + (lv + LEVELS_PER_BIOME - 1) + ")";
+      grid.appendChild(h);
+    }
+    const t = document.createElement("div");
+    t.className = "lvTile" + (locked ? " locked" : "") + (!locked && lv === p.unlocked && !st ? " next" : "");
+    t.innerHTML = `<div class="num">Level ${lv}</div><div class="ico">${locked ? "🔒" : L.boss}</div>
+      <div class="st">${"⭐".repeat(st)}${"☆".repeat(3 - st)}</div>`;
+    t.onclick = () => {
+      if (locked) { shake(t); toast("🔒 Con hãy qua Level " + (lv - 1) + " trước để mở khóa nhé!"); return; }
+      startLevel(char, lv);
+    };
+    grid.appendChild(t);
+  });
+  $("cupBtn").textContent = "🏆 Phòng cúp (" + (p.trophies || 0) + "/" + TROPHIES.length + ")";
+}
+function renderCarPicker() {
+  const box = $("carPicker");
+  if (currentChar !== "lucas") { box.className = ""; box.innerHTML = ""; return; }
+  box.className = "show";
+  const cur = getCarColor();
+  box.innerHTML = `<div class="prev">${heroSVG("lucas", "k")}</div><div><div class="lbl">🎨 Chọn màu xe:</div>
+    <div style="display:flex;gap:10px;margin-top:8px">${CAR_COLORS.map((c, i) =>
+      `<div class="sw${i === cur ? " on" : ""}" title="${c.name}" style="background:linear-gradient(${c.top},${c.bot})" onclick="pickColor(${i})"></div>`).join("")}</div>
+    <div class="bdg">⭐ Huy hiệu trên xe: ${Math.min(10, Math.floor(badgeCount("lucas") / 3))}/10 (cứ qua 3 level được 1 sao)</div></div>`;
+}
+function pickColor(i) {
+  getAudio(); setCarColor(i); sfxCoin(); renderCarPicker();
+  toast("🎨 Xe màu " + CAR_COLORS[i].name);
+}
+function unlockAll() {
+  if (!confirm("Mở khóa cả " + LEVELS[currentChar].length + " level cho " + CHARS[currentChar].name + "?")) return;
+  const p = loadProg(currentChar); p.unlocked = LEVELS[currentChar].length; saveProg(currentChar, p); renderLevels();
+}
+function backToLevels() {
+  state.running = false;
+  stopTimer();
+  $("quizOverlay").classList.remove("show");
+  $("winOverlay").classList.remove("show");
+  openLevels(state.char);
+}
+function goHome() {
+  state.running = false;
+  stopTimer();
+  showProgress();
+  showScreen("startScreen");
+}
+
+/* ---------- Bắt đầu 1 level ---------- */
+function startLevel(char, lv) {
+  getAudio();
+  if (lv > LEVELS[char].length) { backToLevels(); return; }
+  const pool = questionsData[char].filter(q => q.level === lv);
+  if (!pool.length) { alert("Level " + lv + " chưa có câu hỏi nào. Anh thêm câu hỏi có level: " + lv + " nhé!"); return; }
+  stopTimer();
+  $("winOverlay").classList.remove("show");
+  $("quizOverlay").classList.remove("show");
+
+  const C = CHARS[char], L = LEVELS[char][lv - 1];
+  const questions = shuffle([...pool]).slice(0, CAU_MOI_LEVEL);
+  state = { char, level: lv, questions, idx: 0, score: 0, combo: 0, maxCombo: 0, firstTry: 0, wrongThis: false, coins: 0,
+            offset: 0, running: true, paused: false, answered: false, obstacles: [], coinList: [], last: performance.now() };
+
+  // Cảnh vật theo level
+  const w = $("world");
+  w.style.background = L.sky;
+  w.style.setProperty("--side", L.side);
+  w.style.setProperty("--road", L.road);
+  w.style.setProperty("--lane", L.lane);
+  $("deco").textContent = L.deco;
+
+  // Nhân vật
+  const pl = $("player");
+  $("heroBox").innerHTML = heroSVG(char, "p");
+  $("heroBox").style.cssText = "width:100%;height:100%";
+  pl.querySelector(".trail").textContent = C.trail;
+  $("collectIcon").textContent = C.collect;
+
+  // Chướng ngại vật + xu/kim cương
+  const track = $("track"); track.innerHTML = ""; track.style.transform = "translateX(0)";
+  const startX = Math.max(innerWidth * 0.65, 560);
+  const total = questions.length;
+  questions.forEach((q, i) => {
+    const isBoss = i === total - 1;
+    const el = document.createElement("div");
+    el.className = "obstacle" + (isBoss ? " boss" : "");
+    el.textContent = isBoss ? L.boss : L.obs[i % L.obs.length];
+    const x = startX + i * C.gap;
+    el.style.left = x + "px";
+    track.appendChild(el);
+    state.obstacles.push({ x, el, cleared: false });
+    [0.35, 0.6].forEach(f => {                     // 2 đồng xu trước mỗi chướng ngại vật
+      const cx = x - C.gap * f;
+      if (cx < PLAYER_X + C.front + 100) return;
+      const c = document.createElement("div");
+      c.className = "coin"; c.textContent = C.collect; c.style.left = cx + "px";
+      track.appendChild(c);
+      state.coinList.push({ x: cx, el: c, got: false });
+    });
+  });
+  state.finishX = startX + total * C.gap;
+  const flag = document.createElement("div");
+  flag.className = "obstacle"; flag.textContent = char === "lucie" ? "🏰" : "🏁"; flag.style.left = state.finishX + "px";
+  track.appendChild(flag);
+
+  // Cảnh vật phía sau (chạy chậm hơn tạo cảm giác xa gần)
+  const scn = $("scenery"); scn.innerHTML = ""; scn.style.transform = "translateX(0)";
+  const len = (state.finishX + innerWidth) * 0.45 + innerWidth;
+  for (let x = 40, k = 0; x < len; x += 230 + Math.random() * 120, k++) {
+    const s = document.createElement("div");
+    s.className = "scn"; s.textContent = L.scenery[k % L.scenery.length]; s.style.left = x + "px";
+    scn.appendChild(s);
+  }
+
+  buildMap();
+  showScreen("gameScreen");
+  playerClass(C.move);
+  updateHud();
+  showBanner("Level " + lv + ": " + L.icon + " " + L.name);
+  char === "lucas" ? sfxEngine() : sfxMagic();
+  if (musicOn) { stopMusic(); startMusic(); }
+  requestAnimationFrame(loop);
+}
+function playerClass(extra) { const C = CHARS[state.char]; $("player").className = state.char + (C.flip ? " flip " : " ") + (extra || ""); }
+
+/* ---------- Bản đồ các cửa ải trong level ---------- */
+function buildMap() {
+  const m = $("map"), L = LEVELS[state.char][state.level - 1];
+  m.innerHTML = `<span class="lvName">${L.icon} Level ${state.level}</span>`;
+  const total = state.questions.length;
+  for (let i = 0; i < total; i++) {
+    if (i > 0) { const l = document.createElement("div"); l.className = "line"; m.appendChild(l); }
+    const n = document.createElement("div");
+    n.className = "node" + (i === total - 1 ? " bossNode" : "");
+    n.textContent = i === total - 1 ? L.boss : (i + 1);
+    m.appendChild(n);
+  }
+}
+function updateMap() {
+  const nodes = $("map").querySelectorAll(".node"), lines = $("map").querySelectorAll(".line");
+  nodes.forEach((n, i) => {
+    n.classList.toggle("done", i < state.idx);
+    n.classList.toggle("now", i === state.idx);
+    if (i < state.idx) n.textContent = "✓";
+  });
+  lines.forEach((l, i) => l.classList.toggle("done", i < state.idx));
+}
+function showBanner(text) { const b = $("zoneBanner"); b.textContent = text; b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); }
+
+/* ---------- Vòng lặp di chuyển ---------- */
+function loop(t) {
+  if (!state.running) return;
+  const dt = Math.min((t - state.last) / 1000, 0.05);
+  state.last = t;
+  if (!state.paused) {
+    state.offset += CHARS[state.char].speed * dt;
+    $("track").style.transform = `translateX(${-state.offset}px)`;
+    $("scenery").style.transform = `translateX(${-state.offset * 0.45}px)`;
+    $("lane").style.backgroundPosition = `${-state.offset}px 0`;
+    const front = PLAYER_X + CHARS[state.char].front;
+    state.coinList.forEach(c => {
+      if (!c.got && c.x - state.offset <= front - 30) {
+        c.got = true; c.el.classList.add("got");
+        state.coins++; state.score += COIN_POINTS; sfxCoin(); updateHud();
+      }
+    });
+    const ob = state.obstacles[state.idx];
+    if (ob && !ob.cleared && ob.x - state.offset <= front) {
+      state.paused = true;
+      playerClass("");
+      openQuestion();
+    } else if (!ob && state.finishX - state.offset <= front) {
+      state.running = false;
+      playerClass("");
+      finishLevel();
+      return;
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+function updateHud() {
+  $("score").textContent = state.score;
+  $("combo").textContent = state.combo;
+  $("coins").textContent = state.coins;
+  const m = multiplier();
+  $("mult").textContent = m > 1 ? "(x" + m + ")" : "";
+  $("comboBox").classList.toggle("hot", m > 1);
+  updateMap();
+}
+// Combo nhân điểm: đúng liên tiếp 3 câu → x2, liên tiếp 5 câu → x3
+function multiplier() { return state.combo >= 5 ? 3 : state.combo >= 3 ? 2 : 1; }
+
+/* ---------- Đồng hồ đếm ngược ----------
+   Thời gian = tối thiểu 10 giây; câu dài thì cộng thêm (số chữ × 0,25 giây). Lucas được gấp đôi. */
+let timerId = null, timeLeft = 0, timeMax = 0, lastTickAt = 99;
+function startTimer() {
+  const q = state.questions[state.idx];
+  timeMax = Math.max(10, Math.ceil(q.question.length * 0.25)) * (state.char === "lucas" ? 2 : 1);
+  timeLeft = timeMax; lastTickAt = 99;
+  clearInterval(timerId); renderTimer();
+  timerId = setInterval(tickTimer, 100);
+}
+function stopTimer() { clearInterval(timerId); timerId = null; }
+function tickTimer() {
+  if (state.answered || !$("quizOverlay").classList.contains("show")) return;
+  timeLeft = Math.max(0, timeLeft - 0.1);
+  renderTimer();
+  if (timeLeft < 4 && timeLeft > 0) {                         // tích tắc, 2 giây cuối dồn dập gấp đôi
+    const gap = timeLeft < 2 ? 0.25 : 0.5;
+    if (lastTickAt - timeLeft >= gap - 0.001) { sfxTick(timeLeft < 2); lastTickAt = timeLeft; }
+  }
+  if (timeLeft <= 0) { stopTimer(); timeUp(); }
+}
+function renderTimer() {
+  const r = timeLeft / timeMax, f = $("timerFill"), n = $("timerNum");
+  f.style.width = (r * 100) + "%";
+  f.style.background = r > 0.6 ? "linear-gradient(90deg,#69db7c,#2f9e44)" : r > 0.3 ? "linear-gradient(90deg,#ffe066,#f59f00)" : "linear-gradient(90deg,#ff8787,#e03131)";
+  n.textContent = "⏱ " + Math.ceil(timeLeft);
+  n.className = "timerNum" + (r <= 0.3 ? " hot" : r <= 0.6 ? " warn" : "");
+}
+function timeUp() {                                          // hết giờ: mất combo, được thử lại câu đó
+  state.combo = 0; streak[state.char] = 0; state.wrongThis = true;
+  updateHud(); sfxWrong();
+  $("qMessage").style.color = "#e03131";
+  $("qMessage").textContent = "⏰ Hết giờ rồi! Con thử lại nhé!";
+  shake($("quizCard")); shake($("world"));
+  setTimeout(() => { if ($("quizOverlay").classList.contains("show") && !state.answered) { $("qMessage").textContent = ""; startTimer(); } }, 1600);
+}
+
+/* ---------- Pop-up câu hỏi ---------- */
+function openQuestion() {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  const isBoss = state.idx === total - 1;
+  const L = LEVELS[state.char][state.level - 1];
+  state.answered = false;
+  state.wrongThis = false;
+  $("quizCard").classList.toggle("bossCard", isBoss);
+  $("qStage").textContent = isBoss ? L.boss + " Trùm cuối Level " + state.level + "!" : "🚩 Câu " + (state.idx + 1) + "/" + total;
+  $("qSubject").textContent = q.subject;
+  $("qSubject").style.background = SUBJECT_COLORS[q.subject] || "#888";
+  $("qText").textContent = q.question;
+  $("qMessage").textContent = "";
+  const box = $("qOptions"); box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = "ABCD"[i] + ". " + opt;
+    b.onclick = () => answer(i, b);
+    box.appendChild(b);
+  });
+  $("quizOverlay").classList.add("show");
+  startTimer();
+}
+
+function answer(i, btn) {
+  if (state.answered) return;
+  const q = state.questions[state.idx];
+  if (i === q.correctIndex) {
+    state.answered = true;
+    stopTimer();
+    btn.classList.add("right");
+    state.combo++;
+    state.maxCombo = Math.max(state.maxCombo, state.combo);
+    if (!state.wrongThis) state.firstTry++;
+    streak[state.char]++;
+    const cup = streak[state.char] % COMBO_CUP === 0 ? unlockTrophy(state.char) : null;
+    const gain = 10 * multiplier();
+    state.score += gain;
+    updateHud();
+    sfxCorrect();
+    confetti(160);
+    showPraise("Tuyệt vời! +" + gain);
+    $("qMessage").style.color = "#2f9e44";
+    const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+    $("qMessage").textContent = "🎉 " + praise;
+    const goOn = () => {
+      $("quizOverlay").classList.remove("show");
+      const ob = state.obstacles[state.idx];
+      ob.el.textContent = CHARS[state.char].breakFx;
+      ob.el.classList.add("boom");
+      ob.cleared = true;
+      state.idx++;
+      updateHud();
+      playerClass("jump");
+      sfxJump();
+      setTimeout(() => { state.paused = false; state.last = performance.now(); playerClass(CHARS[state.char].move); }, 700);
+    };
+    if (cup !== null) setTimeout(() => showCupPopup(cup, goOn), 1100);
+    else setTimeout(goOn, 1400);
+  } else {
+    state.combo = 0;
+    streak[state.char] = 0;
+    state.wrongThis = true;
+    updateHud();
+    btn.classList.add("wrong");
+    sfxWrong();
+    $("qMessage").style.color = "#e8590c";
+    const enc = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+    $("qMessage").textContent = enc + " 💪";
+    shake($("quizCard")); shake($("world"));
+  }
+}
+
+/* ---------- Cúp vinh quang ---------- */
+function trophySVG(t, id) {
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="tg${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${t.c1}"/><stop offset="1" stop-color="${t.c2}"/></radialGradient>
+  <linearGradient id="tr${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.c2}"/><stop offset="1" stop-color="#862e9c"/></linearGradient></defs>
+  <path d="M38 78 L26 116 L42 108 L50 120 L58 84Z" fill="url(#tr${id})"/><path d="M82 78 L94 116 L78 108 L70 120 L62 84Z" fill="url(#tr${id})"/>
+  <circle cx="60" cy="56" r="46" fill="#fff" opacity=".9"/>
+  <circle cx="60" cy="56" r="42" fill="url(#tg${id})" stroke="#fff" stroke-width="4"/>
+  <circle cx="60" cy="56" r="34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 4"/>
+  <text x="60" y="70" text-anchor="middle" font-size="38">${t.icon}</text>
+  <path class="shine" d="M30 34 Q40 18 58 16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path class="shine" d="M98 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#fff"/>
+</svg>`;
+}
+function unlockTrophy(char) {
+  const p = loadProg(char), n = p.trophies || 0;
+  if (n >= TROPHIES.length) return null;                     // đã có đủ cúp
+  p.trophies = n + 1; saveProg(char, p);
+  return n;
+}
+function showCupPopup(idx, done) {
+  const t = TROPHIES[idx], o = $("cupOverlay");
+  o.innerHTML = `<div class="card cupPop"><h2>🎉 Con mở được cúp mới!</h2>
+    <div class="cupBig">${trophySVG(t, "pop")}</div>
+    <p><b>${t.name}</b></p><p>Đúng liên tiếp ${streak[state.char]} câu! (${idx + 1}/${TROPHIES.length} cúp)</p>
+    <button id="cupOk">Tuyệt quá! ▶</button></div>`;
+  o.classList.add("show");
+  sfxFanfare(true); confetti(260); setTimeout(() => confetti(200), 500);
+  $("cupOk").onclick = () => { o.classList.remove("show"); if (done) done(); };
+}
+function openCups() {
+  const p = loadProg(currentChar), n = p.trophies || 0, o = $("cupOverlay");
+  o.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="font-size:32px;color:#e8590c">🏆 Phòng cúp của ${CHARS[currentChar].name} (${n}/${TROPHIES.length})</h2>
+      <button class="btn" onclick="$('cupOverlay').classList.remove('show')">✖ Đóng</button></div>
+    <p style="font-size:20px;color:#555;margin-top:6px">Cứ trả lời đúng liên tiếp ${COMBO_CUP} câu là được thêm 1 cúp!</p>
+    <div class="cupGrid">${TROPHIES.map((t, i) => `<div class="cupCell${i < n ? "" : " locked"}">${trophySVG(t, "r" + i)}
+      <div class="cn">${i < n ? t.name : "❓ Chưa mở"}</div></div>`).join("")}</div></div>`;
+  o.classList.add("show");
+}
+
+function shake(el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+function showPraise(text) { const p = $("praise"); p.textContent = text; p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
+
+/* ---------- Hoàn thành level ---------- */
+function finishLevel() {
+  const C = CHARS[state.char], total = state.questions.length, lv = state.level;
+  const ratio = state.firstTry / total;
+  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;      // sao theo số câu đúng ngay lần đầu
+  const isFinal = lv === LEVELS[state.char].length;
+
+  const p = loadProg(state.char);
+  const oldBest = p.best[lv] || 0;
+  p.stars[lv] = Math.max(p.stars[lv] || 0, stars);
+  p.best[lv] = Math.max(oldBest, state.score);
+  p.unlocked = Math.max(p.unlocked, Math.min(lv + 1, LEVELS[state.char].length));
+  saveProg(state.char, p);
+
+  $("winBig").innerHTML = `<img class="winFace" src="${FACES[state.char]}" alt=""> ` + (isFinal ? C.finalIcon : (state.char === "lucie" ? "🏰" : "🏁"));
+  $("winTitle").textContent = isFinal ? C.finalTitle : "🎉 Hoàn thành Level " + lv + "!";
+  $("winStars").innerHTML = [0, 1, 2].map(i => `<span style="animation-delay:${i * .3}s">${i < stars ? "⭐" : "☆"}</span>`).join("");
+  $("winScore").textContent = "Điểm: " + state.score;
+  $("winDetail").textContent = "Đúng ngay lần đầu: " + state.firstTry + "/" + total + " • " + C.collect + " " + state.coins + " • 🔥 Combo: " + state.maxCombo;
+  $("winRecord").textContent = state.score > oldBest ? "🏅 KỶ LỤC MỚI!" : "🏅 Kỷ lục level này: " + oldBest + " điểm";
+  $("nextBtn").style.display = isFinal ? "none" : "";
+  $("winOverlay").classList.add("show");
+  sfxWin();
+  confetti(250); setTimeout(() => confetti(200), 600); setTimeout(() => confetti(200), 1200);
+  if (isFinal) { setTimeout(() => confetti(300), 1800); setTimeout(() => confetti(300), 2400); }
+}
+
+/* ---------- Giọng đọc: đã tắt theo yêu cầu (chỉ dùng hiệu ứng âm thanh) ---------- */
+function speak() {}
+function toast(text) {
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = text;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
+}
+
+/* ---------- Âm thanh hiệu ứng (tự tạo, không cần file) ---------- */
+let actx = null;
+function getAudio() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function tone(freq, start, dur, type = "sine", vol = 0.2) {
+  const c = getAudio(), o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + start;
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function sweep(f1, f2, dur, type, vol) {
+  const c = getAudio(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.05);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.08);
+}
+/* ---------- TIẾNG VỖ TAY (mô phỏng nhiều người vỗ tay thật trong phòng có tiếng vang) ---------- */
+let noiseBuf = null, fxBus = null, lastCheer = -1;
+function getNoise() {
+  if (noiseBuf) return noiseBuf;
+  const c = getAudio(); noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.3), c.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return noiseBuf;
+}
+function getBus() {                                        // đường âm chung: tiếng gốc + tiếng vang của căn phòng
+  if (fxBus) return fxBus;
+  const c = getAudio(), len = Math.floor(c.sampleRate * 1.8), ir = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  const input = c.createGain(), dry = c.createGain(), wet = c.createGain(), rev = c.createConvolver(), comp = c.createDynamicsCompressor();
+  rev.buffer = ir; dry.gain.value = 0.9; wet.gain.value = 0.32;
+  input.connect(dry).connect(comp); input.connect(rev).connect(wet).connect(comp); comp.connect(c.destination);
+  fxBus = input; return fxBus;
+}
+/* 1 cái vỗ tay: 2 nhát rất sát nhau (2 lòng bàn tay chạm nhau) qua bộ lọc tạo "độ bốp" của lòng bàn tay */
+function clap(at, vol, pan, tone_) {
+  const c = getAudio(), t0 = c.currentTime + at, bus = getBus();
+  const hp = c.createBiquadFilter(), pk = c.createBiquadFilter(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null;
+  hp.type = "highpass"; hp.frequency.value = 600;
+  pk.type = "peaking"; pk.frequency.value = tone_ || (1000 + Math.random() * 1400); pk.Q.value = 1.4; pk.gain.value = 10;
+  hp.connect(pk).connect(g);
+  if (p) { p.pan.value = pan; g.connect(p).connect(bus); } else g.connect(bus);
+  g.gain.setValueAtTime(0.0001, t0);
+  [0, 0.004 + Math.random() * 0.006].forEach((d, k) => {     // 2 nhát
+    const s = c.createBufferSource(); s.buffer = getNoise(); s.connect(hp);
+    s.start(t0 + d, Math.random() * 0.25, 0.06);
+    g.gain.setValueAtTime(vol * (k ? 0.75 : 1), t0 + d + 0.0015);
+    g.gain.exponentialRampToValueAtTime(vol * 0.05, t0 + d + 0.022);
+  });
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+}
+/* Đám đông vỗ tay: mỗi người một nhịp riêng, vỗ to dần rồi nhỏ dần */
+function crowd(people, len, loud = 1) {
+  for (let k = 0; k < people; k++) {
+    const rate = 4.5 + Math.random() * 3, vol = (0.05 + Math.random() * 0.09) * loud, pan = Math.random() * 1.6 - 0.8, tn = 900 + Math.random() * 1600;
+    for (let t = Math.random() * 0.25; t < len; t += 1 / rate + (Math.random() - 0.5) * 0.03) {
+      const env = Math.min(1, t / 0.35) * (t > len * 0.55 ? Math.max(0.05, 1 - (t - len * 0.55) / (len * 0.45)) : 1);
+      clap(t, vol * env, pan, tn);
+    }
+  }
+}
+/* Vỗ tay theo nhịp kiểu cổ vũ: "bốp bốp – bốp bốp bốp" */
+function rhythmClap() {
+  [0, 0.26, 0.62, 0.86, 1.1].forEach(t => { for (let k = 0; k < 10; k++) clap(t + Math.random() * 0.018, 0.12, Math.random() * 1.4 - 0.7); });
+  crowd(8, 1.9, 0.6);
+}
+/* Huýt sáo cổ vũ */
+function whistle(at, up) {
+  const c = getAudio(), o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain(), t = c.currentTime + at;
+  o.type = "sine"; lfo.frequency.value = 6; lg.gain.value = 25; lfo.connect(lg).connect(o.frequency);
+  o.frequency.setValueAtTime(up ? 1500 : 2300, t);
+  o.frequency.exponentialRampToValueAtTime(up ? 2700 : 2800, t + 0.22);
+  o.frequency.exponentialRampToValueAtTime(up ? 2400 : 1700, t + 0.5);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.04); g.gain.setValueAtTime(0.05, t + 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+  o.connect(g).connect(getBus()); o.start(t); lfo.start(t); o.stop(t + 0.6); lfo.stop(t + 0.6);
+}
+/* Chuông chiến thắng lấp lánh */
+function bell(freq, at, dur, vol) {
+  [1, 2.01, 3.02].forEach((h, k) => tone(freq * h, at, dur * (1 - k * 0.25), "sine", vol / (k + 1)));
+}
+function chimeUp(big) {
+  const notes = big ? [784, 988, 1175, 1568, 1976] : [1047, 1319, 1568];
+  notes.forEach((f, i) => bell(f, i * 0.09, 0.7, 0.09));
+}
+/* 4 kiểu khen ngẫu nhiên khi trả lời đúng (không lặp lại kiểu vừa nghe) */
+const CHEERS = [
+  () => { chimeUp(); crowd(16, 1.9); },                                   // tràng pháo tay vừa
+  () => { chimeUp(); rhythmClap(); },                                     // vỗ tay theo nhịp cổ vũ
+  () => { chimeUp(); crowd(14, 2.0); whistle(0.35, true); },              // vỗ tay + huýt sáo
+  () => { chimeUp(); crowd(6, 1.3, 1.3); }                                // vài bạn vỗ tay giòn
+];
+function sfxFanfare(big) {
+  if (big) {                                                              // qua level / mở cúp: hoành tráng
+    chimeUp(true); crowd(34, 3.2, 1.1); whistle(0.4, true); whistle(1.2, false); setTimeout(() => rhythmClap(), 2300);
+    return;
+  }
+  let k; do { k = Math.floor(Math.random() * CHEERS.length); } while (k === lastCheer && CHEERS.length > 1);
+  lastCheer = k; CHEERS[k]();
+}
+function sfxTick(fast) { tone(fast ? 1700 : 1250, 0, 0.05, "square", 0.08); }   // tích – tắc
+function sfxCorrect() { sfxFanfare(false); }
+
+function sfxWrong()   { tone(260, 0, 0.25, "square", 0.06); tone(200, 0.18, 0.35, "square", 0.06); }
+function sfxCoin()    { tone(988, 0, 0.1, "square", 0.07); tone(1319, 0.08, 0.25, "square", 0.07); }
+function sfxJump()    { sweep(300, 900, 0.25, "sine", 0.15); }
+function sfxEngine()  { sweep(70, 260, 0.9, "sawtooth", 0.07); }                      // "brừm brừm"
+function sfxMagic()   { [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.09, 0.4, "sine", 0.12)); }
+function sfxWin()     { sfxFanfare(true); }
+
+/* ---------- Nhạc nền ---------- */
+let musicOn = true, musicTimer = null, musicAudio = null;   // nhạc nền bật sẵn
+const MELODIES = {
+  lucas: { notes: [392, 523, 659, 523, 392, 523, 659, 784, 698, 587, 494, 587, 698, 587, 494, 392], step: 260 },   // sôi động
+  lucie: { notes: [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1046, 880, 784, 659, 587], step: 440 }  // nhẹ nhàng
+};
+function startMusic() {
+  if (MUSIC_FILE) {
+    if (!musicAudio) { musicAudio = new Audio(MUSIC_FILE); musicAudio.loop = true; musicAudio.volume = 0.35; }
+    musicAudio.play().catch(() => alert("Không mở được file nhạc '" + MUSIC_FILE + "'. Anh kiểm tra file đã nằm cùng thư mục chưa."));
+  } else {
+    const M = MELODIES[state.char || currentChar || "lucie"];
+    let i = 0;
+    musicTimer = setInterval(() => {
+      const f = M.notes[i % M.notes.length];
+      tone(f, 0, M.step / 700, "sine", 0.05);
+      if (i % 4 === 0) tone(f / 2, 0, M.step * 3 / 1000, "sine", 0.035);
+      i++;
+    }, M.step);
+  }
+}
+function stopMusic() { if (musicAudio) musicAudio.pause(); clearInterval(musicTimer); musicTimer = null; }
+function tapToStart() {
+  getAudio();
+  $("tapStart").remove();
+  if (musicOn && !musicTimer) startMusic();
+  updateMusicBtns();
+  chimeUp(true);
+}
+function updateMusicBtns() {
+  const label = musicOn ? "🔇 Tắt nhạc" : "🎵 Bật nhạc";
+  $("musicBtn").textContent = label; $("musicBtn2").textContent = label;
+}
+function toggleMusic() {
+  getAudio();
+  musicOn = !musicOn;
+  musicOn ? startMusic() : stopMusic();
+  const label = musicOn ? "🔇 Tắt nhạc" : "🎵 Bật nhạc";
+  $("musicBtn").textContent = label; $("musicBtn2").textContent = label;
+}
+
+/* ---------- Pháo hoa giấy (confetti) ---------- */
+const cv = $("confetti"), cx = cv.getContext("2d");
+let bits = [], confettiRunning = false;
+function resizeCanvas() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", resizeCanvas); resizeCanvas();
+function confetti(n) {
+  const colors = ["#ff6b6b", "#ffd43b", "#51cf66", "#4dabf7", "#b57edc", "#ff8fc8"];
+  for (let i = 0; i < n; i++) {
+    bits.push({ x: innerWidth / 2 + (Math.random() - 0.5) * 200, y: innerHeight * 0.45,
+      vx: (Math.random() - 0.5) * 18, vy: -Math.random() * 17 - 5, s: Math.random() * 9 + 6,
+      c: colors[i % colors.length], r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 150 });
+  }
+  if (!confettiRunning) drawConfetti();
+}
+function drawConfetti() {
+  confettiRunning = true;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  bits.forEach(p => {
+    p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    cx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.6); cx.restore();
+  });
+  bits = bits.filter(p => p.life > 0 && p.y < innerHeight + 40);
+  if (bits.length) requestAnimationFrame(drawConfetti);
+  else { confettiRunning = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ---------- Bàn phím: bấm 1-4 hoặc A-D để chọn đáp án ---------- */
+addEventListener("keydown", e => {
+  if (!$("quizOverlay").classList.contains("show")) return;
+  const k = "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+  const btns = $("qOptions").children;
+  if (k >= 0 && btns[k]) btns[k].click();
+});
+</script>
+</body>
+</html>

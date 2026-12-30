@@ -1,0 +1,29 @@
+Đóng vai là một lập trình viên Game Web và chuyên gia giáo dục. Hãy viết cho tôi một trò chơi học tập dạng Web-based (HTML, CSS, Javascript) để chạy offline hoàn toàn trên máy tính. 
+
+Mục đích: Giúp con gái tôi (Lớp 3) và con trai tôi (Lớp 1) vừa chơi vừa ôn tập kiến thức các môn Toán, Tiếng Việt, Tiếng Anh và đạt điểm cao. 
+
+Yêu cầu kỹ thuật và tính năng chi tiết:
+1. Nền tảng: 
+- Cấu trúc thư mục đơn giản (1 file index.html, 1 file style.css, 1 file script.js) hoặc gộp chung vào 1 file HTML duy nhất để dễ chạy offline.
+
+2. Màn hình chọn nhân vật (Khởi động):
+- Cho phép chọn người chơi: "Chị Gái (Lớp 3)" hoặc "Em Trai (Lớp 1)".
+- Tuỳ vào người chơi được chọn, hệ thống sẽ tải ngân hàng câu hỏi tương ứng với lớp đó.
+
+3. Giao diện Câu hỏi & Trả lời:
+- Mỗi màn hình hiển thị 1 câu hỏi rõ ràng, font chữ to, dễ đọc, màu sắc tươi sáng, thân thiện với trẻ em.
+- Có 4 đáp án (dạng trắc nghiệm) để chọn.
+- Tính năng đọc câu hỏi (Rất quan trọng cho bé lớp 1): Tích hợp Web Speech API (window.speechSynthesis) của trình duyệt để có nút bấm "Hình cái loa", khi bấm vào sẽ phát âm thanh đọc nội dung câu hỏi và các đáp án tiếng Việt/Tiếng Anh.
+
+4. Hiệu ứng và Âm thanh (Gamification):
+- Trả lời đúng: Có hiệu ứng hình ảnh tung hoa/pháo sáng (sử dụng thư viện canvas confetti hoặc CSS animation), hiển thị thông báo khen ngợi động viên (ví dụ: "Tuyệt vời!", "Con giỏi quá!"). Phát âm thanh "Ting ting" hoặc tiếng vỗ tay.
+- Trả lời sai: Hiệu ứng rung lắc nhẹ, khuyến khích thử lại.
+- Nhạc nền: Hướng dẫn tôi cách chèn 1 file nhạc nền (background music) nhẹ nhàng, lofi hoặc nhạc thiếu nhi không lời, tự động lặp lại (autoplay & loop).
+- Điểm số: Có thanh hiển thị điểm số góc trên màn hình. Mỗi câu đúng cộng 10 điểm. Có chuỗi thắng (combo) để nhân điểm nhằm kích thích bé trả lời đúng liên tiếp.
+
+5. Cấu trúc dữ liệu câu hỏi (Để tôi tự cập nhật sau):
+- Hãy tạo một biến `const questionsData = { "lop1": [], "lop3": [] }` trong Javascript thật rõ ràng, được thiết kế theo dạng mảng Object.
+- Cấu trúc mỗi câu hỏi cần có: id, môn học (Toán, Tiếng Việt, Tiếng Anh), nội dung câu hỏi, mảng 4 đáp án, vị trí đáp án đúng.
+- Hãy làm sẵn 3 câu hỏi mẫu cho Lớp 1 và 3 câu hỏi mẫu cho Lớp 3 để tôi xem cấu trúc và tự thay thế/thêm mới sau này.
+
+Hãy viết code thật sạch, tối ưu, có comment giải thích rõ ràng bằng tiếng Việt ở những chỗ tôi cần chỉnh sửa (như chỗ thay file âm thanh, chỗ thêm câu hỏi). Cung cấp toàn bộ code và hướng dẫn tôi cách chạy file trên máy tính.

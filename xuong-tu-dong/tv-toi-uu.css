@@ -1,0 +1,114 @@
+/* Tối ưu hiển thị trang chủ cho màn hình TV lớn (4-5 cột, gọn header, mượt 60fps) */
+
+@media (min-width: 1100px) {
+  /* Thu gọn phần đầu trang thành thanh ngang */
+  header,
+  .hero,
+  .header,
+  .top-banner {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  header h1,
+  .hero h1,
+  .header h1 {
+    font-size: clamp(1.35rem, 2vw, 1.85rem) !important;
+    margin-bottom: 2px !important;
+  }
+
+  header p,
+  .hero p,
+  .header p {
+    font-size: 0.9rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  /* Mở rộng vùng chứa tối đa trên TV */
+  main,
+  .container,
+  .wrap,
+  #games,
+  .games-grid,
+  .grid {
+    max-width: 96vw !important;
+  }
+
+  /* Lưới 4 cột cho màn hình 1100px-1499px */
+  #games,
+  .games-grid,
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+  }
+}
+
+@media (min-width: 1500px) {
+  /* Lưới 5 cột cho TV to Full HD / 4K: hiển thị 10-15 game cùng lúc */
+  #games,
+  .games-grid,
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+/* Tinh gọn thẻ game & tăng tốc GPU mượt mà */
+#games > a,
+#games > div,
+.games-grid > a,
+.games-grid > div,
+.game-card,
+.card {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease !important;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@media (min-width: 1100px) {
+  .game-card img,
+  .card img,
+  #games img,
+  .games-grid img {
+    max-height: 132px !important;
+    object-fit: cover !important;
+  }
+
+  .game-card p,
+  .card p,
+  #games .desc,
+  .games-grid .desc {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: 0.85rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .game-card h2,
+  .game-card h3,
+  .card h2,
+  .card h3 {
+    font-size: 1.05rem !important;
+    margin-top: 6px !important;
+    margin-bottom: 4px !important;
+  }
+}
+
+/* Hiệu ứng focus cực rõ cho Remote TV */
+.tv-card-focus,
+#games > a:focus-visible,
+#games > div:focus-visible,
+.game-card:focus-visible,
+.card:focus-visible {
+  outline: 4px solid #facc15 !important;
+  outline-offset: 3px !important;
+  transform: translate3d(0, -4px, 0) scale(1.03) !important;
+  box-shadow: 0 14px 32px rgba(250, 204, 21, 0.38), 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+  z-index: 10 !important;
+}
