@@ -293,6 +293,16 @@
               if (thBits.length) lvMsg += '<div style="color:#7c3aed;font-size:.9em;font-weight:900;margin-top:4px;">' + thBits.join(" · ") + '</div>';
             }
           }
+          if (ok && window.TrangBi3D && typeof TrangBi3D.khiTraLoiDung === "function") {
+            var tbKq = TrangBi3D.khiTraLoiDung(be, q[0], chuoi[be]);
+            if (tbKq) {
+              var tbBits = [];
+              if (tbKq.tamMonMoi) tbBits.push("🌈 HỘI TỤ TAM MÔN (+45% Công · +30% Xu · +5💎 · +20 xu)!");
+              if (tbKq.lenCapMon) tbBits.push("🎓 Vũ khí Học Viện lên Lv." + tbKq.capMonMoi + "!");
+              if (tbKq.manhCong > 0) tbBits.push("💎 Nhặt +" + tbKq.manhCong + " Mảnh Tinh Thạch rèn đồ!");
+              if (tbBits.length) lvMsg += '<div style="color:#0284c7;font-size:.88em;font-weight:900;margin-top:4px;">' + tbBits.join(" · ") + '</div>';
+            }
+          }
           var klRes = (ok && window.KhungKyLuc && typeof KhungKyLuc.capNhatKyLucChuoi === "function") ? KhungKyLuc.capNhatKyLucChuoi(be, chuoi[be]) : null;
           if (klRes && klRes.pha) {
             lvMsg = '<div style="color:#db2777;font-size:.95em;font-weight:900;margin-top:4px;">🏆 PHÁ KỶ LỤC GIA ĐÌNH! ' + esc(klRes.ten) + ' đạt chuỗi ' + klRes.chuoi + ' câu đúng liên tiếp!</div>' + lvMsg;

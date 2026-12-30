@@ -19,6 +19,7 @@
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <script src="../anh-chung/linh-vat.js"></script>
 <script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
+<script src="../anh-chung/trang-bi-va-hoc-vien.js"></script>
 <link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
 <title>Cặp Đôi Siêu Nhân Thủ Thành 30 Đợt — Lucie &amp; Lucas</title>
 <style>
@@ -51,6 +52,7 @@
   <button type="button" id="btnBan2" class="btnAct lua" style="display:none;">🔥 Em Lucas Bắn Pháo Lửa! (Phím 2)</button>
   <button type="button" id="btnSieu" class="btnAct sieu" disabled>⚡ ĐẠI PHÁO HỢP LỰC (0/3)</button>
   <button type="button" id="btnSkill" class="btnAct" style="background:linear-gradient(180deg,#c084fc,#7c3aed);box-shadow:0 5px 0 #4c1d95;" disabled>✨ Tuyệt Chiêu Anh Hùng (4)</button>
+  <button type="button" id="btnFusion" class="btnAct" style="background:linear-gradient(180deg,#f97316,#ec4899);box-shadow:0 5px 0 #9d174d;" disabled>🔥 Hợp Thể Song Thú (5)</button>
 </div>
 <script>
 (function () {
@@ -109,6 +111,7 @@
     hat: [],
     chu: [],
     skillFx: null,
+    fusionFx: null,
     flash: 0,
     rung: 0
   };
@@ -162,6 +165,12 @@
       var th = TienHoaNV.thongTin(G.luotBe);
       bK.disabled = th.no < 2;
       bK.textContent = th.no >= 2 ? ("✨ TUYỆT CHIÊU B" + th.bac + "! (4)") : ("✨ Tuyệt Chiêu (" + th.no + "/2 Nộ)");
+    }
+    var bF = document.getElementById("btnFusion");
+    if (bF && window.LinhVat && LinhVat.thongTinHopThe) {
+      var ht = LinhVat.thongTinHopThe(G.luotBe);
+      bF.disabled = !ht.sanSang;
+      bF.textContent = ht.sanSang ? ("🔥 HỢP THỂ SONG THÚ! (5)") : ("🔥 Hợp Thể (" + ht.no + "/" + ht.noCan + ")");
     }
   }
 
@@ -221,8 +230,9 @@
     var sx = W * 0.18, sy = laChi ? H * 0.40 : H * 0.61;
     var lvB = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(be) : { dmgMult: 1, critPct: 5 };
     var th = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(be) : { atkMult: 1, critPct: 8 };
-    var laCrit = Math.random() * 100 < ((lvB.critPct || 0) + (th.critPct || 0));
-    var dmg = Math.round((sieuCap ? 150 : 46) * lvB.dmgMult * th.atkMult * (laCrit ? 1.75 : 1) * (1 + (G.dot - 1) * 0.11));
+    var tb = (window.TrangBi3D && TrangBi3D.thongTin) ? TrangBi3D.thongTin(be) : { atkMult: 1, critPct: 0 };
+    var laCrit = Math.random() * 100 < ((lvB.critPct || 0) + (th.critPct || 0) + (tb.critPct || 0));
+    var dmg = Math.round((sieuCap ? 150 : 46) * lvB.dmgMult * th.atkMult * tb.atkMult * (laCrit ? 1.75 : 1) * (1 + (G.dot - 1) * 0.11));
 
     if (sieuCap) {
       G.flash = 0.75; G.rung = 0.5;
@@ -271,6 +281,28 @@
     }
     themChu(W * 0.5, H * 0.30, sk.ic + " TUYỆT CHIÊU: " + sk.ten.toUpperCase() + "!", "#fde047");
     tieng("len-cap");
+    capHud();
+  }
+
+  function kichHoatHopThe() {
+    if (!G.dangChoi || G.dangHoi || !window.LinhVat || typeof LinhVat.dungHopThe !== "function") return;
+    var be = G.luotBe;
+    var rf = LinhVat.dungHopThe(be);
+    if (!rf || !rf.ok) { themChu(W * 0.5, H * 0.25, "🔥 Cần đủ 3 Nộ Hợp Thể!", "#fb923c"); tieng("sai"); return; }
+    var th = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(be) : { atkMult: 1 };
+    var lvB = LinhVat.thongTinBuff(be);
+    var tb = (window.TrangBi3D && TrangBi3D.thongTin) ? TrangBi3D.thongTin(be) : { atkMult: 1 };
+    var dmg = Math.round(165 * rf.mult * th.atkMult * lvB.dmgMult * tb.atkMult * (1 + G.dot * 0.1));
+    G.fusionFx = { mau1: rf.mau1, mau2: rf.mau2, dir: 1, t: 1.6, maxT: 1.6 };
+    G.flash = 0.75; G.rung = 0.65; G.danQuai = [];
+    if (G.tim < G.timMax) G.tim++;
+    for (var i = 0; i < G.quai.length; i++) {
+      var q = G.quai[i];
+      q.giap = 0; q.hp -= dmg; q.giut = 1; q.cham = 6.0;
+      themHat(q.x, q.y, rf.mau1, 14);
+      themChu(q.x, q.y - 38, "🔥 -" + dmg + "!", "#fde047");
+    }
+    themChu(W * 0.5, H * 0.28, "🔥 HỢP THỂ SONG THÚ: " + rf.ten.toUpperCase() + "!", "#fde047");
     capHud();
   }
 
@@ -399,6 +431,9 @@
       if (window.TienHoaNV && TienHoaNV.congExp) {
         try { TienHoaNV.congExp(b, 50 + soDot * 4, ngoc); } catch (e) {}
       }
+      if (window.TrangBi3D && TrangBi3D.congTinhThach) {
+        try { TrangBi3D.congTinhThach(b, 4); } catch (e) {}
+      }
     }
     if (G.tim < G.timMax) G.tim++;
     themChu(W * 0.5, H * 0.22, "🎁 RƯƠNG ĐỢT " + soDot + ": +" + xu + " XU & +" + ngoc + " NGỌC TIẾN HÓA!", "#fde047");
@@ -434,6 +469,7 @@
     if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 1.8);
     if (G.rung > 0) G.rung = Math.max(0, G.rung - dt * 2.5);
     if (G.skillFx) { G.skillFx.t -= dt; if (G.skillFx.t <= 0) G.skillFx = null; }
+    if (G.fusionFx) { G.fusionFx.t -= dt; if (G.fusionFx.t <= 0) G.fusionFx = null; }
 
     for (var hi = G.hat.length - 1; hi >= 0; hi--) {
       var h = G.hat[hi];
@@ -793,9 +829,12 @@
       ctx.beginPath(); ctx.arc(fb2.x, fb2.y, 13, 0, 6.28); ctx.fill(); ctx.stroke();
     }
 
-    // Hiệu ứng Tuyệt Chiêu 3D Anh Hùng
+    // Hiệu ứng Tuyệt Chiêu 3D Anh Hùng & Hợp Thể Song Thần Thú
     if (G.skillFx && window.TienHoaNV && TienHoaNV.veHieuUngSkill3D) {
       TienHoaNV.veHieuUngSkill3D(ctx, G.skillFx, W, H);
+    }
+    if (G.fusionFx && window.LinhVat && LinhVat.veHopThe3D) {
+      LinhVat.veHopThe3D(ctx, G.fusionFx, W, H);
     }
 
     // Hạt nổ & chữ bay
@@ -834,6 +873,8 @@
   document.getElementById("btnSieu").onclick = kichHoatSieuPhao;
   var btnSk = document.getElementById("btnSkill");
   if (btnSk) btnSk.onclick = kichHoatSkillHero;
+  var btnFu = document.getElementById("btnFusion");
+  if (btnFu) btnFu.onclick = kichHoatHopThe;
 
   window.addEventListener("keydown", function (e) {
     if (!G.dangChoi || G.dangHoi || (window.HoiDap && HoiDap.dangMo)) return;
@@ -841,6 +882,7 @@
     else if (e.key === "2") { e.preventDefault(); kichHoatBan(G.cheDo === "lucie" ? "lucie" : "lucas"); }
     else if (e.key === "3" && G.hopLuc >= 3) { e.preventDefault(); kichHoatSieuPhao(); }
     else if (e.key === "4") { e.preventDefault(); kichHoatSkillHero(); }
+    else if (e.key === "5") { e.preventDefault(); kichHoatHopThe(); }
     else if (e.key === " " || e.key === "Enter") {
       if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
       e.preventDefault();

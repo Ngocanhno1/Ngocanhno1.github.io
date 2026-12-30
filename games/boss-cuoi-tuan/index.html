@@ -18,6 +18,7 @@
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <script src="../anh-chung/linh-vat.js"></script>
 <script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
+<script src="../anh-chung/trang-bi-va-hoc-vien.js"></script>
 <title>Boss Cuối Tuần — 10 Cấp Đại Ma Vương</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -143,6 +144,7 @@ var st = {
   locXoay: 0,
   hoaThanLuot: 0,
   skillFx: null,
+  fusionFx: null,
   // Canh luc
   canhPos: 0.1,
   canhDir: 1,
@@ -293,6 +295,9 @@ function ghiCapHaChoCaHai(maTuan, capMoi) {
     }
     if (window.TienHoaNV && typeof TienHoaNV.congExp === "function") {
       try { TienHoaNV.congExp(be, 60 + capMoi * 25, 2); } catch (e) {}
+    }
+    if (window.TrangBi3D && typeof TrangBi3D.congTinhThach === "function") {
+      try { TrangBi3D.congTinhThach(be, 3 + capMoi); } catch (e) {}
     }
   }
   if (window.NhacNen && typeof NhacNen.chucMung === "function") NhacNen.chucMung();
@@ -1115,9 +1120,12 @@ function veTranDanh() {
     }
   }
 
-  // Hieu ung 4 Ky Nang Chu Dong 3D cua Anh Hung
+  // Hieu ung 4 Ky Nang Chu Dong 3D + HOP THE SONG THAN THU
   if (st.skillFx && window.TienHoaNV && TienHoaNV.veHieuUngSkill3D) {
     TienHoaNV.veHieuUngSkill3D(ctx, st.skillFx, W, H);
+  }
+  if (st.fusionFx && window.LinhVat && LinhVat.veHopThe3D) {
+    LinhVat.veHopThe3D(ctx, st.fusionFx, W, H);
   }
 
   // Hieu ung COMBO
@@ -1143,13 +1151,15 @@ function veChonDon() {
   var panelW = laDoc ? W - 20 : Math.min(W - 140, 960);
   var panelX = laDoc ? 10 : Math.max(20, (W - 90 - panelW) / 2);
 
-  // Thanh 4 KY NANG CHU DONG ANH HUNG (ngay phia tren bang chon vu khi!)
+  // Thanh 4 KY NANG ANH HUNG + NUT HOP THE SONG THAN THU [F] (5 o gon dep ngay phia tren vu khi!)
   if (window.TienHoaNV && TienHoaNV.thongTin) {
     var th = TienHoaNV.thongTin(st.beHienTai);
+    var ht = (window.LinhVat && LinhVat.thongTinHopThe) ? LinhVat.thongTinHopThe(st.beHienTai) : null;
     var skY = panelY - (laDoc ? 56 : 58);
     var skH = 50;
-    var skGap = 8;
-    var skW = (panelW - skGap * 3) / 4;
+    var skGap = 6;
+    var totalBtns = ht ? 5 : 4;
+    var skW = (panelW - skGap * (totalBtns - 1)) / totalBtns;
     var hotKeys = ["Q", "W", "E", "R"];
     for (var si = 0; si < th.skills.length; si++) {
       var sk = th.skills[si];
@@ -1157,11 +1167,21 @@ function veChonDon() {
       var duNo = th.no >= sk.noCan;
       nutHienTai.push({ id: "skill_" + si, x: sx, y: skY, w: skW, h: skH });
       ctx.fillStyle = duNo ? "rgba(88,28,135,0.94)" : "rgba(15,23,42,0.82)";
-      veBoGoc(ctx, sx, skY, skW, skH, 14); ctx.fill();
+      veBoGoc(ctx, sx, skY, skW, skH, 13); ctx.fill();
       ctx.strokeStyle = duNo ? "#fde047" : "#475569";
       ctx.lineWidth = duNo ? 3 : 1.5; ctx.stroke();
-      veChu(sk.ic + " " + sk.ten + " [" + hotKeys[si] + "]", sx + skW / 2, skY + 18, laDoc ? 10.5 : 13.5, duNo ? "#fde047" : "#94a3b8", "#0f172a", "center", skW - 10);
-      veChu(duNo ? ("⚡ SẴN SÀNG! (" + sk.noCan + " Nộ · Lv." + sk.cap + ")") : ("Cần " + sk.noCan + " Nộ (Có " + th.no + ")"), sx + skW / 2, skY + 37, laDoc ? 9.5 : 11.5, duNo ? "#4ade80" : "#64748b", null, "center", skW - 10);
+      veChu(sk.ic + " " + sk.ten + " [" + hotKeys[si] + "]", sx + skW / 2, skY + 18, laDoc ? 10 : 12.5, duNo ? "#fde047" : "#94a3b8", "#0f172a", "center", skW - 8);
+      veChu(duNo ? ("⚡ SẴN SÀNG! (" + sk.noCan + " Nộ)") : ("Cần " + sk.noCan + " Nộ (" + th.no + ")"), sx + skW / 2, skY + 37, laDoc ? 9 : 11, duNo ? "#4ade80" : "#64748b", null, "center", skW - 8);
+    }
+    if (ht) {
+      var fxX = panelX + 4 * (skW + skGap);
+      nutHienTai.push({ id: "fusion_go", x: fxX, y: skY, w: skW, h: skH });
+      ctx.fillStyle = ht.sanSang ? "rgba(194,65,12,0.96)" : "rgba(30,27,75,0.85)";
+      veBoGoc(ctx, fxX, skY, skW, skH, 13); ctx.fill();
+      ctx.strokeStyle = ht.sanSang ? "#fde047" : "#64748b";
+      ctx.lineWidth = ht.sanSang ? 3.5 : 1.5; ctx.stroke();
+      veChu("🔥 HỢP THỂ SONG THÚ [F]", fxX + skW / 2, skY + 18, laDoc ? 10 : 12.5, ht.sanSang ? "#fde047" : "#cbd5e1", "#0f172a", "center", skW - 8);
+      veChu(ht.sanSang ? ("✨ " + ht.ten + " (x" + ht.mult + ")") : ("Nộ Thú: " + ht.no + "/" + ht.noCan), fxX + skW / 2, skY + 37, laDoc ? 9 : 11, ht.sanSang ? "#4ade80" : "#94a3b8", null, "center", skW - 8);
     }
   }
 
@@ -1394,7 +1414,8 @@ function batDauTran() {
     TienHoaNV.resetTran("lucas");
   }
   var th0 = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(st.beHienTai) : null;
-  st.timMax = Math.min(8, 5 + (th0 ? Math.min(3, th0.defShield) : 0));
+  var tb0 = (window.TrangBi3D && TrangBi3D.thongTin) ? TrangBi3D.thongTin(st.beHienTai) : null;
+  st.timMax = Math.min(9, 5 + (th0 ? Math.min(3, th0.defShield) : 0) + (tb0 ? Math.min(2, tb0.khienTB) : 0));
   st.tim = st.timMax;
   st.chonDon = 0;
   st.soDung = 0;
@@ -1411,8 +1432,42 @@ function batDauTran() {
   st.locXoay = 0;
   st.hoaThanLuot = 0;
   st.skillFx = null;
+  st.fusionFx = null;
   tieng("trong-tran");
-  noi("Lượt đầu tiên của " + tenBe(st.beHienTai) + "! Chọn vũ khí hoặc tung Kỹ năng Anh Hùng đánh Boss nhé!");
+  noi("Lượt đầu tiên của " + tenBe(st.beHienTai) + "! Chọn vũ khí, Kỹ năng Anh Hùng hoặc Hợp Thể Song Thú nhé!");
+}
+
+function kichHoatHopThe() {
+  if (st.man !== "chon" || !window.LinhVat || typeof LinhVat.dungHopThe !== "function") return;
+  var rf = LinhVat.dungHopThe(st.beHienTai);
+  var p = viTriSanDau();
+  if (!rf || !rf.ok) {
+    themSoBay("🔥 Cần đủ 3 Nộ Hợp Thể!", p.hx, p.hy - p.hCo * 0.72, "#fb923c", 22);
+    tieng("sai");
+    return;
+  }
+  var th = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(st.beHienTai) : { atkMult: 1 };
+  var lvB = LinhVat.thongTinBuff(st.beHienTai);
+  var tb = (window.TrangBi3D && TrangBi3D.thongTin) ? TrangBi3D.thongTin(st.beHienTai) : { atkMult: 1 };
+  var stFus = Math.round(22 * rf.mult * th.atkMult * lvB.dmgMult * tb.atkMult);
+  st.fusionFx = { mau1: rf.mau1, mau2: rf.mau2, dir: 1, t: 1.65, maxT: 1.65 };
+  st.comboText = "🔥 HỢP THỂ: " + rf.ten.toUpperCase() + "!";
+  st.comboT = 2.4;
+  st.rung = 1.0;
+  if (st.bossGiap > 0) { st.bossGiap = 0; themSoBay("💥 XÉ TAN HỘ THUẪN BOSS!", p.qx, p.qy - p.qCo * 0.58, "#e879f9", 26); }
+  st.bossDongBang = 2;
+  if (st.tim < st.timMax) st.tim++;
+  var capTruoc = st.capDaMo;
+  var sv = docDuLieuBe(st.beHienTai, maTuanHienTai);
+  sv.them += stFus; ghiJSON("bosstuan_" + st.beHienTai, sv);
+  tinhSatThuongTuan(); st.stTran += stFus;
+  st.quaiGiut = 1; st.quaiFlash = 1;
+  themHat(p.qx, p.qy, 32, [rf.mau1, rf.mau2, "#fde047"], 310);
+  themSoBay("🔥 HỢP THỂ -" + stFus + "!", p.qx, p.qy - p.qCo * 0.35, "#fde047", 52);
+  if (st.capDaMo > capTruoc) {
+    ghiCapHaChoCaHai(maTuanHienTai, st.capDaMo);
+    st.man = "dien"; st.dienLoai = "danh"; st.dienCapMoi = st.capDaMo; ketThucDien();
+  }
 }
 
 function chonChieuBoss() {
@@ -1559,10 +1614,11 @@ function chotCanhLuc() {
     them = don.diemX;
   }
 
-  // Cộng sức mạnh Tiến Hóa Anh Hùng (ATK + Crit + Hóa Thần) & 2 Thần Thú song hành!
+  // Cộng sức mạnh Tiến Hóa Anh Hùng + Bộ Trang Bị 3D + Học Viện Tam Môn + 2 Thần Thú song hành!
   var th = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(st.beHienTai) : null;
   var lvB = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(st.beHienTai) : null;
-  var critChance = (th ? th.critPct : 8) + (lvB ? (lvB.critPct || 0) : 0);
+  var tbB = (window.TrangBi3D && TrangBi3D.thongTin) ? TrangBi3D.thongTin(st.beHienTai) : null;
+  var critChance = (th ? th.critPct : 8) + (lvB ? (lvB.critPct || 0) : 0) + (tbB ? (tbB.critPct || 0) : 0);
   if (!chiMang && Math.random() * 100 < critChance) {
     chiMang = true;
     them += don.diemX;
@@ -1571,7 +1627,8 @@ function chotCanhLuc() {
   var goc = 2 + them;
   var multHero = (th ? th.atkMult : 1) * (st.hoaThanLuot > 0 ? 2.1 : 1);
   var multPet = lvB ? lvB.dmgMult : 1;
-  var tongDon = Math.max(2, Math.round(goc * multHero * multPet));
+  var multTB = tbB ? (tbB.atkMult * (tbB.buffDon[st.chonDon] || 1)) : 1;
+  var tongDon = Math.max(2, Math.round(goc * multHero * multPet * multTB));
   if (st.hoaThanLuot > 0) st.hoaThanLuot--;
   st.locXoay = 0;
 
@@ -1788,6 +1845,10 @@ function capNhat(dt) {
     st.skillFx.t -= dt;
     if (st.skillFx.t <= 0) st.skillFx = null;
   }
+  if (st.fusionFx) {
+    st.fusionFx.t -= dt;
+    if (st.fusionFx.t <= 0) st.fusionFx = null;
+  }
 
   // Hat hieu ung
   for (var i = hats.length - 1; i >= 0; i--) {
@@ -1919,6 +1980,7 @@ function kichHoatNut(id) {
   else if (id === "bst_ve") { tieng("bam"); st.man = "cho"; }
   else if (id.indexOf("don_") === 0) { var di = parseInt(id.slice(4), 10); if (!isNaN(di) && di >= 0 && di < DS_DON.length) { st.chonDon = di; goiCauHoi(); } }
   else if (id.indexOf("skill_") === 0) { var si = parseInt(id.slice(6), 10); if (!isNaN(si)) kichHoatSkillHero(si); }
+  else if (id === "fusion_go") kichHoatHopThe();
   else if (id === "canh_bam") chotCanhLuc();
   else if (id === "do_bam") chotDoDon(false);
   else if (id === "anmung_tiep") buocTiepTheo();
@@ -1950,6 +2012,7 @@ window.addEventListener("keydown", function(e){
     else if (k === 87 || k === 55) kichHoatSkillHero(1);
     else if (k === 69 || k === 56) kichHoatSkillHero(2);
     else if (k === 82 || k === 57) kichHoatSkillHero(3);
+    else if (k === 70 || k === 53) kichHoatHopThe();
     else if (ok) goiCauHoi();
   } else if (st.man === "canh") {
     if (ok) chotCanhLuc();

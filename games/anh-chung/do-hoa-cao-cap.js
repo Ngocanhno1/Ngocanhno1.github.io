@@ -283,9 +283,12 @@
       veQuang(ctx, x + dx, y + dy, co * (phase === "charge" ? 0.78 : 0.68), rgb, phase === "charge" ? 0.68 : 0.48);
     }
 
-    // Hào quang & Cánh Tiến Hóa 3D của Anh Hùng Lucie/Lucas (7 bậc tiến hóa!)
+    // Hào quang & Cánh Tiến Hóa 3D + Bộ Trang Bị 3D phát sáng của Anh Hùng Lucie/Lucas
     if (root.TienHoaNV && typeof root.TienHoaNV.veHaoQuang3D === "function") {
       root.TienHoaNV.veHaoQuang3D(ctx, be, x + dx, y + dy, co, t);
+    }
+    if (root.TrangBi3D && typeof root.TrangBi3D.veTrangBi3D === "function") {
+      root.TrangBi3D.veTrangBi3D(ctx, be, x + dx, y + dy, co, t);
     }
 
     // Bóng ma chuyển động (afterimage) khi lao đòn
