@@ -565,6 +565,7 @@ function veNenLauDai() {
     DoHoa.taiAnh("hiepSi_lucie", "anh/lucie-hiep-si.png");
     DoHoa.taiAnh("hiepSi_lucas", "anh/lucas-hiep-si.png");
     if (q && q.ma === "1f98d") DoHoa.taiAnh("boss_1f98d", "anh/boss-1f98d.png");
+    else if (q && q.ma) DoHoa.taiSprite("boss_" + q.ma, "anh/boss-" + q.ma + ".jpg");
     var imNen = DoHoa.sanSang("nen_boss");
     if (imNen) {
       DoHoa.veAnhCover(c, imNen, W, H, q.troi[0], 0.2, 0.34);
@@ -1607,6 +1608,7 @@ function ve() {
     if (!st._hatNen) st._hatNen = DoHoa.taoHatNen("domdom", W, H);
     DoHoa.veHatNen(ctx, st._hatNen, 0.016, W, H, st.t);
   }
+  if (window.DoHoa && DoHoa.veThoiTiet3D) DoHoa.veThoiTiet3D(ctx, W, H, st.t);
 
   if (st.man === "cho") vePhongCho();
   else if (st.man === "bst") veBoSuuTap();

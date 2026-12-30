@@ -100,8 +100,39 @@
     // Chỉ nạp Thú cưng & Vòng quay trên Trang chủ; chỉ nạp Bố mẹ thưởng xu trên Trang chủ & trang Dành cho bố mẹ
     if (laTrangChu) napScriptPhu("/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261230v3");
     if (laTrangChu || laTrangBoMe) napScriptPhu("/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261211");
+    napScriptPhu("/games/anh-chung/bo-me-dieu-khien.js?v=20261230v1");
     // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/iPad/TV (không setInterval)
     napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261216");
+    // Đọc chữ tự động khi di chuyển Remote TV qua thẻ game hoặc nút hộp thoại (không cắt ngang câu hỏi đang đọc)
+    if (!window.__llFocusReader) {
+      window.__llFocusReader = true;
+      var focTimer = null, lastSpoken = "";
+      document.addEventListener("focusin", function (e) {
+        if (window.__llTuDocChu === false) return;
+        if (window.HoiDap && window.HoiDap.dangMo) return;
+        var el = e.target;
+        if (!el || !el.tagName) return;
+        var txt = "";
+        if (el.matches && el.matches("a.game")) {
+          var h2 = el.querySelector("h2");
+          txt = h2 ? h2.textContent : "";
+        } else if (el.matches && el.matches("button.ans, .hdDs button")) {
+          txt = el.textContent || "";
+        }
+        txt = String(txt || "").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF★☆⚡✨🔥❄️🛡️🏆🎮🎁📚👧👦🌟]/gu, "").replace(/\s+/g, " ").trim();
+        if (!txt || txt.length > 90 || txt === lastSpoken) return;
+        clearTimeout(focTimer);
+        focTimer = setTimeout(function () {
+          if (window.__dangDocGiong) return;
+          lastSpoken = txt;
+          try {
+            var u = new SpeechSynthesisUtterance(txt);
+            u.lang = "vi-VN";
+            window.speechSynthesis && window.speechSynthesis.speak(u);
+          } catch (er) {}
+        }, 280);
+      });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
