@@ -114,7 +114,7 @@
 
   function cauKhenDichDanh(be, chuoi) {
     var ds = be === "lucas" ? KHEN_LUCAS : KHEN_LUCIE;
-    if (chuoi >= 5) return (be === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " đúng liên tiếp " + chuoi + " câu rồi! Siêu đỉnh luôn!";
+    if (chuoi === 5 || chuoi === 10) return (be === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " đúng liên tiếp " + chuoi + " câu rồi! Siêu đỉnh luôn!";
     return ds[Math.floor(Math.random() * ds.length)];
   }
 
