@@ -17,9 +17,6 @@
 <link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <script>if(window.DoHoa){DoHoa.taiAnh("nen_nongtrai","anh/nen-nong-trai.jpg");DoHoa.taiAnh("nongDan_lucie","anh/lucie-nongdan.png");DoHoa.taiAnh("nongDan_lucas","anh/lucas-nongdan.png");}</script>
-<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
-<script src="../anh-chung/do-hoa-cao-cap.js"></script>
-<script>if(window.DoHoa)DoHoa.taiAnh("nen_nongtrai","anh/nen-nong-trai.jpg");</script>
 <title>Nông Trại Của Em</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0}
@@ -129,7 +126,9 @@ var DECORS=[
   {id:"xichdu",ten:"Xích đu",gia:180,x:422,y:145},
   {id:"caydao",ten:"Cây đào",gia:240,x:272,y:132},
   {id:"daiphun",ten:"Đài phun nước",gia:320,x:512,y:186},
-  {id:"cauvong",ten:"Cầu vồng",gia:450,x:420,y:88}
+  {id:"cauvong",ten:"Cầu vồng",gia:450,x:420,y:88},
+  {id:"khinhkhicau",ten:"Khinh khí cầu",gia:620,x:150,y:76},
+  {id:"laudaiphale",ten:"Lâu đài pha lê",gia:880,x:470,y:118}
 ];
 var VILLAGERS=["Bà Tư","Bác Năm","Cô Lan","Chú Hải","Bà Ngoại","Cô Mai"];
 var DAILY=[40,65,95,130,175,230,320];
@@ -179,7 +178,7 @@ function loadFarm(who){
     try{
       var p=JSON.parse(raw);
       if(p&&typeof p==="object"){
-        d.cap=Math.max(1,Math.min(30,p.cap||1));
+        d.cap=Math.max(1,Math.min(50,p.cap||1));
         d.kn=p.kn||0; d.xu=typeof p.xu==="number"?p.xu:120;
         d.kho=p.kho||{}; d.trangTri=Array.isArray(p.trangTri)?p.trangTri:[];
         d.ngayCuoi=p.ngayCuoi||""; d.chuoiNgay=p.chuoiNgay||0;
@@ -225,7 +224,7 @@ if(window.HoiDap&&HoiDap.nap)HoiDap.nap(["gieo","tuoi","thu-hoach","nhieu-xu","l
 function addXpXu(who,kn,xu){
   var d=farms[who]; d.kn+=kn; d.xu+=xu;
   var leveled=false, unlocked=[];
-  while(d.cap<30&&d.kn>=xpNeed(d.cap)){
+  while(d.cap<50&&d.kn>=xpNeed(d.cap)){
     d.kn-=xpNeed(d.cap); d.cap++; leveled=true;
     if(plotsForCap(d.cap)>plotsForCap(d.cap-1))unlocked.push("Mở thêm 1 ô ruộng mới");
     for(var i=0;i<CROPS.length;i++)if(CROPS[i].cap===d.cap)unlocked.push("Trồng "+CROPS[i].ten);
@@ -323,6 +322,19 @@ function drawDecor(c,id,x,y,t){
   }else if(id==="cauvong"){
     var rc=["#ef5350","#ffa726","#ffee58","#66bb6a","#42a5f5","#ab47bc"];
     for(var r=0;r<6;r++){c.strokeStyle=rc[r];c.lineWidth=5;c.beginPath();c.arc(0,30,96-r*5,Math.PI,0);c.stroke();}
+  }else if(id==="khinhkhicau"){
+    var bob=Math.sin(t*1.8)*8; c.translate(0,bob);
+    var bg=c.createRadialGradient(-8,-14,4,0,-10,28); bg.addColorStop(0,"#fef08a"); bg.addColorStop(0.5,"#ec4899"); bg.addColorStop(1,"#7c3aed");
+    c.fillStyle=bg; c.beginPath(); c.arc(0,-12,24,0,6.28); c.fill();
+    c.strokeStyle="#fff"; c.lineWidth=2; c.beginPath(); c.ellipse(0,-12,10,24,0,0,6.28); c.stroke();
+    c.strokeStyle="#fde047"; c.lineWidth=2; c.beginPath(); c.moveTo(-7,10); c.lineTo(-5,22); c.moveTo(7,10); c.lineTo(5,22); c.stroke();
+    c.fillStyle="#b45309"; c.fillRect(-8,22,16,11);
+  }else if(id==="laudaiphale"){
+    var cg=c.createLinearGradient(0,-30,0,26); cg.addColorStop(0,"#e0f2fe"); cg.addColorStop(0.5,"#38bdf8"); cg.addColorStop(1,"#6366f1");
+    c.fillStyle=cg; c.fillRect(-26,-4,52,30); c.fillRect(-34,-18,14,44); c.fillRect(20,-18,14,44); c.fillRect(-10,-28,20,54);
+    c.fillStyle="#f472b6";
+    [[-27,-18,9],[27,-18,9],[0,-28,13]].forEach(function(tw){c.beginPath();c.moveTo(tw[0]-tw[2],tw[1]);c.lineTo(tw[0],tw[1]-tw[2]*1.6);c.lineTo(tw[0]+tw[2],tw[1]);c.closePath();c.fill();});
+    c.fillStyle="#fde047"; c.beginPath(); c.arc(0,18,8,Math.PI,0); c.lineTo(8,26); c.lineTo(-8,26); c.closePath(); c.fill();
   }
   c.restore();
 }

@@ -17,9 +17,6 @@
 <link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
 <script>if(window.DoHoa){DoHoa.taiAnh("nen_phatden","anh/san-van-dong.jpg");DoHoa.taiAnh("cauThu_lucie","anh/lucie-bongda.png");DoHoa.taiAnh("cauThu_lucas","anh/lucas-bongda.png");}</script>
-<link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
-<script src="../anh-chung/do-hoa-cao-cap.js"></script>
-<script>if(window.DoHoa)DoHoa.taiAnh("nen_phatden","anh/san-van-dong.jpg");</script>
 <title>Sút Phạt Đền</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -69,7 +66,10 @@ var ANIMALS = [
   {h:"1f435",ten:"Khỉ Siêu Tốc",c1:"#a16207",c2:"#fde68a",ear:"round"},
   {h:"1f43a",ten:"Sói Tuyết",c1:"#475569",c2:"#e2e8f0",ear:"wolf"},
   {h:"1f409",ten:"Rồng Lửa Bảo Vệ",c1:"#059669",c2:"#a7f3d0",ear:"dragon"},
-  {h:"1f419",ten:"Đại Đế Ngân Hà",c1:"#7c3aed",c2:"#f5d0fe",ear:"octo",boss:true}
+  {h:"1f419",ten:"Đại Đế Ngân Hà",c1:"#7c3aed",c2:"#f5d0fe",ear:"octo",boss:true},
+  {h:"1f984",ten:"Kỳ Lân Pha Lê",c1:"#0ea5e9",c2:"#e0f2fe",ear:"mane"},
+  {h:"1f426",ten:"Phượng Hoàng Lửa",c1:"#ea580c",c2:"#fef08a",ear:"cat"},
+  {h:"1f419",ten:"Hoàng Đế Vũ Trụ",c1:"#db2777",c2:"#fde047",ear:"octo",boss:true}
 ];
 
 var cv = document.getElementById("cv");
@@ -240,8 +240,8 @@ function startMenu(){
 function showLevels(){
   G.state = "LEVELS";
   var sv = getSave(G.mode);
-  G.selLv = Math.min(sv.man, 30);
-  lvHead.textContent = "SÚT PHẠT ĐỀN - " + NAMES[G.mode].toUpperCase();
+  G.selLv = Math.min(sv.man, 60);
+  lvHead.textContent = "SÚT PHẠT ĐỀN - " + NAMES[G.mode].toUpperCase() + " (60 TRẬN)";
   renderLevels(sv);
   lvWrap.style.display = "flex";
 }
@@ -249,7 +249,7 @@ function showLevels(){
 function cotLuoi(){ var b = lvGrid.children, n = 1; while(n < b.length && b[n].offsetTop === b[0].offsetTop) n++; return n; }
 function renderLevels(sv){
   lvGrid.innerHTML = "";
-  for(var i=1;i<=50;i++){
+  for(var i=1;i<=60;i++){
     var b = document.createElement("button");
     b.type = "button";
     var unlocked = i <= sv.man;
@@ -474,16 +474,16 @@ function finishOnePlayer(){
   var sao = !win ? 0 : (diff >= 4 || G.oScore === 0 ? 3 : (diff >= 2 ? 2 : 1));
   if(win){
     var sv = getSave(G.mode);
-    if(G.level >= sv.man && sv.man < 50) sv.man = G.level + 1;
+    if(G.level >= sv.man && sv.man < 60) sv.man = G.level + 1;
     if(!sv.sao[G.level] || sao > sv.sao[G.level]) sv.sao[G.level] = sao;
     setSave(G.mode, sv);
     sfx("reo-to", {sau: 1.2, to: 0.8});
     if(window.NhacNen && NhacNen.chucMung) NhacNen.chucMung();
     if(G.level % 5 === 0 && window.ViSao && ViSao.cong){
-      try{ ViSao.cong(G.mode, G.level === 50 ? 40 : 10, "Thắng Boss Phạt Đền trận " + G.level); }catch(e){}
+      try{ ViSao.cong(G.mode, G.level === 60 ? 50 : 12, "Thắng Boss Phạt Đền trận " + G.level); }catch(e){}
     }
   }
-  var nuts = win && G.level < 50 ? ["Màn tiếp theo","Chơi lại","Trang chủ"] : ["Chơi lại","Chọn trận","Trang chủ"];
+  var nuts = win && G.level < 60 ? ["Màn tiếp theo","Chơi lại","Trang chủ"] : ["Chơi lại","Chọn trận","Trang chủ"];
   if(window.HoiDap && HoiDap.ketQua){
     HoiDap.ketQua({
       be: G.mode, sao: sao,
@@ -495,7 +495,7 @@ function finishOnePlayer(){
       noi: win ? "Con đã thắng trận " + G.level + " rồi! Xuất sắc lắm!" : "Suýt thắng rồi! Thử lại lần nữa nhé!",
       nut: nuts
     }).then(function(idx){
-      if(win && G.level < 50){
+      if(win && G.level < 60){
         if(idx === 0) startMatch(G.level + 1);
         else if(idx === 1) startMatch(G.level);
       } else {
