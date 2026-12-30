@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="45%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#fef08a" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="326" fill="url(#bg)"/>
+  <circle cx="320" cy="160" r="215" fill="url(#glow)"/>
+  <!-- Dreamy Ferris Wheel silhouette in background -->
+  <g transform="translate(520,175)" stroke="#ffffff" stroke-opacity="0.45" fill="none">
+    <circle cx="0" cy="0" r="76" stroke-width="5"/>
+    <circle cx="0" cy="0" r="46" stroke-width="2.5"/>
+    <line x1="-76" y1="0" x2="76" y2="0" stroke-width="2"/>
+    <line x1="0" y1="-76" x2="0" y2="76" stroke-width="2"/>
+    <line x1="-54" y1="-54" x2="54" y2="54" stroke-width="2"/>
+    <line x1="-54" y1="54" x2="54" y2="-54" stroke-width="2"/>
+    <line x1="0" y1="0" x2="-38" y2="145" stroke-width="6"/>
+    <line x1="0" y1="0" x2="38" y2="145" stroke-width="6"/>
+  </g>
+  <!-- Cute Striped Shop Awning at top -->
+  <g>
+    <path d="M0,0 H80 V44 A40,22 0 0,1 0,44 Z" fill="#e11d48"/>
+    <path d="M80,0 H160 V44 A40,22 0 0,1 80,44 Z" fill="#fff7ed"/>
+    <path d="M160,0 H240 V44 A40,22 0 0,1 160,44 Z" fill="#e11d48"/>
+    <path d="M240,0 H320 V44 A40,22 0 0,1 240,44 Z" fill="#fff7ed"/>
+    <path d="M320,0 H400 V44 A40,22 0 0,1 320,44 Z" fill="#e11d48"/>
+    <path d="M400,0 H480 V44 A40,22 0 0,1 400,44 Z" fill="#fff7ed"/>
+    <path d="M480,0 H560 V44 A40,22 0 0,1 480,44 Z" fill="#e11d48"/>
+    <path d="M560,0 H640 V44 A40,22 0 0,1 560,44 Z" fill="#fff7ed"/>
+  </g>
+  <!-- Shop Counter -->
+  <rect x="0" y="254" width="640" height="72" fill="#9a3412"/>
+  <rect x="0" y="246" width="640" height="16" fill="#fde68a"/>
+  <!-- Left 3D Wrapped Gift Box (Blue & Gold) -->
+  <g transform="translate(132,202)">
+    <rect x="-48" y="-26" width="96" height="76" rx="10" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4"/>
+    <rect x="-54" y="-42" width="108" height="22" rx="7" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="4"/>
+    <rect x="-10" y="-42" width="20" height="92" fill="#fde047"/>
+    <rect x="-48" y="4" width="96" height="16" fill="#fde047"/>
+    <ellipse cx="-20" cy="-52" rx="20" ry="12" transform="rotate(-18 -20 -52)" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+    <ellipse cx="20" cy="-52" rx="20" ry="12" transform="rotate(18 20 -52)" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+  </g>
+  <!-- Right 3D Wrapped Gift Box (Pink & Mint) -->
+  <g transform="translate(505,212)">
+    <rect x="-42" y="-22" width="84" height="62" rx="10" fill="#ec4899" stroke="#831843" stroke-width="4"/>
+    <rect x="-48" y="-36" width="96" height="20" rx="7" fill="#f472b6" stroke="#831843" stroke-width="4"/>
+    <rect x="-8" y="-36" width="16" height="76" fill="#fef08a"/>
+    <ellipse cx="-16" cy="-45" rx="16" ry="10" transform="rotate(-20 -16 -45)" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+    <ellipse cx="16" cy="-45" rx="16" ry="10" transform="rotate(20 16 -45)" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+  </g>
+  <!-- Center Giant Glowing Golden Star Coin CIECAS -->
+  <g transform="translate(320,164)">
+    <ellipse cx="0" cy="86" rx="74" ry="14" fill="#7c2d12" opacity="0.35"/>
+    <circle cx="8" cy="6" r="76" fill="#92400e"/>
+    <circle cx="0" cy="0" r="76" fill="url(#coin)" stroke="#fef9c3" stroke-width="5"/>
+    <circle cx="0" cy="0" r="61" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="10 6"/>
+    <polygon points="0,-42 12,-14 42,-12 19,7 26,37 0,21 -26,37 -19,7 -42,-12 -12,-14" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+    <path d="M-44,-44 A60,60 0 0,1 38,-46 Q0,-22 -44,-44 Z" fill="#ffffff" opacity="0.45"/>
+  </g>
+  <!-- Stacked Mini Coins + Sparkles -->
+  <g fill="#fde047" stroke="#92400e" stroke-width="2.5">
+    <ellipse cx="222" cy="244" rx="22" ry="8"/><ellipse cx="222" cy="235" rx="22" ry="8"/><ellipse cx="222" cy="226" rx="22" ry="8"/>
+    <ellipse cx="422" cy="244" rx="22" ry="8"/><ellipse cx="422" cy="235" rx="22" ry="8"/>
+  </g>
+  <g fill="#ffffff">
+    <polygon points="212,96 217,108 229,110 220,118 222,130 212,124 202,130 204,118 195,110 207,108"/>
+    <polygon points="434,88 438,97 448,99 441,105 443,115 434,110 425,115 427,105 420,99 430,97"/>
+  </g>
+</svg>

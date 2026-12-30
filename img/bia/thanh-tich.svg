@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="48%" stop-color="#3730a3"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#facc15" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="35%" stop-color="#facc15"/>
+      <stop offset="72%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="ped" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="326" fill="url(#sky)"/>
+  <!-- Sunburst rays -->
+  <g fill="#fef08a" opacity="0.16">
+    <polygon points="320,160 110,0 205,0"/>
+    <polygon points="320,160 285,0 355,0"/>
+    <polygon points="320,160 435,0 530,0"/>
+    <polygon points="320,160 640,40 640,130"/>
+    <polygon points="320,160 0,40 0,130"/>
+  </g>
+  <circle cx="320" cy="148" r="195" fill="url(#sun)"/>
+  <!-- Royal arch silhouette -->
+  <path d="M0,326 V140 Q120,40 320,40 Q520,40 640,140 V326 Z" fill="none" stroke="#fde047" stroke-width="4" opacity="0.32"/>
+  <!-- Red carpet podium -->
+  <polygon points="150,326 225,248 415,248 490,326" fill="#be123c"/>
+  <polygon points="178,326 240,254 400,254 462,326" fill="#e11d48"/>
+  <rect x="214" y="242" width="212" height="24" rx="10" fill="url(#ped)" stroke="#fef08a" stroke-width="3"/>
+  <!-- Left & Right Royal Medals -->
+  <g transform="translate(148,170)">
+    <polygon points="-24,-52 -6,-52 2,-12 -16,-12" fill="#e11d48"/>
+    <polygon points="24,-52 6,-52 -2,-12 16,-12" fill="#be123c"/>
+    <circle cx="0" cy="14" r="34" fill="#38bdf8" stroke="#fef08a" stroke-width="4"/>
+    <circle cx="0" cy="14" r="24" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+    <polygon points="0,-2 5,9 17,10 8,18 11,30 0,24 -11,30 -8,18 -17,10 -5,9" fill="#fef08a"/>
+  </g>
+  <g transform="translate(492,170)">
+    <polygon points="-24,-52 -6,-52 2,-12 -16,-12" fill="#7c3aed"/>
+    <polygon points="24,-52 6,-52 -2,-12 16,-12" fill="#5b21b6"/>
+    <circle cx="0" cy="14" r="34" fill="#f472b6" stroke="#fef08a" stroke-width="4"/>
+    <circle cx="0" cy="14" r="24" fill="#db2777" stroke="#fbcfe8" stroke-width="2"/>
+    <polygon points="0,-3 12,14 0,31 -12,14" fill="#fef9c3"/>
+  </g>
+  <!-- Center Giant 3D Golden Champion Trophy -->
+  <g transform="translate(320,148)">
+    <!-- Handles -->
+    <path d="M-64,-52 C-112,-52 -112,18 -54,22" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M64,-52 C112,-52 112,18 54,22" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+    <!-- Cup bowl -->
+    <path d="M-68,-72 H68 L56,16 C50,48 26,64 0,66 C-26,64 -50,48 -56,16 Z" fill="url(#gold)" stroke="#78350f" stroke-width="4"/>
+    <!-- Glossy highlight -->
+    <path d="M-48,-60 H-24 L-30,12 C-32,26 -24,38 -16,44 C-34,38 -44,22 -48,6 Z" fill="#ffffff" opacity="0.45"/>
+    <!-- Rim -->
+    <rect x="-76" y="-82" width="152" height="16" rx="8" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+    <!-- Stem & Base -->
+    <rect x="-15" y="64" width="30" height="30" fill="url(#gold)" stroke="#78350f" stroke-width="3"/>
+    <rect x="-46" y="88" width="92" height="18" rx="6" fill="#fef08a" stroke="#92400e" stroke-width="3"/>
+    <!-- Big Center Star -->
+    <polygon points="0,-42 10,-16 38,-14 16,4 23,31 0,16 -23,31 -16,4 -38,-14 -10,-16" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  </g>
+  <!-- Floating Sparkle Stars -->
+  <g fill="#fef9c3">
+    <polygon points="86,66 91,78 103,80 94,88 96,100 86,94 76,100 78,88 69,80 81,78"/>
+    <polygon points="554,66 559,78 571,80 562,88 564,100 554,94 544,100 546,88 537,80 549,78"/>
+    <circle cx="212" cy="74" r="6"/><circle cx="428" cy="74" r="6"/>
+    <circle cx="182" cy="240" r="5" fill="#38bdf8"/><circle cx="458" cy="240" r="5" fill="#f472b6"/>
+  </g>
+</svg>
