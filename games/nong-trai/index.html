@@ -16,6 +16,8 @@
 <script src="../anh-chung/hoi-dap.js"></script><script src="../anh-chung/hinh-3d.js"></script>
 <link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
+<script src="../anh-chung/linh-vat.js"></script>
+<script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
 <script>if(window.DoHoa){DoHoa.taiAnh("nen_nongtrai","anh/nen-nong-trai.jpg");DoHoa.taiAnh("nongDan_lucie","anh/lucie-nongdan.png");DoHoa.taiAnh("nongDan_lucas","anh/lucas-nongdan.png");}</script>
 <title>Nông Trại Của Em</title>
 <style>
@@ -98,7 +100,13 @@ var CROPS=[
   {h:"1f347",id:"nhokimcuong",ten:"Nho Kim Cương",m:600,gia:450,ban:1100,kn:340,cap:30,c1:"#a855f7",c2:"#6b21a8",k:3},
   {h:"1f351",id:"daotien",ten:"Đào Tiên",m:720,gia:580,ban:1450,kn:420,cap:34,c1:"#fb7185",c2:"#be123c",k:3},
   {h:"1fab7",id:"senvang",ten:"Hoa Sen Vàng",m:840,gia:750,ban:1900,kn:520,cap:38,c1:"#facc15",c2:"#b45309",k:4},
-  {h:"1f34e",id:"taothanthoai",ten:"Táo Thần Thoại",m:960,gia:980,ban:2600,kn:680,cap:42,c1:"#ef4444",c2:"#991b1b",k:2}
+  {h:"1f34e",id:"taothanthoai",ten:"Táo Thần Thoại",m:960,gia:980,ban:2600,kn:680,cap:42,c1:"#ef4444",c2:"#991b1b",k:2},
+  {h:"1f31f",id:"saobang",ten:"Cây Sao Băng",m:1080,gia:1250,ban:3400,kn:850,cap:48,c1:"#fde047",c2:"#ca8a04",k:4},
+  {h:"1f48e",id:"senkimcuong",ten:"Sen Kim Cương",m:1200,gia:1600,ban:4400,kn:1050,cap:56,c1:"#38bdf8",c2:"#0369a1",k:4},
+  {h:"1f34b",id:"trairongvang",ten:"Trái Rồng Vàng",m:1320,gia:2050,ban:5800,kn:1300,cap:64,c1:"#fb923c",c2:"#c2410c",k:2},
+  {h:"1f52e",id:"ngoctroi",ten:"Quả Ngọc Trời",m:1440,gia:2600,ban:7400,kn:1600,cap:72,c1:"#c084fc",c2:"#6b21a8",k:3},
+  {h:"1f33a",id:"hoaphuonghoang",ten:"Hoa Phượng Hoàng",m:1600,gia:3400,ban:9800,kn:2000,cap:82,c1:"#f43f5e",c2:"#881337",k:4},
+  {h:"1f333",id:"truongsinh",ten:"Cây Trường Sinh Vũ Trụ",m:1800,gia:4500,ban:14000,kn:2800,cap:92,c1:"#34d399",c2:"#047857",k:3}
 ];
 var ANIMALS=[
   {h:"1f414",hs:"1f95a",id:"ga",ten:"Gà",sp:"trung",spTen:"Trứng gà",m:3,cap:2,kn:22,ban:35,keu:"Cục tác!",x:585,y:305},
@@ -107,7 +115,9 @@ var ANIMALS=[
   {h:"1f411",hs:"1f9f6",id:"cuu",ten:"Cừu",sp:"len",spTen:"Len ấm",m:15,cap:10,kn:60,ban:95,keu:"Be be!",x:715,y:410},
   {h:"1f41d",hs:"1f36f",id:"ong",ten:"Ong",sp:"mat",spTen:"Mật ong",m:20,cap:14,kn:78,ban:125,keu:"Vo ve!",x:590,y:460},
   {h:"1f430",hs:"1f955",id:"thongoc",ten:"Thỏ Ngọc",sp:"carotvang",spTen:"Cà rốt vàng",m:25,cap:18,kn:105,ban:175,keu:"Chíp chíp!",x:705,y:485},
-  {h:"1f984",hs:"1f31f",id:"kylan",ten:"Kỳ Lân Nhí",sp:"buisao",spTen:"Bụi sao phép",m:35,cap:24,kn:155,ban:260,keu:"Lấp lánh!",x:555,y:515}
+  {h:"1f984",hs:"1f31f",id:"kylan",ten:"Kỳ Lân Nhí",sp:"buisao",spTen:"Bụi sao phép",m:35,cap:24,kn:155,ban:260,keu:"Lấp lánh!",x:555,y:515},
+  {h:"1f409",hs:"1f525",id:"rongnhi",ten:"Rồng Lửa Nhí",sp:"ngocrong",spTen:"Ngọc Rồng Lửa",m:45,cap:35,kn:240,ban:420,keu:"Gầm gừ!",x:650,y:525},
+  {h:"1f426",hs:"2728",id:"phuonghoangnhi",ten:"Phượng Hoàng Nhí",sp:"longvang",spTen:"Lông Hoàng Kim",m:60,cap:50,kn:360,ban:680,keu:"Hót vang!",x:742,y:518}
 ];
 var GOC_CON=ANIMALS.map(function(a){return {x:a.x,y:a.y};}), AO={x:652,y:216}, DOC_CU=null;
 /* màn dọc (điện thoại, iPad dựng đứng): vật nuôi và ao xuống dưới ruộng để mọi thứ to rõ */
@@ -115,7 +125,7 @@ function xepMan(){
   var doc=window.innerHeight>window.innerWidth*1.15; if(doc===DOC_CU)return; DOC_CU=doc;
   W=doc?560:800; H=doc?800:560; AO=doc?{x:430,y:700}:{x:652,y:216};
   for(var i=0;i<ANIMALS.length;i++){
-    ANIMALS[i].x=doc?[85,390,230,115,480,310,490][i]:GOC_CON[i].x; ANIMALS[i].y=doc?[575,685,600,715,575,695,645][i]:GOC_CON[i].y;
+    ANIMALS[i].x=doc?[75,380,215,105,470,295,485,175,375][i]:GOC_CON[i].x; ANIMALS[i].y=doc?[565,675,595,705,565,690,635,745,745][i]:GOC_CON[i].y;
     if(animState[i]){animState[i].x=animState[i].tx=ANIMALS[i].x;animState[i].y=animState[i].ty=ANIMALS[i].y;}
   }
 }
@@ -178,7 +188,7 @@ function loadFarm(who){
     try{
       var p=JSON.parse(raw);
       if(p&&typeof p==="object"){
-        d.cap=Math.max(1,Math.min(50,p.cap||1));
+        d.cap=Math.max(1,Math.min(100,p.cap||1));
         d.kn=p.kn||0; d.xu=typeof p.xu==="number"?p.xu:120;
         d.kho=p.kho||{}; d.trangTri=Array.isArray(p.trangTri)?p.trangTri:[];
         d.ngayCuoi=p.ngayCuoi||""; d.chuoiNgay=p.chuoiNgay||0;
@@ -222,13 +232,21 @@ function sfx(k,o){if(window.HoiDap&&HoiDap.tieng)HoiDap.tieng(k,o);}
 if(window.HoiDap&&HoiDap.nap)HoiDap.nap(["gieo","tuoi","thu-hoach","nhieu-xu","len-cap","ga","vit","bo","cuu","ong","lap-lanh"]);
 
 function addXpXu(who,kn,xu){
-  var d=farms[who]; d.kn+=kn; d.xu+=xu;
+  var d=farms[who];
+  var xuMult=(xu>0&&window.LinhVat&&LinhVat.thongTinBuff)?LinhVat.thongTinBuff(who).xuMult:1;
+  d.kn+=kn; d.xu+=Math.round(xu*xuMult);
   var leveled=false, unlocked=[];
-  while(d.cap<50&&d.kn>=xpNeed(d.cap)){
+  while(d.cap<100&&d.kn>=xpNeed(d.cap)){
     d.kn-=xpNeed(d.cap); d.cap++; leveled=true;
     if(plotsForCap(d.cap)>plotsForCap(d.cap-1))unlocked.push("Mở thêm 1 ô ruộng mới");
     for(var i=0;i<CROPS.length;i++)if(CROPS[i].cap===d.cap)unlocked.push("Trồng "+CROPS[i].ten);
     for(var j=0;j<ANIMALS.length;j++)if(ANIMALS[j].cap===d.cap)unlocked.push("Nuôi "+ANIMALS[j].ten);
+    if(d.cap%5===0){
+      var xuMoc=d.cap===100?100:Math.min(60,12+Math.floor(d.cap/5)*3);
+      if(window.ViSao&&ViSao.cong){try{ViSao.cong(who,Math.round(xuMoc*xuMult),"Rương mốc Nông Trại Cấp "+d.cap+"/100");}catch(e){}}
+      if(window.TienHoaNV&&TienHoaNV.congExp){try{TienHoaNV.congExp(who,50+d.cap,2);}catch(e){}}
+      unlocked.push("🎁 Rương +" + xuMoc + " xu CIECAS & +2 Ngọc Tiến Hóa");
+    }
   }
   saveFarm(who);
   if(who===me&&leveled){

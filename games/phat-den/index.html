@@ -16,6 +16,8 @@
 <script src="../anh-chung/hoi-dap.js"></script><script src="../anh-chung/hinh-3d.js"></script>
 <link rel="stylesheet" href="../anh-chung/toi-uu-tv-muot.css">
 <script src="../anh-chung/do-hoa-cao-cap.js"></script>
+<script src="../anh-chung/linh-vat.js"></script>
+<script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
 <script>if(window.DoHoa){DoHoa.taiAnh("nen_phatden","anh/san-van-dong.jpg");DoHoa.taiAnh("cauThu_lucie","anh/lucie-bongda.png");DoHoa.taiAnh("cauThu_lucas","anh/lucas-bongda.png");["1f43b","1f42f","1f419","1f409"].forEach(function(m){DoHoa.taiSprite("gk_"+m,"anh/gk-"+m+".jpg");});}</script>
 <title>Sút Phạt Đền</title>
 <style>
@@ -69,7 +71,11 @@ var ANIMALS = [
   {h:"1f419",ten:"Đại Đế Ngân Hà",c1:"#7c3aed",c2:"#f5d0fe",ear:"octo",boss:true},
   {h:"1f984",ten:"Kỳ Lân Pha Lê",c1:"#0ea5e9",c2:"#e0f2fe",ear:"mane"},
   {h:"1f426",ten:"Phượng Hoàng Lửa",c1:"#ea580c",c2:"#fef08a",ear:"cat"},
-  {h:"1f419",ten:"Hoàng Đế Vũ Trụ",c1:"#db2777",c2:"#fde047",ear:"octo",boss:true}
+  {h:"1f419",ten:"Hoàng Đế Vũ Trụ",c1:"#db2777",c2:"#fde047",ear:"octo",boss:true},
+  {h:"1f981",ten:"Thần Sấm Lôi Đình",c1:"#facc15",c2:"#fef08a",ear:"mane",boss:true},
+  {h:"1f916",ten:"Golem Kim Cương",c1:"#38bdf8",c2:"#e0f2fe",ear:"big",boss:true},
+  {h:"1f409",ten:"Phượng Hoàng Tối Thượng",c1:"#f97316",c2:"#fde047",ear:"dragon",boss:true},
+  {h:"1f419",ten:"Đại Ma Vương 8 Tay",c1:"#6d28d9",c2:"#f472b6",ear:"octo",boss:true}
 ];
 
 var cv = document.getElementById("cv");
@@ -240,8 +246,8 @@ function startMenu(){
 function showLevels(){
   G.state = "LEVELS";
   var sv = getSave(G.mode);
-  G.selLv = Math.min(sv.man, 60);
-  lvHead.textContent = "SÚT PHẠT ĐỀN - " + NAMES[G.mode].toUpperCase() + " (60 TRẬN)";
+  G.selLv = Math.min(sv.man, 100);
+  lvHead.textContent = "SÚT PHẠT ĐỀN - " + NAMES[G.mode].toUpperCase() + " (100 TRẬN SIÊU CÚP)";
   renderLevels(sv);
   lvWrap.style.display = "flex";
 }
@@ -249,7 +255,7 @@ function showLevels(){
 function cotLuoi(){ var b = lvGrid.children, n = 1; while(n < b.length && b[n].offsetTop === b[0].offsetTop) n++; return n; }
 function renderLevels(sv){
   lvGrid.innerHTML = "";
-  for(var i=1;i<=60;i++){
+  for(var i=1;i<=100;i++){
     var b = document.createElement("button");
     b.type = "button";
     var unlocked = i <= sv.man;
@@ -272,6 +278,8 @@ function startMatch(lv){
   G.level = lv; G.round = 1; G.maxRounds = 5;
   G.pScore = 0; G.oScore = 0;
   G.confetti = [];
+  if(window.LinhVat && LinhVat.resetTran) LinhVat.resetTran(G.mode);
+  if(window.TienHoaNV && TienHoaNV.resetTran) TienHoaNV.resetTran(G.mode);
   sfx("coi");
   var an = getAnimal();
   if(window.HoiDap && HoiDap.noi) HoiDap.noi("Trận " + lv + "! Đối thủ là thủ môn " + an.ten + "!");
@@ -306,13 +314,20 @@ function pickSecretDir(d){
 }
 
 function beginKickQuiz(){
-  G.state = "QUIZ"; G.stT = 0; G.golden = false; G.banner = ""; G.bannerSub = "";
+  G.state = "QUIZ"; G.stT = 0; G.golden = false; G.superShot = false; G.banner = ""; G.bannerSub = "";
   var be = G.mode === "ca" ? G.twoTurn : G.mode;
   var title = "Lượt " + G.round + " - " + NAMES[be] + " trả lời để sút bóng vàng!";
   if(window.HoiDap && HoiDap.hoi){
     HoiDap.hoi({be: be, game: MA_GAME, tieuDe: title}).then(function(res){
       G.golden = !!(res && res.dung);
-      if(G.golden){
+      var thP = (window.TienHoaNV && TienHoaNV.thongTin) ? TienHoaNV.thongTin(be) : null;
+      var lvP = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(be) : null;
+      if(G.golden && ((thP && thP.no >= 3) || Math.random()*100 < ((thP ? thP.critPct : 8) + (lvP ? lvP.critPct : 0)))){
+        G.superShot = true;
+        if(thP && thP.no >= 3 && TienHoaNV.dungSkill) TienHoaNV.dungSkill(be, 0);
+        showBanner("⚡ CÚ SÚT TUYỆT CHIÊU XUYÊN LƯỚI!", (be === "lucie" ? "Bão Băng Xoáy!" : "Rồng Lửa Xuyên Găng!") + " (+2 điểm nếu vào!)", "#fde047");
+        if(window.HoiDap) HoiDap.tieng("len-cap");
+      } else if(G.golden){
         showBanner("CÚ SÚT VÀNG!", "Thủ môn chậm lại! Chọn hướng bóng nào!", "#ffd700");
         if(window.HoiDap) HoiDap.tieng("xu");
       } else {
@@ -377,8 +392,9 @@ function resolveKick(){
   var out = ax >= 1.07 || ay >= 1.07;
   var saved = false;
   if(!hitPost && !out){
-    var reach = G.mode === "ca" ? 0.36 : (0.24 + (getAnimal().boss ? 0.08 : 0) + G.level * 0.002);
-    if(G.golden) reach *= 0.72;
+    var reach = G.mode === "ca" ? 0.36 : (0.24 + (getAnimal().boss ? 0.08 : 0) + Math.min(0.14, G.level * 0.0016));
+    if(G.superShot) reach *= 0.42;
+    else if(G.golden) reach *= 0.72;
     var dist = Math.hypot(G.aimX - G.keeper.tx, (ay - G.keeper.ty)*0.7);
     if(dist < reach) saved = true;
   }
@@ -394,7 +410,7 @@ function resolveKick(){
     sfx("bat-bong"); noi(G.mode === "ca" ? "Pha bắt bóng quá xuất sắc!" : "Thủ môn bắt được rồi!");
     showBanner("THỦ MÔN BẮT ĐƯỢC RỒI!", G.mode === "ca" ? "Pha bay người quá xuất sắc!" : "Thủ môn phản xạ nhanh quá!", "#80deea");
   } else {
-    var topCorner = (ax > 0.62 && ay > 0.66);
+    var topCorner = (ax > 0.62 && ay > 0.66) || G.superShot;
     var pts = topCorner ? 2 : 1;
     G.netWave = 1.0; G.slowMo = 0.35; sfx(topCorner ? "reo-to" : "reo"); sfx("gioi", {to: 0.8}); spawnConfetti(topCorner ? 70 : 40);
     if(G.mode === "ca") G.twoScore[shooter] += pts; else G.pScore += pts;
@@ -441,9 +457,16 @@ function resolveOppKick(){
     sfx("bat-bong"); sfx("reo", {sau: 0.1}); spawnConfetti(35); noi("Bắt dính bóng rồi! " + NAMES[G.mode] + " là thủ môn siêu đẳng!");
     showBanner("BẮT DÍNH BÓNG RỒI!", NAMES[G.mode] + " là thủ môn siêu đẳng!", "#00e676");
   } else {
-    G.oScore += 1; G.netWave = 0.85;
-    sfx("sai"); noi("Đội bạn ghi bàn rồi! Không sao, lượt sau con sút lại nhé!");
-    showBanner("ĐỘI BẠN GHI BÀN!", "Không sao, lượt sau bé sút lại nhé!", "#ff8a80");
+    var hKhP = (window.TienHoaNV && TienHoaNV.dungKhienHero) ? TienHoaNV.dungKhienHero(G.mode) : { ok: false };
+    var lKhP = (!hKhP.ok && window.LinhVat && LinhVat.dungKhien) ? LinhVat.dungKhien(G.mode) : { ok: false };
+    if(hKhP.ok || (lKhP && lKhP.ok)){
+      sfx("bat-bong"); spawnConfetti(28);
+      showBanner(hKhP.ok ? "🛡️ GIÁP ANH HÙNG CẢN PHÁ!" : "❄️ KHIÊN THẦN THÚ BẮT DÍNH BÓNG!", "Tuyệt vời! Không bị thủng lưới!", "#38bdf8");
+    } else {
+      G.oScore += 1; G.netWave = 0.85;
+      sfx("sai"); noi("Đội bạn ghi bàn rồi! Không sao, lượt sau con sút lại nhé!");
+      showBanner("ĐỘI BẠN GHI BÀN!", "Không sao, lượt sau bé sút lại nhé!", "#ff8a80");
+    }
   }
   G.afterCeleb = "NEXT_ONE";
 }
@@ -478,29 +501,31 @@ function finishOnePlayer(){
   var sao = !win ? 0 : (diff >= 4 || G.oScore === 0 ? 3 : (diff >= 2 ? 2 : 1));
   if(win){
     var sv = getSave(G.mode);
-    if(G.level >= sv.man && sv.man < 60) sv.man = G.level + 1;
+    if(G.level >= sv.man && sv.man < 100) sv.man = G.level + 1;
     if(!sv.sao[G.level] || sao > sv.sao[G.level]) sv.sao[G.level] = sao;
     setSave(G.mode, sv);
     sfx("reo-to", {sau: 1.2, to: 0.8});
     if(window.NhacNen && NhacNen.chucMung) NhacNen.chucMung();
+    if(window.TienHoaNV && TienHoaNV.congExp){ try{ TienHoaNV.congExp(G.mode, 35 + (G.level % 5 === 0 ? 45 : 0), G.level % 5 === 0 ? 2 : 0); }catch(e){} }
     if(G.level % 5 === 0 && window.ViSao && ViSao.cong){
       var multPd = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(G.mode).xuMult : 1;
-      try{ ViSao.cong(G.mode, Math.round((G.level === 60 ? 50 : 12) * multPd), "Thắng Boss Phạt Đền trận " + G.level); }catch(e){}
+      var xuPd = G.level === 100 ? 100 : Math.min(70, 14 + Math.floor(G.level / 5) * 3);
+      try{ ViSao.cong(G.mode, Math.round(xuPd * multPd), "Rương Boss Phạt Đền trận " + G.level + "/100"); }catch(e){}
     }
   }
-  var nuts = win && G.level < 60 ? ["Màn tiếp theo","Chơi lại","Trang chủ"] : ["Chơi lại","Chọn trận","Trang chủ"];
+  var nuts = win && G.level < 100 ? ["Màn tiếp theo","Chơi lại","Trang chủ"] : ["Chơi lại","Chọn trận","Trang chủ"];
   if(window.HoiDap && HoiDap.ketQua){
     HoiDap.ketQua({
       be: G.mode, sao: sao,
-      tieuDe: win ? ("THẮNG TRẬN " + G.level + "!") : ("TRẬN " + G.level + " RẤT CỐ GẮNG!"),
+      tieuDe: win ? ("THẮNG TRẬN " + G.level + "/100!") : ("TRẬN " + G.level + " RẤT CỐ GẮNG!"),
       dong: [
         "Tỉ số: " + NAMES[G.mode] + " " + G.pScore + " - " + G.oScore + " " + getAnimal().ten,
-        win ? "Xuất sắc lắm! Tiến tới trận tiếp theo nào!" : "Suýt thắng rồi! Thử lại lần nữa chắc chắn thắng!"
+        win ? (G.level % 5 === 0 ? "🎁 Đã mở Rương Mốc Boss + Ngọc Tiến Hóa!" : "Xuất sắc lắm! Tiến tới trận tiếp theo nào!") : "Suýt thắng rồi! Thử lại lần nữa chắc chắn thắng!"
       ],
       noi: win ? "Con đã thắng trận " + G.level + " rồi! Xuất sắc lắm!" : "Suýt thắng rồi! Thử lại lần nữa nhé!",
       nut: nuts
     }).then(function(idx){
-      if(win && G.level < 60){
+      if(win && G.level < 100){
         if(idx === 0) startMatch(G.level + 1);
         else if(idx === 1) startMatch(G.level);
       } else {
