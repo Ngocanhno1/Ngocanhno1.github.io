@@ -101,6 +101,7 @@
     if (laTrangChu) napScriptPhu("/games/anh-chung/the-gioi-thu-cung-va-vong-quay.js?v=20261230v3");
     if (laTrangChu || laTrangBoMe) napScriptPhu("/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261211");
     napScriptPhu("/games/anh-chung/bo-me-dieu-khien.js?v=20261230v1");
+    napScriptPhu("/games/anh-chung/tien-hoa-nhan-vat.js?v=20261231v1");
     // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/iPad/TV (không setInterval)
     napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261216");
     // Đọc chữ tự động khi di chuyển Remote TV qua thẻ game hoặc nút hộp thoại (không cắt ngang câu hỏi đang đọc)

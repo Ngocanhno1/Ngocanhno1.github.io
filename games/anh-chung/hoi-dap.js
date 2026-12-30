@@ -273,10 +273,24 @@
                 else if (ok && chuoi[be] >= 5) bits.push("⚡ THẦN TỐC x" + chuoi[be] + "!");
                 else if (ok && chuoi[be] >= 3) bits.push("🔥 SIÊU COMBO x" + chuoi[be] + "!");
                 if (lvKq.lenCap) bits.push("🌟 " + esc(lvKq.lv.ten) + " TIẾN HÓA CẤP " + lvKq.capMoi + "!");
+                if (lvKq.lenCapPhu && lvKq.lvPhu) bits.push("🛡️ " + esc(lvKq.lvPhu.ten) + " lên CẤP " + lvKq.capMoiPhu + "!");
+                if (lvKq.hoiTim) bits.push("💖 Thần Thú hồi +1 Tim bảo vệ!");
                 if (lvKq.xuThuong > 0) bits.push("💎 Thưởng nóng +" + lvKq.xuThuong + " xu CIECAS!");
                 if (lvKq.trung && lvKq.trung.vuaSanSang) bits.push("🥚 TRỨNG THẦN BÍ VỪA NỨT VỎ! Về Trang Chủ đập trứng ngay!");
                 if (bits.length) lvMsg = '<div style="color:#d97706;font-size:.88em;margin-top:4px;">' + bits.join(" · ") + '</div>';
               }
+            }
+          }
+          if (ok && window.TienHoaNV && typeof TienHoaNV.congExp === "function") {
+            var ngocBonus = (chuoi[be] > 0 && chuoi[be] % 5 === 0) ? 1 : 0;
+            var thKq = TienHoaNV.congExp(be, 15 + Math.min(20, (chuoi[be] || 0) * 2), ngocBonus);
+            if (typeof TienHoaNV.napNo === "function") TienHoaNV.napNo(be, 1);
+            if (thKq) {
+              var thBits = [];
+              if (thKq.lenBac) thBits.push("👑 ANH HÙNG TIẾN HÓA BẬC " + thKq.bacMoi + ": " + esc(thKq.tenBac) + "! (+" + thKq.xuThuong + " xu)");
+              else if (thKq.lenCap) thBits.push("⬆️ Anh Hùng lên Cấp " + thKq.lvMoi + "! (+1 Ngọc Tiến Hóa)");
+              if (ngocBonus > 0 && !thKq.lenCap) thBits.push("🔮 Nhặt +1 Ngọc Tiến Hóa (chuỗi " + chuoi[be] + ")!");
+              if (thBits.length) lvMsg += '<div style="color:#7c3aed;font-size:.9em;font-weight:900;margin-top:4px;">' + thBits.join(" · ") + '</div>';
             }
           }
           var klRes = (ok && window.KhungKyLuc && typeof KhungKyLuc.capNhatKyLucChuoi === "function") ? KhungKyLuc.capNhatKyLucChuoi(be, chuoi[be]) : null;

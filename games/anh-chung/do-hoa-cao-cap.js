@@ -283,6 +283,11 @@
       veQuang(ctx, x + dx, y + dy, co * (phase === "charge" ? 0.78 : 0.68), rgb, phase === "charge" ? 0.68 : 0.48);
     }
 
+    // Hào quang & Cánh Tiến Hóa 3D của Anh Hùng Lucie/Lucas (7 bậc tiến hóa!)
+    if (root.TienHoaNV && typeof root.TienHoaNV.veHaoQuang3D === "function") {
+      root.TienHoaNV.veHaoQuang3D(ctx, be, x + dx, y + dy, co, t);
+    }
+
     // Bóng ma chuyển động (afterimage) khi lao đòn
     if (phase === "lunge" && sp && !laTV()) {
       for (var g = 2; g >= 1; g--) {
@@ -1190,6 +1195,11 @@
     ctx.ellipse(0, 48, 36, 11, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Hào quang tiến hóa 3D của cầu thủ nhí
+    if (root.TienHoaNV && typeof root.TienHoaNV.veHaoQuang3D === "function") {
+      root.TienHoaNV.veHaoQuang3D(ctx, opts.id || "lucie", 0, -8, 68, t);
+    }
+
     // Uu tien sprite nhan vat bong da 3D Pixar nguyen khoi (khong ghep anh!)
     var spKey = laChi ? "cauThu_lucie" : "cauThu_lucas";
     var sp = sanSang(spKey);
@@ -1885,6 +1895,11 @@
     // Bong dat
     ctx.fillStyle = "rgba(20,40,10,0.3)";
     ctx.beginPath(); ctx.ellipse(0, 20 + bob, 20, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Hào quang tiến hóa 3D nhẹ cho nông dân nhí
+    if (root.TienHoaNV && typeof root.TienHoaNV.veHaoQuang3D === "function") {
+      root.TienHoaNV.veHaoQuang3D(ctx, opts.who || "lucie", 0, -14, 42, t);
+    }
 
     // Uu tien sprite nhan vat Nong Dan 3D Pixar nguyen khoi
     var spND = sanSang(laChi ? "nongDan_lucie" : "nongDan_lucas");
