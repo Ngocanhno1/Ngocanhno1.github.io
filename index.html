@@ -303,7 +303,7 @@
   <div class="kids" aria-hidden="true"><img class="hface pink" src="img/lucie-3d.jpg" onerror="this.src='img/lucie.webp'" alt=""><span>🎮</span><img class="hface blue" src="img/lucas-3d.jpg" onerror="this.src='img/lucas.webp'" alt=""></div>
   <div class="header-text">
     <h1>Góc Trò Chơi Lucie &amp; Lucas</h1>
-    <p class="sub">8 Siêu Phẩm Ultra-HD · Giọng đọc AI &amp; Nhạc Studio hiện đại · Cùng 8 Linh Vật phiêu lưu!</p>
+    <p class="sub">8 Siêu Phẩm Ultra-HD · Tiến Hóa Anh Hùng 7 Bậc &amp; 4 Kỹ Năng · 12 Thần Thú 10 Cấp Song Hành Công/Thủ!</p>
     <p class="sub" style="font-size:.95em">Của chị <b data-hs="lucie.ten">Nguyễn Ngọc Tường San</b> (lớp <span data-hs="lucie.lop">3A6</span>) và em <b data-hs="lucas.ten">Nguyễn Ngọc Tường Minh</b> (lớp <span data-hs="lucas.lop">1A5</span>) · <span data-hs="truong">Trường TH&amp;THCS Chu Văn An</span></p>
   </div>
 </header>
@@ -322,16 +322,16 @@ const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || "null
 // Cúp từng bé đã giành trong mỗi game (đọc thẳng từ dữ liệu game lưu trên máy này)
 const CUPS = {
   thuthanh: c => { const o = readJSON("thuthanh_" + c) || {}, n = o.cup || 0;
-    return { n: n || (o.dotMax ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🛡️"), note: "tới đợt " + (o.dotMax || 0) + "/15 · " + n + " cúp Thủ Thành" }; },
+    return { n: n || (o.dotMax ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🛡️"), note: "tới đợt " + (o.dotMax || 0) + "/30 · " + n + " cúp Thủ Thành" }; },
   bosstuan: c => { const o = readJSON("bosstuan_" + c) || {}, ha = o.ha || [], d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
     const w = (readJSON("giaDinh_nhatKy") || []).filter(x => x && x.c === c && x.ok && x.t >= +d).length;
     return { n: ha.length || (w ? 1 : 0), icons: Array(Math.min(ha.length, 12)).fill("🏆"), note: "tuần này góp " + w + " câu đúng" + (ha.length ? " · hạ " + ha.length + " boss" : "") }; },
   hoichotet: c => { const o = readJSON("hoichotet_" + c) || {}, n = Object.values(o.sao || {}).reduce((a, b) => a + (+b || 0), 0);
     return { n: n || (o.tong ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🌸"), note: n + "/12 sao · " + (o.do || []).length + "/12 món trang trí nhà" }; },
-  phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/60 · " + n + " màn 3 sao" }; },
-  phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/60 · " + n + " trận 3 sao" }; },
+  phatqua: c => { const o = readJSON("phatqua_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("🎁"), note: "tới màn " + (o.man || 1) + "/100 · " + n + " màn 3 sao" }; },
+  phatden: c => { const o = readJSON("phatden_" + c) || {}, n = o.cup || 0; return { n: n || (o.man > 1 ? 1 : 0), icons: Array(Math.min(n, 12)).fill("⚽"), note: "tới trận " + (o.man || 1) + "/100 · " + n + " trận 3 sao" }; },
   nongtrai: c => { const o = readJSON("nongtrai_" + c) || {}, now = Date.now(), chin = (o.o || []).filter(x => x && x.end <= now).length;
-    return { n: o.cap ? 1 : 0, icons: [], note: "Cấp " + (o.cap || 1) + (chin ? " · 🥕 " + chin + " cây đã chín, vào thu hoạch!" : (o.o || []).some(Boolean) ? " · cây đang lớn" : "") }; },
+    return { n: o.cap ? 1 : 0, icons: [], note: "Cấp " + (o.cap || 1) + "/100" + (chin ? " · 🥕 " + chin + " cây đã chín, vào thu hoạch!" : (o.o || []).some(Boolean) ? " · cây đang lớn" : "") }; },
   phocho: c => { const o = readJSON("phocho_" + c) || {}, n = o.cup || 0, h = (o.hu || {}).tietkiem || 0;
     return { n, icons: Array(Math.min(n, 12)).fill("🏪"), note: n + "/30 phiên 3 sao · Hũ Tiết Kiệm " + h }; },
   phieuluu: c => { const p = readJSON("lucieLucas_v3_" + c) || {}, n = p.trophies || 0;
@@ -383,16 +383,16 @@ function cupsHTML(key) {
 }
 const BIA = (g, mau) => `url(games/${g}/bia.webp) center/cover, ${mau}`;
 const GAMES = [
-  { href: "games/thu-thanh/", name: "Cặp Đôi Siêu Nhân Thủ Thành", top8: true, isNew: true, ultra: true, rib: "🛡️ 2 NGƯỜI · 15 ĐỢT", cups: "thuthanh",
-    desc: "Chị Lucie bắn Pháo Băng (Lớp 3), em Lucas bắn Pháo Lửa (Lớp 1) cùng Linh Vật bảo vệ Lâu Đài Kẹo Ngọt qua 15 đợt quái & 3 Boss Rồng Kẹo! Tích năng lượng bắn Đại Pháo Hợp Lực quét sạch màn hình!",
-    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(img/bia/thu-thanh.webp) center/cover, #312e81",
+  { href: "games/thu-thanh/", name: "Cặp Đôi Siêu Nhân Thủ Thành", top8: true, isNew: true, ultra: true, rib: "🛡️ 30 ĐỢT · 6 ĐẠI BOSS", cups: "thuthanh",
+    desc: "Chị Lucie (Pháo Băng) & em Lucas (Pháo Lửa) tung Tuyệt Chiêu Anh Hùng + 2 Thần Thú Công/Thủ bảo vệ Lâu Đài qua 30 đợt quái Tốc Biến, Giáp Sắt, Pháp Sư & 6 Đại Boss tới ĐẠI MA VƯƠNG! Rương thưởng mỗi 5 đợt!",
+    tags: ["30 Đợt", "6 Đại Boss", "Skill Anh Hùng", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(img/bia/thu-thanh.webp) center/cover, #312e81",
     art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` },
-  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", top8: true, ultra: true, rib: "🐉 6 CẤP THẦN THOẠI", cups: "bosstuan",
-    desc: "Mỗi tuần một quái khổng lồ với 6 cấp tới Thần Thoại & 5 vũ khí huyền thoại! Linh Vật bay hỗ trợ tăng tới +85% sát thương & tạo Khiên Băng đỡ đòn. Cùng góp sức hạ Boss nhận huy chương lấp lánh!",
-    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
-  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", top8: true, ultra: true, rib: "🏎️ 50 GIẢI SIÊU XE", cups: "duaxe",
-    desc: "50 Giải đua & 15 cấp Siêu xe 3D Ultra-HD sáng bóng! Bật TURBO vượt qua thành phố, đồng lúa, bờ biển, núi tuyết để về nhất và mở khóa siêu xe vũ trụ!",
-    tags: ["Lucas lớp 1", "Lucie lớp 3", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#6ec6ff 0,#d8f1ff 42%,#3a3f4b 42%,#3a3f4b 100%)",
+  { href: "games/boss-cuoi-tuan/", name: "Boss Cuối Tuần", top8: true, ultra: true, rib: "🐉 10 CẤP BOSS · 6 CHIÊU", cups: "bosstuan",
+    desc: "10 Cấp Boss tới ĐẠI MA VƯƠNG với Phase Cuồng Nộ & 6 Chiêu Thức kinh khủng (Mưa Thiên Thạch, Hộ Thuẫn Hắc Ám, Lôi Đình Đôi, Siêu Đại Pháo phản đòn)! Tung 4 Kỹ Năng Chủ Động Anh Hùng & 2 Thần Thú song hành!",
+    tags: ["10 Cấp Boss", "4 Skill Anh Hùng", "12 Thần Thú", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("boss-cuoi-tuan", "#3b1c6b"), art: "" },
+  { href: "games/dua-xe/", name: "Đua Xe Tia Chớp 3D", top8: true, ultra: true, rib: "🏎️ 100 GIẢI SIÊU XE", cups: "duaxe",
+    desc: "100 Giải đua đường cong uốn lượn 3D, đồi dốc, Cầu Nhảy Cầu Vồng & 15 cấp Siêu xe Ultra-HD! Thần Thú bay song hành, Giáp Anh Hùng bảo vệ tim & Rương thưởng mỗi 5 giải!",
+    tags: ["100 Giải", "Đường Cong 3D", "Lucas lớp 1", "Lucie lớp 3", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#6ec6ff 0,#d8f1ff 42%,#3a3f4b 42%,#3a3f4b 100%)",
     art: `<span class="big" style="font-size:54px;left:8%;top:28px">🏎️</span><span class="big" style="font-size:48px;right:8%;top:26px">🏁</span>
           <span class="big" style="font-size:56px;left:42%;top:30px">🏆</span>
           <img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
@@ -402,15 +402,15 @@ const GAMES = [
     tags: ["Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "url(games/tho-mo-nhi/anh/bia.webp) center/cover, linear-gradient(180deg,#8fd3ff 0,#8fd3ff 30%,#5dbb3c 30%,#5dbb3c 36%,#8b5a2b 36%,#6b6b6b 62%,#2c2c3a 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">
           <span class="em" style="font-size:30px;left:46%;top:140px">🪙</span>` },
-  { href: "games/phat-den/", name: "Sút Phạt Đền", top8: true, ultra: true, rib: "⚽ 60 TRẬN SIÊU CÚP", cups: "phatden",
-    desc: "60 trận luân lưu kịch tính với thủ môn gấu, hổ, rồng, bạch tuộc 6 tay! Linh Vật tiếp sức Cú Sút Vàng & tăng thưởng Xu. Hai chị em đấu với nhau trực tiếp được luôn!",
-    tags: ["Chơi cùng lúc", "Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
-  { href: "games/nong-trai/", name: "Nông Trại Của Em", top8: true, ultra: true, rib: "🌱 50 CẤP PHÚ HỘ", cups: "nongtrai",
-    desc: "50 cấp nông trại với cây quý hiếm, Khinh khí cầu & Lâu đài pha lê! Linh Vật bay cùng giúp tăng vọt xu thu hoạch. Cây lớn cả khi tắt máy, sang nhà chị/em tưới giúp được thưởng cả hai!",
-    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
-  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", top8: true, ultra: true, rib: "🎁 60 MÀN ULTRA-HD", cups: "phatqua",
-    desc: "60 màn lái xe tuần lộc 3D bay qua đêm Giáng sinh, thả hộp quà 3D & Quà Vàng vào ống khói! Linh Vật bay dẫn đường nới rộng ống khói & chắn mây dông siêu ngầu.",
-    tags: ["Linh Vật Buff", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
+  { href: "games/phat-den/", name: "Sút Phạt Đền", top8: true, ultra: true, rib: "⚽ 100 TRẬN SIÊU CÚP", cups: "phatden",
+    desc: "100 trận luân lưu với thủ môn Thần Sấm, Golem Kim Cương, Phượng Hoàng & Đại Ma Vương 8 Tay! Tung Cú Sút Tuyệt Chiêu xuyên găng +2 điểm, Khiên Thần Thú bắt bóng & Rương mốc mỗi 5 trận!",
+    tags: ["100 Trận", "Tuyệt Chiêu Sút", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-den", "#1b7a3d"), art: "" },
+  { href: "games/nong-trai/", name: "Nông Trại Của Em", top8: true, ultra: true, rib: "🌱 100 CẤP VƯƠNG QUỐC", cups: "nongtrai",
+    desc: "100 cấp Vương Quốc Nông Trại với Cây Sao Băng, Sen Kim Cương, Trái Rồng Vàng, Cây Trường Sinh & Rồng Lửa Nhí, Phượng Hoàng Nhí! Thần Thú nhân xu thu hoạch & Rương thưởng mỗi 5 cấp!",
+    tags: ["100 Cấp", "Cây Thần Thoại", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("nong-trai", "#7cb342"), art: "" },
+  { href: "games/phat-qua/", name: "Xe Trượt Phát Quà", top8: true, ultra: true, rib: "🎁 100 MÀN THỜI KHÔNG", cups: "phatqua",
+    desc: "100 màn lái xe tuần lộc 3D săn Quà Kim Cương x3 điểm, né mây sấm di động, thả hộp quà 3D vào ống khói! Giáp Anh Hùng & Thần Thú chắn sét, mở Rương thưởng mỗi 5 màn!",
+    tags: ["100 Màn", "Quà Kim Cương", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: BIA("phat-qua", "#14264f"), art: "" },
   { href: "games/dua-thuyen/", name: "Đua Thuyền Hai Chị Em", top8: true, ultra: true, rib: "⛵ 50 HẢI TRÌNH 3D", cups: "duathuyen",
     desc: "50 Hải trình & 15 mẫu Du thuyền Gara Ultra-HD! Hai chị em chơi CÙNG LÚC trên một màn hình chia đôi: chị trả lời câu lớp 3 bên trái, em trả lời câu lớp 1 bên phải để về Đảo Kẹo giành Cúp đồng đội!",
     tags: ["Chơi cùng lúc", "Lucie lớp 3", "Lucas lớp 1", "Toán", "Tiếng Việt", "Tiếng Anh"], bg: "linear-gradient(180deg,#8fd8ff 0,#c9f0ff 35%,#3fb4e8 35%,#1e8ed1 100%)",
