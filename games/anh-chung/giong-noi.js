@@ -410,7 +410,16 @@
         src.buffer = audioBuf;
         gain.gain.value = job.u.volume == null ? 1 : job.u.volume;
         src.connect(gain);
-        gain.connect(ctx.destination);
+        // Studio Voice Clarity EQ: loc am u <85Hz + tang do trong sang giong doc @ 2.8kHz cho loa TV LG!
+        if (ctx.createBiquadFilter) {
+          var hp = ctx.createBiquadFilter();
+          hp.type = "highpass"; hp.frequency.value = 85;
+          var pres = ctx.createBiquadFilter();
+          pres.type = "peaking"; pres.frequency.value = 2800; pres.Q.value = 1.1; pres.gain.value = 3.0;
+          gain.connect(hp); hp.connect(pres); pres.connect(ctx.destination);
+        } else {
+          gain.connect(ctx.destination);
+        }
         activeSrc = src;
         activeGain = gain;
 

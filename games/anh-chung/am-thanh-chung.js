@@ -93,23 +93,26 @@
     }
   }, 180);
 
-  // Hàm tạo nốt nhạc Web Audio nhẹ, trong trẻo
+  // Hàm tạo âm thanh Studio hiện đại 2 tầng hài âm (chuông pha lê / marimba cực êm tai!)
   function not(tanSo, tre, thoiLuong, kieu, amLuong) {
     if (!batSfx) return;
     var c = layCtx();
     if (!c) return;
     var t0 = c.currentTime + (tre || 0);
-    var osc = c.createOscillator();
-    var g = c.createGain();
-    osc.type = kieu || "sine";
-    osc.frequency.setValueAtTime(tanSo, t0);
+    var dur = thoiLuong || 0.2;
+    var vol = amLuong || 0.16;
+    var o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+    o1.type = kieu || "triangle";
+    o2.type = "sine";
+    o1.frequency.setValueAtTime(tanSo, t0);
+    o2.frequency.setValueAtTime(tanSo * 2, t0);
     g.gain.setValueAtTime(0.001, t0);
-    g.gain.exponentialRampToValueAtTime(amLuong || 0.16, t0 + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.001, t0 + (thoiLuong || 0.18));
-    osc.connect(g);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    o1.connect(g); o2.connect(g);
     g.connect(c.destination);
-    osc.start(t0);
-    osc.stop(t0 + (thoiLuong || 0.18) + 0.02);
+    o1.start(t0); o2.start(t0);
+    o1.stop(t0 + dur + 0.02); o2.stop(t0 + dur + 0.02);
   }
 
   root.AmThanhChung = {

@@ -6,7 +6,10 @@
   var GOC = me ? me.src.replace(/games\/anh-chung\/mat-that\.js.*$/, "") : "/";
   var tex = {};
   window.MatThat = {
-    url: function (ai) { return GOC + "img/" + ai + ".webp"; },
+    url: function (ai) {
+      if (ai === "lucie" || ai === "lucas") return GOC + "img/" + ai + "-3d.jpg";
+      return GOC + "img/" + ai + ".webp";
+    },
     dan: function (dau, ai, o) {
       if (!window.THREE || !dau) return null;
       o = o || {};

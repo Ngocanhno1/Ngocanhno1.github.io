@@ -25,17 +25,18 @@ button{font-family:inherit;cursor:pointer;border:0}
 .hide{display:none!important}
 .btn{border-radius:999px;padding:.35em 1.3em;font-weight:800;font-size:clamp(20px,2.4vw,34px);color:#fff;background:linear-gradient(#ffa94d,#f76707);box-shadow:0 6px 0 #a63f00,0 10px 22px rgba(0,0,0,.25)}
 .btn:focus-visible{outline:5px solid #ffe066;outline-offset:4px}
-/* Sông */
+/* Sông Biển Nhiệt Đới Ultra-HD */
 #song{position:fixed;left:0;right:0;top:0;height:31vh;overflow:hidden;
-  background:linear-gradient(#7dd3fc 0,#e0f2fe 28%,#0ea5e9 29%,#0284c7 68%,#0369a1 100%)}
-#song .song-ve{position:absolute;top:29%;bottom:0;left:-140px;right:-140px;background:repeating-linear-gradient(102deg,rgba(255,255,255,.22) 0 16px,transparent 16px 68px);animation:troi 2.6s linear infinite;will-change:transform}
-.thuyen::before{content:"";position:absolute;left:-32%;bottom:6%;width:52%;height:18%;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.78));pointer-events:none}
+  background:radial-gradient(circle at 84% 14%,#fef9c3 0 6%,rgba(254,240,138,.45) 14%,transparent 28%),linear-gradient(180deg,#38bdf8 0,#bae6fd 26%,#06b6d4 27%,#0284c7 62%,#075985 100%)}
+#song::before{content:"";position:absolute;left:8%;top:5%;width:14%;height:14%;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:18vw 2vh 0 -2px rgba(255,255,255,.65),46vw -1vh 0 2px rgba(255,255,255,.55);pointer-events:none}
+#song .song-ve{position:absolute;top:27%;bottom:0;left:-140px;right:-140px;background:repeating-linear-gradient(104deg,rgba(255,255,255,.28) 0 14px,transparent 14px 58px,rgba(186,230,253,.22) 58px 66px,transparent 66px 112px);animation:troi 2.4s linear infinite;will-change:transform}
+.thuyen::before{content:"";position:absolute;left:-38%;bottom:4%;width:60%;height:22%;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.88));pointer-events:none}
 @keyframes troi{to{transform:translate3d(-140px,0,0)}}
-#song .lan{position:absolute;left:0;right:0;height:33%;border-top:3px dashed rgba(255,255,255,.35)}
+#song .lan{position:absolute;left:0;right:0;height:33%;border-top:3px dashed rgba(255,255,255,.38)}
 #lan1{top:33%}#lan2{top:66%}
-.thuyen{position:absolute;left:2%;width:clamp(70px,9vw,130px);height:clamp(46px,6vw,84px);transition:left .9s cubic-bezier(.3,1.4,.5,1);transform:translateY(-50%)}
-.thuyen .than{position:absolute;left:0;right:0;bottom:0;height:45%;border-radius:0 0 50% 50%/0 0 100% 100%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
-.thuyen img{position:absolute;left:50%;bottom:32%;width:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:4px solid #fff;object-fit:cover;background:#eee;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.thuyen{position:absolute;left:2%;width:clamp(74px,9.4vw,136px);height:clamp(48px,6.2vw,88px);transition:left .9s cubic-bezier(.3,1.4,.5,1);transform:translateY(-50%)}
+.thuyen .than{position:absolute;left:0;right:0;bottom:0;height:45%;border-radius:0 0 50% 50%/0 0 100% 100%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22)}
+.thuyen img{position:absolute;left:50%;bottom:34%;width:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:4px solid #fde047;object-fit:cover;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .thuyen.lucie .than{background:linear-gradient(#ff8fc7,#d6337f)}
 .thuyen.lucas .than{background:linear-gradient(#74c0fc,#1971c2)}
 #t1{top:50%}#t2{top:83%}
@@ -43,8 +44,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 .garaRow{display:flex;gap:1.5vw;justify-content:center;margin:1vh 0}.garaRow .btn small{display:block;font-size:.6em;font-weight:600}
 .thuyen.nay{animation:nay .6s ease-in-out infinite alternate}
 @keyframes nay{to{transform:translateY(-58%) rotate(-3deg)}}
-#dao{position:absolute;right:0;top:30%;bottom:0;width:11vw;min-width:70px;background:radial-gradient(ellipse 60% 45% at 60% 62%,#ffe8a3 0 92%,transparent 94%)}
-#dao b{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:clamp(11px,1.2vw,18px);color:#a61e4d;text-shadow:0 1px 0 #fff}
+#dao{position:absolute;right:0;top:26%;bottom:0;width:12vw;min-width:78px;background:radial-gradient(ellipse 70% 52% at 62% 66%,#fef08a 0 65%,#fbbf24 66% 92%,transparent 94%)}
+#dao::before{content:"";position:absolute;left:6%;top:2%;width:82%;height:42%;border-radius:999px 999px 0 0;border:5px solid transparent;border-top-color:#f472b6;box-shadow:inset 0 4px 0 #fde047,inset 0 8px 0 #38bdf8;opacity:.82;pointer-events:none}
+#dao b{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:clamp(11px,1.25vw,18px);color:#9d174d;text-shadow:0 2px 0 #fff}
 #dao .cay{position:absolute;left:52%;top:8%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8ce99a,#2b8a3e);box-shadow:-30% 20% 0 -10% #40c057}
 #dao .keo{position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ff6b9a 0 30deg,#fff 30deg 60deg);border:2px solid #fff}
 #dao .k1{left:22%;top:38%}#dao .k2{left:70%;top:46%}

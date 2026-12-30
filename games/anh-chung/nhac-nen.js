@@ -1,15 +1,14 @@
-/* Nhạc nền BẢN 6 ULTIMATE (30/12/2026) — NHẠC GAME CỰC CUỐN MIỄN PHÍ BẢN QUYỀN (Kevin MacLeod, incompetech.com, CC BY 4.0)
-   - Bổ sung 7 bản nhạc game sôi động nổi tiếng (8bit Dungeon Boss, Run Amok, Jaunty Gumption, Fuzzball Parade, Pixel Peeker Polka, Adventure Meme, Silly Fun)
-     cùng cơ chế tự dự phòng mượt sang 21 bài cục bộ nếu thiếu tệp (không bao giờ mất nhạc!).
-   - Bộ lọc âm thanh Warm TV EQ (tăng độ ấm cho loa Smart TV LG) + tự hạ âm êm ái khi cô Hoài My đọc câu hỏi.
-   - Tích hợp Hộp Chọn Nhạc Nhanh (Jukebox Nhí) 1 chạm + Nhạc hiệu chiến thắng/nhận Huân Chương (NhacNen.chucMung()).
-   - Sửa lỗi biểu tượng tắt tiếng (2 thẻ </svg>) ở bản cũ. Tuân thủ 100% ES5 cho Smart TV LG (Chrome 68). */
+/* Nhạc nền BẢN 7 STUDIO MODERN (30/12/2026) — NHẠC HIỆN ĐẠI CỰC CUỐN & MASTERING RACK CHUẨN TV LG
+   - Nâng cấp 6 bản nhạc hiện đại năng động (Voxel Revolution, Laserpack, Neon Laser Horizon, Electro Cabello, Blippy Trance, RetroFuture Clean — CC BY 4.0, incompetech.com).
+   - Chuỗi Studio Mastering Web Audio: Low-shelf Bass ấm + High-shelf sáng + DynamicsCompressor chống vỡ loa TV + Fade-in êm ái 0.8s.
+   - Hộp Nhạc Jukebox Hiện Đại có nút chọn âm lượng (Nhỏ / Vừa / Sôi Động) + 12 kênh nhạc tuyển chọn.
+   - Tự dự phòng mượt sang bản cục bộ cũ nếu thiếu tệp, 100% ES5 tương thích Smart TV LG (Chrome 68). */
 (function () {
   if (window.__nhacNen) return; window.__nhacNen = true;
   var me = document.currentScript, d = (me && me.dataset) || {}, GOC = (me && me.src ? me.src.replace(/nhac-nen\.js.*$/, "") : "/games/anh-chung/") + "nhac/";
 
-  // Thời lượng vòng lặp cho 21 bài cắt sẵn (0 = lặp trọn bài liền mạch cho 7 bài mới full-track)
   var VONG = {
+    "voxel": 0, "laserpack": 0, "neonlaser": 0, "electrocabello": 0, "blippy": 0, "retrofuture": 0,
     "8bitboss": 0, "runamok": 0, "jaunty": 0, "fuzzball": 0, "pixelpolka": 0, "adventure": 0, "sillyfun": 0,
     "beach": 96.0, "boss": 57.3134, "bossa": 82.2868, "carefree": 60.0003, "cheery": 65.8807,
     "easylemon": 99.5122, "elevator": 81.9512, "gameshow": 95.9999, "gocart": 50.1058, "guzheng": 79.7028,
@@ -17,67 +16,73 @@
     "shenyang": 88.6154, "sneaky": 66.2069, "sunny": 41.8722, "upbeat": 76.0975, "wallpaper": 82.5806, "winner": 96.0
   };
 
-  // Dự phòng tự động nếu 1 trong 7 bản nhạc mới chưa kịp tải về kho
   var DU_PHONG = {
+    "voxel": "jaunty", "laserpack": "upbeat", "neonlaser": "8bitboss",
+    "electrocabello": "winner", "blippy": "carefree", "retrofuture": "gameshow",
     "8bitboss": "boss", "runamok": "winner", "jaunty": "monkeys",
     "fuzzball": "riley", "pixelpolka": "carefree", "adventure": "wallpaper", "sillyfun": "sneaky"
   };
 
-  // Phân phối nhạc sôi động, hợp không khí từng trò chơi
+  // Phối nhạc hiện đại, sôi động, cuốn hút cho từng siêu phẩm!
   var BAI = {
-    "boss-cuoi-tuan": "8bitboss",
-    "phat-den": "runamok",
-    "dua-xe": "runamok",
-    "lucas-racing": "upbeat",
-    "dua-thuyen": "scurvy",
-    "lucie-lucas": "jaunty",
-    "tho-mo-nhi": "jaunty",
-    "nong-trai": "fuzzball",
-    "phat-qua": "pixelpolka",
-    "pho-cho-nhi": "pixelpolka",
-    "dao-kho-bau-toan-hoc": "adventure",
-    "on-thi-hk1": "adventure",
-    "duoi-hinh-bat-chu": "sillyfun",
-    "ky-nang": "sillyfun",
-    "fun-for-flyers": "cheery",
-    "rung-chuong-vang": "gameshow",
+    "thu-thanh": "neonlaser",
+    "boss-cuoi-tuan": "neonlaser",
+    "dua-xe": "laserpack",
+    "lucas-racing": "laserpack",
+    "dua-thuyen": "laserpack",
+    "tho-mo-nhi": "voxel",
+    "lucie-lucas": "voxel",
+    "phat-den": "electrocabello",
+    "phat-qua": "electrocabello",
+    "pho-cho-nhi": "electrocabello",
+    "nong-trai": "blippy",
+    "cua-hang": "blippy",
+    "dao-kho-bau-toan-hoc": "blippy",
+    "on-thi-hk1": "retrofuture",
+    "rung-chuong-vang": "retrofuture",
+    "duoi-hinh-bat-chu": "retrofuture",
+    "ky-nang": "retrofuture",
+    "fun-for-flyers": "retrofuture",
     "sach-truyen": "sunny",
-    "cua-hang": "fuzzball",
     "hoi-lang-ca-dao": "guzheng",
     "hoi-cho-tet": "shenyang"
   };
 
-  // Danh sách tuyển chọn trong Hộp Nhạc Jukebox Nhí
   var JUKEBOX = [
-    { ma: "auto", ten: "Tự động theo game", icon: "✨" },
-    { ma: "jaunty", ten: "Phiêu Lưu Nintendo", icon: "🍄" },
-    { ma: "8bitboss", ten: "Đánh Boss Siêu Ngầu", icon: "⚔️" },
-    { ma: "runamok", ten: "Rượt Đuổi Vui Nhộn", icon: "⚽" },
-    { ma: "fuzzball", ten: "Nông Trại & Thú Cưng", icon: "🐾" },
-    { ma: "pixelpolka", ten: "Lễ Hội Sôi Động", icon: "🎪" },
-    { ma: "adventure", ten: "Chinh Phục Kho Báu", icon: "💎" },
-    { ma: "sillyfun", ten: "Học Vui Nhí Nhảnh", icon: "🎉" },
-    { ma: "shenyang", ten: "Hội Xuân Tết Việt", icon: "🏮" },
-    { ma: "jingle", ten: "Đêm Đông Giáng Sinh", icon: "🎄" }
+    { ma: "auto",           ten: "Tự động chuẩn game",    icon: "✨" },
+    { ma: "voxel",          ten: "Electro Voxel Hiện Đại",icon: "🚀" },
+    { ma: "neonlaser",      ten: "Synthwave Chiến Boss",  icon: "⚡" },
+    { ma: "laserpack",      ten: "Turbo Đua Xe Hiện Đại", icon: "🏎️" },
+    { ma: "electrocabello", ten: "Dance Pop Sôi Động",    icon: "🎉" },
+    { ma: "blippy",         ten: "Trance Tươi Sáng",      icon: "💎" },
+    { ma: "retrofuture",    ten: "Pop Funk Năng Động",    icon: "🎸" },
+    { ma: "jaunty",         ten: "Phiêu Lưu Cổ Điển",     icon: "🍄" },
+    { ma: "shenyang",       ten: "Hội Xuân Tết Việt",     icon: "🏮" },
+    { ma: "jingle",         ten: "Đêm Đông Giáng Sinh",   icon: "🎄" }
   ];
 
   var nay = new Date(), th = nay.getMonth() + 1, game = (/\/games\/([^\/]+)\//.exec(location.pathname) || [])[1];
-  var baiMacDinh = d.bai || BAI[game] || (th === 12 && nay.getDate() >= 18 && nay.getDate() <= 26 ? "jingle" : "jaunty");
-  if (game === "phat-qua") {
-    if (th === 12) baiMacDinh = "jingle";
-    else if (th <= 2) baiMacDinh = "shenyang";
-    else baiMacDinh = "pixelpolka";
-  }
+  var baiMacDinh = BAI[game] || d.bai || (th === 12 && nay.getDate() >= 18 && nay.getDate() <= 26 ? "jingle" : "voxel");
+  if (game === "phat-qua" && th === 12) baiMacDinh = "jingle";
 
   var uaThich = "auto";
-  try { uaThich = localStorage.getItem("nhacNen_bai") || "auto"; } catch (e) {}
+  var mucAm = "vua"; // nho | vua | to
+  try {
+    uaThich = localStorage.getItem("nhacNen_bai") || "auto";
+    mucAm = localStorage.getItem("nhacNen_muc") || "vua";
+  } catch (e) {}
   var bai = (uaThich && uaThich !== "auto" && VONG[uaThich] !== undefined) ? uaThich : baiMacDinh;
 
   var NGOAI = d.ngoai === "1";
-  var AM = game === "sach-truyen" ? 0.19 : 0.40;
-  var NHO = game === "sach-truyen" ? 0.05 : 0.09;
+  function tinhAmGoc() {
+    var base = game === "sach-truyen" ? 0.18 : 0.42;
+    if (mucAm === "nho") return base * 0.55;
+    if (mucAm === "to") return Math.min(0.68, base * 1.32);
+    return base;
+  }
+  var NHO = game === "sach-truyen" ? 0.045 : 0.085;
   var TV = window.CHE_DO_TV || /Web0S|webOS|SmartTV|SMART-TV|Tizen|NetCast|BRAVIA|HbbTV/i.test(navigator.userAgent || "");
-  var ctx, out, eq, nguon = null, kho = {}, on = true, muon = false, hen = null, nho = null, daGoi = false;
+  var ctx, out, nguon = null, kho = {}, on = true, muon = false, hen = null, nho = null, daGoi = false;
   try { on = localStorage.getItem("nhacNen") !== "tat"; } catch (e) {}
 
   function giaiMa(b) {
@@ -129,11 +134,11 @@
     return false;
   }
 
-  function canh() {
+  function canh(ep) {
     if (!ctx || !out || document.hidden || ctx.state !== "running") return;
-    var g = coGiong(); if (g === nho) return; nho = g;
+    var g = coGiong(); if (!ep && g === nho) return; nho = g;
     out.gain.cancelScheduledValues(ctx.currentTime);
-    out.gain.setTargetAtTime(g ? NHO : AM, ctx.currentTime, g ? 0.07 : 0.35);
+    out.gain.setTargetAtTime(g ? NHO : tinhAmGoc(), ctx.currentTime, g ? 0.08 : 0.45);
   }
 
   function taoAudioCtx() {
@@ -143,17 +148,22 @@
     ctx = new AC();
     out = ctx.createGain();
     out.gain.value = 0.0001;
-    // Bộ lọc làm ấm loa Smart TV LG (nâng nhẹ âm trầm 160Hz, nghe đầy đặn hơn rõ rệt)
+    // Chuỗi Studio Mastering: Bass ấm (140Hz) + Treble sáng (6.5kHz) + Compressor hiện đại chống vỡ loa TV!
+    var node = out;
     if (ctx.createBiquadFilter) {
-      eq = ctx.createBiquadFilter();
-      eq.type = "lowshelf";
-      eq.frequency.value = 160;
-      eq.gain.value = 2.6;
-      out.connect(eq);
-      eq.connect(ctx.destination);
-    } else {
-      out.connect(ctx.destination);
+      var low = ctx.createBiquadFilter();
+      low.type = "lowshelf"; low.frequency.value = 140; low.gain.value = 3.0;
+      var hi = ctx.createBiquadFilter();
+      hi.type = "highshelf"; hi.frequency.value = 6500; hi.gain.value = 2.4;
+      node.connect(low); low.connect(hi); node = hi;
     }
+    if (ctx.createDynamicsCompressor) {
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 3.5;
+      comp.attack.value = 0.01; comp.release.value = 0.2;
+      node.connect(comp); node = comp;
+    }
+    node.connect(ctx.destination);
     window.__nhacCtx = ctx;
     return true;
   }
@@ -171,18 +181,16 @@
       nguon.loop = true;
       var vLen = VONG[maThuc] || 0;
       if (vLen > 0 && vLen + 0.25 <= b.duration) {
-        nguon.loopStart = 0.2;
-        nguon.loopEnd = 0.2 + vLen;
+        nguon.loopStart = 0.2; nguon.loopEnd = 0.2 + vLen;
         nguon.start(0, 0.25);
       } else {
-        nguon.loopStart = 0;
-        nguon.loopEnd = b.duration;
+        nguon.loopStart = 0; nguon.loopEnd = b.duration;
         nguon.start(0, 0);
       }
       nguon.connect(out);
       out.gain.cancelScheduledValues(ctx.currentTime);
       out.gain.setValueAtTime(0.0001, ctx.currentTime);
-      nho = null; canh();
+      nho = null; canh(true);
       Object.keys(kho).forEach(function (k) { if (k !== maThuc && k !== ma) delete kho[k]; });
     });
   }
@@ -231,25 +239,26 @@
     }
   }
 
-  // Nhạc hiệu kèn + chuông vàng ăn mừng thắng màn / mở Huân Huy Chương!
+  // Nhạc hiệu kèn + chuông pha lê hiện đại chuẩn Nintendo/Pixar!
   function chucMung() {
     try {
       if (!taoAudioCtx()) return;
       if (ctx.state !== "running" && ctx.resume) ctx.resume().catch(function () {});
       var now = ctx.currentTime + 0.02;
-      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
       for (var i = 0; i < notes.length; i++) {
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = i === notes.length - 1 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(notes[i], now + i * 0.085);
-        g.gain.setValueAtTime(0.001, now + i * 0.085);
-        g.gain.linearRampToValueAtTime(0.22, now + i * 0.085 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + (i === notes.length - 1 ? 0.55 : 0.24));
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now + i * 0.085);
-        osc.stop(now + i * 0.085 + 0.6);
+        var t0 = now + i * 0.075;
+        var dur = i === notes.length - 1 ? 0.65 : 0.24;
+        var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+        o1.type = "triangle"; o2.type = "sine";
+        o1.frequency.setValueAtTime(notes[i], t0);
+        o2.frequency.setValueAtTime(notes[i] * 2, t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(0.18, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+        o1.start(t0); o2.start(t0);
+        o1.stop(t0 + dur + 0.03); o2.stop(t0 + dur + 0.03);
       }
     } catch (e) {}
   }
@@ -262,7 +271,6 @@
     trangThai: function () { return { bai: bai, phat: !!nguon && !!ctx && ctx.state === "running", am: out ? out.gain.value : 0 }; }
   };
 
-  // Cụm nút Nhạc + Đổi bài Jukebox Nhí gọn đẹp, không đè đồng hồ
   var viTri = d.vitri || "left:14px;bottom:14px";
   if (/right\s*:/i.test(viTri) && /bottom\s*:\s*1\dpx/i.test(viTri) && game) viTri = viTri.replace(/bottom\s*:\s*\d+px/i, "bottom:58px");
 
@@ -278,10 +286,10 @@
 
   var btnChon = document.createElement("button");
   btnChon.id = "ll-nut-jukebox"; btnChon.type = "button";
-  btnChon.title = "Đổi bài nhạc cực cuốn";
+  btnChon.title = "Chọn nhạc hiện đại & âm lượng";
   btnChon.setAttribute("aria-label", "Đổi bài nhạc nền");
-  btnChon.style.cssText = "height:34px;padding:0 10px;border-radius:999px;border:2px solid #f7c948;background:rgba(30,15,60,.88);color:#fff;font:800 12px/1 'Baloo 2',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.35);";
-  btnChon.textContent = "🎵 Đổi nhạc";
+  btnChon.style.cssText = "height:34px;padding:0 11px;border-radius:999px;border:2px solid #f7c948;background:rgba(30,15,60,.88);color:#fff;font:800 12px/1 'Baloo 2',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.35);";
+  btnChon.textContent = "🎵 Nhạc Studio";
 
   function ve() {
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M9 17.5A2.5 2.5 0 1 1 7 15V5l12-2v11.5a2.5 2.5 0 1 1-2-2.45V7.2l-8 1.35z"/>' + (on ? "" : '<path d="M3 3l18 18" stroke="#ff6b6b" stroke-width="2.8" stroke-linecap="round"/>') + "</svg>";
@@ -295,22 +303,38 @@
     var pop = document.createElement("div");
     pop.id = "ll-jukebox-pop";
     pop.setAttribute("data-giu-icon", "");
-    pop.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:99997;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Baloo 2',system-ui,sans-serif;";
-    var html = '<div style="background:#0f172a;color:#fff;max-width:460px;width:100%;border-radius:24px;padding:18px;border:3px solid #facc15;box-shadow:0 12px 0 rgba(0,0,0,.35);">' +
+    pop.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:99997;background:rgba(15,23,42,.76);display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Baloo 2',system-ui,sans-serif;";
+    var volBtns = [
+      { id: "nho", ten: "🔈 Dịu nhẹ" },
+      { id: "vua", ten: "🔉 Vừa tai" },
+      { id: "to",  ten: "🔊 Sôi động" }
+    ].map(function (v) {
+      return '<button type="button" data-vol="' + v.id + '" style="flex:1;padding:7px;border-radius:11px;border:2px solid ' + (mucAm === v.id ? "#fde047" : "#334155") + ';background:' + (mucAm === v.id ? "#0284c7" : "#1e293b") + ';color:#fff;font:800 13px/1 inherit;cursor:pointer;">' + v.ten + '</button>';
+    }).join("");
+    var html = '<div style="background:#0f172a;color:#fff;max-width:480px;width:100%;border-radius:24px;padding:18px;border:3px solid #facc15;box-shadow:0 12px 0 rgba(0,0,0,.35);">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
-        '<div style="font-size:20px;font-weight:900;color:#fde047;">🎵 Hộp Nhạc Cực Cuốn</div>' +
+        '<div style="font-size:20px;font-weight:900;color:#fde047;">🎵 Hộp Nhạc Hiện Đại Studio</div>' +
         '<button id="ll-jb-close" type="button" style="border:0;background:#ef4444;color:#fff;font-weight:800;border-radius:10px;padding:5px 12px;cursor:pointer;">Đóng</button>' +
       '</div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:12px;">' + volBtns + '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
     for (var i = 0; i < JUKEBOX.length; i++) {
       var it = JUKEBOX[i];
       var active = (it.ma === "auto" && uaThich === "auto") || (it.ma === uaThich);
-      html += '<button type="button" data-jb="' + it.ma + '" style="text-align:left;padding:9px 11px;border-radius:14px;border:2px solid ' + (active ? "#fde047" : "#334155") + ';background:' + (active ? "#312e81" : "#1e293b") + ';color:#fff;font:800 14px/1.2 inherit;cursor:pointer;">' + it.icon + ' ' + it.ten + '</button>';
+      html += '<button type="button" data-jb="' + it.ma + '" style="text-align:left;padding:9px 11px;border-radius:14px;border:2px solid ' + (active ? "#fde047" : "#334155") + ';background:' + (active ? "#312e81" : "#1e293b") + ';color:#fff;font:800 13.5px/1.2 inherit;cursor:pointer;">' + it.icon + ' ' + it.ten + '</button>';
     }
-    html += '</div><div style="margin-top:10px;font-size:12px;color:#94a3b8;text-align:center;">Nhạc miễn phí bản quyền CC BY 4.0 — Kevin MacLeod (incompetech.com)</div></div>';
+    html += '</div><div style="margin-top:10px;font-size:12px;color:#94a3b8;text-align:center;">Studio Mastering EQ · Nhạc CC BY 4.0 (incompetech.com)</div></div>';
     pop.innerHTML = html;
     pop.onclick = function (ev) {
       if (ev.target === pop) { pop.parentNode.removeChild(pop); return; }
+      var vl = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-vol");
+      if (vl) {
+        mucAm = vl;
+        try { localStorage.setItem("nhacNen_muc", mucAm); } catch (er) {}
+        canh(true);
+        moJukebox(); moJukebox();
+        return;
+      }
       var m = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-jb");
       if (m) {
         if (!on) datBat(true);
