@@ -378,7 +378,7 @@
     try {
       if (root.HoiDap && root.HoiDap.tieng) root.HoiDap.tieng("len-cap");
       if (root.HoiDap && root.HoiDap.noi) {
-        root.HoiDap.noi((b === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " kích hoạt Hợp Thể Song Thần Thú: " + ht.ten + "!");
+        root.HoiDap.noi((b === "lucas" ? "Em Tường Minh" : "Chị Tường San") + " kích hoạt Hợp Thể Song Thần Thú!");
       }
     } catch (e) {}
     return { ok: true, ten: ht.ten, mau1: ht.mau1, mau2: ht.mau2, mult: ht.mult, laSong: ht.laSong, laSieu: ht.laSieu };
@@ -1341,6 +1341,8 @@
       el.id = "ll-lv-badge-game";
       el.setAttribute("data-giu-icon", "");
       document.body.appendChild(el);
+      // chỉ chào vài giây rồi ẩn, để không che đáp án và nút bấm
+      el.style.transition = "opacity .6s"; setTimeout(function () { el.style.opacity = "0"; }, 5000);
     }
     el.innerHTML = veHtml(info.lv, info.cap, 36) +
       '<div><div style="color:#fde047;">' + info.lv.ten + ' · Lv.' + info.cap + (info.lvPhu ? (" + " + info.lvPhu.ten.split(" ")[0]) : "") + '</div>' +

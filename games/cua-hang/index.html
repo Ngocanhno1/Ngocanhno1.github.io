@@ -20,7 +20,7 @@
   :root { --ink: #2b2140; --muted: #6b6288; --pink: #ff6fae; --blue: #3fa9f5; --gold: #f59f00; --focus: #ffb703; --main: var(--pink); --mainDark: #d63a83; }
   body.lucas { --main: var(--blue); --mainDark: #1f7fc8; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Baloo 2", "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+  body { margin: 0; font-family: "Baloo 2", "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh; min-height: 100dvh;
          background: radial-gradient(circle at 15% 10%, #fff7c2 0, transparent 40%), radial-gradient(circle at 90% 20%, #ffd9ec 0, transparent 40%),
                      linear-gradient(170deg, #fff1b8 0%, #ffe3f1 55%, #dff1ff 100%) fixed;
          padding: 18px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); overflow-x: hidden; }
@@ -158,6 +158,7 @@ let S = ViSao.dongBo();
 let AC = null;
 function tieng(notes, dur = .13, kieu = "triangle") {
   try {
+    if (window.Tieng) { Tieng.phat(notes.length > 3 ? "nhieu-xu" : notes.length > 1 && notes[1] > notes[0] ? "dung" : notes.length > 1 ? "sai" : "bam"); return; }
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== "running") AC.resume();
     let t = AC.currentTime;
     notes.forEach(f => { const o = AC.createOscillator(), g = AC.createGain(); o.type = kieu; o.frequency.value = f;

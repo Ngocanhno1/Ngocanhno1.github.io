@@ -35,6 +35,34 @@
   })();
   if (window.__tuongThich.khung) return;
 
+  // ---------- 0b. iPhone / iPad / điện thoại ----------
+  (function () {
+    var ua = navigator.userAgent || "", IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var cham = IOS || /Android.*Mobile/.test(ua); if (!cham) return;
+    var H = document.documentElement; H.classList.add("dien-thoai"); if (IOS) H.classList.add("ios");
+    // gạt nút im lặng trên iPhone vẫn nghe được nhạc và tiếng động (Safari 17+)
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    var st = document.createElement("style");
+    st.textContent = "html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,[role=button],canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,canvas,img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}";
+    (document.head || H).appendChild(st);
+    // Điện thoại nằm ngang chỉ cao khoảng 340 điểm: thu nhỏ cả trang cho đủ chỗ, thay vì phải cuộn giữa lúc chơi
+    var ngan = Math.min(screen.width, screen.height), dai = Math.max(screen.width, screen.height), goc = null;
+    if (ngan > 500 || window.parent !== window) return;
+    function ngang() { return window.matchMedia ? matchMedia("(orientation:landscape)").matches : Math.abs(window.orientation || 0) === 90; }
+    function dat() {
+      var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+      if (goc === null) goc = m.getAttribute("content") || "width=device-width,initial-scale=1";
+      var fit = /viewport-fit=cover/.test(goc) ? ",viewport-fit=cover" : "";
+      var moi = ngang() ? "width=" + Math.round(dai * 440 / Math.max(300, ngan - 50)) + fit : goc;
+      if (m.getAttribute("content") !== moi) m.setAttribute("content", moi);
+    }
+    var ob = window.MutationObserver && new MutationObserver(function () { if (goc === null) dat(); else ob.disconnect(); });
+    if (ob) ob.observe(H, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", dat);
+    window.addEventListener("orientationchange", function () { dat(); setTimeout(dat, 250); });
+    if (window.matchMedia) { var mq = matchMedia("(orientation:landscape)"); if (mq.addListener) mq.addListener(dat); }
+  })();
+
   // ---------- 1. Hàm JavaScript còn thiếu ----------
   if (!Object.fromEntries) Object.fromEntries = function (ds) { var o = {}; Array.from(ds).forEach(function (x) { o[x[0]] = x[1]; }); return o; };
   function them(P, ten, ham) { if (!P[ten]) Object.defineProperty(P, ten, { value: ham, configurable: true, writable: true }); }

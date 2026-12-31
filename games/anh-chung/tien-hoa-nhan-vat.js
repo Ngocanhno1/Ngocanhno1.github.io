@@ -528,7 +528,7 @@
   function ganNutTrangChu() {
     var bar = document.getElementById("ll-dai-nhiem-vu");
     if (!bar || document.getElementById("ll-btn-tienhoa-nv")) return;
-    var span = bar.querySelector("span:last-child") || bar;
+    var span = document.getElementById("ll-nv-nut") || bar.querySelector("span:last-child") || bar;
     var info = thongTin(BE_CUR);
     var btn = document.createElement("button");
     btn.id = "ll-btn-tienhoa-nv";

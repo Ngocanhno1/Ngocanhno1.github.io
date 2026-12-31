@@ -1,6 +1,6 @@
 import subprocess,glob,os,re,json,numpy as np
 O='/home/claude/facebookincubator/meta-open-sound/corpora/oculus-audio-pack/ogg/'
-A='/tmp/am/r8/'
+A='/tmp/r8/'
 C=glob.glob('/home/claude/zuujis-cc0/opengameart-sound-effect/150-combat-sound-effects/**/*.wav',recursive=True)
 c=lambda n:[f for f in C if os.path.basename(f).startswith(n)][0]
 B=A+'basic-sound-effects/'; F=A+'baby-animals-sounds-pack/baby-animals_0/'; V=A+'various-sound-effects/sounds_8/'; D=A+'52-cc0-drums-and-synths/52_cc0_drums_and_synths_/'
@@ -83,9 +83,18 @@ S={
  'tuoi':lambda:mo(cat(doc('WATRPlmb_FaucetWaterRun_LOOP_01'),2,3.7),.7,.15),
  'gieo':lambda:mo(tron((cat(doc('FEETHmn_ShoeDirtWalk_OS_01'),0,.5),0,1),(cat(doc('VEGELeaf_MovementThroughBushes_OS_02'),0,.5),.12,.6)),.2),
  'thu-hoach':lambda:mo(tron((cat(doc('VEGELeaf_MovementThroughBushes_OS_03'),0,.5),0,.9),(doc(A+'pop-sounds/pop1.ogg'),.22,1),(cat(doc('UIAlert_MusicTone_OS_03'),0,.9),.26,.6)),.4),
+ 'nuoc':lambda:mo(cat(doc(B+'splash1_0.mp3'),0,1.2),.4),
+ 'dao':lambda:mo(tron((cat(doc('FEETHmn_ShoeDirtLand_OS_01'),0,.35),0,1),(cat(doc('FGHTImpt_PunchRegular_OS_02',.8),0,.2),0,.4)),.12),
+ 'vo-da':lambda:mo(tron((cat(doc('GLASBrk_GlassBottleBreak_OS_01',.55),0,.7),0,.5),(cat(doc('FEETHmn_ShoeDirtLand_OS_01',.8),0,.5),0,1)),.3),
+ 'vo-kinh':lambda:mo(cat(doc('GLASBrk_GlassBottleBreak_OS_01'),0,1.1),.5),
+ 'mo-cua':lambda:mo(cat(doc('DOORWood_FrontDoorOpen_OS_01'),0,1.6),.4),
+ 'cheo':lambda:mo(cat(doc('BOATRow_RowboatOarRowing_OS_02'),0,1.3),.4),
+ 'chuong':lambda:mo(tron((doc(B+'bell2_0.mp3',.62),0,1),(doc(B+'bell2_0.mp3',.31),0,.5)),1.2),
+ 'tung':lambda:mo(tron((doc(B+'tom1_0.mp3',.8),0,1),(doc(D+'kick2.ogg'),0,.5)),.2),
+ 'dong-co':lambda:cat(doc('VEHCar_CarEngineHigh_LOOP_01'),0,4),
 }
 import warnings
-LON={'bam':-27,'mo-hoi':-25,'la':-25,'giay':-24,'buoc-lat':-24,'roi-tuyet':-25,'reo':-21,'reo-to':-20,'thang':-20,'phao-1':-21,'phao-2':-21,'phao-3':-21,'tuoi':-27,'coi':-26,'coi-het':-26,'ong':-27,'chuong-xe':-25,'sam':-23,'trong-lan':-21}
+LON={'dong-co':-22,'dao':-26,'chuong':-20,'vo-da':-24,'cheo':-25,'mo-cua':-24,'bam':-27,'mo-hoi':-25,'la':-25,'giay':-24,'buoc-lat':-24,'roi-tuyet':-25,'reo':-21,'reo-to':-20,'thang':-20,'phao-1':-21,'phao-2':-21,'phao-3':-21,'tuoi':-27,'coi':-26,'coi-het':-26,'ong':-27,'chuong-xe':-25,'sam':-23,'trong-lan':-21}
 for k,f in S.items():
     x=np.asarray(f(),np.float32)
     if k.startswith(('phao','sut','sam','lua','set','trung-don','trong')): x=.6*x+1.6*loc(x,160,9000)   # loa TV không phát được tiếng trầm

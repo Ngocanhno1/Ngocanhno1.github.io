@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Baloo 2",system-ui,sans-serif;color:#2b2340;background:#fff6e5}
 body{background:#ffe9c4 url(anh/pho-cho-nhi-bia.webp) center/cover fixed}
-.scr{display:none;min-height:100vh;padding:18px 3vw 90px}
+.scr{display:none;min-height:100vh;min-height:100dvh;padding:18px 3vw 90px}
 .scr.on{display:block}
 .panel{background:rgba(255,255,255,.93);border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:16px 20px;max-width:1200px;margin:0 auto 14px}
 h1{font-size:clamp(30px,5vw,58px);margin:0;color:#d90479;text-shadow:0 3px 0 #fff}
@@ -179,9 +179,10 @@ function nhatKy(c, s, q, ok) {
 // ---------- âm thanh & giọng ----------
 let AC = null;
 function tone(f, d = .12, t = "triangle", v = .15, w = 0) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); o.type = t; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); const s = AC.currentTime + w; o.start(s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.stop(s + d + .02); } catch (e) {} }
-const sDung = () => { tone(660); tone(880, .12, "triangle", .15, .1); tone(1320, .2, "triangle", .12, .2); };
-const sSai = () => { tone(220, .25, "sawtooth", .08); };
-const sXu = () => { [988, 1319, 1568].forEach((f, i) => tone(f, .1, "square", .05, i * .07)); };
+// 31/12/2026: tiếng động thu thật
+const Tg = (k, o) => window.Tieng && Tieng.phat(k, o);
+const sDung = () => Tg("dung"), sSai = () => Tg("sai"), sXu = () => Tg("nhieu-xu");
+addEventListener("load", () => window.Tieng && Tieng.nap(["dung", "sai", "nhieu-xu", "thang", "bam"]));
 function noi(t, en) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = en ? "en-US" : "vi-VN"; u.rate = be === "lucas" ? .9 : 1; speechSynthesis.speak(u); } catch (e) {} }
 
 // ---------- màn hình ----------

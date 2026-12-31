@@ -52,3 +52,7 @@ games/pho-cho-nhi/index.html | tuong-thich.js
 games/rung-chuong-vang/index.html | tuong-thich.js
 games/sach-truyen/index.html | tuong-thich.js
 games/tho-mo-nhi/index.html | tuong-thich.js
+games/anh-chung/nhac-nen.js | window.Tieng
+games/anh-chung/tuong-thich.js | dien-thoai
+games/sach-truyen/index.html | dong-bo.js
+games/sach-truyen/nhac-co-tich.js | NhacNen

@@ -299,7 +299,7 @@
   function ganNutTrangChu() {
     var bar = document.getElementById("ll-dai-nhiem-vu");
     if (!bar || document.getElementById("ll-btn-bome-dk")) return;
-    var span = bar.querySelector("span:last-child") || bar;
+    var span = document.getElementById("ll-nv-nut") || bar.querySelector("span:last-child") || bar;
     var btn = document.createElement("button");
     btn.id = "ll-btn-bome-dk";
     btn.type = "button";

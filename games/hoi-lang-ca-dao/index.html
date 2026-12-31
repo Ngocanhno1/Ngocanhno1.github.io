@@ -16,7 +16,7 @@
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; overflow:hidden; font-family:'Baloo 2',system-ui,sans-serif; color:#fff;
     background:radial-gradient(circle at 50% 30%,#2b1d5c 0,#0b1430 70%); }
-  #c3d { position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; }
+  #c3d { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; display:block; z-index:0; }
   button { font-family:inherit; cursor:pointer; }
   button:focus { outline:4px solid #fff59d; outline-offset:3px; } button:focus:not(:focus-visible) { outline:none; }
   .screen { position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center; padding:2vh 2vw; }
@@ -146,6 +146,9 @@
   @keyframes shake { 20%,60% { transform:translateX(-8px); } 40%,80% { transform:translateX(8px); } }
   @media (max-width:640px) { .answers { gap:10px; } .answers.has-long { grid-template-columns:1fr; } .ans { padding:8px 10px; } .letter { width:34px; height:34px; font-size:18px; } :root { --pic:42vw; } }
   @media (max-height:640px) { :root { --pic:min(24vh,220px); } .question { margin:8px 0; } }
+
+/* điện thoại nằm ngang: tranh nhỏ lại để thấy đủ câu hỏi và 4 đáp án */
+@media (orientation:landscape) and (max-height:520px){:root{--pic:92px}.panel{padding:6px 14px 8px}.frame{padding:8px 10px 4px!important}.question{margin:4px 0!important;font-size:20px!important;line-height:1.25!important}.answers{gap:7px!important}.answers.has-long{grid-template-columns:1fr 1fr!important}.ans{padding:5px 10px!important;font-size:17px!important;min-height:42px!important}.letter{width:28px!important;height:28px!important;font-size:15px!important}}
 
 /* TV: khung tranh thấp lại để câu hỏi dài vẫn thấy đủ 4 đáp án */
 .tv-nhe .panel{padding:8px 18px 10px;max-height:100vh}
@@ -365,6 +368,11 @@ const Sound = (() => {
     fanfare: () => run(t=>{ [0,0.2,0.4,0.6].forEach((d,i)=>drum(t+d,i===3?1.2:0.8)); rim(t+0.75); [523,659,784,1047,784,1047].forEach((f,i)=>tone(t+0.9+i*0.16,f,0.5)); })
   };
 })();
+addEventListener("load", () => {   // 31/12/2026: trống hội, chiêng thu thật
+  if (!window.Tieng) return; const T = (k, o) => { if (!Sound.muted) Tieng.phat(k, o); };
+  Tieng.nap(["bam", "tung", "trong-lan", "dung", "sai", "lap-lanh", "thang", "reo-to"]);
+  Object.assign(Sound, { click: () => T("bam"), drumHit: () => { T("tung"); T("chuong", { to: 0.25 }); }, correct: () => { T("trong-lan"); T("dung", { sau: 0.1 }); }, wrong: () => T("sai"), help: () => T("lap-lanh", { to: 0.7 }), fanfare: () => { T("trong-lan"); T("thang", { sau: 0.6 }); T("reo-to", { sau: 1 }); } });
+});
 
 /* =====================================================================
    GIỌNG ĐỌC TIẾNG VIỆT - speechSynthesis

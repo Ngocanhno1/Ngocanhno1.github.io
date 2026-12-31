@@ -119,6 +119,7 @@
   @keyframes puff { to { transform: translateX(-10px) scale(1.2); opacity: .4; } }
   @keyframes jump { 0% { transform: translateY(0); } 45% { transform: translateY(-160px) rotate(-12deg); } 100% { transform: translateY(0); } }
 
+  @media (max-width: 520px) { .lvTop { padding-left: 56px !important; gap: 6px !important; } .lvTop h1 { font-size: 20px !important; width: 100%; margin: 4px 0 !important; } .lvTop .btn { font-size: 14px !important; padding: 7px 11px !important; } }
   .hud { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 10px; flex-wrap: wrap; }
   .hud .group { display: flex; gap: 10px; flex-wrap: wrap; }
   .hud .box { background: #fff; border-radius: 20px; padding: 8px 16px; font-size: 22px; font-weight: bold; box-shadow: 0 4px 0 #bbb; color: #333; }
@@ -214,6 +215,8 @@
     #map { top: calc(52px + env(safe-area-inset-top, 0px)); padding: 3px 10px; zoom: .8; }
     #deco { top: 80px; font-size: 56px; }
     .card { padding: 14px; border-width: 5px; }
+    #startScreen .hint { display: none; } #startScreen { padding-top: 6px; } #startScreen h1 { font-size: 26px !important; margin: 4px 0 !important; }
+    .lucie .heroWrap { width: 110px; height: 108px; } .lucas .heroWrap { width: 140px; height: 80px; margin-top: 20px; margin-bottom: 8px; } .charCard { padding: 8px 14px !important; } .charCard h2 { margin: 2px 0; font-size: 22px; } .charCard p { margin: 2px 0; font-size: 15px; }
     .qtext { font-size: 22px; margin: 8px 0 2px; }
     .opt { font-size: 19px; padding: 10px 8px; }
     .options { gap: 10px; }
@@ -5004,14 +5007,14 @@ function collectFx(c) {
   const box = $("coins").parentElement; box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
   gem ? sfxGem() : sfxCoin();
 }
-function sfxGem() { [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, i * 0.05, 0.35, "sine", 0.09)); tone(4186, 0.22, 0.4, "triangle", 0.04); }
+function sfxGem() { if (window.Tieng) return Tieng.phat("lap-lanh",{to:.7}); [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, i * 0.05, 0.35, "sine", 0.09)); tone(4186, 0.22, 0.4, "triangle", 0.04); }
 
 /* ----- Âm thanh vui ----- */
-function sfxTick(fast) { tone(fast ? 1500 : 1150, 0, 0.05, "square", 0.045); tone(fast ? 1000 : 800, 0.06, 0.04, "square", 0.03); }
+function sfxTick(fast) { if (window.Tieng) return Tieng.phat("bam",{to:.35,toc:fast?1.5:1.2}); tone(fast ? 1500 : 1150, 0, 0.05, "square", 0.045); tone(fast ? 1000 : 800, 0.06, 0.04, "square", 0.03); }
 function sfxAlarm() { tone(880, 0, 0.12, "square", 0.05); tone(660, 0.14, 0.12, "square", 0.05); }
-function sfxSlip()  { sweep(1500, 200, 0.7, "sine", 0.14); setTimeout(sfxThud, 650); }
-function sfxThud()  { tone(90, 0, 0.18, "sine", 0.35); tone(60, 0.02, 0.2, "triangle", 0.15); }
-function sfxBoing() { sweep(180, 620, 0.16, "sine", 0.18); setTimeout(() => sweep(620, 160, 0.25, "sine", 0.15), 160); }
+function sfxSlip()  { if (window.Tieng) return Tieng.phat("vut"); sweep(1500, 200, 0.7, "sine", 0.14); setTimeout(sfxThud, 650); }
+function sfxThud()  { if (window.Tieng) return Tieng.phat("trung-don",{to:.5}); tone(90, 0, 0.18, "sine", 0.35); tone(60, 0.02, 0.2, "triangle", 0.15); }
+function sfxBoing() { if (window.Tieng) return Tieng.phat("nhay"); sweep(180, 620, 0.16, "sine", 0.18); setTimeout(() => sweep(620, 160, 0.25, "sine", 0.15), 160); }
 function sfxGiggle() { for (let i = 0; i < 16; i++) tone(650 + Math.random() * 600, i * 0.12, 0.09, "triangle", 0.11); }
 
 /* ---------- Bản đồ các cửa ải trong level ---------- */
@@ -5342,6 +5345,7 @@ function bell(freq, at, dur, vol) {
   [1, 2.01, 3.02].forEach((h, k) => tone(freq * h, at, dur * (1 - k * 0.25), "sine", vol / (k + 1)));
 }
 function chimeUp(big) {
+  if (window.Tieng) { Tieng.phat(big ? "gioi" : "dung"); return; }              // 31/12/2026: tiếng thu thật
   const notes = big ? [784, 988, 1175, 1568, 1976] : [1047, 1319, 1568];
   notes.forEach((f, i) => bell(f, i * 0.09, 0.7, 0.09));
 }
@@ -5422,11 +5426,11 @@ function sfxFanfare(big) {
 }
 function sfxCorrect() { sfxFanfare(false); }
 
-function sfxWrong()   { tone(260, 0, 0.25, "square", 0.06); tone(200, 0.18, 0.35, "square", 0.06); }
-function sfxCoin()    { tone(988, 0, 0.1, "square", 0.07); tone(1319, 0.08, 0.25, "square", 0.07); }
-function sfxJump()    { sweep(300, 900, 0.25, "sine", 0.15); }
-function sfxEngine()  { sweep(70, 260, 0.9, "sawtooth", 0.07); }                      // "brừm brừm"
-function sfxMagic()   { [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.09, 0.4, "sine", 0.12)); }
+function sfxWrong()   { if (window.Tieng) return Tieng.phat("sai"); tone(260, 0, 0.25, "square", 0.06); tone(200, 0.18, 0.35, "square", 0.06); }
+function sfxCoin()    { if (window.Tieng) return Tieng.phat("xu"); tone(988, 0, 0.1, "square", 0.07); tone(1319, 0.08, 0.25, "square", 0.07); }
+function sfxJump()    { if (window.Tieng) return Tieng.phat("nhay"); sweep(300, 900, 0.25, "sine", 0.15); }
+function sfxEngine()  { if (window.Tieng) return Tieng.phat("suc-manh",{to:.7}); sweep(70, 260, 0.9, "sawtooth", 0.07); }                      // "brừm brừm"
+function sfxMagic()   { if (window.Tieng) return Tieng.phat("lap-lanh"); [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.09, 0.4, "sine", 0.12)); }
 function sfxWin()     { sfxFanfare(true); }
 
 /* ---------- Nhạc nền ---------- */

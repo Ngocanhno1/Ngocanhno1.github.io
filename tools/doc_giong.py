@@ -153,6 +153,7 @@ def main():
     can = {}
     try:   # câu ghép lúc chơi của các game dùng hoi-dap.js, liệt kê bằng tools/cau_doc_hoi_dap.js (mã đã tính sẵn đúng như giong-noi.js)
         can.update(json.load(open("games/anh-chung/cau-doc-them.json", encoding="utf-8")))
+        can.update(json.load(open("games/anh-chung/cau-doc-anh.json", encoding="utf-8")))   # tiếng Anh: doc_giong_edge.py đọc bằng giọng Mỹ
     except Exception as e:
         print("không đọc được cau-doc-them.json", e, flush=True)
     for x in ["A", "B", "C", "D"] + [str(i) for i in range(0, 101)]:

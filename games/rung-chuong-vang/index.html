@@ -37,6 +37,7 @@
   }
   .the-chon:hover { transform: translateY(-8px) scale(1.04); }
   .the-chon:active { transform: scale(.97); }
+  @media (orientation: landscape) and (max-height: 520px) { .the-chon { zoom: .62; max-height: none !important; } }
   .avatar {
     width: 112px; height: 112px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
     font-size: 54px; position: relative; margin: 0 auto; box-shadow: inset 0 -8px 0 rgba(0,0,0,.08), 0 8px 20px rgba(0,0,0,.25);
@@ -827,6 +828,17 @@ const AM_THANH = {
     [261.63, 329.63, 392].forEach(function (f) { self.not(f, 2.7, 1.6, 'sine', 0.1); });
   }
 };
+addEventListener('load', function () {   // 31/12/2026: tiếng động thu thật
+  if (!window.Tieng) return;
+  const T = function (k, o) { if (AM_THANH.bat) Tieng.phat(k, o); };
+  Tieng.nap(['bam', 'dung', 'sai', 'co-len', 'phao', 'chuong', 'gioi', 'lap-lanh', 'vut', 'thang', 'reo-to', 'trong-tran']);
+  Object.assign(AM_THANH, {
+    bam: function () { T('bam'); }, dung: function () { T('dung'); T('reo', { sau: 0.15, to: 0.6 }); }, sai: function () { T('sai'); }, loai: function () { T('xit'); },
+    hoiHop: function () { T('trong-tran', { to: 0.7 }); }, phao: function () { T('gioi'); }, chuong: function () { T('chuong'); }, tiengNo: function () { T('phao', { to: 0.8 }); },
+    phongLen: function () { T('vut', { to: 0.6 }); }, kenTieuDe: function () { T('suc-manh', { to: 0.8 }); }, lapLanh: function () { T('lap-lanh', { to: 0.5 }); }, buon: function () { T('co-len'); },
+    chienThang: function () { T('thang'); T('reo-to', { sau: 0.6 }); T('chuong', { sau: 1.2 }); }
+  });
+});
 function moKhoaAmThanh() { if (!AM_THANH.ctx || AM_THANH.ctx.state === 'suspended') AM_THANH.khoiTao(); }
 document.addEventListener('pointerdown', moKhoaAmThanh, { passive: true });
 document.addEventListener('keydown', moKhoaAmThanh);

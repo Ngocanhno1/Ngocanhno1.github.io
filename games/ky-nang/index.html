@@ -535,6 +535,15 @@
     }
   }
 
+  /* điện thoại nằm ngang: chữ truyện đủ chỗ, 3 nút một hàng */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .story-img-box { flex: 0 0 50%; border-width: 4px; border-radius: 20px; } .story-right { padding: 10px 12px; gap: 6px; border-radius: 20px; }
+    .story-text { font-size: 21px; line-height: 1.3; align-items: flex-start; } .dots-bar { margin: 0; gap: 8px; } .dot-item { width: 12px; height: 12px; } .dot-item.active { width: 30px; }
+    .story-controls { flex-wrap: nowrap; gap: 8px; } .story-controls button { min-width: 0; font-size: 18px; padding: 6px 8px; border-width: 3px; border-radius: 16px; white-space: nowrap; }
+  }
+  /* điện thoại dọc: 3 nút một hàng, chữ vừa mắt */
+  @media (max-width: 500px) { .story-controls { flex-wrap: nowrap; gap: 8px; } .story-controls button { min-width: 0; font-size: 18px; padding: 8px 6px; white-space: nowrap; } .story-img-box { flex-basis: 38%; } .story-text { font-size: 19px; line-height: 1.3; align-items: flex-start; } .topbar { padding-top: 6px !important; padding-bottom: 6px !important; gap: 4px !important; } .topbar button, .topbar > * > * { font-size: 16px !important; padding: 4px 10px !important; border-width: 2px !important; } .topbar img { width: 28px !important; height: 28px !important; } .story-right { padding: 12px; } }
+
   /* 4. Màn NHỚ NHÉ */
   .nho-box {
     width: 100%;
@@ -1033,6 +1042,7 @@
   window.addEventListener("keydown", ensureAudio, { passive: true });
 
   function sfxTing() {
+    if (window.Tieng) { Tieng.phat("dung"); return; }
     if (!audioCtx) return;
     try {
       const now = audioCtx.currentTime;
@@ -1051,6 +1061,7 @@
   }
 
   function sfxBup() {
+    if (window.Tieng) { Tieng.phat("sai"); return; }
     if (!audioCtx) return;
     try {
       const now = audioCtx.currentTime;
@@ -1069,6 +1080,7 @@
   }
 
   function sfxFlip() {
+    if (window.Tieng) { Tieng.phat("giay"); return; }
     if (!audioCtx) return;
     try {
       const now = audioCtx.currentTime;
@@ -1087,6 +1099,7 @@
   }
 
   function sfxFirework() {
+    if (window.Tieng) { (Tieng.phat("thang"), Tieng.phat("phao", { sau: 0.3, to: 0.7 })); return; }
     if (!audioCtx) return;
     try {
       const notes = [523.25, 659.25, 783.99, 1046.5];

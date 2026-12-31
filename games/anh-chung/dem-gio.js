@@ -53,7 +53,7 @@
   function dung() {
     if (nut || !document.body) return;
     var st = document.createElement("style");
-    st.textContent = "#demGio{position:fixed;right:12px;bottom:12px;z-index:2147483000;pointer-events:none;font:800 15px/1 'Baloo 2',system-ui,sans-serif;color:#fff;background:rgba(60,40,120,.72);padding:7px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px;transition:background .4s}" +
+    st.textContent = "html.dien-thoai #demGio{right:auto!important;left:50%;bottom:auto!important;top:6px;top:max(6px,env(safe-area-inset-top,0px));transform:translateX(-50%);font-size:12px!important;padding:4px 9px!important;white-space:nowrap}#demGio{position:fixed;right:12px;bottom:12px;z-index:2147483000;pointer-events:none;font:800 15px/1 'Baloo 2',system-ui,sans-serif;color:#fff;background:rgba(60,40,120,.72);padding:7px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px;transition:background .4s}" +
       "#demGio img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:2px solid #fff}#demGio.sap{background:rgba(232,89,12,.92);animation:dgNhay 1s infinite alternate}@keyframes dgNhay{to{transform:scale(1.08)}}" +
       "#dgNhac{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:2147483001;background:#fff7d6;color:#7c2d12;font:800 clamp(18px,2.6vw,28px) 'Baloo 2',system-ui,sans-serif;padding:14px 26px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center;max-width:90vw}" +
       "#dgMan{position:fixed;inset:0;z-index:2147483002;background:linear-gradient(160deg,#a5d8ff,#d0bfff 55%,#ffd8e8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font-family:'Baloo 2',system-ui,sans-serif;color:#2b2140;padding:20px}" +
@@ -65,6 +65,14 @@
   }
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   function noi(cau) { try { var u = new SpeechSynthesisUtterance(cau); u.lang = "vi-VN"; speechSynthesis.speak(u); } catch (e) {} }
+  // Không che nút trong game: hiện 6 giây lúc vào game, sau đó cứ 10 phút hiện lại 6 giây; còn dưới 5 phút thì hiện hẳn
+  var lucHien = 0;
+  function hienTam() {
+    if (!nut) return; var t = Date.now();
+    if (t - lucHien > 600000) lucHien = t;
+    nut.style.transition = "opacity .6s"; nut.style.opacity = nut.className === "sap" ? "1" : t - lucHien < 6000 ? "1" : "0";
+    if (t - lucHien < 6000) setTimeout(function () { if (nut && nut.className !== "sap") nut.style.opacity = "0"; }, 6100 - (t - lucHien));
+  }
   function veDongHo(c) {
     if (c === "ca") {
       dung(); if (!nut) return;
@@ -72,7 +80,7 @@
       nut.innerHTML = h.map(function (o) { return '<img src="' + (window.MatThat ? MatThat.url(o.x) : "/img/" + o.x + ".webp") + '" alt="">' + Math.floor(o.d / 60) + "/" + Math.round(o.n / 60); }).join(" · ") + " phút";
       nut.style.display = "flex";
       var it = h.sort(function (a, b) { return a.con - b.con; })[0];
-      nut.className = it.con <= 300 ? "sap" : "";
+      nut.className = it.con <= 300 ? "sap" : ""; hienTam();
       if (it.con <= 300 && it.con > 0 && !daNhac[it.x + ngay()]) { daNhac[it.x + ngay()] = 1; noi(TEN[it.x] + " ơi, còn " + Math.ceil(it.con / 60) + " phút nữa là đến giờ nghỉ mắt rồi nhé!"); }
       if (it.con <= 0) khoa(it.x); else if (daKhoa) moKhoa();
       return;
@@ -81,7 +89,7 @@
     var dung_ = giayHomNay(c), han = (gioiHan(c) + themGio(c)) * 60, con = han - dung_;
     var anh = window.MatThat ? MatThat.url(c) : "/img/" + c + ".webp";
     nut.innerHTML = '<img src="' + anh + '" alt="">⏱ ' + Math.floor(dung_ / 60) + "/" + Math.round(han / 60) + " phút";
-    nut.style.display = "flex"; nut.className = con <= 300 ? "sap" : "";
+    nut.style.display = "flex"; nut.className = con <= 300 ? "sap" : ""; hienTam();
     if (con <= 300 && con > 0 && !daNhac[c + ngay()]) {
       daNhac[c + ngay()] = 1;
       var d = document.createElement("div"); d.id = "dgNhac";

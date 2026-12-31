@@ -178,7 +178,7 @@
         if (root.TienHoaNV && typeof root.TienHoaNV.congExp === "function") root.TienHoaNV.congExp(b, exp, 1);
         if (root.VuonTrung && typeof root.VuonTrung.congDiemAp === "function") root.VuonTrung.congDiemAp(b, 2);
         if (root.HoiDap && root.HoiDap.tieng) root.HoiDap.tieng("thang");
-        if (root.HoiDap && root.HoiDap.noi) root.HoiDap.noi("Chúc mừng con mở được rương kho báu, thưởng " + xu + " xu Xi Cát!");
+        if (root.HoiDap && root.HoiDap.noi) root.HoiDap.noi("Chúc mừng con mở được rương kho báu!");
       } catch (e) {}
       if (ico) { ico.textContent = "💎"; ico.style.transform = "scale(1.25)"; }
       if (msg) {

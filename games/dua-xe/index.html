@@ -16,7 +16,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1630;font-family:'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
-#cv,#cv2{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;display:block}
+#cv,#cv2{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;display:block}
 button{font-family:inherit;cursor:pointer;outline:none}
 .hide{display:none!important}
 .btn{border:0;border-radius:18px;padding:.45em 1.1em;font-weight:800;font-size:clamp(18px,2.2vw,30px);color:#fff;background:linear-gradient(#ff7a3d,#e8410f);box-shadow:0 6px 0 #9c2a06,0 10px 22px rgba(0,0,0,.35);transition:transform .08s}
@@ -118,6 +118,9 @@ button{font-family:inherit;cursor:pointer;outline:none}
 #pad button:active,#pad button.on{background:rgba(255,225,77,.8);color:#1e1b4b}
 #pad .sp{width:clamp(88px,10vw,145px);border-radius:36px}
 #pad .ga{background:rgba(22,163,74,.7);font-size:clamp(20px,2.6vw,36px)}
+
+/* điện thoại nằm ngang: đồng hồ tốc độ lên góc trái, không đè nút lái */
+@media (orientation:landscape) and (max-height:520px){#speedo{bottom:auto;top:62px;left:14px;width:78px}#speedo b{font-size:24px}#speedo span{font-size:11px}}
 
 /* Chế độ 2 chị em chia đôi màn hình */
 #splitUI{position:fixed;top:0;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
@@ -654,6 +657,24 @@ const SFX = {
   beep(hi) { this.tone(hi ? 1046 : 523, hi ? 0.5 : 0.22, "square", 0.14); },
   fanfare() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => setTimeout(() => this.tone(f, i === 5 ? 0.6 : 0.16, "triangle", 0.2), i * 140)); }
 };
+
+/* 31/12/2026: tiếng động và tiếng máy xe thu thật (anh-chung/tieng), chưa tải kịp thì dùng tạm tiếng tự tạo ở trên */
+addEventListener("load", () => {
+  if (!window.Tieng) return;
+  const T = (k, o) => Tieng.phat(k, o);
+  Tieng.nap(["xu", "suc-manh", "vut", "vo-kinh", "trung-don", "dung", "sai", "reo-to", "thang", "bam"]);
+  Object.assign(SFX, {
+    coin() { T("xu", { to: 0.7 }); }, turbo(superT) { T("suc-manh", { toc: superT ? 1.15 : 1 }); T("vut", { toc: 0.7 }); }, whoosh() { T("vut", { to: 0.8 }); },
+    shatter() { T("vo-kinh", { to: 0.8 }); }, hit() { T("trung-don"); }, ok() { T("dung"); }, no() { T("sai"); }, fanfare() { T("thang"); T("reo-to", { sau: 0.4 }); },
+    engine(speed, on, gas) {
+      if (!this.ctx) return; const t = this.ctx.currentTime;
+      if (!this.dc && !this.dcTai) { this.dcTai = true; Tieng.buf("dong-co").then(b => { if (!b) return; const s = this.ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = 0.15; s.loopEnd = b.duration - 0.15; this.dc = s; this.dcG = this.ctx.createGain(); this.dcG.gain.value = 0; s.connect(this.dcG); this.dcG.connect(this.master); s.start(); this.engG.gain.value = 0; }); }
+      if (!this.dc) return;
+      this.dc.playbackRate.setTargetAtTime(0.62 + speed * (gas ? 0.0165 : 0.0125), t, 0.12);
+      this.dcG.gain.setTargetAtTime(on ? (gas ? 0.42 : 0.28) : 0, t, 0.15);
+    }
+  });
+});
 
 /* ================= CẤU HÌNH ĐƯỜNG ĐUA ================= */
 const LANES = [-3.2, 0, 3.2];

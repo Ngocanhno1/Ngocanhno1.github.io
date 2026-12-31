@@ -426,6 +426,7 @@ const RANKS = [
 let audioCtx = null;
 function playTone(type) {
   try {
+    if (window.Tieng) { Tieng.phat({ ok: "dung", super: "gioi", bad: "sai", nav: "bam", win: "thang", tick: "bam" }[type] || "bam", type === "tick" ? { to: 0.4, toc: 1.4 } : null); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!audioCtx) audioCtx = new AC();

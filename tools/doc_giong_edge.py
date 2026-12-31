@@ -7,6 +7,10 @@ import doc_giong as G
 
 MANH, SO = int(os.environ.get("MANH", "0")), int(os.environ.get("SO_MANH", "1"))
 GIONG = "vi-VN-HoaiMyNeural"
+try:   # câu tiếng Anh trong hộp hỏi đáp: giọng Mỹ, đọc chậm cho trẻ
+    CAU_ANH = set(json.load(open("games/anh-chung/cau-doc-anh.json", encoding="utf-8")))
+except Exception:
+    CAU_ANH = set()
 SO_FILE = f"{G.RA}/edge-xong-{MANH}.txt"
 xong = set()
 for _f in glob.glob(f"{G.RA}/edge-xong-*.txt"):   # gộp sổ của mọi mảng: câu nào Hoài My đã đọc thì không đọc lại
@@ -40,7 +44,8 @@ class EdgeTTS:
         import edge_tts
         for lan in range(4):
             try:
-                asyncio.run(edge_tts.Communicate(text, GIONG, rate="-5%").save("/tmp/c.mp3"))
+                anh = os.path.basename(path)[:-4] in CAU_ANH
+                asyncio.run(edge_tts.Communicate(text, "en-US-JennyNeural" if anh else GIONG, rate="-12%" if anh else "-5%").save("/tmp/c.mp3"))
                 os.replace("/tmp/c.mp3", path); return
             except Exception as e:
                 print("  thử lại", lan, e, flush=True); import time; time.sleep(3 * (lan + 1))

@@ -80,6 +80,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 .dapan button.dung{background:#8ce99a!important}
 .dapan button.sai{background:#ffa8a8!important;opacity:.8}
 .loi{position:absolute;left:0;right:0;bottom:.6vh;text-align:center;font-weight:700;font-size:clamp(15px,1.6vw,22px);min-height:1.4em}
+.loi:not(:empty){background:#fffbe6;border:2px solid #ffd43b;border-radius:14px;margin:0 8px;padding:4px 10px;z-index:5}
+@media (max-width:700px),(max-height:520px){.loi:not(:empty){bottom:auto;top:30px;font-size:15px;line-height:1.25}}
 .ve-dich{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;text-align:center;background:rgba(255,255,255,.88);font-weight:800;font-size:clamp(24px,3vw,46px)}
 .ve-dich img{width:22%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid #ffd43b}
 .ve-dich small{font-size:.55em;font-weight:700}
@@ -392,9 +394,12 @@ const tiengAnh = s => /[a-z]{3,}/i.test(s) && !/[ăâđêôơưáàảãạéè�
 // Âm thanh
 let AC = null;
 function am(f, d, kieu, to) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); o.type = kieu || "sine"; o.frequency.value = f; g.gain.setValueAtTime(to || .18, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + d); o.connect(g); g.connect(AC.destination); o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} }; o.start(); o.stop(AC.currentTime + d); } catch (e) {} }
-const amDung = () => { am(660, .15, "triangle"); setTimeout(() => am(990, .25, "triangle"), 110); };
-const amSai = () => am(180, .35, "sawtooth", .08);
-const amDich = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => am(f, .3, "triangle"), i * 140));
+// 31/12/2026: tiếng động thu thật (mái chèo, nước, reo hò)
+const Tg = (k, o) => window.Tieng && Tieng.phat(k, o);
+const amDung = () => { Tg("dung"); Tg("cheo", { sau: .15 }); };
+const amSai = () => Tg("sai");
+const amDich = () => { Tg("thang"); Tg("nuoc", { to: .7 }); Tg("reo-to", { sau: .4, to: .8 }); };
+addEventListener("load", () => window.Tieng && Tieng.nap(["dung", "cheo", "sai", "thang", "nuoc", "reo-to"]));
 function noi(s, en) {
   try {
     if (window.GiongNoi && GiongNoi.noi) { GiongNoi.noi(s, { lang: en ? "en-US" : "vi-VN", cat: true }); return; }

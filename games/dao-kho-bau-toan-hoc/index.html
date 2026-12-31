@@ -286,6 +286,12 @@ const Sound = {
   toggleSfx(){ this.sfxOn = !this.sfxOn; if (this.sfx) this.sfx.gain.value = this.sfxOn ? 1 : 0; return this.sfxOn; },
   toggleMusic(){ this.musOn = !this.musOn; if (this.mus) this.mus.gain.value = this.musOn ? 0.32 : 0; return this.musOn; }
 };
+addEventListener('load', () => {   // 31/12/2026: tiếng động thu thật
+  if (!window.Tieng) return; const A = Sound, T = (k, o) => { if (A.sfxOn !== false) Tieng.phat(k, o); };
+  Tieng.nap(['nhay', 'xu', 'bam', 'dung', 'sai', 'nuoc', 'phao', 'vut', 'mo-cua', 'mo-bao', 'thang', 'reo-to', 'dao']);
+  Object.assign(A, { jump(){ T('nhay'); }, land(){ T('dao', { to: .6 }); }, coin(){ T('xu'); }, step(){ T('mo-hoi', { to: .8 }); }, correct(){ T('dung'); }, wrong(){ T('sai'); }, click(){ T('bam'); }, plank(){ T('dao', { to: .4, toc: 1.4 }); },
+    splash(){ T('nuoc'); }, cannon(){ T('sam'); T('trung-don'); }, whoosh(){ T('vut'); }, firework(d = 0){ T('phao', { sau: d }); }, creak(){ T('mo-cua'); }, chest(){ T('mo-cua'); T('mo-bao', { sau: .35 }); }, help(){ T('mo-hoi'); }, victory(){ T('gioi'); }, fanfare(){ T('thang'); T('reo-to', { sau: .5 }); } });
+});
 // Nhạc nền: dùng bản nhạc thật ở ../anh-chung/nhac-nen.js (23/12/2026), không tự tổng hợp nữa
 const Music = {
   start(){ if (window.NhacNen) NhacNen.bat(true); },

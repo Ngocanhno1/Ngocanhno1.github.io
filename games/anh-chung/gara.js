@@ -304,6 +304,7 @@
   }
   function noi(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "vi-VN"; speechSynthesis.speak(u); } catch (e) {} }
   function amThanh(ok) {
+    if (window.Tieng) { Tieng.phat(ok ? "suc-manh" : "sai"); return; }
     try {
       const A = new (window.AudioContext || window.webkitAudioContext)();
       (ok ? [523, 659, 784, 1047] : [220, 180]).forEach((f, i) => {

@@ -694,6 +694,11 @@ const SFX = {
   boom: () => { tone(160, .5, "sawtooth", .08, 0, 40); [1500, 1800, 2100].forEach((f, i) => tone(f, .3, "sine", .05, .15 + i * .05, f * .6)); },
   fanfare: () => [392, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, .25, "triangle", .18, i * .13))
 };
+addEventListener("load", () => {   // 31/12/2026: tiếng động thu thật
+  if (!window.Tieng) return; const T = (k, o) => { if (soundOn) Tieng.phat(k, o); };
+  Tieng.nap(["bam", "vut", "dung", "sai", "xu", "phao", "thang", "reo-to"]);
+  Object.assign(SFX, { click: () => T("bam"), flip: () => T("vut"), right: () => T("dung"), wrong: () => T("sai"), star: () => T("xu", { to: .7 }), boom: () => T("phao", { to: .8 }), fanfare: () => { T("thang"); T("reo-to", { sau: .5 }); } });
+});
 function setSound(on) { soundOn = on; saveJSON("dhbc_sound", on); document.querySelectorAll(".sndBtn").forEach(b => b.innerHTML = b.classList.contains("pill") ? (on ? "🔊 Âm thanh" : "🔇 Tắt tiếng") : (on ? "🔊" : "🔇")); if (!on && window.speechSynthesis) speechSynthesis.cancel(); }
 
 /* ---------- ĐỌC TO (nếu máy có giọng tiếng Việt) ---------- */

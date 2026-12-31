@@ -119,3 +119,11 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Tiếng động: bản ghi thật `games/anh-chung/tieng/*.mp3` (56 tệp, ~0,9 MB; nguồn và giấy phép ở `tieng/nguon.html`, công thức cắt trộn ở `tools/lam_tieng_dong.py`). Phát bằng `HoiDap.tieng("ten", {to, toc, sau})`, đầu game gọi `HoiDap.nap([...])` để tải sẵn. Chạy bằng Web Audio, tự nhỏ xuống khi có giọng đọc. KHÔNG quay lại tiếng oscillator.
 - Giọng đọc: mọi câu ghép lúc chơi phải nằm trong `tools/cau_doc_hoi_dap.js`. Sửa lời thoại, thêm câu hỏi thì chạy `node tools/cau_doc_hoi_dap.js` rồi đẩy `games/anh-chung/cau-doc-them.json`; máy chủ tự đọc bằng Hoài My. Tránh ghép số không giới hạn (tổng xu, tổng điểm) vào câu nói.
 - `HoiDap.noiSau(câu, ms)`: đọc sau khi câu trước xong, không cắt ngang.
+
+## 16. iPhone, nhạc nền bản 8 (31/12/2026) — đọc trước khi sửa
+- Nhạc: `games/anh-chung/nhac-nen.js`, bảng `BO` (mỗi game 2-3 bài, tự luân phiên). Tệp mp3 phải là VÒNG LẶP đã cắt bằng `tools/lam_vong_nhac.py` (dưới 1,4 MB, -17 LUFS, có đệm 0,2 giây đầu), kèm độ dài trong bảng `VONG`. KHÔNG bỏ cả bài gốc 5-12 MB vào `nhac/`: iPhone và TV hết bộ nhớ.
+- Tiếng động mọi game: `Tieng.phat("ten")` (nhac-nen.js) hoặc `HoiDap.tieng("ten")`. CẤM tự ghép tiếng/nhạc bằng createOscillator.
+- Điện thoại: `tuong-thich.js` gắn lớp `dien-thoai` (và `ios`) cho <html>; khi nằm ngang tự thu nhỏ cả trang qua thẻ viewport. CSS điện thoại ngang dùng `@media (orientation:landscape) and (max-height:520px)`. Đừng thêm chiều rộng cố định, đừng dùng `100vh` mà thiếu `100dvh`.
+- Trong game chỉ có MỘT nút nhạc nổi, tự né nút bấm. Đồng hồ chơi và thẻ linh vật chỉ hiện vài giây. Không thêm nút, huy hiệu nổi mới ở góc màn hình.
+- Câu nói ghép lúc chơi: thêm vào `tools/cau_doc_hoi_dap.js` rồi chạy lại (mục 15). Không đưa số tự do vào câu nói.
+- Trang nào cũng phải nạp `tuong-thich.js`, `dong-bo.js`, `che-do-tv.js`, `dem-gio.js` (sách truyện từng bị mất 3 tệp sau nên không đồng bộ được TV).
