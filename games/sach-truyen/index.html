@@ -1077,7 +1077,9 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
     document.getElementById("viewRap").classList.remove("mo");
     document.getElementById("viewThuVien").style.display = "block";
+    if (window.NhacCoTich) window.NhacCoTich.datTamTrang("lang_que");
     capNhatThongSoTop();
+    renderChuoi7Dem();
     renderThuVien();
   }
 

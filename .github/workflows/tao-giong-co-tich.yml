@@ -38,8 +38,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install edge-tts
-        run: pip install --upgrade edge-tts
+      - name: Install edge-tts and gTTS
+        run: pip install --upgrade edge-tts gTTS
 
       - name: Sinh MP3 giọng Hoài My cho 32 truyện & toàn bộ game mới
         run: python3 tools/sinh_giong_co_tich.py

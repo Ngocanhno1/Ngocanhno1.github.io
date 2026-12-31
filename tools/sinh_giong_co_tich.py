@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Bộ tổng hợp giọng đọc truyền cảm MP3 Microsoft Neural Hoài My (vi-VN-HoaiMyNeural)
-cho TOÀN BỘ 32 truyện Cổ tích/Ngụ ngôn, 40 truyện Phiêu lưu Lucie & Lucas,
-và toàn bộ câu đọc giao diện/tương tác/game mới trên ngocanhno1.github.io.
+Bộ tổng hợp giọng đọc tiếng Việt MP3 tự động 2 lớp cho TOÀN BỘ 32 truyện Cổ tích/Ngụ ngôn,
+40 truyện Phiêu lưu Lucie & Lucas và toàn bộ câu đọc giao diện/tương tác/game mới.
 
-Mục tiêu: 100% nội dung tiếng Việt phát bằng MP3 Hoài My qua Web Audio API
-— KHÔNG phụ thuộc giọng "auto" mặc định của trình duyệt hay TV LG!
+- Lớp 1 (Ưu tiên): Microsoft Neural Hoài My (edge-tts: vi-VN-HoaiMyNeural).
+- Lớp 2 (Dự phòng tức thì nếu IP máy chủ bị Microsoft giới hạn 403): Google Tiếng Việt (gTTS: lang="vi").
+Mục tiêu: 100% câu tiếng Việt có tệp MP3 thật khớp mã băm FNV-1a trong games/anh-chung/giong/danh-sach.json
+để phát chuẩn tiếng Việt qua Web Audio API trên TV LG, iPhone/iPad, Android & PC — KHÔNG dùng giọng auto!
 """
 import asyncio
 import datetime
@@ -20,7 +21,15 @@ import unicodedata
 try:
     import edge_tts
 except ImportError:
-    print("Thieu thu vien edge-tts. Cai dat: pip install edge-tts", file=sys.stderr)
+    edge_tts = None
+
+try:
+    from gtts import gTTS
+except ImportError:
+    gTTS = None
+
+if edge_tts is None and gTTS is None:
+    print("Can cai it nhat edge-tts hoac gTTS: pip install edge-tts gTTS", file=sys.stderr)
     sys.exit(1)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,6 +57,9 @@ STRIP_EDGE_RE = re.compile(r"^[\s.,!?…;:\-—–]+|[\s.,!?…;:\-—–]+$")
 EMOJI_RE = re.compile(
     r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\uFE0F\u200D]+"
 )
+
+edge_fail_streak = 0
+edge_disabled = edge_tts is None
 
 
 def chuan_hoa_van_noi(text: str) -> str:
@@ -119,7 +131,6 @@ def load_stories_via_node() -> list:
 
 
 def collect_extra_game_strings() -> list:
-    """Quét thêm toàn bộ câu nói tiếng Việt trong các truyện Lucie & Lucas cũ + các game mới."""
     extras = [
         "Hoan hô! Trả lời chính xác, thưởng năm xu Xi Cát nhé!",
         "Hoan hô! Trả lời chính xác, thưởng năm xu Xi Ca nhé!",
@@ -135,7 +146,6 @@ def collect_extra_game_strings() -> list:
         "Đấu Trường Thần Thú Chị Em",
         "Xưởng Rèn Trang Bị & Học Viện Vũ Khí",
     ]
-    # 1. Toàn bộ 40 truyện Lucie & Lucas cũ (truyen/tuan-*.json)
     for fp in sorted(glob.glob(os.path.join(ROOT, "games", "sach-truyen", "truyen", "tuan-*.json"))):
         try:
             with open(fp, "r", encoding="utf-8") as f:
@@ -159,7 +169,6 @@ def collect_extra_game_strings() -> list:
         except Exception:
             pass
 
-    # 2. Quét tên game trên index.html + câu gọi noi()/doc()/SpeechSynthesisUtterance trong games/anh-chung/*.js
     scan_files = [
         os.path.join(ROOT, "index.html"),
     ] + sorted(glob.glob(os.path.join(ROOT, "games", "anh-chung", "*.js")))
@@ -188,7 +197,6 @@ def collect_extra_game_strings() -> list:
 
 
 def collect_phrases(stories: list) -> tuple:
-    """Trả về (story_hashes_set, all_phrases_dict{hash8: clean_text_to_speak})."""
     story_texts = []
     for st in stories:
         if st.get("tieu_de"):
@@ -233,7 +241,6 @@ def collect_phrases(stories: list) -> tuple:
         spoken = EMOJI_RE.sub("", chuan_hoa_van_noi(p)).strip()
         if not spoken or not VN_OR_ALNUM.search(spoken):
             return
-        # Đăng ký cả k2 (chuanHoaVanNoi) và k1 (chuan gốc) nếu khác nhau để khớp 100% giong-noi.js
         c2 = chuan(chuan_hoa_van_noi(p))
         if c2:
             h2 = fnv1a_32(c2)
@@ -268,26 +275,53 @@ def collect_phrases(stories: list) -> tuple:
     return story_hashes, phrases
 
 
-async def synth_one(sem: asyncio.Semaphore, h: str, text: str, dst: str) -> bool:
+def synth_gtts_sync(text: str, tmp: str, dst: str) -> bool:
+    if gTTS is None:
+        return False
+    for attempt in range(2):
+        try:
+            tts = gTTS(text=text, lang="vi", slow=False)
+            tts.save(tmp)
+            if os.path.exists(tmp) and os.path.getsize(tmp) > 400:
+                os.replace(tmp, dst)
+                return True
+        except Exception:
+            pass
+    return False
+
+
+async def synth_one(sem: asyncio.Semaphore, h: str, text: str, dst: str) -> str:
+    global edge_fail_streak, edge_disabled
     tmp = dst + ".tmp"
     async with sem:
-        for attempt in range(3):
-            try:
-                comm = edge_tts.Communicate(text=text, voice=VOICE_VI, rate=RATE_VI)
-                await comm.save(tmp)
-                if os.path.exists(tmp) and os.path.getsize(tmp) > 400:
-                    os.replace(tmp, dst)
-                    return True
-            except Exception as exc:
-                if attempt == 2:
-                    print(f"[WARN] Loi sinh {h}: {exc}")
-                await asyncio.sleep(1.0 * (attempt + 1))
+        if not edge_disabled and edge_tts is not None:
+            for attempt in range(2):
+                try:
+                    comm = edge_tts.Communicate(text=text, voice=VOICE_VI, rate=RATE_VI)
+                    await asyncio.wait_for(comm.save(tmp), timeout=25)
+                    if os.path.exists(tmp) and os.path.getsize(tmp) > 400:
+                        os.replace(tmp, dst)
+                        edge_fail_streak = 0
+                        return "edge"
+                except Exception as exc:
+                    edge_fail_streak += 1
+                    if edge_fail_streak >= 10 and gTTS is not None:
+                        edge_disabled = True
+                        print(f"[INFO] Microsoft Edge TTS tam gioi han IP ({exc}) -> Tu dong chuyen sang Google Tieng Viet (gTTS)!")
+                        break
+                    await asyncio.sleep(0.8 * (attempt + 1))
+
+        if gTTS is not None:
+            ok_g = await asyncio.to_thread(synth_gtts_sync, text, tmp, dst)
+            if ok_g:
+                return "gtts"
+
         if os.path.exists(tmp):
             try:
                 os.remove(tmp)
             except OSError:
                 pass
-        return False
+        return ""
 
 
 async def main_async():
@@ -296,7 +330,6 @@ async def main_async():
     story_hashes, phrases = collect_phrases(stories)
     print(f"Da nap {len(stories)} truyen co tich & ngu ngon | Tong {len(phrases)} cau toan he thong.")
 
-    # Ưu tiên sinh trọn 100% câu 32 truyện trước, sau đó sinh nốt câu game/truyện cũ còn thiếu
     missing_story = []
     missing_extra = []
     already = 0
@@ -317,10 +350,10 @@ async def main_async():
     if batch:
         tasks = [synth_one(sem, h, txt, fp) for (h, txt, fp) in batch]
         results = await asyncio.gather(*tasks)
-        done_ok = sum(1 for r in results if r)
-        print(f"Da sinh thanh cong {done_ok}/{len(batch)} tep MP3 Hoai My moi.")
+        n_edge = sum(1 for r in results if r == "edge")
+        n_gtts = sum(1 for r in results if r == "gtts")
+        print(f"Da sinh thanh cong {n_edge + n_gtts}/{len(batch)} tep MP3 Tieng Viet (Hoai My: {n_edge}, Google VN: {n_gtts}).")
 
-    # Hợp nhất toàn bộ tệp MP3 vào danh-sach.json
     existing = set()
     if os.path.exists(DANH_SACH_PATH):
         try:
@@ -355,8 +388,8 @@ async def main_async():
         "da_co": da_co_story,
         "tong_toan_he_thong": len(phrases),
         "da_co_toan_he_thong": da_co_all,
-        "giong": VOICE_VI,
-        "cap_nhat": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "giong": "vi-VN-HoaiMyNeural + gTTS-vi",
+        "cap_nhat": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
     with open(TRANG_THAI_PATH, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
