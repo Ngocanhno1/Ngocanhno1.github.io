@@ -17,7 +17,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="../anh-chung/giong-noi.js"></script>
 <script src="../anh-chung/mat-that.js"></script>
+<script src="../anh-chung/vi-sao.js"></script>
 <script src="../anh-chung/gara.js"></script>
+<script src="../anh-chung/linh-vat.js"></script>
+<script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
+<script src="../anh-chung/trang-bi-va-hoc-vien.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;font-family:'Baloo 2',system-ui,sans-serif;color:#22163d;-webkit-tap-highlight-color:transparent;user-select:none;background:#bdeaff}
@@ -51,7 +55,11 @@ button{font-family:inherit;cursor:pointer;border:0}
 #dao .keo{position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ff6b9a 0 30deg,#fff 30deg 60deg);border:2px solid #fff}
 #dao .k1{left:22%;top:38%}#dao .k2{left:70%;top:46%}
 #dich{position:absolute;right:11vw;top:30%;bottom:0;width:10px;background:repeating-linear-gradient(#fff 0 12px,#222 12px 24px);opacity:.85}
-#tieuDe{position:absolute;left:50%;top:1.2vh;transform:translateX(-50%);font-weight:800;font-size:clamp(20px,2.6vw,38px);color:#fff;text-shadow:0 3px 0 #1864ab;white-space:nowrap}
+#tieuDe{position:absolute;left:50%;top:1.2vh;transform:translateX(-50%);font-weight:800;font-size:clamp(20px,2.6vw,38px);color:#fff;text-shadow:0 3px 0 #1864ab;white-space:nowrap;z-index:4}
+#songCv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.thuyen{z-index:3}
+#hopSucBanner{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) scale(.75);z-index:9;padding:8px 22px;border-radius:999px;font-weight:800;font-size:clamp(16px,2.2vw,30px);color:#fff;background:linear-gradient(90deg,#f59e0b,#ec4899,#6366f1);border:3px solid #fef08a;box-shadow:0 8px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+#hopSucBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 /* Hai nửa câu hỏi */
 #ban{position:fixed;left:0;right:0;top:31vh;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff}
 .nua{position:relative;display:flex;flex-direction:column;padding:1.6vh 1.6vw 4.5vh;gap:1.2vh;overflow:hidden}
@@ -116,8 +124,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 </style>
 </head>
 <body>
-<div id="song"><div class="song-ve"></div><div class="lan" id="lan1"></div><div class="lan" id="lan2"></div>
-  <div id="tieuDe">Đua Thuyền về Đảo Kẹo</div><script>try{document.getElementById("tieuDe").textContent="Hải trình "+Math.min(50,Math.max(1,+localStorage.getItem("duaThuyen_hanhTrinh")||1))+"/50 · Đua về Đảo Kẹo"}catch(e){}</script><div id="dich"></div><div id="dao"><div class="cay"></div><div class="keo k1"></div><div class="keo k2"></div><b>ĐẢO KẸO</b></div>
+<div id="song"><div class="song-ve"></div><canvas id="songCv"></canvas><div class="lan" id="lan1"></div><div class="lan" id="lan2"></div>
+  <div id="tieuDe">Đua Thuyền về Đảo Kẹo</div><div id="hopSucBanner"></div><script>try{document.getElementById("tieuDe").textContent="Hải trình "+Math.min(50,Math.max(1,+localStorage.getItem("duaThuyen_hanhTrinh")||1))+"/50 · Đua về Đảo Kẹo"}catch(e){}</script><div id="dich"></div><div id="dao"><div class="cay"></div><div class="keo k1"></div><div class="keo k2"></div><b>ĐẢO KẸO</b></div>
   <div class="thuyen lucie nay" id="t1"><div class="than"></div><img alt="Lucie"></div>
   <div class="thuyen lucas nay" id="t2"><div class="than"></div><img alt="Lucas"></div>
 </div>
@@ -387,7 +395,34 @@ function am(f, d, kieu, to) { try { AC = AC || new (window.AudioContext || windo
 const amDung = () => { am(660, .15, "triangle"); setTimeout(() => am(990, .25, "triangle"), 110); };
 const amSai = () => am(180, .35, "sawtooth", .08);
 const amDich = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => am(f, .3, "triangle"), i * 140));
-function noi(s, en) { try { const u = new SpeechSynthesisUtterance(s); u.lang = en ? "en-US" : "vi-VN"; u.rate = en ? .9 : 1; speechSynthesis.speak(u); } catch (e) {} }
+function noi(s, en) {
+  try {
+    if (window.GiongNoi && GiongNoi.noi) { GiongNoi.noi(s, { lang: en ? "en-US" : "vi-VN", cat: true }); return; }
+    var u = new SpeechSynthesisUtterance(s); u.lang = en ? "en-US" : "vi-VN"; u.rate = en ? .9 : 1; speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var lastRightAt = { lucie: 0, lucas: 0 }, lastCoopAt = 0;
+function kichHopSucChiEm() {
+  lastCoopAt = Date.now();
+  BEN.forEach(function(x) {
+    if (V && V[x] && !V[x].xong && V[x].vt < SO_CHANG) {
+      V[x].vt = Math.min(SO_CHANG, V[x].vt + 1);
+      if (V[x].vt >= SO_CHANG) V[x].xong = BEN.some(function(y) { return y !== x && V[y].xong; }) ? 2 : 1;
+    }
+    if (window.ViSao && ViSao.cong) { try { ViSao.cong(x, 5, "Combo Hợp Sức Chị Em Đua Thuyền"); } catch (e) {} }
+    if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(x, 12, 0); } catch (e) {} }
+  });
+  veThuyen();
+  var hb = document.getElementById("hopSucBanner");
+  if (hb) {
+    hb.textContent = "⚡ HỢP SỨC CHỊ EM! Cả 2 thuyền vọt sóng +5 Xu CIECAS!";
+    hb.classList.add("show");
+    clearTimeout(hb._t);
+    hb._t = setTimeout(function() { hb.classList.remove("show"); }, 2600);
+  }
+  [523, 659, 784, 1046, 1318].forEach(function(f, idx) { setTimeout(function() { am(f, .22, "triangle", .2); }, idx * 75); });
+  noi("Tuyệt quá! Hợp sức chị em! Cả hai thuyền cùng vọt sóng và nhận 5 xu CIECAS!");
+}
 
 // Trạng thái ván
 let V = null;
@@ -454,11 +489,20 @@ function chon(c, i) {
   s.k++;
   if (dung) {
     s.dung++; s.vt++; amDung(); s.chuoi = (s.chuoi || 0) + 1;
+    var nowMs = Date.now();
+    lastRightAt[c] = nowMs;
+    var khac = c === "lucie" ? "lucas" : "lucie";
+    var hopSuc = (nowMs - lastRightAt[khac] <= 6500 && nowMs - lastCoopAt > 5000 && V[khac] && !V[khac].xong);
     const ng = nguongLuot(c), luot = ng && s.chuoi % ng === 0 && s.vt < SO_CHANG;
     if (luot) s.vt++; el.classList.remove("nhay"); void el.offsetWidth; el.classList.add("nhay");
     loi.textContent = "✅ " + KB.khen[Math.random() * KB.khen.length | 0] + (luot ? " 🌊 Thuyền lướt sóng thêm 1 chặng!" : "");
     veThuyen();
-    if (s.vt >= SO_CHANG) { s.xong = BEN.some(x => x !== c && V[x].xong) ? 2 : 1; amDich(); noi(TEN(c) + " " + KB.veTruoc); }
+    if (window.LinhVat && LinhVat.khiTraLoi) { try { LinhVat.khiTraLoi(c, true, q.mon); } catch (e) {} }
+    if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(c, 12, 0); } catch (e) {} }
+    if (window.TrangBi3D && TrangBi3D.khiTraLoiDung) { try { TrangBi3D.khiTraLoiDung(c); } catch (e) {} }
+    if (window.SieuNangCap && SieuNangCap.khiTraLoiDung) { try { SieuNangCap.khiTraLoiDung(c, s.chuoi); } catch (e) {} }
+    if (hopSuc) kichHopSucChiEm();
+    if (s.vt >= SO_CHANG && !s.xong) { s.xong = BEN.some(x => x !== c && V[x].xong) ? 2 : 1; amDich(); noi(TEN(c) + " " + KB.veTruoc); }
   } else {
     s.sai++; s.chuoi = 0; amSai();
     loi.textContent = "💡 " + (q.gt || ("Đáp án: " + q.dung)) + " " + KB.dongVien[Math.random() * KB.dongVien.length | 0];
@@ -580,6 +624,81 @@ function veQR() {
 veQR();
 fetch(GOC + "/bam.json", { method: "PUT", body: "{}" }).catch(() => {}).then(nghe);
 window.__dt = { V: () => V, chon, KHO, MA: () => MA };
+
+// ===== Đại Dương 60fps: Cá Heo Nhảy Sóng, Hải Âu, Bọt Sóng & Linh Vật Đồng Hành =====
+(function(){
+  var cv = document.getElementById("songCv"), box = document.getElementById("song");
+  if (!cv || !box) return;
+  var ctx = cv.getContext("2d"), W = 800, H = 220;
+  function rsz() {
+    var r = box.getBoundingClientRect();
+    W = Math.max(300, Math.round(r.width)); H = Math.max(120, Math.round(r.height));
+    cv.width = W; cv.height = H;
+  }
+  rsz(); addEventListener("resize", rsz);
+  var birds = [0,1,2].map(function(i){ return { x: i * 280 + 80, y: 18 + i * 9, v: 26 + i * 7, ph: i * 2 }; });
+  var dolphins = [
+    { x: 240, t: 0, dur: 2.2, wait: 1.5, lane: 0.44 },
+    { x: 560, t: 0, dur: 2.4, wait: 3.8, lane: 0.78 }
+  ];
+  var glints = [];
+  for (var gi = 0; gi < 22; gi++) glints.push({ x: Math.random(), y: 0.30 + Math.random() * 0.66, p: Math.random() * 6.28, w: 12 + Math.random() * 24 });
+  var lastT = 0;
+  function tick(ms) {
+    requestAnimationFrame(tick);
+    var dt = Math.min(0.05, (ms - (lastT || ms)) / 1000); lastT = ms;
+    var sec = ms * 0.001;
+    ctx.clearRect(0, 0, W, H);
+    // Tia nắng lấp lánh mặt biển
+    for (var i = 0; i < glints.length; i++) {
+      var g = glints[i], al = 0.14 + 0.28 * Math.abs(Math.sin(sec * 2.4 + g.p));
+      ctx.fillStyle = "rgba(255,253,210," + al.toFixed(2) + ")";
+      ctx.fillRect((g.x * W - (sec * 26) % W + W) % W, g.y * H, g.w, 2.5);
+    }
+    // Hải âu lượn trên bầu trời
+    ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 2;
+    for (var bi = 0; bi < birds.length; bi++) {
+      var b = birds[bi]; b.x += b.v * dt; if (b.x > W + 30) b.x = -30;
+      var fl = Math.sin(sec * 7 + b.ph) * 4;
+      ctx.beginPath();
+      ctx.moveTo(b.x - 9, b.y + fl); ctx.quadraticCurveTo(b.x - 4, b.y - 4, b.x, b.y);
+      ctx.quadraticCurveTo(b.x + 4, b.y - 4, b.x + 9, b.y + fl); ctx.stroke();
+    }
+    // Cá heo nhảy vòng cung khỏi mặt nước
+    for (var di = 0; di < dolphins.length; di++) {
+      var d = dolphins[di];
+      if (d.wait > 0) { d.wait -= dt; continue; }
+      d.t += dt;
+      if (d.t >= d.dur) { d.t = 0; d.wait = 2.6 + Math.random() * 3.5; d.x = W * (0.16 + Math.random() * 0.62); continue; }
+      var u = d.t / d.dur, arc = Math.sin(u * Math.PI);
+      var dx = d.x + (u - 0.5) * 90, dy = H * d.lane - arc * (H * 0.24);
+      var ang = Math.atan2(-Math.cos(u * Math.PI) * 0.9, 1);
+      ctx.save(); ctx.translate(dx, dy); ctx.rotate(ang);
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.ellipse(0, 0, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.ellipse(1, 3, 11, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(-22, -6); ctx.lineTo(-20, 5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-2, -6); ctx.lineTo(-6, -13); ctx.lineTo(4, -6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      if (u < 0.16 || u > 0.84) {
+        ctx.strokeStyle = "rgba(255,255,255,0.72)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(dx, H * d.lane + 2, 16 * (1 - arc * 0.5), 4, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    // Vẽ Linh Vật đồng hành bay kế bên thuyền của Lucie & Lucas
+    if (window.LinhVat && LinhVat.veTrongGame) {
+      var bRect = box.getBoundingClientRect();
+      [["lucie", "t1"], ["lucas", "t2"]].forEach(function(pair, idx) {
+        var el = document.getElementById(pair[1]); if (!el) return;
+        var tr = el.getBoundingClientRect();
+        var px = tr.left - bRect.left - 18, py = tr.top - bRect.top + tr.height * 0.32 + Math.sin(sec * 4.5 + idx * 2) * 5;
+        if (px > 4 && px < W - 20) {
+          LinhVat.veTrongGame(ctx, { be: pair[0], x: px, y: py, co: Math.min(46, Math.max(30, H * 0.2)), t: sec, attackT: 0 });
+        }
+      });
+    }
+  }
+  requestAnimationFrame(tick);
+})();
 </script>
 <script>addEventListener("load", veQR);</script>
 <script src="../anh-chung/anh-that.js"></script>

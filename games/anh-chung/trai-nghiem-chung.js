@@ -106,6 +106,7 @@
     napScriptPhu("/games/anh-chung/bo-me-dieu-khien.js?v=20261230v1");
     napScriptPhu("/games/anh-chung/tien-hoa-nhan-vat.js?v=20261231v1");
     napScriptPhu("/games/anh-chung/trang-bi-va-hoc-vien.js?v=20261231v1");
+    napScriptPhu("/games/anh-chung/sieu-nang-cap-toan-dien.js?v=20261231v1");
     // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/iPad/TV (không setInterval)
     napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261216");
     // Đọc chữ tự động khi di chuyển Remote TV qua thẻ game hoặc nút hộp thoại (không cắt ngang câu hỏi đang đọc)

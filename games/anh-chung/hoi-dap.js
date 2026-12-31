@@ -309,6 +309,10 @@
             }
           }
           var klRes = (ok && window.KhungKyLuc && typeof KhungKyLuc.capNhatKyLucChuoi === "function") ? KhungKyLuc.capNhatKyLucChuoi(be, chuoi[be]) : null;
+          if (ok && window.SieuNangCap && typeof SieuNangCap.khiTraLoiDung === "function") {
+            var sncKq = SieuNangCap.khiTraLoiDung(be, chuoi[be]);
+            if (sncKq && sncKq.fever) lvMsg += '<div style="color:#ea580c;font-size:.9em;font-weight:900;margin-top:4px;">🔥 FEVER x2 XU! Thưởng nóng +' + sncKq.xuThem + ' Xu CIECAS!</div>';
+          }
           if (klRes && klRes.pha) {
             lvMsg = '<div style="color:#db2777;font-size:.95em;font-weight:900;margin-top:4px;">🏆 PHÁ KỶ LỤC GIA ĐÌNH! ' + esc(klRes.ten) + ' đạt chuỗi ' + klRes.chuoi + ' câu đúng liên tiếp!</div>' + lvMsg;
           }

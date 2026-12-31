@@ -1255,12 +1255,19 @@ function renderSceneForView(d, gates, objs, rivals, cam, dt, aspect, vi) {
   });
   const vis = new Set();
   const gotKey = G.mode === 2 && G2.players.length === 2 ? (d === G2.players[0].d ? "got0" : "got1") : "got";
+  const magP = (G.mode === 2 && G2.players.length === 2) ? (d === G2.players[0].d ? G2.players[0] : G2.players[1]) : G;
+  const magActive = !!(magP && (magP.superTurbo || magP.nitroOn > 0 || magP.starMode > 0));
   for (const o of objs) {
     if (o.s < d - 12) continue; if (o.s > d + 200) break;
     if (o.got || o[gotKey]) continue;
     let m = r.objMeshes.get(o); if (!m) { m = r.mk[o.t](); r.scene.add(m); r.objMeshes.set(o, m); }
     const dist = o.s - d, co = curveOffset(d, dist);
-    m.position.x = LANES[o.lane] + co.x; m.position.y = (o.t === "coin" || o.t === "nitro" ? 1 : 0) + co.y; m.position.z = -dist; m.visible = true; vis.add(o);
+    let ox = LANES[o.lane];
+    if (o.t === "coin" && magActive && dist > -1 && dist < 24) {
+      const pull = clamp(1 - dist / 24, 0, 1);
+      ox = ox + (magP.x - ox) * (pull * pull);
+    }
+    m.position.x = ox + co.x; m.position.y = (o.t === "coin" || o.t === "nitro" ? 1 : 0) + co.y; m.position.z = -dist; m.visible = true; vis.add(o);
     if (o.t === "coin") { m.rotation.y += dt * 4.5; m.position.y += Math.sin(tNow * 5 + o.s) * 0.22; }
     if (o.t === "nitro") { m.rotation.y += dt * 2.5; m.position.y += Math.sin(tNow * 4 + o.s) * 0.2; }
     if (o.t === "tim") { m.rotation.y += dt * 2.5; m.children[0].position.y = 1.35 + Math.sin(performance.now() / 260) * 0.18; }
@@ -1392,7 +1399,10 @@ function render3(dt) {
       r.pet3D.userData.wings[1].rotation.z = -0.25 - fl;
     }
   }
-  if ((G.boost > 0 || G.nitroOn > 0) && Math.random() < 0.55) r.puff(G.x + rnd(-0.5, 0.5), 0.5 + (G.airY || 0), 2.8, (G.superTurbo || G.nitroOn > 0) ? 0xe879f9 : 0x7dd3fc, 1, 0.2);
+  if ((G.boost > 0 || G.nitroOn > 0 || G.starMode > 0) && Math.random() < 0.65) {
+    const pCol = G.starMode > 0 ? pick([0xfde047, 0x38bdf8, 0xf472b6, 0x4ade80]) : ((G.superTurbo || G.nitroOn > 0) ? 0xe879f9 : 0x7dd3fc);
+    r.puff(G.x + rnd(-0.6, 0.6), 0.5 + (G.airY || 0), 2.8, pCol, G.starMode > 0 ? 2 : 1, G.starMode > 0 ? 0.35 : 0.2, G.starMode > 0);
+  }
   updateCamFor(r.cam, G, dt, w / h);
   r.sky.position.copy(r.cam.position);
   r.renderer.render(r.scene, r.cam);
@@ -1583,18 +1593,19 @@ function startRace() {
   document.body.classList.remove("splitMode");
   $("splitUI").classList.add("hide"); $("splitDivider").classList.add("hide"); $("track").classList.remove("duoTrack");
   G.qs = buildQuestions(G.child);
-  Object.assign(G, { d: 0, x: LANES[1], lane: 1, speed: 0, boost: 0, superTurbo: false, gas: false, slow: 0, nitro: 0.35, nitroOn: 0, score: 0, ts: 1, tsTarget: 1, right: 0, asked: 0, streak: 0, bestStreak: 0, coins: 0, hits: 0, stage: 0, shake: 0, fovKick: 0, spin: 0, finished: false, finishOrder: [], mon: {}, active: null, hop: 0, airY: 0, airVy: 0, color: MAUXE[G.carColor][0], tim: MANG, hetLuot: false });
+  Object.assign(G, { d: 0, x: LANES[1], lane: 1, speed: 0, boost: 0, superTurbo: false, starMode: 0, isBossRace: (giaiDX(G.child) % 5 === 0), gas: false, slow: 0, nitro: 0.35, nitroOn: 0, score: 0, ts: 1, tsTarget: 1, right: 0, asked: 0, streak: 0, bestStreak: 0, coins: 0, hits: 0, stage: 0, shake: 0, fovKick: 0, spin: 0, finished: false, finishOrder: [], mon: {}, active: null, hop: 0, airY: 0, airVy: 0, color: MAUXE[G.carColor][0], tim: MANG, hetLuot: false });
   G.hsXe = garaHs(G.child);
   if (window.TienHoaNV && TienHoaNV.resetTran) { TienHoaNV.resetTran(G.child); var thDx = TienHoaNV.thongTin(G.child); G.hsXe += Math.min(0.12, thDx.atkPct * 0.0012); }
   if (window.LinhVat && LinhVat.resetTran) { LinhVat.resetTran(G.child); var lvDx = LinhVat.thongTinBuff(G.child); G.hsXe += Math.min(0.08, lvDx.dmgPct * 0.0006); }
   G.hsDT = 1 + (G.hsXe - 1) * 0.5; if (window.Gara) G.nitro = Math.min(1, Gara.hienTai(G.child, "xe").nitro + 0.15);
   veTim("tim", MANG);
-  G.rivals = RIVALS.map((r, i) => ({ id: r.id, ten: r.ten, d: -6 - i * 2, x: LANES[[0, 2, 0][i]], lane: [0, 2, 0][i], speed: 0, boost: 0, k: [1.03, 1.0, 0.975][i], nextLane: rnd(2, 5), done: false, wasAhead: false }));
+  G.rivals = RIVALS.map((r, i) => ({ id: r.id, ten: (G.isBossRace && i === 0) ? "👑 Vua Tốc Độ" : r.ten, d: -6 - i * 2, x: LANES[[0, 2, 0][i]], lane: [0, 2, 0][i], speed: 0, boost: 0, k: [(G.isBossRace ? 1.055 : 1.03), 1.0, 0.975][i], nextLane: rnd(2, 5), done: false, wasAhead: false }));
   layout();
   if (R3) {
     R3.objMeshes.forEach(m => boDi(m, R3.scene)); R3.objMeshes.clear();
     R3.gateMeshes.forEach(ms => ms.forEach(m => boDi(m, R3.scene))); R3.gateMeshes.clear();
     boDi(R3.player, R3.scene); R3.player = makeCar(MAUXE[G.carColor][0], "player"); R3.scene.add(R3.player);
+    if (R3.rivalMeshes && R3.rivalMeshes[0]) R3.rivalMeshes[0].scale.setScalar(G.isBossRace ? 1.26 : 1.0);
     if (R3.pet3D && R3.makePet3D) { boDi(R3.pet3D, R3.scene); R3.pet3D = R3.makePet3D(G.child); R3.scene.add(R3.pet3D); }
     R3.player2.visible = false;
     R3.cam.position.set(0, 3.6, 7.4);
@@ -1605,8 +1616,13 @@ function startRace() {
   $("hudFace").src = faceUrl(G.child); $("hudName").textContent = tenBe(G.child);
   buildTrack(false);
   G.state = "count"; G.cd = 3.6; G.cdShown = 4;
-  hint(KB.chang[0][0]);
-  Voice.say(KB.chao);
+  if (G.isBossRace) {
+    hint("👑 TRẬN TRÙM TỐC ĐỘ! Thắng về nhất nhận +25 Xu CIECAS!");
+    Voice.say("Cảnh báo! Trận Trùm Tốc Độ! Đánh bại Vua Tốc Độ để nhận thưởng lớn nào!");
+  } else {
+    hint(KB.chang[0][0]);
+    Voice.say(KB.chao);
+  }
   updateHUD();
 }
 
@@ -1666,6 +1682,7 @@ function step(dt) {
   G.shake = Math.max(0, G.shake - dt * 2.2);
   if (G.spin) G.spin = Math.max(0, G.spin - dt);
   if (G.nitroOn > 0) G.nitroOn = Math.max(0, G.nitroOn - dt);
+  if (G.starMode > 0) G.starMode = Math.max(0, G.starMode - dt);
 
   let target = stageBaseSpeed(G.d);
   if (G.gas) target *= 1.15;
@@ -1703,18 +1720,24 @@ function step(dt) {
     if (rv.d >= RACE_LEN) { rv.done = true; G.finishOrder.push(rv.id); }
   });
 
-  // va chạm vật phẩm
+  // va chạm vật phẩm (+ Nam Châm Hút Xu 3 làn khi Turbo/Nitro/Siêu Sao!)
+  const hasMag = !!(G.superTurbo || G.nitroOn > 0 || G.starMode > 0);
   for (const o of G.objs) {
-    if (o.done) continue; if (o.s > G.d + 1) break;
+    if (o.done) continue; if (o.s > G.d + (hasMag && o.t === "coin" ? 4.5 : 1)) break;
     if (o.s < G.d - 3) { o.done = true; continue; }
-    if (Math.abs(LANES[o.lane] - G.x) < 1.4 && Math.abs(o.s - G.d) < 1.6) {
+    const hitCoinMag = (o.t === "coin" && hasMag && Math.abs(o.s - G.d) < 3.6);
+    if (hitCoinMag || (Math.abs(LANES[o.lane] - G.x) < 1.4 && Math.abs(o.s - G.d) < 1.6)) {
       o.done = true;
-      if (o.t === "coin") { o.got = true; G.coins++; G.score += 10; SFX.coin(); if (R3) R3.puff(G.x, 1, -1, 0xffd400, 3, 0.4); }
+      if (o.t === "coin") { o.got = true; G.coins++; G.score += hitCoinMag ? 15 : 10; SFX.coin(); if (R3) R3.puff(G.x, 1, -1, 0xffd400, hitCoinMag ? 5 : 3, 0.45, hitCoinMag); }
       else if (o.t === "pad") { o.got = true; G.boost = Math.max(G.boost, 1.35); G.nitro = Math.min(1, G.nitro + 0.16); G.score += 25; G.fovKick = 12; SFX.turbo(false); toast("⚡ Bàn Đạp Tăng Tốc! +25 ⭐", 1200); if (R3) R3.puff(G.x, 0.8, 0, 0x38bdf8, 12, 0.9, true); }
       else if (o.t === "ramp") { o.got = true; G.airVy = 16.5; G.airY = 0.25; G.boost = Math.max(G.boost, 1.2); G.score += 40; G.fovKick = 15; SFX.turbo(true); big("🌈 BAY LÊN NÀO!", "turbo"); toast("🌈 Nhảy Cầu Vồng 3D! +40 ⭐", 1500); if (R3) R3.puff(G.x, 1.4, 0, 0xfde047, 18, 1.4, true); }
       else if (o.t === "nitro") { o.got = true; G.nitro = Math.min(1, G.nitro + 0.4); G.score += 20; SFX.tone(660, 0.2, "triangle", 0.15, 1320); toast("+ Nitro! Bấm 🔥 để phóng"); }
       else if (o.t === "tim") { o.got = true; anTim(G, "tim", null); }
-      else if (o.t === "cone") { if (G.boost > 0 || G.nitroOn > 0) { o.hitT = 1; o.hitDir = Math.random() < 0.5 ? -1 : 1; SFX.hit(); G.score += 5; } else { o.hitT = 1; o.hitDir = Math.random() < 0.5 ? -1 : 1; G.slow = 0.9; G.shake = 0.5; G.hits++; SFX.hit(); toast("Ối! Né nón giao thông nhé!"); } }
+      else if (o.t === "cone") {
+        if (G.starMode > 0) { o.hitT = 1; o.hitDir = Math.random() < 0.5 ? -1 : 1; SFX.shatter(); G.score += 40; toast("🌟 Siêu Sao Húc Tung Chướng Ngại! +40 ⭐", 1200); if (R3) R3.puff(G.x, 1.2, -1, 0xfde047, 14, 1.1, true); }
+        else if (G.boost > 0 || G.nitroOn > 0) { o.hitT = 1; o.hitDir = Math.random() < 0.5 ? -1 : 1; SFX.hit(); G.score += 5; }
+        else { o.hitT = 1; o.hitDir = Math.random() < 0.5 ? -1 : 1; G.slow = 0.9; G.shake = 0.5; G.hits++; SFX.hit(); toast("Ối! Né nón giao thông nhé!"); }
+      }
     }
   }
 
@@ -1744,14 +1767,14 @@ function rankNow() { return 1 + G.rivals.filter(r => r.d > G.d).length; }
 function updateHUD() {
   const rk = G.finished ? G.myRank : rankNow();
   $("rank").innerHTML = rk + "<sup>/4</sup>"; $("score").textContent = G.score;
-  $("chang").textContent = "Giải " + giaiDX(G.child) + "/50 · Chặng " + (G.stage + 1) + " · " + KB.chang[G.stage][0];
+  $("chang").textContent = (G.isBossRace ? "👑 TRÙM · " : "") + "Giải " + giaiDX(G.child) + "/100 · Chặng " + (G.stage + 1) + " · " + KB.chang[G.stage][0];
   const kmh = Math.min(300, Math.round(G.speed * 3.6 * (G.state === "race" ? 1 : 0)));
   $("kmh").textContent = kmh;
-  $("speedo").classList.toggle("hot", G.boost > 0 || G.nitroOn > 0 || G.gas);
+  $("speedo").classList.toggle("hot", G.boost > 0 || G.nitroOn > 0 || G.starMode > 0 || G.gas);
   $("nitroBar").firstChild.style.width = Math.round(G.nitro * 100) + "%";
   $("dot_me") && ($("dot_me").style.left = clamp(G.d / RACE_LEN * 100, 0, 100) + "%");
   G.rivals.forEach(r => { const e = $("dot_" + r.id); if (e) e.style.left = clamp(r.d / RACE_LEN * 100, 0, 100) + "%"; });
-  $("streak").textContent = G.streak >= 2 ? "🔥 " + G.streak + " câu đúng liên tiếp!" : "";
+  $("streak").textContent = G.starMode > 0 ? "🌟 SIÊU SAO BẤT BẠI + NAM CHÂM XU!" : (G.streak >= 2 ? "🔥 " + G.streak + " câu đúng liên tiếp!" : "");
   $("padN").style.opacity = G.nitro >= 0.25 ? 1 : 0.4;
   $("padG").classList.toggle("on", !!G.gas);
 }
@@ -1782,9 +1805,14 @@ function readQuestion(g) {
   }
 }
 // bấm 1/2/3 hoặc chạm nút đáp án -> đổi làn & CHỐT NGAY LẬP TỨC, bật TURBO lao vút qua cổng!
+function driftPuff(px) {
+  if (R3) R3.puff(px, 0.35, 1.5, 0x38bdf8, 5, 0.55, false);
+}
 function chooseAnswer(k) {
   if (G.state !== "race") return;
-  G.lane = clamp(k, 0, 2);
+  const nk = clamp(k, 0, 2);
+  if (nk !== G.lane) driftPuff(G.x);
+  G.lane = nk;
   markLane();
   if (G.active && !G.active.res) {
     passGate(G.active);
@@ -1814,6 +1842,7 @@ function passGate(g) {
     G.right++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.mon[g.q.mon][0]++;
     const isSuper = G.streak >= 3;
     G.superTurbo = isSuper;
+    if (isSuper) G.starMode = Math.max(G.starMode || 0, 4.5);
     const bonus = 100 + Math.min(5, G.streak - 1) * 25 + (isSuper ? 50 : 0);
     G.score += bonus;
     G.boost = isSuper ? 3.5 : 3.0;
@@ -1824,6 +1853,8 @@ function passGate(g) {
     SFX.ok(); SFX.turbo(isSuper);
     if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(G.child, 15, 0); } catch (e) {} }
     if (window.LinhVat && LinhVat.khiTraLoi) { try { LinhVat.khiTraLoi(G.child, true, g.q.mon); } catch (e) {} }
+    if (window.TrangBi3D && TrangBi3D.khiTraLoiDung) { try { TrangBi3D.khiTraLoiDung(G.child); } catch (e) {} }
+    if (window.SieuNangCap && SieuNangCap.khiTraLoiDung) { try { SieuNangCap.khiTraLoiDung(G.child, G.streak); } catch (e) {} }
     flash(isSuper ? "rgba(217,70,239,.45)" : "rgba(56,189,248,.42)");
     $("lines").style.opacity = 1;
     const vg = $("vignette"); vg.classList.toggle("super", isSuper); vg.style.opacity = 1;
@@ -1877,11 +1908,13 @@ function logResult(q, ok, childId) {
 }
 function useNitro() {
   if (G.state !== "race" || G.nitro < 0.25 || G.nitroOn > 0) return;
-  G.nitro -= 0.25; G.nitroOn = 2.4; G.fovKick = 14; G.shake = 0.25;
-  SFX.turbo(true); flash("rgba(167,139,250,.35)");
+  const fullStar = G.nitro >= 0.95;
+  G.nitro -= 0.25; G.nitroOn = 2.6; G.fovKick = 15; G.shake = 0.25;
+  if (fullStar) G.starMode = Math.max(G.starMode || 0, 4.5);
+  SFX.turbo(true); flash(fullStar ? "rgba(250,204,21,.45)" : "rgba(167,139,250,.35)");
   $("lines").style.opacity = 1; $("vignette").style.opacity = 1;
-  setTimeout(() => { if (G.boost <= 0) { $("lines").style.opacity = 0; $("vignette").style.opacity = 0; } }, 2300);
-  big("🔥 NITRO!", "super");
+  setTimeout(() => { if (G.boost <= 0) { $("lines").style.opacity = 0; $("vignette").style.opacity = 0; } }, 2400);
+  big(fullStar ? "🌟 SIÊU SAO + NAM CHÂM XU!" : "🔥 NITRO + NAM CHÂM!", "super");
 }
 
 
@@ -1923,7 +1956,8 @@ function finish() {
     if (curGiai % 5 === 0 && window.ViSao && ViSao.cong) {
       var multDx = (window.LinhVat && LinhVat.thongTinBuff) ? LinhVat.thongTinBuff(G.child).xuMult : 1;
       var xuMoc = curGiai === 100 ? 100 : Math.min(70, 14 + Math.floor(curGiai / 5) * 3);
-      try { ViSao.cong(G.child, Math.round(xuMoc * multDx), "Rương mốc Giải " + curGiai + "/100 Đua Xe 3D"); } catch (e) {}
+      if (G.isBossRace && G.myRank === 1) xuMoc += 25;
+      try { ViSao.cong(G.child, Math.round(xuMoc * multDx), (G.isBossRace && G.myRank === 1 ? "Hạ Vua Tốc Độ & " : "") + "Rương mốc Giải " + curGiai + "/100 Đua Xe 3D"); } catch (e) {}
     }
   }
   const o = LS.get(cupKey(G.child), {});
@@ -2186,8 +2220,10 @@ function passGate2(p, g) {
     p.fovKick = isSuper ? 22 : 16;
     p.shake = 0.35; p.nitro = Math.min(1, p.nitro + 0.18); p.hop = 0.6;
     SFX.ok(); SFX.turbo(isSuper);
-    if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(G.child, 15, 0); } catch (e) {} }
-    if (window.LinhVat && LinhVat.khiTraLoi) { try { LinhVat.khiTraLoi(G.child, true, g.q.mon); } catch (e) {} }
+    if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(p.child, 15, 0); } catch (e) {} }
+    if (window.LinhVat && LinhVat.khiTraLoi) { try { LinhVat.khiTraLoi(p.child, true, g.q.mon); } catch (e) {} }
+    if (window.TrangBi3D && TrangBi3D.khiTraLoiDung) { try { TrangBi3D.khiTraLoiDung(p.child); } catch (e) {} }
+    if (window.SieuNangCap && SieuNangCap.khiTraLoiDung) { try { SieuNangCap.khiTraLoiDung(p.child, p.streak); } catch (e) {} }
     const plines = $("plines" + i); plines.style.opacity = 1;
     setTimeout(() => plines.style.opacity = 0, 2600);
     ex.className = "pqexp ok"; ex.textContent = "✅ Giỏi quá! +" + bonus + " ⭐";
@@ -2362,8 +2398,8 @@ addEventListener("keydown", e => {
   }
   // Chế độ 1 người
   if (G.state === "race" || G.state === "count") {
-    if (k === "ArrowLeft" || k === "a" || k === "A") { G.lane = Math.max(0, G.lane - 1); if (G.active && !G.active.res) markLane(); e.preventDefault(); }
-    else if (k === "ArrowRight" || k === "d" || k === "D") { G.lane = Math.min(2, G.lane + 1); if (G.active && !G.active.res) markLane(); e.preventDefault(); }
+    if (k === "ArrowLeft" || k === "a" || k === "A") { const nl = Math.max(0, G.lane - 1); if (nl !== G.lane) driftPuff(G.x); G.lane = nl; if (G.active && !G.active.res) markLane(); e.preventDefault(); }
+    else if (k === "ArrowRight" || k === "d" || k === "D") { const nl = Math.min(2, G.lane + 1); if (nl !== G.lane) driftPuff(G.x); G.lane = nl; if (G.active && !G.active.res) markLane(); e.preventDefault(); }
     else if (k >= "1" && k <= "3") { chooseAnswer(+k - 1); e.preventDefault(); }
     else if (k === "ArrowUp" || k === "w" || k === "W") { G.gas = true; e.preventDefault(); }
     else if ((k === "Enter" || k === " " || k === "ArrowDown") && G.active && !G.active.res && G.active.opts) { chooseAnswer(G.lane); e.preventDefault(); }   // OK = chốt đáp án ở làn đang chọn

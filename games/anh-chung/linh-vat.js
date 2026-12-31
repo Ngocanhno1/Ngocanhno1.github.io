@@ -1313,6 +1313,7 @@
     if (root.VuonTrung && typeof root.VuonTrung.capNhatNutTrangChu === "function") root.VuonTrung.capNhatNutTrangChu();
     if (root.VuongQuoc && typeof root.VuongQuoc.capNhatNutTrangChu === "function") root.VuongQuoc.capNhatNutTrangChu();
     if (root.KhungKyLuc && typeof root.KhungKyLuc.capNhatNutTrangChu === "function") root.KhungKyLuc.capNhatNutTrangChu();
+    if (root.SieuNangCap && typeof root.SieuNangCap.ganNutThemeTrangChu === "function") root.SieuNangCap.ganNutThemeTrangChu();
   }
 
   // ==================== HUY HIỆU LINH VẬT GỌN GÀNG TRONG CÁC GAME KHÁC ====================

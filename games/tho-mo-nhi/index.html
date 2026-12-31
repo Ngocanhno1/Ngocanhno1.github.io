@@ -114,6 +114,8 @@ button{font-family:inherit;cursor:pointer}
 #hud .cupHud img{width:clamp(34px,3.6vw,54px);height:clamp(34px,3.6vw,54px);border-radius:6px;object-fit:cover;border:2px solid #1b120a}
 #hud .streak{padding:4px 14px;font-size:clamp(15px,1.7vw,26px);font-weight:800;color:#fff;text-shadow:2px 2px 0 #000}
 #hud .streak.hot{background:linear-gradient(#ff8a3c,#d9420f);color:#fff7cc}
+#btnBuaSam{pointer-events:auto;padding:6px 14px;font-size:clamp(14px,1.55vw,22px);background:linear-gradient(#475569,#1e293b);border:3px solid #94a3b8;color:#e2e8f0;transition:transform .15s,background .2s}
+#btnBuaSam.san{background:linear-gradient(#facc15,#ea580c);border-color:#fef08a;color:#fff;box-shadow:0 0 18px rgba(250,204,21,.7);animation:wob .6s infinite alternate}
 
 /* Cúp mới */
 #trophy{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,236,140,.55),rgba(10,5,30,.85) 70%)}
@@ -220,6 +222,7 @@ button{font-family:inherit;cursor:pointer}
   <div id="inv" class="panel"></div>
   <div class="cupHud panel"><img id="cupHudImg" alt="Cúp"><span id="cupHudN">0</span></div>
   <div class="streak panel" id="hudStreak">Chuỗi đúng: 0</div>
+  <button class="btn" id="btnBuaSam" type="button">⚡ Búa Sấm 3x3 (100%)</button>
 </div>
 <div id="depth" class="panel hide"></div>
 <div id="hint" class="panel hide"></div>
@@ -1334,7 +1337,7 @@ function startGame(child) {
   G = { child, world, pool, kho: loadKho(child), used: new Set(), monIdx: 0, pc: world.startC, pr: 0, vx: world.startC, vy: 0, face: 0, dir: "down",
         swingT: 0, walkT: 0, lastAct: 0, layer: 0, maxLayer: 0, score: 0, inv: { coal: 0, iron: 0, silver: 0, gold: 0, emerald: 0, diamond: 0 },
         asked: 0, right: 0, chests: 0, totalChests: total, lucky: 0, streak: 0, bestStreak: 0, monRight: { "Toán": 0, "Tiếng Việt": 0, "Tiếng Anh": 0 },
-        newCups: [], won: false, doorsOpen: 0, busy: false, over: false, t0: Date.now(), digHits: null, visited: new Set([0]) };
+        newCups: [], won: false, doorsOpen: 0, busy: false, over: false, t0: Date.now(), digHits: null, visited: new Set([0]), buaSam: 100 };
   if (cu) {   // hầm đang đào dở: khôi phục đúng chỗ cũ
     LUU_TRUONG.forEach(k => { if (cu[k] !== undefined) G[k] = cu[k]; });
     G.used = new Set(cu.used || []); G.visited = new Set(cu.visited || [0]);
@@ -1368,9 +1371,43 @@ function updateHUD() {
   const inv = $("inv");
   if (!inv.children.length) for (const k in ORE) { const it = document.createElement("div"); it.className = "it"; it.id = "invit-" + k; const im = oreImg(k); im.title = ORE[k].ten; const b = document.createElement("span"); b.id = "inv-" + k; it.append(im, b); inv.appendChild(it); }
   for (const k in ORE) $("inv-" + k).textContent = G.inv[k];
+  capNhatBuaSam();
+}
+function capNhatBuaSam() {
+  const b = $("btnBuaSam"); if (!b || !G) return;
+  const pct = Math.min(100, Math.round(G.buaSam || 0));
+  b.textContent = pct >= 100 ? "⚡ BÚA SẤM 3×3! (Space)" : "⚡ Búa Sấm: " + pct + "%";
+  b.classList.toggle("san", pct >= 100);
+}
+function kichBuaSam() {
+  if (!G || G.busy || G.over || Q || (G.buaSam || 0) < 100) {
+    if (G && !G.busy && !Q) toast("⚡ Đào thêm khối hoặc mở rương để nạp đầy Búa Sấm!", 1400);
+    return;
+  }
+  G.buaSam = 0; capNhatBuaSam();
+  SFX.door(); SFX.gem();
+  let pha = 0;
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const nc = G.pc + dc, nr = G.pr + dr;
+      if (nc < 0 || nc >= COLS || nr < 0 || nr >= TOTAL_ROWS) continue;
+      const cell = G.world.grid[nr][nc];
+      if (!cell || cell.t === "air" || cell.t === "bedrock" || cell.t === "lava" || cell.t === "chest" || cell.t === "door") continue;
+      breakBlock(nc, nr, cell, true);
+      pha++;
+    }
+  }
+  G.score += 100;
+  R.get().burst(G.pc, G.pr, 0xfde047, 26, 2.2);
+  R.get().burst(G.pc, G.pr, 0x38bdf8, 18, 1.8);
+  if (window.ViSao && ViSao.cong) { try { ViSao.cong(G.child, 2, "Búa Sấm Phá Đá 3x3 Thợ Mỏ Nhí"); } catch (e) {} }
+  showBanner(document.createTextNode("⚡ BÚA SẤM 3×3!"), "Phá tung " + pha + " khối đá +100 điểm & +2 Xu CIECAS!");
+  Voice.say("Búa sấm phá đá ba nhân ba! Đỉnh quá!");
+  updateHUD();
 }
 function updateStreak() {
-  const s = $("hudStreak"); s.textContent = G.streak >= 3 ? "Chuỗi đúng " + G.streak + " · thưởng x2" : "Chuỗi đúng: " + G.streak;
+  const s = $("hudStreak");
+  s.textContent = G.streak >= 4 ? "🔥 SIÊU BÃO x3! (" + G.streak + " đúng)" : (G.streak >= 3 ? "🔥 Chuỗi " + G.streak + " · thưởng x2" : "Chuỗi đúng: " + G.streak);
   s.classList.toggle("hot", G.streak >= 3);
 }
 function showBanner(a, b) { const x = $("banner"); x.innerHTML = ""; x.append(a); if (b) { const s = document.createElement("small"); s.textContent = b; x.appendChild(s); } x.classList.add("show"); clearTimeout(x._t); x._t = setTimeout(() => x.classList.remove("show"), 2300); }
@@ -1407,20 +1444,19 @@ function act(dir) {
   breakBlock(nc, nr, cell);
 }
 const COLOR = { grass: 0x6b8e23, dirt: 0x8b5a2b, stone: 0x8c8c8c, deep: 0x4b4b58, coal: 0x222222, iron: 0xd8af93, silver: 0xf1f5fb, gold: 0xfcee4b, emerald: 0x17dd62, diamond: 0x5decf5, log: 0x6b4a2b, leaves: 0x3f9b32 };
-function breakBlock(c, r, cell) {
+function breakBlock(c, r, cell, tuBuaSam) {
   const t = cell.t;
   G.world.grid[r][c] = { t: "air", hp: 0 };
-  R.get().setCell(c, r); R.get().burst(c, r, COLOR[t] || 0x888888, 10);
-  SFX.brk();
+  R.get().setCell(c, r); R.get().burst(c, r, COLOR[t] || 0x888888, tuBuaSam ? 6 : 10);
+  if (!tuBuaSam) { SFX.brk(); G.buaSam = Math.min(100, (G.buaSam || 0) + 9); }
   if (ORE[t]) {
     const sl = 1 + Math.floor(manBai(moTMN(G.child)).man / 3); addInv(t, sl); G.score += ORE[t].diem * sl;
-    if (t === "diamond" || t === "emerald") SFX.gem(); else SFX.ore();
-    toast("+" + ORE[t].diem + " · " + ORE[t].ten, 1200);
+    if (!tuBuaSam) { if (t === "diamond" || t === "emerald") SFX.gem(); else SFX.ore(); toast("+" + ORE[t].diem + " · " + ORE[t].ten, 1200); }
     if (t === "diamond" && G.inv.diamond === 1) Voice.say("Oa! Kim cương đầu tiên!");
-    celebrate();
+    if (!tuBuaSam) celebrate();
   }
   if (hintStage === 0) { hintStage = 1; hint("Đào tiếp sang trái, sang phải để tìm rương kho báu!"); setTimeout(() => { if (hintStage === 1) hint(""); }, 5000); }
-  updateHUD();
+  if (!tuBuaSam) updateHUD();
 }
 function celebrate(cb) {
   checkTrophies(G.child, G, G.kho);
@@ -1488,6 +1524,11 @@ function answer(i) {
   bs.forEach((b, k) => { b.classList.remove("foc"); if (Q.opts[k] === Q.q.dung) b.classList.add("ok"); else if (k === i) b.classList.add("no"); else b.classList.add("dim"); });
   const fb = $("qfb");
   if (ok) {
+    G.buaSam = Math.min(100, (G.buaSam || 0) + 50); capNhatBuaSam();
+    if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(G.child, 15, 0); } catch (e) {} }
+    if (window.LinhVat && LinhVat.khiTraLoi) { try { LinhVat.khiTraLoi(G.child, true, Q.q.mon); } catch (e) {} }
+    if (window.TrangBi3D && TrangBi3D.khiTraLoiDung) { try { TrangBi3D.khiTraLoiDung(G.child); } catch (e) {} }
+    if (window.SieuNangCap && SieuNangCap.khiTraLoiDung) { try { SieuNangCap.khiTraLoiDung(G.child, G.streak); } catch (e) {} }
     const s = pick(KB.khen); fb.textContent = s; fb.className = "ok"; SFX.open(); Voice.say(s);
     setTimeout(() => success(), 1100);
   } else {
@@ -1521,7 +1562,8 @@ function success() {
   R.get().setCell(c, r);
   const badges = [];
   let mult = 1;
-  if (G.streak >= 3) { mult *= 2; badges.push(["Chuỗi đúng " + G.streak + " câu · x2", "#ff8a3c"]); }
+  if (G.streak >= 4) { mult *= 3; badges.push(["🔥 SIÊU BÃO FEVER " + G.streak + " câu · x3!", "#ef4444"]); }
+  else if (G.streak >= 3) { mult *= 2; badges.push(["Chuỗi đúng " + G.streak + " câu · x2", "#ff8a3c"]); }
   if (kind === "chest") {
     const ch = CHEST[cell.kind];
     const lucky = Math.random() < 0.22;
@@ -1636,6 +1678,9 @@ function danhBoss() {
 function finish() {
   G.over = true; G.busy = true; G.won = true; xoaHam(G.child); SFX.win(); try { G.baiXong = moTMN(G.child); localStorage.setItem("thoMo_mo_" + G.child, Math.min(TONG_BAI, G.baiXong + 1)); } catch (e) {}
   G.kho.ve++; saveKho(G.child, G.kho);
+  const mbF = manBai(G.baiXong || 1), laXongMan = mbF.bai === SO_BAI - 1;
+  if (window.TienHoaNV && TienHoaNV.congExp) { try { TienHoaNV.congExp(G.child, laXongMan ? 80 : 35, laXongMan ? 2 : 0); } catch (e) {} }
+  if (window.ViSao && ViSao.cong) { try { ViSao.cong(G.child, laXongMan ? 25 : 10, "Hoàn thành bài Thợ Mỏ Nhí 3D"); } catch (e) {} }
   const pct = G.asked ? G.right / G.asked : 0, stars = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : 1;
   try { const k = "thomo_" + G.child, o = JSON.parse(localStorage.getItem(k) || "{}"); o.luot = (o.luot || 0) + 1; if (stars === 3) o.cup = (o.cup || 0) + 1; o.best = Math.max(o.best || 0, G.score); o.kc = (o.kc || 0) + G.inv.diamond; o.lanCuoi = Date.now(); localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
   checkTrophies(G.child, G, G.kho);
@@ -1807,6 +1852,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (/^Arrow/.test(k)) { e.preventDefault(); SFX.init(); act(k); }
+  else if (k === " " || k === "f" || k === "F") { e.preventDefault(); SFX.init(); kichBuaSam(); }
 });
 let padTimer = null; function stopPad() { clearInterval(padTimer); padTimer = null; } addEventListener("pointerup", stopPad); addEventListener("pointercancel", stopPad); addEventListener("blur", stopPad);
 document.querySelectorAll("#pad button").forEach(b => {
@@ -1814,6 +1860,7 @@ document.querySelectorAll("#pad button").forEach(b => {
   const stop = stopPad;
   b.addEventListener("pointerdown", go); b.addEventListener("pointerup", stop); b.addEventListener("pointerleave", stop); b.addEventListener("pointercancel", stop);
 });
+$("btnBuaSam").onclick = () => { SFX.init(); kichBuaSam(); };
 $("trophy").addEventListener("click", () => trophyShowing && trophyShowing());
 $("qread").onclick = readQuestion;
 $("qnext").onclick = afterWrong;
@@ -1846,7 +1893,10 @@ R.get().resize(); requestAnimationFrame(loop);
 /* Móc cho máy tự kiểm tra (không ảnh hưởng người chơi) */
 window.__tm = { get G() { return G; }, get Q() { return Q; }, act, answer, layerOfRow, rowOfLayer, COLS, TOTAL_ROWS, NL, LROWS, renderer: () => (R3 ? "3d" : "2d"), buy, openShop, openShelf, loadKho, saveKho, loadCups };
 </script>
+<script src="../anh-chung/vi-sao.js" defer></script>
 <script src="../anh-chung/linh-vat.js?v=20261230v4" defer></script>
+<script src="../anh-chung/tien-hoa-nhan-vat.js" defer></script>
+<script src="../anh-chung/trang-bi-va-hoc-vien.js" defer></script>
 <script src="../anh-chung/vuon-trung-va-the-bai.js?v=20261230v4" defer></script>
 <script src="../anh-chung/nhac-nen.js" data-ten="Thợ Mỏ Nhí Lucie & Lucas" data-vitri="right:14px;bottom:14px"></script>
 <script>/* màn mở đầu: giấu phím di chuyển */(function(){var s=document.getElementById("start");function x(){document.body.classList.toggle("manDau",!s.classList.contains("hide"))}x();new MutationObserver(x).observe(s,{attributes:true,attributeFilter:["class"]})})();</script>
