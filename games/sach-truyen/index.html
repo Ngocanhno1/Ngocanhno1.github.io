@@ -16,6 +16,7 @@
 <script src="../anh-chung/trang-bi-va-hoc-vien.js"></script>
 <script src="../anh-chung/linh-vat.js"></script>
 <script src="kho-truyen-co-tich.js"></script>
+<script src="kho-truyen-the-gioi.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:#f8fafc;
@@ -237,14 +238,15 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       <a class="btn-home" href="../../">🏠 Trang chủ</a>
       <div class="tb-title">
         <h1>📖 Rạp Kể Chuyện Phép Thuật 3D</h1>
-        <p>16 Cổ Tích Việt Nam &amp; Ngụ Ngôn Tương Tác · Kèm Kho Truyện Lucie &amp; Lucas</p>
+        <p>32 Cổ Tích VN, Thế Giới &amp; Ngụ Ngôn Tương Tác · Giọng Hoài My MP3 TV LG · +40 Truyện Lucie &amp; Lucas</p>
       </div>
     </div>
     <div class="tb-right">
       <button type="button" class="pill btn-mode" id="btnCheDoDoc">🔊 Cô Kể AI Tự Động</button>
       <button type="button" class="pill btn-sleep" id="btnGioNgu">🌙 Giờ Ngủ: Tắt</button>
       <button type="button" class="pill btn-rand" id="btnNgauNhien">🎲 Kể Ngẫu Nhiên</button>
-      <span class="pill" id="statThe">🎴 0/16 Thẻ</span>
+      <span class="pill" id="statVoice">🎙️ Giọng Hoài My HD</span>
+      <span class="pill" id="statThe">🎴 0/32 Thẻ</span>
     </div>
   </div>
 
@@ -264,9 +266,10 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 
     <div class="tabs" id="tabBar">
       <button type="button" class="tab-btn on" data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
-      <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (8)</button>
+      <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
+      <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
       <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>
-      <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 16 Thẻ</button>
+      <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 32 Thẻ</button>
     </div>
 
     <div id="gridTruyen" class="grid"></div>
@@ -503,10 +506,14 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
         i++;
         if (isSpeaking) setTimeout(docTiep, 240);
       }
-      var guardMs = Math.max(3600, Math.min(15000, Math.round(textRead.length * 115 / (u.rate || 1))));
+      var guardMs = Math.max(5500, Math.min(26000, Math.round(textRead.length * 145 / (u.rate || 1)) + 3000));
       karaokeTimer = setTimeout(nextOne, guardMs);
       u.onend = nextOne;
       u.onerror = nextOne;
+      if (u.addEventListener) {
+        u.addEventListener("end", nextOne);
+        u.addEventListener("error", nextOne);
+      }
       try { window.speechSynthesis.speak(u); } catch (e) { nextOne(); }
     }
     docTiep();
@@ -832,16 +839,17 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     var html = "";
     var i, item, done;
 
-    if (curTab === "cotich" || curTab === "ngungon") {
+    if (curTab === "cotich" || curTab === "thegioi" || curTab === "ngungon") {
       for (i = 0; i < dsCoTich.length; i++) {
         item = dsCoTich[i];
         if (item.nhom !== curTab) continue;
         done = !!daDoc[item.ma];
+        var nhanNhom = item.nhom === "cotich" ? "🏮 Cổ Tích VN" : (item.nhom === "thegioi" ? "🌍 Cổ Tích TG" : "🦊 Ngụ Ngôn");
         html += '<button type="button" class="card' + (done ? ' da-nghe' : '') + '" data-open-ct="' + item.ma + '">' +
           '<div class="card-art" style="background:linear-gradient(135deg,' + item.mau[0] + ',' + item.mau[1] + ')">' +
             '<div class="art-fb">' + item.icon + '</div>' +
             '<img src="' + item.anh + '" alt="' + item.tieu_de + '" onerror="this.style.display=\'none\'">' +
-            '<span class="card-badge">' + (item.nhom === "cotich" ? "🏮 Cổ Tích VN" : "🦊 Ngụ Ngôn") + ' #' + item.so + '</span>' +
+            '<span class="card-badge">' + nhanNhom + ' #' + item.so + '</span>' +
             (done ? '<span class="card-done">⭐ Đã nghe</span>' : '') +
           '</div>' +
           '<div class="card-body">' +
@@ -1175,7 +1183,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       var lanDau = !daDoc[curTruyen.ma];
       daDoc[curTruyen.ma] = Date.now();
       wrJson("sachtruyen_doc", daDoc);
-      if (curTruyen.nhom === "cotich" || curTruyen.nhom === "ngungon") {
+      if (curTruyen.nhom === "cotich" || curTruyen.nhom === "thegioi" || curTruyen.nhom === "ngungon") {
         theMo[curTruyen.ma] = Date.now();
         wrJson("sachtruyen_the", theMo);
       }
@@ -1410,6 +1418,18 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   capNhatThongSoTop();
   capNhatNutCheDo();
   renderThuVien();
+
+  // Kiểm tra trạng thái bộ giọng MP3 Hoài My cho 32 truyện
+  fetch("giong-trang-thai.json?t=" + Math.floor(Date.now() / 120000))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (st) {
+      var el = document.getElementById("statVoice");
+      if (el && st && st.tong) {
+        var pct = Math.min(100, Math.round((st.da_co || 0) * 100 / st.tong));
+        el.textContent = "🎙️ Hoài My MP3: " + pct + "% (" + (st.da_co || 0) + " câu)";
+      }
+    })
+    .catch(function () {});
 
   // Tải ngầm danh sách truyện phiêu lưu Lucie & Lucas hiện có
   fetch("truyen/danh-sach.json")

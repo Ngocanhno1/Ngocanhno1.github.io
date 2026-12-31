@@ -1,0 +1,56 @@
+name: Sinh Giọng Hoài My MP3 cho 32 Truyện Cổ Tích
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/sach-truyen/kho-truyen-*.js"
+      - "tools/sinh_giong_co_tich.py"
+      - ".github/workflows/tao-giong-co-tich.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tao-giong-co-tich
+  cancel-in-progress: false
+
+jobs:
+  sinh-giong:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install edge-tts
+        run: pip install --upgrade edge-tts
+
+      - name: Sinh MP3 giọng Hoài My cho 32 truyện
+        run: python3 tools/sinh_giong_co_tich.py
+
+      - name: Lưu và đẩy MP3 Hoài My lên nhánh main
+        run: |
+          git config user.name "Nguyễn Hoàng Ngọc Anh"
+          git config user.email "ngocanhbtg88@gmail.com"
+          git add games/anh-chung/giong/ games/sach-truyen/giong-trang-thai.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Tự động sinh giọng Hoài My MP3 cho 32 truyện Cổ tích & Ngụ ngôn"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "Tất cả câu chuyện đã có đủ giọng Hoài My MP3!"
+          fi
