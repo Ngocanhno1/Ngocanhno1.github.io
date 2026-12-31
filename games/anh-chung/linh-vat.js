@@ -1275,6 +1275,7 @@
         theBe("lucas", lvM, "#38bdf8") +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+        '<a href="games/sach-truyen/" id="ll-home-truyen-btn" style="text-decoration:none;border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #9a3412;">📖 Kho Truyện Kể 3D</a>' +
         '<button type="button" id="ll-home-evo-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #701a75;">⚡ Tiến Hóa</button>' +
         '<button type="button" id="ll-home-tb-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #1e3a8a;">⚒️ Rèn Đồ &amp; Học Viện</button>' +
         '<button type="button" id="ll-home-lv-btn" style="border:0;border-radius:13px;padding:8px 11px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;font:900 13px/1.1 inherit;cursor:pointer;box-shadow:0 3px 0 #b45309;">🐉 12 Thần Thú</button>' +

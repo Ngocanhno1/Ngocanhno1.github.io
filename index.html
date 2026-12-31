@@ -429,9 +429,9 @@ const GAMES = [
     tags: ["Kỹ năng sống", "Lucie lớp 3", "Lucas lớp 1", "Học rồi kiểm tra"], bg: "linear-gradient(180deg,#8fd3ff 0,#d6f0ff 55%,#9be29b 55%,#5cbf5c 100%)",
     art: `<img class="face pink" src="${F.lucie}" style="left:14%;top:76px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="left:40%;top:96px" alt="Lucas">
           <span class="big" style="font-size:56px;right:8%;top:40px">🏫</span><span class="em" style="font-size:34px;left:6%;top:18px">🤝</span>` },
-  { href: "games/sach-truyen/", name: "Sách truyện nói", cups: "sachtruyen",
-    desc: "Hai ngày có một truyện mới, Lucie và Lucas là nhân vật chính: tranh Gemini vẽ, giọng kể, bài học nhỏ và câu đố riêng cho từng bé. Nghe trước giờ đi ngủ nhé!",
-    tags: ["Lucie", "Lucas", "Đọc truyện", "2 ngày 1 truyện"], bg: "url(games/sach-truyen/anh/tuan-01-bia.webp) center/cover, radial-gradient(circle at 75% 25%,#fff6c9 0 9%,transparent 10%),linear-gradient(#1d1a52,#3c2f86)",
+  { href: "games/sach-truyen/", name: "Rạp Kể Chuyện Phép Thuật 3D", isNew: true, ultra: true, rib: "📖 16 CỔ TÍCH & NGỤ NGÔN 3D", cups: "sachtruyen",
+    desc: "16 Truyện Cổ Tích Việt Nam & Ngụ Ngôn kinh điển (Thánh Gióng, Sơn Tinh, Cây Khế, Rùa & Thỏ...) tranh 3D sống động, chạm phép thuật giữa truyện, chế độ Bố Mẹ Đọc có bảng bấm trống/sấm & 40 truyện phiêu lưu Lucie-Lucas!",
+    tags: ["16 Cổ Tích & Ngụ Ngôn", "Bố Mẹ Đọc + SFX", "Lucie", "Lucas"], bg: "url(games/sach-truyen/anh/ct-thanh-giong.jpg) center/cover, radial-gradient(circle at 75% 25%,#fff6c9 0 9%,transparent 10%),linear-gradient(#1d1a52,#3c2f86)",
     art: `<img class="face pink" src="${F.lucie}" style="left:18%;top:84px" alt="Lucie"><img class="face blue" src="${F.lucas}" style="right:18%;top:84px" alt="Lucas">` },
   { href: "games/fun-for-flyers/", name: "Fun for Flyers – Học tiếng Anh", cups: "flyers",
     desc: "Lộ trình 56 bài tiếng Anh Flyers: thẻ từ vựng có phát âm, trò chơi, luyện đọc, viết, nói, nghe và tô màu. Học giỏi để giành đủ 15 khiên!",
@@ -509,6 +509,7 @@ function renderMoRong() {
   if (curFilter === "top8") {
     moRongBar.innerHTML = `<div class="mr-txt">✨ Đang hiện <b>8 Siêu Phẩm Ultra-HD</b> tinh gọn nhất để Lucie &amp; Lucas chơi tập trung, không bị rối mắt!</div>
       <div class="mr-btns">
+        <a class="mr-gold" data-giu-icon="" href="games/sach-truyen/">📖 Rạp Kể Chuyện Cổ Tích 3D (16 truyện)</a>
         <button type="button" data-giu-icon="" id="btnMoHoc">📚 Mở thêm 10 góc học &amp; Truyện nói ▾</button>
         <a class="mr-gold" data-giu-icon="" href="games/cua-hang/">🎁 Cửa hàng đổi quà CIECAS</a>
         <a data-giu-icon="" href="thanh-tich/">🏆 Bảng thành tích</a>
