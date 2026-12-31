@@ -52,6 +52,10 @@ button{font-family:inherit;cursor:pointer;outline:none}
 /* HUD 1 người */
 #hud{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;gap:1vw;padding:1.2vh 1.2vw;pointer-events:none}
 .hbox{background:rgba(10,18,45,.72);border:3px solid rgba(255,255,255,.55);border-radius:18px;padding:.4vh 1vw;display:flex;align-items:center;gap:.8vw;font-weight:800;font-size:clamp(16px,2vw,30px)}
+.hinfo{display:flex;align-items:center;gap:.8vw}
+.hmeta{display:flex;align-items:center;gap:.45vw}
+#hudName,.hscore{white-space:nowrap}
+#pauseBtn{display:none;position:fixed;right:8px;top:104px;top:calc(max(6px,env(safe-area-inset-top,0px)) + 98px);z-index:24;width:38px;height:38px;padding:0;border-radius:50%;font-size:16px;align-items:center;justify-content:center;box-shadow:0 3px 0 #0d4691;opacity:.9}
 .tim{display:inline-flex;flex-wrap:nowrap;gap:.15em;align-items:center;margin-left:.45em;flex:none}.tim svg{width:1.05em;height:1.05em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35));transition:transform .3s}.tim svg.mat{opacity:.35;filter:grayscale(1)}
 .tim.rung{animation:rungTim .6s}@keyframes rungTim{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) scale(1.2)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .hbox img{width:clamp(40px,4.4vw,64px);height:clamp(40px,4.4vw,64px);border-radius:50%;object-fit:cover;border:3px solid #fff}
@@ -166,21 +170,60 @@ button{font-family:inherit;cursor:pointer;outline:none}
 .stat b{color:#c2410c}
 #confetti{position:fixed;top:0;left:0;right:0;bottom:0;z-index:45;pointer-events:none}
 
+body.q-open #pad{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media (pointer:coarse){
+  #qhint{display:none!important}
+  #pauseBtn{display:flex}
+}
 @media (max-aspect-ratio:4/5),(max-width:700px){
+  #start{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:54px;padding-bottom:24px;gap:10px}
   #splitUI{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   #splitDivider{left:0;right:0;top:50%;bottom:auto;width:100%;height:4px;margin:0}
-  #track{top:auto;bottom:calc(2vh + 100px);width:80vw}
+  #hud{padding:6px;padding-top:max(6px,env(safe-area-inset-top,0px));gap:6px;align-items:stretch}
+  .hbox{padding:4px 8px;border-width:2px;border-radius:14px;gap:6px;font-size:13px}
+  .hbox img{width:34px;height:34px;border-width:2px;flex:none}
+  .hinfo{flex-direction:column;align-items:flex-start;gap:2px;line-height:1.1;min-width:0}
+  #hudName{font-size:13.5px;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  .hmeta{gap:5px;font-size:12.5px}
+  .tim{margin-left:0;gap:2px}
+  .tim svg{width:14px;height:14px}
+  #rankBox{padding:4px 9px;justify-content:center;max-width:50vw}
+  #rank{font-size:24px;line-height:1}
+  #chang{font-size:10.5px;line-height:1.15}
+  #track{top:66px;top:calc(max(6px,env(safe-area-inset-top,0px)) + 60px);bottom:auto;width:88vw;height:32px;z-index:18}
+  #track .line{height:7px;margin-top:-3.5px}
+  #track .seg{top:calc(50% - 6px);height:12px}
+  #track .dot{width:22px;height:22px;margin:-11px 0 0 -11px;border-width:2px}
+  #track .dot.me{width:28px;height:28px;margin:-14px 0 0 -14px;box-shadow:0 0 0 2px #f97316}
   body.splitMode #track{top:50%;bottom:auto;transform:translate(-50%,-50%);width:86vw}
-  #hud{padding:6px}
-  .hbox{padding:2px 8px}
-  #qans{grid-template-columns:1fr;gap:8px}
-  .ans{min-height:52px}
+  #streak{top:140px;top:calc(max(6px,env(safe-area-inset-top,0px)) + 136px);font-size:13.5px;white-space:nowrap}
+  #toast{top:22vh;font-size:15px;padding:.25em .8em}
+  #overtake{top:29vh;font-size:14px}
+  #qbox{bottom:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));width:95vw;background:#ffffff;border-width:4px;border-radius:20px;padding:9px 10px 10px;gap:7px;z-index:30}
+  #qtop{gap:6px;flex-wrap:nowrap}
+  #qtag{font-size:11.5px;padding:2px 7px;border-radius:9px}
+  #qtext{font-size:clamp(16px,4.3vw,20px);line-height:1.18}
+  #qread{font-size:13.5px;padding:5px 9px;border-radius:11px;box-shadow:0 3px 0 #0d4691;white-space:nowrap}
+  #qans{grid-template-columns:1fr;gap:7px}
+  .ans{min-height:46px;padding:7px 12px;font-size:clamp(17px,4.6vw,21px);border-radius:14px}
+  .ans.l0{box-shadow:0 4px 0 #8f1010}
+  .ans.l1{box-shadow:0 4px 0 #9c6b00}
+  .ans.l2{box-shadow:0 4px 0 #0b6431}
+  .ans.cho{outline:3px solid #1e1b4b;outline-offset:1px;transform:none}
+  #qhint{display:none!important}
+  #qexp{font-size:15px;line-height:1.25}
   #speedo{display:none}
-  #pad{bottom:calc(2vh)}
+  #pad{bottom:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));padding:0 12px;z-index:22}
+  #pad button{width:58px;height:58px;border-width:3px;font-size:22px}
+  #pad .sp{width:76px;border-radius:28px}
+  #pad .ga{font-size:16px}
+  #pauseBtn{display:flex}
+  #ll-nhac-wrap{top:10px!important;top:max(10px,env(safe-area-inset-top,0px))!important;left:10px!important;right:auto!important;bottom:auto!important}
+  body.in-race #ll-nhac-wrap{top:104px!important;top:calc(max(6px,env(safe-area-inset-top,0px)) + 98px)!important;left:8px!important;right:auto!important;bottom:auto!important;opacity:.88}
 }
 </style>
 <script src="../anh-chung/giong-noi.js"></script>
-<script src="../anh-chung/linh-vat.js"></script>
+<script src="../anh-chung/linh-vat.js?v=20261231v2"></script>
 <script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
 <style>/* chỉnh màn hình 23/12/2026 */
 #nn-btn,#llNutNhac{}
@@ -206,9 +249,10 @@ button{font-family:inherit;cursor:pointer;outline:none}
   <div class="keys">⬅️ ➡️ đổi làn · ⬆️ giữ ga tăng tốc · phím 1 2 3 chốt ngay đáp án · Cách / OK: dùng nitro · P: tạm dừng</div>
 </div>
 <button class="btn xanh" id="homeBtn" onclick="location.href='../../'">🏠 Trang chủ</button>
+<button class="btn xanh hide" id="pauseBtn" type="button" tabindex="-1" aria-label="Tạm dừng">⏸</button>
 
 <div id="hud" class="hide">
-  <div class="hbox"><img id="hudFace" alt=""><span id="hudName"></span><span>⭐ <span id="score">0</span></span><span class="tim" id="tim" title="Lượt được sai"></span></div>
+  <div class="hbox" id="meBox"><img id="hudFace" alt=""><div class="hinfo"><span id="hudName"></span><div class="hmeta"><span class="hscore">⭐ <span id="score">0</span></span><span class="tim" id="tim" title="Lượt được sai"></span></div></div></div>
   <div class="hbox" id="rankBox"><div id="rank">1<sup>/4</sup></div><div id="chang"></div></div>
 </div>
 <div id="track" class="hide"><div class="line"></div></div>
@@ -548,8 +592,9 @@ const Voice = {
     try {
       const u = new SpeechSynthesisUtterance(it.text);
       u.lang = it.en ? "en-US" : "vi-VN"; u.rate = it.en ? 0.8 : 0.95; u.pitch = 1.05;
-      if (it.en) { const v = speechSynthesis.getVoices().find(x => /^en/i.test(x.lang)); if (v) u.voice = v; }
-      else { const v = speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang)); if (v) u.voice = v; }
+      const vs = speechSynthesis.getVoices() || [];
+      if (it.en) { const v = vs.find(x => /jenny|samantha|aria|google us english/i.test(x.name || "")) || vs.find(x => /^en/i.test(x.lang)); if (v) u.voice = v; }
+      else { const v = vs.find(x => /hoai\s*my/i.test(x.name || "")) || vs.find(x => /^vi/i.test(x.lang)); if (v) u.voice = v; }
       u.onend = u.onerror = fin; u.addEventListener("end", fin);
       speechSynthesis.speak(u);
       setTimeout(fin, 1500 + it.text.length * 140);
@@ -1591,6 +1636,8 @@ function startRace() {
   Voice.stop();
   G.mode = 1; G2.state = "menu";
   document.body.classList.remove("splitMode");
+  document.body.classList.add("in-race");
+  document.body.classList.remove("q-open");
   $("splitUI").classList.add("hide"); $("splitDivider").classList.add("hide"); $("track").classList.remove("duoTrack");
   G.qs = buildQuestions(G.child);
   Object.assign(G, { d: 0, x: LANES[1], lane: 1, speed: 0, boost: 0, superTurbo: false, starMode: 0, isBossRace: (giaiDX(G.child) % 5 === 0), gas: false, slow: 0, nitro: 0.35, nitroOn: 0, score: 0, ts: 1, tsTarget: 1, right: 0, asked: 0, streak: 0, bestStreak: 0, coins: 0, hits: 0, stage: 0, shake: 0, fovKick: 0, spin: 0, finished: false, finishOrder: [], mon: {}, active: null, hop: 0, airY: 0, airVy: 0, color: MAUXE[G.carColor][0], tim: MANG, hetLuot: false });
@@ -1610,7 +1657,7 @@ function startRace() {
     R3.player2.visible = false;
     R3.cam.position.set(0, 3.6, 7.4);
   }
-  ["hud", "track", "speedo", "streak"].forEach(id => $(id).classList.remove("hide"));
+  ["hud", "track", "speedo", "streak", "pauseBtn"].forEach(id => $(id).classList.remove("hide"));
   if (matchMedia("(pointer:coarse)").matches) $("pad").classList.remove("hide");
   $("start").classList.add("hide"); $("end").classList.add("hide"); $("qbox").classList.add("hide"); $("homeBtn").classList.add("hide");
   $("hudFace").src = faceUrl(G.child); $("hudName").textContent = tenBe(G.child);
@@ -1792,16 +1839,18 @@ function showQuestion(g) {
   $("qans").querySelectorAll(".ans").forEach(b => b.onclick = () => { SFX.init(); chooseAnswer(+b.dataset.k); });
   $("qexp").classList.add("hide"); $("qhint").classList.remove("hide");
   $("qbox").classList.remove("hide");
+  document.body.classList.add("q-open");
   markLane();
   SFX.tone(880, 0.12, "triangle", 0.15); setTimeout(() => SFX.tone(1175, 0.2, "triangle", 0.15), 110);
   readQuestion(g);
 }
 function readQuestion(g) {
   const q = g.q; Voice.stop();
-  Voice.say(q.q.replace(/[“”"]/g, ""), isEnText(q.q));
+  const monAnh = /anh|english/i.test(q.mon || "");
+  Voice.say(q.q.replace(/[“”"]/g, ""), monAnh && isEnText(q.q));
   // Đọc HẾT cả 3 cổng đáp án cho cả chị Lucie lẫn em Lucas (trừ khi bố mẹ tắt tự đọc)
   if (window.__llTuDocChu !== false) {
-    g.opts.forEach((t, k) => { Voice.say(["Cổng một", "Cổng hai", "Cổng ba"][k]); Voice.say(t, isEnText(t)); });
+    g.opts.forEach((t, k) => { Voice.say(["Cổng một", "Cổng hai", "Cổng ba"][k]); Voice.say(t, monAnh && isEnText(t)); });
   }
 }
 // bấm 1/2/3 hoặc chạm nút đáp án -> đổi làn & CHỐT NGAY LẬP TỨC, bật TURBO lao vút qua cổng!
@@ -1869,7 +1918,7 @@ function passGate(g) {
     G.streak = 0; G.superTurbo = false; G.boost = 0; G.slow = 1.4; G.spin = 0.85; G.shake = 0.6;
     SFX.no(); flash("rgba(239,68,68,.38)");
     const dv = pick(KB.dongvien); ex.className = "no"; ex.textContent = "Đáp án đúng: " + g.q.dung + (g.q.gt ? " — " + g.q.gt : "");
-    Voice.say(dv); Voice.say("Đáp án đúng là " + g.q.dung, isEnText(g.q.dung)); if (g.q.gt) Voice.say(g.q.gt);
+    Voice.say(dv); Voice.say("Đáp án đúng là " + g.q.dung, /anh|english/i.test(g.q.mon || "") && isEnText(g.q.dung)); if (g.q.gt) Voice.say(g.q.gt);
     if (R3) R3.puff(G.x, 0.6, 0, 0xffffff, 12, 0.9);
     var khH = (window.TienHoaNV && TienHoaNV.dungKhienHero) ? TienHoaNV.dungKhienHero(G.child) : { ok: false };
     var khL = (!khH.ok && window.LinhVat && LinhVat.dungKhien) ? LinhVat.dungKhien(G.child) : { ok: false };
@@ -1890,7 +1939,8 @@ function hetLuot() {
   o.luot = (o.luot || 0) + 1; o.hetLuot = (o.hetLuot || 0) + 1;
   o.dungNhieuNhat = Math.max(o.dungNhieuNhat || 0, G.right);
   LS.set(cupKey(G.child), o);
-  ["track", "speedo", "pad", "streak"].forEach(id => $(id).classList.add("hide"));
+  ["track", "speedo", "pad", "streak", "pauseBtn"].forEach(id => $(id).classList.add("hide"));
+  document.body.classList.remove("in-race");
   $("podium").innerHTML = '<div class="pod me"><img src="' + faceUrl(G.child) + '" alt=""></div>';
   $("endTitle").textContent = "Hết 3 lượt sai rồi!";
   const msg = "Con đã trả lời sai 3 câu. Đọc thật kỹ câu hỏi rồi mình đua lại nhé!";
@@ -1901,7 +1951,7 @@ function hetLuot() {
   focusList = [$("eAgain"), $("eHome")]; setFoc(0);
   Voice.say("Hết lượt rồi!"); Voice.say(msg);
 }
-function hideQuestion() { $("qbox").classList.add("hide"); $("speedo").style.opacity = 1; G.active = null; }
+function hideQuestion() { $("qbox").classList.add("hide"); document.body.classList.remove("q-open"); $("speedo").style.opacity = 1; G.active = null; }
 function logResult(q, ok, childId) {
   try { const k = "giaDinh_nhatKy", a = JSON.parse(localStorage.getItem(k) || "[]");
     a.push({ t: Date.now(), g: "duaxe", c: childId || G.child, s: q.mon, q: q.q.slice(0, 140), ok: !!ok }); if (a.length > 6000) a.splice(0, a.length - 6000); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
@@ -1968,7 +2018,8 @@ function finish() {
   const newHi = o.diemCao === G.score;
   if (window.Gara) Gara.cong(G.child, G.score);
   setTimeout(() => {
-    ["track", "speedo", "pad", "streak"].forEach(id => $(id).classList.add("hide"));
+    ["track", "speedo", "pad", "streak", "pauseBtn"].forEach(id => $(id).classList.add("hide"));
+    document.body.classList.remove("in-race");
     const nm = { me: tenBe(G.child) }, src = { me: faceUrl(G.child) }; RIVALS.forEach(r => { nm[r.id] = r.ten; src[r.id] = ANH + r.anh + ".webp"; });
     const pos = [2, 1, 3, 4];
     $("podium").innerHTML = pos.map(p => { const e = order[p - 1]; return `<div class="pod p${p}${e.id === "me" ? " me" : ""}"><img src="${src[e.id]}" alt="" onerror="this.removeAttribute('src');this.style.background='#f59e0b'">${esc(nm[e.id])}<div class="blk">${p}</div></div>`; }).join("");
@@ -2006,6 +2057,8 @@ function startRace2() {
   Voice.stop();
   G.mode = 2;
   document.body.classList.add("splitMode");
+  document.body.classList.add("in-race");
+  document.body.classList.remove("q-open");
   const p0 = makePlayerState("lucie", 0, "#e11d48", 0);
   const p1 = makePlayerState("lucas", 1, "#2563eb", 2);
   G2.players = [p0, p1];
@@ -2020,7 +2073,7 @@ function startRace2() {
     R3.cam.position.set(0, 3.6, 7.4); R3.cam2.position.set(0, 3.6, 7.4);
   }
   ["hud", "speedo", "streak", "qbox", "pad", "start", "end", "homeBtn"].forEach(id => $(id).classList.add("hide"));
-  ["track", "splitUI", "splitDivider"].forEach(id => $(id).classList.remove("hide")); $("track").classList.add("duoTrack");
+  ["track", "splitUI", "splitDivider", "pauseBtn"].forEach(id => $(id).classList.remove("hide")); $("track").classList.add("duoTrack");
   [0, 1].forEach(i => {
     const pl = G2.players[i];
     $("pface" + i).src = faceUrl(pl.child);
@@ -2291,7 +2344,8 @@ function finish2() {
   if (window.Gara) [p0, p1].forEach(p => Gara.cong(p.child, p.score));
 
   setTimeout(() => {
-    $("track").classList.add("hide"); $("splitUI").classList.add("hide"); $("splitDivider").classList.add("hide");
+    $("track").classList.add("hide"); $("splitUI").classList.add("hide"); $("splitDivider").classList.add("hide"); $("pauseBtn").classList.add("hide");
+    document.body.classList.remove("in-race");
     const nm = { lucie: tenBe("lucie"), lucas: tenBe("lucas") };
     const src = { lucie: faceUrl("lucie"), lucas: faceUrl("lucas") };
     RIVALS.forEach(r => { nm[r.id] = r.ten; src[r.id] = ANH + r.anh + ".webp"; });
@@ -2353,7 +2407,9 @@ function resume() {
 function toMenu() {
   Voice.stop(); G.state = "menu"; G2.state = "menu"; G.mode = 1;
   document.body.classList.remove("splitMode");
-  ["hud", "track", "speedo", "pad", "streak", "qbox", "pause", "end", "splitUI", "splitDivider"].forEach(id => $(id).classList.add("hide"));
+  document.body.classList.remove("in-race");
+  document.body.classList.remove("q-open");
+  ["hud", "track", "speedo", "pad", "streak", "qbox", "pause", "end", "splitUI", "splitDivider", "pauseBtn"].forEach(id => $(id).classList.add("hide"));
   $("start").classList.remove("hide"); $("homeBtn").classList.remove("hide"); refreshBest(); capNhatGaraNut(); focusList = [...document.querySelectorAll(".char")]; setFoc(0);
 }
 
@@ -2457,6 +2513,7 @@ let tx0 = null; addEventListener("touchstart", e => { tx0 = e.touches[0].clientX
 addEventListener("touchend", e => { if (tx0 == null || G.mode !== 1 || !(G.state === "race" || G.state === "count")) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) { G.lane = clamp(G.lane + (dx > 0 ? 1 : -1), 0, 2); if (G.active && !G.active.res) markLane(); } tx0 = null; }, { passive: true });
 
 $("qread").onclick = () => { SFX.init(); if (G.active && !G.active.res) readQuestion(G.active); };
+$("pauseBtn").onclick = () => { SFX.init(); pause(); };
 $("pResume").onclick = resume;
 $("pRestart").onclick = () => { $("pause").classList.add("hide"); if (G.mode === 2) startRace2(); else startRace(); };
 $("pHome").onclick = toMenu;
@@ -2497,8 +2554,7 @@ requestAnimationFrame(loop);
 </script>
 <script src="ipad-tv.js"></script>
 <script src="../anh-chung/anh-that.js"></script>
-<script src="../anh-chung/linh-vat.js?v=20261230v4" defer></script>
 <script src="../anh-chung/vuon-trung-va-the-bai.js?v=20261230v4" defer></script>
-<!--NHAC--><script src="../anh-chung/nhac-nen.js" data-ten="Đua Xe Tia Chớp Lucie & Lucas" data-vitri="left:10px;top:44%"></script>
+<!--NHAC--><script src="../anh-chung/nhac-nen.js?v=20261231v2" data-ten="Đua Xe Tia Chớp Lucie & Lucas" data-vitri="left:10px;top:44%"></script>
 </body>
 </html>
