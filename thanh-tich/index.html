@@ -150,6 +150,17 @@ function render() {
       <h3>🏆 Tủ cúp</h3>
       <div class="cupsBox">
         ${VI ? (() => { const q = ViSao.mucTieu(VI, c), dd = VI.don.filter(d => d.c === c), du = ViSao.soDu(VI, c); return `<div class="cg" style="background:#fff3bf"><b><img src="../games/anh-chung/xu-ciecas-nho.webp" alt="" style="width:1.2em;height:1.2em;vertical-align:-.25em"> Ví CIECAS (Cửa hàng đổi quà):</b> ${du} CIECAS · đã đổi ${dd.filter(d => d.tt === "duyet").length} quà${dd.some(d => d.tt === "cho") ? ` · <b style="color:#e8590c">${dd.filter(d => d.tt === "cho").length} yêu cầu chờ bố mẹ duyệt</b>` : ""}${q ? ` · mục tiêu: ${q.icon} ${esc(q.ten)} (${Math.max(0, du)}/${q.gia})` : ""} · <a href="../games/cua-hang/bo-me/">Duyệt quà ›</a></div>`; })() : ""}
+        ${(() => {
+          const stDoc = Object.keys(readJSON("sachtruyen_doc") || {}).length;
+          const stThe = Object.keys(readJSON("sachtruyen_the") || {}).length;
+          const stChuoi = readJSON("sachtruyen_chuoi") || {};
+          const stSao = parseInt(localStorage.getItem("sachtruyen_" + c) || "0", 10) || 0;
+          const cN = stChuoi.chuoi || 0;
+          const den = [];
+          for (let d = 1; d <= 7; d++) den.push(cN >= d ? "🏮" : "⚪");
+          const badge7 = (stChuoi.mocDaNhan && stChuoi.mocDaNhan["7"]) ? " · 🏅 <b>Nhà Kể Chuyện 7 Đêm</b>" : "";
+          return '<div class="cg" style="background:#eef2ff;border-color:#818cf8"><b>📖 Nhiệm vụ Mỗi Tối 1 Truyện Hay:</b> 🔥 Chuỗi <b>' + cN + '/7 đêm</b> ' + den.join("") + badge7 + '<div style="margin-top:4px;font-size:15px;">Đã nghe <b>' + stDoc + '</b> truyện · Sưu tập <b>' + stThe + '/32</b> Thẻ Cổ Tích · Đúng <b>' + stSao + '</b> câu đố truyện · <a href="../games/sach-truyen/">Mở Rạp Kể Chuyện 3D ›</a></div></div>';
+        })()}
         <div class="cg"><b>Lucie &amp; Lucas phiêu lưu:</b> ${nCup} cúp · ⭐ ${stars} sao · đã mở Level ${Math.min(pl.unlocked || 1, 30)}/30<div class="ic">${CUP_ICONS.slice(0, nCup).join("") || "<span class='empty'>Chưa có cúp</span>"}</div></div>
         <div class="cg"><b>Rung Chuông Vàng:</b> ${rc.thang || 0} lần rung chuông · chơi ${rc.luot || 0} lượt${rc.xaNhat ? " · xa nhất câu " + rc.xaNhat + "/10" : ""}<div class="ic">${"🔔".repeat(Math.min(rc.thang || 0, 30)) || "<span class='empty'>Chưa rung chuông lần nào</span>"}</div></div>
         ${(() => {
@@ -164,7 +175,13 @@ function render() {
           const kn = readJSON("kynang_" + c); if (kn && (kn.cup || Object.keys(kn.sao || {}).length)) extra.push("🧭 Trường Kỹ Năng: " + (kn.cup || 0) + " huy hiệu");
           const dt = readJSON("duaThuyen_" + c); if (dt && (dt.dongDoi || dt.nhat)) extra.push("⛵ Đua Thuyền: " + (dt.dongDoi || 0) + " cúp đồng đội");
           const dx = readJSON("duaXe_" + c); if (dx && (dx.vang || dx.bac || dx.dong)) extra.push("🏎️ Đua Xe 3D: " + (dx.vang || 0) + " vàng");
-          const st = readJSON("sachtruyen_" + c); if (st && Object.keys(st.truyen || {}).length) extra.push("📚 Sách Truyện: " + Object.keys(st.truyen).length + " truyện");
+          const stDoc = Object.keys(readJSON("sachtruyen_doc") || {}).length;
+          const stThe = Object.keys(readJSON("sachtruyen_the") || {}).length;
+          const stChuoi = readJSON("sachtruyen_chuoi") || {};
+          const stSao = parseInt(localStorage.getItem("sachtruyen_" + c) || "0", 10) || 0;
+          if (stDoc || stThe || stSao || stChuoi.chuoi) {
+            extra.push("📖 Rạp Kể Chuyện 3D: " + stDoc + " truyện · " + stThe + "/32 Thẻ Cổ Tích · 🔥 Chuỗi " + (stChuoi.chuoi || 0) + "/7 đêm · ⭐ " + stSao + " đố vui");
+          }
           const cd = readJSON("cadao_" + c); if (cd && cd.cup) extra.push("🎋 Hội Làng Ca Dao: " + cd.cup + " cúp");
           const dkb = (readJSON("daoKhoBauToanHoc_v1") || {})[c]; if (dkb && dkb.wins) extra.push("💎 Đảo Kho Báu: " + dkb.wins + " lần thắng");
           const dh = readJSON("dhbc_" + c); if (dh && (dh.giai || []).length) extra.push("🧩 Đuổi Hình: " + dh.giai.length + " câu");

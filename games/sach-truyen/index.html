@@ -14,9 +14,11 @@
 <script src="../anh-chung/vi-sao.js"></script>
 <script src="../anh-chung/tien-hoa-nhan-vat.js"></script>
 <script src="../anh-chung/trang-bi-va-hoc-vien.js"></script>
+<script src="../anh-chung/vuon-trung-va-the-bai.js"></script>
 <script src="../anh-chung/linh-vat.js"></script>
 <script src="kho-truyen-co-tich.js"></script>
 <script src="kho-truyen-the-gioi.js"></script>
+<script src="nhac-co-tich.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{min-height:100%;font-family:'Baloo 2',system-ui,sans-serif;color:#f8fafc;
@@ -228,6 +230,26 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 .sleep-next{margin-top:12px;text-align:center;background:rgba(76,29,149,.65);border:2px solid #a78bfa;
   border-radius:14px;padding:10px 14px;font-size:15px;font-weight:800;color:#fef08a;display:none;}
 .sleep-next.mo{display:block;}
+
+/* 7-NIGHT BEDTIME STORY STREAK BANNER (#5) */
+.streak-box{background:linear-gradient(135deg,rgba(120,53,15,.85),rgba(49,46,129,.9));
+  border:2px solid #facc15;border-radius:18px;padding:11px 14px;margin-bottom:13px;}
+.st-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px;}
+.st-title{font-size:16px;font-weight:900;color:#fde047;}
+.st-sub{font-size:13px;color:#fef9c3;font-weight:700;}
+.st-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+@media (max-width:600px){.st-days{grid-template-columns:repeat(4,1fr);}}
+.st-day{background:rgba(15,23,42,.65);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;
+  padding:6px 4px;text-align:center;font-size:12px;font-weight:800;color:#cbd5e1;}
+.st-day.ok{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#86efac;color:#fff;}
+.st-day.moc{border-color:#facc15;background:rgba(180,83,9,.55);color:#fef08a;}
+.st-day.moc.ok{background:linear-gradient(135deg,#f59e0b,#ea580c);border-color:#fef08a;color:#fff;}
+.st-day b{display:block;font-size:15px;line-height:1.15;}
+.st-claim{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;}
+.st-claim button{margin:3px 6px 3px 0;border:2px solid #fef08a;border-radius:12px;padding:7px 13px;
+  background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;font:900 13.5px/1.1 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 3px 0 #b45309;}
+.q-doc-btn{border:1.5px solid #38bdf8;background:#0369a1;color:#fff;border-radius:9px;
+  padding:3px 9px;font:800 12px/1.1 'Baloo 2',sans-serif;cursor:pointer;margin-left:6px;}
 </style>
 </head>
 <body>
@@ -264,6 +286,9 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       </div>
     </div>
 
+    <!-- NHIỆM VỤ CHUỖI 7 ĐÊM NGHE TRUYỆN (#5) -->
+    <div class="streak-box" id="chuoi7Dem"></div>
+
     <div class="tabs" id="tabBar">
       <button type="button" class="tab-btn on" data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
       <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
@@ -283,6 +308,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       <div class="th-title" id="thTitle">Tên truyện</div>
       <div class="th-btns">
         <button type="button" class="sbtn blue" id="btnDocLai">🔊 Đọc Trang Này</button>
+        <button type="button" class="sbtn" id="btnNhacCanh">🎵 Nhạc: 🎋 Sáo Trúc</button>
         <button type="button" class="sbtn" id="btnTocDo">🐢 Tốc độ: Vừa</button>
         <button type="button" class="sbtn green" id="btnTuLat">⏩ Tự lật: Bật</button>
         <button type="button" class="sbtn pink" id="btnModeRap">👨‍👧‍👦 Bố Mẹ Đọc</button>
@@ -359,13 +385,6 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 </div>
 
 <script src="../anh-chung/mat-that.js"></script>
-<script src="../anh-chung/nhac-nen.js"
-  data-ten="Nhạc cổ tích dịu êm"
-  data-bpm="86"
-  data-goc="C5"
-  data-kieu="em"
-  data-not="C5 E5 G5 A5 G5 E5 D5 E5 C5 D5 E5 G5 A5 G5 E5 C5"
-  data-vitri="right:14px;bottom:14px"></script>
 <script>
 (function () {
   "use strict";
@@ -380,8 +399,98 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 
   var daDoc = rdJson("sachtruyen_doc", {});
   var theMo = rdJson("sachtruyen_the", {});
+  var chuoiSt = rdJson("sachtruyen_chuoi", { ngayCuoi: "", chuoi: 0, tongDem: 0, mocDaNhan: {} });
+  if (!chuoiSt || typeof chuoiSt !== "object") chuoiSt = { ngayCuoi: "", chuoi: 0, tongDem: 0, mocDaNhan: {} };
+  if (!chuoiSt.mocDaNhan) chuoiSt.mocDaNhan = {};
   var saoLucie = parseInt(localStorage.getItem("sachtruyen_lucie") || "0", 10) || 0;
   var saoLucas = parseInt(localStorage.getItem("sachtruyen_lucas") || "0", 10) || 0;
+
+  function ngayKey(d) {
+    var dt = d || new Date();
+    var m = dt.getMonth() + 1, ng = dt.getDate();
+    return dt.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (ng < 10 ? "0" + ng : ng);
+  }
+  function homQuaKey() {
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    return ngayKey(d);
+  }
+  function capNhatChuoi7Dem() {
+    var hn = ngayKey();
+    if (chuoiSt.ngayCuoi === hn) return { moi: false, chuoi: chuoiSt.chuoi || 1 };
+    var hq = homQuaKey();
+    if (chuoiSt.ngayCuoi === hq) chuoiSt.chuoi = (chuoiSt.chuoi || 0) + 1;
+    else chuoiSt.chuoi = 1;
+    chuoiSt.ngayCuoi = hn;
+    chuoiSt.tongDem = (chuoiSt.tongDem || 0) + 1;
+    wrJson("sachtruyen_chuoi", chuoiSt);
+    return { moi: true, chuoi: chuoiSt.chuoi };
+  }
+  function nhanMocChuoi(moc) {
+    var k = String(moc);
+    if (chuoiSt.mocDaNhan[k]) return;
+    if ((chuoiSt.chuoi || 0) < moc) return;
+    chuoiSt.mocDaNhan[k] = Date.now();
+    wrJson("sachtruyen_chuoi", chuoiSt);
+    var xu = moc >= 7 ? 60 : 25;
+    var exp = moc >= 7 ? 80 : 30;
+    var tt = moc >= 7 ? 30 : 15;
+    var ap = moc >= 7 ? 6 : 3;
+    congXuNho(xu, "Rương Chuỗi " + moc + " Đêm Nghe Truyện");
+    try {
+      if (window.TienHoaNV && typeof window.TienHoaNV.congExp === "function") {
+        window.TienHoaNV.congExp("lucie", exp, moc >= 7 ? 2 : 1);
+        window.TienHoaNV.congExp("lucas", exp, moc >= 7 ? 2 : 1);
+      }
+      if (window.TrangBi3D && typeof window.TrangBi3D.congTinhThach === "function") {
+        window.TrangBi3D.congTinhThach("lucie", tt);
+        window.TrangBi3D.congTinhThach("lucas", tt);
+      }
+      if (window.VuonTrung && typeof window.VuonTrung.congDiemAp === "function") {
+        window.VuonTrung.congDiemAp("lucie", ap);
+        window.VuonTrung.congDiemAp("lucas", ap);
+      }
+    } catch (e) {}
+    phatSfx("thang");
+    docNhanh(moc >= 7
+      ? "Tuyệt vời quá! Chúc mừng Lu Xi và Lu Cát hoàn thành chuỗi 7 đêm nghe truyện liên tiếp! Tặng rương kho báu hoàng kim nhé!"
+      : "Chúc mừng hai chị em đã đạt chuỗi 3 đêm liên tiếp nghe truyện hay! Tặng rương cổ tích đồng nhé!");
+    renderChuoi7Dem();
+  }
+  function renderChuoi7Dem() {
+    var el = document.getElementById("chuoi7Dem");
+    if (!el) return;
+    var hn = ngayKey(), hq = homQuaKey();
+    var cHien = (chuoiSt.ngayCuoi === hn || chuoiSt.ngayCuoi === hq) ? (chuoiSt.chuoi || 0) : 0;
+    var daNgheHomNay = chuoiSt.ngayCuoi === hn;
+    var daysHtml = "";
+    for (var d = 1; d <= 7; d++) {
+      var ok = cHien >= d;
+      var isMoc = (d === 3 || d === 7);
+      var lbl = d === 3 ? "🎁 Rương Đồng" : (d === 7 ? "👑 Rương Vàng" : (ok ? "🏮 Đã nghe" : "🌙 Đêm " + d));
+      daysHtml += '<div class="st-day' + (isMoc ? ' moc' : '') + (ok ? ' ok' : '') + '">' +
+        '<b>' + (ok ? '✅' : (d === 3 ? '🎁' : (d === 7 ? '👑' : '🌙'))) + ' Đêm ' + d + '</b>' +
+        '<span>' + lbl + '</span></div>';
+    }
+    var claimHtml = "";
+    if (cHien >= 3 && !chuoiSt.mocDaNhan["3"]) {
+      claimHtml += '<button type="button" id="btnNhanMoc3">🎁 Mở Rương Đêm 3 (+25 Xu · +3 Điểm Ấp Trứng · +15 Tinh Thạch)</button>';
+    }
+    if (cHien >= 7 && !chuoiSt.mocDaNhan["7"]) {
+      claimHtml += '<button type="button" id="btnNhanMoc7">👑 Mở Rương Hoàng Kim Đêm 7 (+60 Xu · +80 EXP · +6 Điểm Ấp Trứng)</button>';
+    }
+    el.innerHTML =
+      '<div class="st-top">' +
+        '<div class="st-title">🔥 Nhiệm Vụ Mỗi Tối 1 Truyện Hay · Chuỗi hiện tại: ' + cHien + '/7 đêm' + (chuoiSt.mocDaNhan["7"] ? ' · 🏅 Nhà Kể Chuyện 7 Đêm' : '') + '</div>' +
+        '<div class="st-sub">' + (daNgheHomNay ? '✅ Hôm nay hai bé đã hoàn thành nghe truyện rồi!' : '✨ Nghe trọn 1 truyện tối nay để thắp sáng lồng đèn đêm ' + Math.min(7, cHien + 1) + '!') + '</div>' +
+      '</div>' +
+      '<div class="st-days">' + daysHtml + '</div>' +
+      (claimHtml ? '<div class="st-claim">' + claimHtml + '</div>' : '');
+    var b3 = document.getElementById("btnNhanMoc3");
+    if (b3) b3.onclick = function () { nhanMocChuoi(3); };
+    var b7 = document.getElementById("btnNhanMoc7");
+    if (b7) b7.onclick = function () { nhanMocChuoi(7); };
+  }
 
   var dsCoTich = (window.KhoTruyenCoTich && window.KhoTruyenCoTich.TRUYEN) ? window.KhoTruyenCoTich.TRUYEN : [];
   var dsPhieuLuu = [];
@@ -999,6 +1108,11 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     }
     document.getElementById("btnTocDo").textContent = TOC_DO[tocDoIdx].ten;
     document.getElementById("btnTuLat").textContent = tuLatTrang ? "⏩ Tự lật: Bật" : "⏸ Tự lật: Tắt";
+    if (window.NhacCoTich) {
+      window.NhacCoTich.datGioNgu(cheDoNgu);
+      var bNhac = document.getElementById("btnNhacCanh");
+      if (bNhac) bNhac.textContent = window.NhacCoTich.dangBat() ? ("🎵 Nhạc: " + window.NhacCoTich.tenHienTai()) : "🔇 Nhạc: Tắt";
+    }
   }
 
   function hienTrang(idx) {
@@ -1026,6 +1140,13 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     rImg.src = (window.MatThat && window.MatThat.url) ? window.MatThat.url(pu.be) : ("../../img/" + pu.be + ".webp");
     rImg.className = pu.be === "lucas" ? "is-lucas" : "";
     document.getElementById("reactTxt").innerHTML = '<b>' + (pu.be === "lucie" ? "Chị Lucie" : "Em Lucas") + ':</b> "' + pu.cau + '"';
+
+    // Đổi Nhạc Nền Cổ Tích tự động theo tâm trạng cảnh (#4)
+    if (window.NhacCoTich) {
+      var tenNhac = window.NhacCoTich.datTamTrang(canh.mood || "lang_que");
+      var bNhac2 = document.getElementById("btnNhacCanh");
+      if (bNhac2) bNhac2.textContent = window.NhacCoTich.dangBat() ? ("🎵 Nhạc: " + tenNhac) : "🔇 Nhạc: Tắt";
+    }
 
     // Phát hiệu ứng âm thanh mở cảnh
     if (canh.sfx) phatSfx(canh.sfx);
@@ -1187,6 +1308,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
         theMo[curTruyen.ma] = Date.now();
         wrJson("sachtruyen_the", theMo);
       }
+      var kqChuoi = capNhatChuoi7Dem();
       var xuThuong = lanDau ? 10 : 4;
       congXuNho(xuThuong, "Nghe trọn truyện: " + curTruyen.tieu_de);
       try {
@@ -1198,10 +1320,16 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
           window.TrangBi3D.congTinhThach("lucie", lanDau ? 6 : 3);
           window.TrangBi3D.congTinhThach("lucas", lanDau ? 6 : 3);
         }
+        if (window.VuonTrung && typeof window.VuonTrung.congDiemAp === "function") {
+          window.VuonTrung.congDiemAp("lucie", 1);
+          window.VuonTrung.congDiemAp("lucas", 1);
+        }
       } catch (e) {}
+      var chuoiTxt = kqChuoi && kqChuoi.moi ? (" · 🔥 Chuỗi đêm " + kqChuoi.chuoi + "/7!") : "";
       document.getElementById("unlockSub").textContent =
-        "🎁 Thưởng cả Lucie & Lucas: +" + xuThuong + " Xu CIECAS · +" + (lanDau ? 22 : 10) + " EXP Anh Hùng · +" + (lanDau ? 6 : 3) + " Mảnh Tinh Thạch!";
+        "🎁 Thưởng cả Lucie & Lucas: +" + xuThuong + " Xu CIECAS · +" + (lanDau ? 22 : 10) + " EXP Anh Hùng · +" + (lanDau ? 6 : 3) + " Mảnh Tinh Thạch · 🥚 +1 Điểm Ấp Trứng" + chuoiTxt;
       capNhatThongSoTop();
+      renderChuoi7Dem();
     }
 
     renderQuiz2Be();
@@ -1261,7 +1389,8 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
         for (var s = 0; s < saiArr.length; s++) opts.push({ txt: saiArr[s], ok: false });
         opts = tronMang(opts);
         h += '<div class="q-item" data-qwrap="' + be + '_' + i + '">' +
-          '<div class="q-txt">❓ Câu ' + (i + 1) + ': ' + q.cau + '</div>' +
+          '<div class="q-txt">❓ Câu ' + (i + 1) + ': ' + q.cau +
+          ' <button type="button" class="q-doc-btn" data-qread="' + be + '_' + i + '">🔊 Nghe</button></div>' +
           '<div class="q-ans">';
         for (var o = 0; o < opts.length; o++) {
           h += '<button type="button" class="q-btn" data-qbe="' + be + '" data-qok="' + (opts[o].ok ? "1" : "0") + '">' + opts[o].txt + '</button>';
@@ -1295,13 +1424,23 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
           }
           ghiNhatKy(be, true);
           capNhatThongSoTop();
-          docNhanh("Hoan hô! Trả lời chính xác, thưởng năm xu Xi Ca nhé!");
+          docNhanh("Hoan hô! Trả lời chính xác, thưởng năm xu Xi Cát nhé!");
         } else {
           this.className = "q-btn no";
           phatSfx("sai");
           ghiNhatKy(be, false);
           docNhanh("Suýt đúng rồi, con thử chọn lại nhé!");
         }
+      };
+    }
+
+    var rBtns = wrap.querySelectorAll("[data-qread]");
+    for (var rb = 0; rb < rBtns.length; rb++) {
+      rBtns[rb].onclick = function () {
+        var parts = this.getAttribute("data-qread").split("_");
+        var listQ = parts[0] === "lucie" ? (curTruyen.hoi_lucie || []) : (curTruyen.hoi_lucas || []);
+        var qObj = listQ[parseInt(parts[1], 10)];
+        if (qObj && qObj.cau) docNhanh(qObj.cau);
       };
     }
   }
@@ -1363,6 +1502,12 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     capNhatNutCheDo();
     if (curTruyen && curTruyen.canh[curTrang]) docLoi(curTruyen.canh[curTrang].loi);
   };
+  document.getElementById("btnNhacCanh").onclick = function () {
+    if (!window.NhacCoTich) return;
+    window.NhacCoTich.batTat();
+    capNhatNutCheDo();
+    phatSfx("bam");
+  };
   document.getElementById("btnTocDo").onclick = function () {
     tocDoIdx = (tocDoIdx + 1) % TOC_DO.length;
     capNhatNutCheDo();
@@ -1417,6 +1562,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   /* ==================== KHỞI ĐỘNG ==================== */
   capNhatThongSoTop();
   capNhatNutCheDo();
+  renderChuoi7Dem();
   renderThuVien();
 
   // Kiểm tra trạng thái bộ giọng MP3 Hoài My cho 32 truyện
