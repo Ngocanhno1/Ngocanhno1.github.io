@@ -428,9 +428,27 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   /* ==================== ĐỌC GIỌNG NÓI + HIỆU ỨNG KARAOKE TỪNG CÂU ==================== */
   function dungDoc() {
     isSpeaking = false;
-    if (karaokeTimer) { clearInterval(karaokeTimer); karaokeTimer = null; }
+    if (karaokeTimer) { clearTimeout(karaokeTimer); karaokeTimer = null; }
     if (autoFlipTimer) { clearTimeout(autoFlipTimer); autoFlipTimer = null; }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function chonGiongViet() {
+    try {
+      if (!window.speechSynthesis || !window.speechSynthesis.getVoices) return null;
+      var vs = window.speechSynthesis.getVoices() || [];
+      var i;
+      for (i = 0; i < vs.length; i++) {
+        if (/hoai\s*my/i.test(vs[i].name || "")) return vs[i];
+      }
+      for (i = 0; i < vs.length; i++) {
+        if (/google.*tiếng việt|nam\s*minh|an\s*online/i.test(vs[i].name || "")) return vs[i];
+      }
+      for (i = 0; i < vs.length; i++) {
+        if (/^vi/i.test(vs[i].lang || "")) return vs[i];
+      }
+    } catch (e) {}
+    return null;
   }
 
   function tachCau(vanBan) {
@@ -473,15 +491,20 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       var textRead = cauList[i].replace(/Lucie/g, "Lu Xi").replace(/Lucas/g, "Lu Cát");
       var u = new SpeechSynthesisUtterance(textRead);
       u.lang = "vi-VN";
+      var gv = chonGiongViet();
+      if (gv) u.voice = gv;
       u.rate = cheDoNgu ? 0.84 : TOC_DO[tocDoIdx].val;
       u.pitch = 1.04;
       var finished = false;
       function nextOne() {
         if (finished) return;
         finished = true;
+        if (karaokeTimer) { clearTimeout(karaokeTimer); karaokeTimer = null; }
         i++;
         if (isSpeaking) setTimeout(docTiep, 240);
       }
+      var guardMs = Math.max(3600, Math.min(15000, Math.round(textRead.length * 115 / (u.rate || 1))));
+      karaokeTimer = setTimeout(nextOne, guardMs);
       u.onend = nextOne;
       u.onerror = nextOne;
       try { window.speechSynthesis.speak(u); } catch (e) { nextOne(); }
@@ -495,6 +518,8 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(vanBan).replace(/Lucie/g, "Lu Xi").replace(/Lucas/g, "Lu Cát"));
       u.lang = "vi-VN";
+      var gv = chonGiongViet();
+      if (gv) u.voice = gv;
       u.rate = 0.98;
       window.speechSynthesis.speak(u);
     } catch (e) {}
