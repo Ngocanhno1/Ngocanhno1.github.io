@@ -296,6 +296,7 @@
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#7c4dff"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <script src="games/anh-chung/thong-tin.js"></script>
+<script src="games/anh-chung/giong-noi.js"></script>
 <script src="games/anh-chung/vi-sao.js"></script>
 </head>
 <body>
@@ -349,8 +350,8 @@ const CUPS = {
     return { n, icons: Array(Math.min(n, 15)).fill("🛡️"), note: n + "/15 khiên · " + bai + "/56 bài · " + xp + " XP" }; },
   thomo: c => { const n = Object.keys(readJSON("thomo_cup_" + c) || {}).length, o = readJSON("thomo_" + c) || {};
     return { n, icons: Array(Math.min(n, 12)).fill("🏆"), note: n + "/31 cúp" + (o.luot ? " · " + o.luot + " lần tới kho báu" : "") }; },
-  sachtruyen: c => { const o = readJSON("sachtruyen_" + c) || {}, nt = Object.keys(o.truyen || {}).length, n = o.sao || 0;
-    return { n, icons: Array(Math.min(n, 12)).fill("⭐"), note: nt + " truyện đã nghe · ⭐" + n }; },
+  sachtruyen: c => { const doc = Object.keys(readJSON("sachtruyen_doc") || {}).length, the = Object.keys(readJSON("sachtruyen_the") || {}).length, ch = (readJSON("sachtruyen_chuoi") || {}).chuoi || 0, sao = parseInt(localStorage.getItem("sachtruyen_" + c) || "0", 10) || 0;
+    return { n: Math.max(doc, the, sao), icons: Array(Math.min(Math.max(the, sao), 12)).fill("⭐"), note: doc + " truyện · " + the + "/32 thẻ · 🔥 " + ch + "/7 đêm" }; },
   kynang: c => { const o = readJSON("kynang_" + c) || {}, n = o.cup || 0, b = Object.keys(o.sao || {}).length;
     return { n, icons: Array(Math.min(n, 12)).fill("🏅"), note: n + "/18 huy hiệu · đã học " + b + "/18 bài" }; },
   duathuyen: c => { const o = readJSON("duaThuyen_" + c) || {}, n = o.dongDoi || 0;
