@@ -410,11 +410,17 @@ function resolveKick(){
     sfx("bat-bong"); noi(G.mode === "ca" ? "Pha bắt bóng quá xuất sắc!" : "Thủ môn bắt được rồi!");
     showBanner("THỦ MÔN BẮT ĐƯỢC RỒI!", G.mode === "ca" ? "Pha bay người quá xuất sắc!" : "Thủ môn phản xạ nhanh quá!", "#80deea");
   } else {
-    var topCorner = (ax > 0.62 && ay > 0.66) || G.superShot;
+    var bullHit = Math.hypot(G.aimX - (G.bullX || 0), G.aimY - (G.bullY || 0.56)) < 0.27;
+    var topCorner = (ax > 0.62 && ay > 0.66) || G.superShot || bullHit;
     var pts = topCorner ? 2 : 1;
-    G.netWave = 1.0; G.slowMo = 0.35; sfx(topCorner ? "reo-to" : "reo"); sfx("gioi", {to: 0.8}); spawnConfetti(topCorner ? 70 : 40);
+    G.netWave = 1.0; G.slowMo = 0.35; sfx(topCorner ? "reo-to" : "reo"); sfx("gioi", {to: 0.8}); spawnConfetti(bullHit ? 90 : (topCorner ? 70 : 40));
     if(G.mode === "ca") G.twoScore[shooter] += pts; else G.pScore += pts;
-    if(topCorner){
+    if(bullHit){
+      if(window.ViSao && ViSao.cong){ try{ ViSao.cong(shooter, 10, "Trúng Hồng Tâm Vàng Sút Phạt Đền"); }catch(e){} }
+      if(window.TienHoaNV && TienHoaNV.congExp){ try{ TienHoaNV.congExp(shooter, 25, 0); }catch(e){} }
+      showBanner("🎯 TRÚNG HỒNG TÂM VÀNG! +2 ĐIỂM & +10 XU!", NAMES[shooter] + " ngắm siêu chuẩn!", "#fde047");
+      noi("Đỉnh cao! Trúng hồng tâm vàng! Cộng hai điểm và mười xu CIECAS cho " + NAMES[shooter] + "!");
+    } else if(topCorner){
       showBanner("SIÊU PHẨM GÓC CAO! +2 ĐIỂM", NAMES[shooter] + " sút quá đỉnh!", "#ffeb3b");
       if(window.HoiDap && HoiDap.noi) HoiDap.noi("Siêu phẩm góc cao! Hai điểm cho " + NAMES[shooter] + "!");
     } else {
@@ -560,6 +566,8 @@ function finishTwoPlayer(){
 
 function update(dt){
   G.t += dt;
+  G.bullX = Math.sin(G.t * 1.55) * 0.66;
+  G.bullY = 0.56 + Math.cos(G.t * 2.05) * 0.2;
   if(G.shake > 0) G.shake = Math.max(0, G.shake - dt*1.8);
   if(G.netWave > 0) G.netWave = Math.max(0, G.netWave - dt*1.4);
   for(var i=G.confetti.length-1;i>=0;i--){
@@ -708,6 +716,22 @@ function drawGoal(g){
   ctx.beginPath(); ctx.moveTo(g.x+3, g.cy); ctx.lineTo(g.x+3, g.y+4); ctx.lineTo(g.x+g.w+3, g.y+4); ctx.lineTo(g.x+g.w+3, g.cy); ctx.stroke();
   ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(7, g.w*0.018);
   ctx.beginPath(); ctx.moveTo(g.x, g.cy); ctx.lineTo(g.x, g.y); ctx.lineTo(g.x+g.w, g.y); ctx.lineTo(g.x+g.w, g.cy); ctx.stroke();
+  // Hồng tâm vàng di động thưởng nóng +2 điểm & +10 Xu CIECAS
+  if(G.state === "AIM_X" || G.state === "AIM_Y" || G.state === "KICK_RUN" || G.state === "BALL_FLIGHT"){
+    var btx = g.cx + (G.bullX || 0) * (g.w * 0.45);
+    var bty = g.cy - (G.bullY || 0.56) * g.h;
+    var brR = Math.max(20, g.w * 0.048) * (1 + Math.sin(G.t * 7) * 0.07);
+    ctx.fillStyle = "rgba(250,204,21,0.28)";
+    ctx.beginPath(); ctx.arc(btx, bty, brR * 1.25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(btx, bty, brR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(btx, bty, brR * 0.55, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.arc(btx, bty, brR * 0.22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fef08a"; ctx.font = "800 " + Math.max(12, Math.round(brR * 0.48)) + "px 'Baloo 2',system-ui";
+    ctx.textAlign = "center"; ctx.fillText("🎯+10 XU", btx, bty - brR - 6);
+  }
   ctx.restore();
 }
 
@@ -921,8 +945,28 @@ function render(){
   if(G.shake > 0) ctx.translate((Math.random()-0.5)*14*G.shake, (Math.random()-0.5)*14*G.shake);
   var g = getGoalRect();
   drawStadium(g);
+  // Đèn pha sân vận động quét chéo mượt 60fps
+  ctx.save();
+  var swL = Math.sin(G.t * 1.1) * W * 0.12, swR = Math.cos(G.t * 0.95) * W * 0.12;
+  ctx.fillStyle = G.confetti.length > 0 ? "rgba(254,240,138,0.14)" : "rgba(255,255,230,0.07)";
+  ctx.beginPath(); ctx.moveTo(W * 0.12, 0); ctx.lineTo(g.cx + swL - 120, g.cy); ctx.lineTo(g.cx + swL + 40, g.cy); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W * 0.88, 0); ctx.lineTo(g.cx + swR - 40, g.cy); ctx.lineTo(g.cx + swR + 120, g.cy); ctx.closePath(); ctx.fill();
+  ctx.restore();
   drawGoal(g);
   drawKeeper(g);
+  // Đuôi sao băng cầu vồng khi sút Tuyệt Chiêu / Cú Sút Vàng
+  if((G.superShot || G.golden) && G.state === "BALL_FLIGHT" && G.ball.trail.length > 1){
+    var rb = ["#ef4444","#f59e0b","#fde047","#4ade80","#38bdf8","#c084fc"];
+    for(var rt=0; rt<G.ball.trail.length; rt++){
+      var tr = G.ball.trail[rt], tp = tr.z;
+      var rx = W*0.5 + ((g.cx + tr.x * g.w * 0.48) - W*0.5) * tp;
+      var ry = H*0.79 + ((g.cy - tr.y * g.h) - H*0.79) * tp;
+      ctx.fillStyle = rb[rt % rb.length];
+      ctx.globalAlpha = 0.25 + (rt / G.ball.trail.length) * 0.55;
+      ctx.beginPath(); ctx.arc(rx, ry, (G.superShot ? 16 : 11) * (rt / G.ball.trail.length), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
   drawBall(g);
   drawKicker();
   drawAimAndZones(g);
