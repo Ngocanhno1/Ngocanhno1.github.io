@@ -618,9 +618,61 @@
   }
   window.__llTuDocChu = docCaiDatTuDoc();
 
+  var cachedViVoice = null, cachedEnVoice = null;
+  function capNhatKhoGiong() {
+    try {
+      var vs = ss.getVoices ? (ss.getVoices() || []) : [];
+      var i;
+      cachedViVoice = null; cachedEnVoice = null;
+      for (i = 0; i < vs.length; i++) {
+        if (/hoai\s*my/i.test(vs[i].name || "")) { cachedViVoice = vs[i]; break; }
+      }
+      if (!cachedViVoice) {
+        for (i = 0; i < vs.length; i++) {
+          if (/google.*tiếng việt|nam\s*minh|an\s*online/i.test(vs[i].name || "")) { cachedViVoice = vs[i]; break; }
+        }
+      }
+      if (!cachedViVoice) {
+        for (i = 0; i < vs.length; i++) {
+          if (/^vi/i.test(vs[i].lang || "")) { cachedViVoice = vs[i]; break; }
+        }
+      }
+      for (i = 0; i < vs.length; i++) {
+        if (/jenny|samantha|aria|google us english/i.test(vs[i].name || "")) { cachedEnVoice = vs[i]; break; }
+      }
+      if (!cachedEnVoice) {
+        for (i = 0; i < vs.length; i++) {
+          if (/^en[-_]US/i.test(vs[i].lang || "")) { cachedEnVoice = vs[i]; break; }
+        }
+      }
+    } catch (e) {}
+  }
+  capNhatKhoGiong();
+  try {
+    if (ss.addEventListener) ss.addEventListener("voiceschanged", capNhatKhoGiong);
+    else ss.onvoiceschanged = capNhatKhoGiong;
+  } catch (e) {}
+
+  function chuanBiGiongMay(u, forceEn) {
+    if (!u) return u;
+    var laEn = !!forceEn || /^en/i.test(u.lang || "");
+    if (!cachedViVoice && !cachedEnVoice) capNhatKhoGiong();
+    u.lang = laEn ? "en-US" : "vi-VN";
+    if (!laEn && u.text) {
+      try { u.text = chuanHoaVanNoi(u.text); } catch (e) {}
+    }
+    if (laEn) {
+      if (cachedEnVoice) u.voice = cachedEnVoice;
+    } else {
+      if (cachedViVoice) u.voice = cachedViVoice;
+    }
+    return u;
+  }
+
   function thucHienDoc(u) {
     var raw = (u && u.text) || "", lang = (u && u.lang) || "";
-    if (!CO) return goc.speak(u);
+    var isEnLang = /^en/i.test(lang);
+    if (!CO) { chuanBiGiongMay(u, isEnLang); return goc.speak(u); }
 
     var ds = [], coFile = 0;
     function themManh(p, laTiengAnh) {
@@ -639,7 +691,7 @@
         if (vt.some(Boolean)) {
           ve.forEach(function (vStr, vi) {
             if (vt[vi]) { ds.push({ src: BASE + vt[vi] + ".mp3", text: vStr }); coFile++; }
-            else ds.push({ text: vStr, en: !VN.test(vStr) && /[a-z]{2}/i.test(vStr) });
+            else ds.push({ text: vStr, en: !!laTiengAnh });
           });
           return;
         }
@@ -658,13 +710,13 @@
           return;
         }
       }
-      ds.push({ text: p, en: !!laTiengAnh || (!VN.test(p) && /[a-z]{2}/i.test(p)) });
+      // Không bao giờ tự chuyển câu tiếng Việt sang giọng auto/Anh nếu không phải môn Tiếng Anh!
+      ds.push({ text: p, en: !!laTiengAnh });
     }
 
-    var isEnLang = /^en/i.test(lang);
     raw.split(CAT).forEach(function (p) { themManh(p, isEnLang); });
 
-    if (!coFile) return goc.speak(u);
+    if (!coFile) { chuanBiGiongMay(u, isEnLang); return goc.speak(u); }
     ss.cancel();
     var job = { u: u, ds: ds }; hang = job; dangDoc = true; window.__dangDocGiong = true;
     try { u.dispatchEvent(new Event("start")); } catch (e) {}

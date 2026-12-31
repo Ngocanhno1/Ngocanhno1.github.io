@@ -1,10 +1,12 @@
-name: Sinh Giọng Hoài My MP3 cho 32 Truyện Cổ Tích
+name: Sinh Giọng Hoài My MP3 cho 32 Truyện & Toàn Hệ Thống
 
 on:
   push:
     branches: [main]
     paths:
       - "games/sach-truyen/kho-truyen-*.js"
+      - "games/sach-truyen/truyen/*.json"
+      - "games/anh-chung/*.js"
       - "tools/sinh_giong_co_tich.py"
       - ".github/workflows/tao-giong-co-tich.yml"
   workflow_dispatch:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   sinh-giong:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,7 +41,7 @@ jobs:
       - name: Install edge-tts
         run: pip install --upgrade edge-tts
 
-      - name: Sinh MP3 giọng Hoài My cho 32 truyện
+      - name: Sinh MP3 giọng Hoài My cho 32 truyện & toàn bộ game mới
         run: python3 tools/sinh_giong_co_tich.py
 
       - name: Lưu và đẩy MP3 Hoài My lên nhánh main
@@ -48,9 +50,9 @@ jobs:
           git config user.email "ngocanhbtg88@gmail.com"
           git add games/anh-chung/giong/ games/sach-truyen/giong-trang-thai.json
           if ! git diff --cached --quiet; then
-            git commit -m "Tự động sinh giọng Hoài My MP3 cho 32 truyện Cổ tích & Ngụ ngôn"
+            git commit -m "Tự động sinh giọng Hoài My MP3 cho toàn bộ 32 truyện & game mới"
             git pull --rebase origin main
             git push origin main
           else
-            echo "Tất cả câu chuyện đã có đủ giọng Hoài My MP3!"
+            echo "Toàn bộ 32 truyện & game đã đủ 100% giọng Hoài My MP3!"
           fi

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Tự động sinh giọng đọc truyền cảm MP3 Microsoft Neural Hoài My (vi-VN-HoaiMyNeural)
-cho toàn bộ 32 truyện Cổ tích Việt Nam, Cổ tích Thế giới & Ngụ ngôn trong games/sach-truyen/.
+Bộ tổng hợp giọng đọc truyền cảm MP3 Microsoft Neural Hoài My (vi-VN-HoaiMyNeural)
+cho TOÀN BỘ 32 truyện Cổ tích/Ngụ ngôn, 40 truyện Phiêu lưu Lucie & Lucas,
+và toàn bộ câu đọc giao diện/tương tác/game mới trên ngocanhno1.github.io.
 
-Khớp 100% thuật toán chuẩn hóa & mã băm FNV-1a 32-bit của games/anh-chung/giong-noi.js
-để phát mượt bằng Web Audio API trên Smart TV LG (webOS Chrome 68), iPhone/iPad, Android & PC.
+Mục tiêu: 100% nội dung tiếng Việt phát bằng MP3 Hoài My qua Web Audio API
+— KHÔNG phụ thuộc giọng "auto" mặc định của trình duyệt hay TV LG!
 """
 import asyncio
 import datetime
+import glob
 import json
 import os
 import re
@@ -28,11 +30,15 @@ TRANG_THAI_PATH = os.path.join(ROOT, "games", "sach-truyen", "giong-trang-thai.j
 
 VOICE_VI = "vi-VN-HoaiMyNeural"
 RATE_VI = "-4%"
-CONCURRENCY = 6
-MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_MP3", "900"))
+CONCURRENCY = 8
+MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_MP3", "2200"))
 
 VN_OR_ALNUM = re.compile(
     r"[A-Za-z0-9àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]",
+    re.I,
+)
+VN_CHAR = re.compile(
+    r"[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]",
     re.I,
 )
 CAT_RE = re.compile(r"[.!?…;\n]+\s|\s[—–]\s")
@@ -112,67 +118,154 @@ def load_stories_via_node() -> list:
     return json.loads(out.decode("utf-8"))
 
 
-def collect_phrases(stories: list) -> dict:
-    """Trả về dict {hash8: clean_text_to_speak} khớp 100% với giong-noi.js."""
-    raw_texts = [
+def collect_extra_game_strings() -> list:
+    """Quét thêm toàn bộ câu nói tiếng Việt trong các truyện Lucie & Lucas cũ + các game mới."""
+    extras = [
+        "Hoan hô! Trả lời chính xác, thưởng năm xu Xi Cát nhé!",
         "Hoan hô! Trả lời chính xác, thưởng năm xu Xi Ca nhé!",
         "Suýt đúng rồi, con thử chọn lại nhé!",
+        "Chúc mừng hai chị em đã đạt chuỗi 3 đêm liên tiếp nghe truyện hay! Tặng rương cổ tích đồng nhé!",
+        "Tuyệt vời quá! Chúc mừng Lu Xi và Lu Cát hoàn thành chuỗi 7 đêm nghe truyện liên tiếp! Tặng rương kho báu hoàng kim nhé!",
+        "Hôm nay hai chị em đã nghe truyện thật ngoan rồi!",
+        "Đáp án 1", "Đáp án 2", "Đáp án 3", "Đáp án 4",
+        "Đáp án đúng là",
+        "Đúng rồi, giỏi quá!", "Chính xác!", "Tuyệt vời!", "Con làm tốt lắm!",
+        "Rạp Kể Chuyện Phép Thuật 3D",
+        "Tháp Vô Tận 100 Tầng",
+        "Đấu Trường Thần Thú Chị Em",
+        "Xưởng Rèn Trang Bị & Học Viện Vũ Khí",
     ]
+    # 1. Toàn bộ 40 truyện Lucie & Lucas cũ (truyen/tuan-*.json)
+    for fp in sorted(glob.glob(os.path.join(ROOT, "games", "sach-truyen", "truyen", "tuan-*.json"))):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            for k in ("tieu_de", "doc_tieu_de", "bai_hoc", "doc_bai_hoc"):
+                if d.get(k):
+                    extras.append(d[k])
+            for pg in d.get("trang", []):
+                if pg.get("loi"):
+                    extras.append(pg["loi"])
+                if pg.get("doc"):
+                    extras.append(pg["doc"])
+            for qk in ("hoi_lucie", "hoi_lucas"):
+                for q in d.get(qk, []):
+                    for f2 in ("cau", "doc", "dung"):
+                        if q.get(f2):
+                            extras.append(q[f2])
+                    for s2 in q.get("sai", []) + q.get("doc_dap", []):
+                        if s2:
+                            extras.append(s2)
+        except Exception:
+            pass
+
+    # 2. Quét tên game trên index.html + câu gọi noi()/doc()/SpeechSynthesisUtterance trong games/anh-chung/*.js
+    scan_files = [
+        os.path.join(ROOT, "index.html"),
+    ] + sorted(glob.glob(os.path.join(ROOT, "games", "anh-chung", "*.js")))
+
+    pat_name = re.compile(r'name:\s*"([^"]{3,90})"')
+    pat_speak = re.compile(
+        r'(?:HoiDap\.noi|noiSau|docNhanh|SpeechSynthesisUtterance)\s*\(\s*"([^"\\]{3,240})"'
+    )
+    for fp in scan_files:
+        if not os.path.exists(fp):
+            continue
+        try:
+            txt = open(fp, "r", encoding="utf-8", errors="ignore").read()
+            for m in pat_name.finditer(txt):
+                s = m.group(1).strip()
+                if VN_CHAR.search(s):
+                    extras.append(s)
+            for m in pat_speak.finditer(txt):
+                s = m.group(1).strip()
+                if VN_CHAR.search(s):
+                    extras.append(s)
+        except Exception:
+            pass
+
+    return extras
+
+
+def collect_phrases(stories: list) -> tuple:
+    """Trả về (story_hashes_set, all_phrases_dict{hash8: clean_text_to_speak})."""
+    story_texts = []
     for st in stories:
+        if st.get("tieu_de"):
+            story_texts.append("Mời Lu Xi và Lu Cát nghe truyện: " + st["tieu_de"])
+            story_texts.append(st["tieu_de"])
         for c in st.get("canh", []):
+            if c.get("tieu"):
+                story_texts.append(c["tieu"])
             if c.get("loi"):
-                raw_texts.append(c["loi"])
+                story_texts.append(c["loi"])
             tt = c.get("tuong_tac")
             if isinstance(tt, dict):
-                if tt.get("hoi"):
-                    raw_texts.append(tt["hoi"])
-                if tt.get("huong_dan"):
-                    raw_texts.append(tt["huong_dan"])
-                if tt.get("loi_khen"):
-                    raw_texts.append(tt["loi_khen"])
+                for k in ("hoi", "huong_dan", "loi_khen"):
+                    if tt.get(k):
+                        story_texts.append(tt[k])
                 for d in tt.get("dap", []):
+                    if d.get("chu"):
+                        story_texts.append(EMOJI_RE.sub("", d["chu"]).strip())
                     if d.get("phan_hoi"):
-                        raw_texts.append(d["phan_hoi"])
+                        story_texts.append(d["phan_hoi"])
         if st.get("bai_hoc"):
-            raw_texts.append("Bài học của câu chuyện là: " + st["bai_hoc"])
+            story_texts.append("Bài học của câu chuyện là: " + st["bai_hoc"])
+            story_texts.append(st["bai_hoc"])
         for key in ("hoi_lucie", "hoi_lucas"):
             for q in st.get(key, []):
                 if q.get("cau"):
-                    raw_texts.append(q["cau"])
+                    story_texts.append(q["cau"])
+                if q.get("dung"):
+                    story_texts.append(q["dung"])
+                for sai_opt in q.get("sai", []):
+                    if sai_opt:
+                        story_texts.append(sai_opt)
 
+    extra_texts = collect_extra_game_strings()
     phrases = {}
+    story_hashes = set()
 
-    def register_piece(piece: str):
+    def register_piece(piece: str, is_story: bool):
         p = str(piece or "").strip()
         if not p or not VN_OR_ALNUM.search(p):
             return
-        # giong-noi.js tìm theo k1 = ma(chuan(p)) và k2 = ma(chuan(chuanHoaVanNoi(p)))
         spoken = EMOJI_RE.sub("", chuan_hoa_van_noi(p)).strip()
         if not spoken or not VN_OR_ALNUM.search(spoken):
             return
-        c_norm = chuan(chuan_hoa_van_noi(p))
-        if not c_norm:
-            return
-        h = fnv1a_32(c_norm)
-        if h not in phrases:
-            phrases[h] = spoken
+        # Đăng ký cả k2 (chuanHoaVanNoi) và k1 (chuan gốc) nếu khác nhau để khớp 100% giong-noi.js
+        c2 = chuan(chuan_hoa_van_noi(p))
+        if c2:
+            h2 = fnv1a_32(c2)
+            if h2 not in phrases:
+                phrases[h2] = spoken
+            if is_story:
+                story_hashes.add(h2)
+        c1 = chuan(p)
+        if c1 and c1 != c2:
+            h1 = fnv1a_32(c1)
+            if h1 not in phrases:
+                phrases[h1] = spoken
+            if is_story:
+                story_hashes.add(h1)
 
-    for txt in raw_texts:
-        # Giống index.html: đổi Lucie -> Lu Xi, Lucas -> Lu Cát rồi tách câu Karaoke
-        t_read = str(txt).replace("Lucie", "Lu Xi").replace("Lucas", "Lu Cát").strip()
-        sentences = [m.group(0).strip() for m in TACH_CAU_RE.finditer(t_read) if m.group(0).strip()]
-        if not sentences:
-            sentences = [t_read]
-        for sent in sentences:
-            # Và giống giong-noi.js: cắt tiếp theo CAT_RE
-            parts = CAT_RE.split(sent)
-            for p in parts:
-                register_piece(p)
-        # Đăng ký luôn các phần cắt trực tiếp từ cả đoạn (phòng docNhanh đọc nguyên đoạn)
-        for p in CAT_RE.split(t_read):
-            register_piece(p)
+    def feed_list(items, is_story: bool):
+        for txt in items:
+            t_read = str(txt).replace("Lucie", "Lu Xi").replace("Lucas", "Lu Cát").strip()
+            if not t_read:
+                continue
+            sentences = [m.group(0).strip() for m in TACH_CAU_RE.finditer(t_read) if m.group(0).strip()]
+            if not sentences:
+                sentences = [t_read]
+            for sent in sentences:
+                for p in CAT_RE.split(sent):
+                    register_piece(p, is_story)
+            for p in CAT_RE.split(t_read):
+                register_piece(p, is_story)
 
-    return phrases
+    feed_list(story_texts, True)
+    feed_list(extra_texts, False)
+    return story_hashes, phrases
 
 
 async def synth_one(sem: asyncio.Semaphore, h: str, text: str, dst: str) -> bool:
@@ -188,7 +281,7 @@ async def synth_one(sem: asyncio.Semaphore, h: str, text: str, dst: str) -> bool
             except Exception as exc:
                 if attempt == 2:
                     print(f"[WARN] Loi sinh {h}: {exc}")
-                await asyncio.sleep(1.2 * (attempt + 1))
+                await asyncio.sleep(1.0 * (attempt + 1))
         if os.path.exists(tmp):
             try:
                 os.remove(tmp)
@@ -200,31 +293,34 @@ async def synth_one(sem: asyncio.Semaphore, h: str, text: str, dst: str) -> bool
 async def main_async():
     os.makedirs(GIONG_DIR, exist_ok=True)
     stories = load_stories_via_node()
-    print(f"Da nap {len(stories)} truyen co tich & ngu ngon.")
-    phrases = collect_phrases(stories)
-    print(f"Tong so cau/ve can giong Hoai My MP3: {len(phrases)}")
+    story_hashes, phrases = collect_phrases(stories)
+    print(f"Da nap {len(stories)} truyen co tich & ngu ngon | Tong {len(phrases)} cau toan he thong.")
 
-    missing = []
+    # Ưu tiên sinh trọn 100% câu 32 truyện trước, sau đó sinh nốt câu game/truyện cũ còn thiếu
+    missing_story = []
+    missing_extra = []
     already = 0
     for h, txt in phrases.items():
         fp = os.path.join(GIONG_DIR, f"{h}.mp3")
         if os.path.exists(fp) and os.path.getsize(fp) > 400:
             already += 1
+        elif h in story_hashes:
+            missing_story.append((h, txt, fp))
         else:
-            missing.append((h, txt, fp))
+            missing_extra.append((h, txt, fp))
 
-    print(f"Da co san: {already} | Can sinh moi: {len(missing)}")
+    missing = missing_story + missing_extra
+    print(f"Da co san: {already} | Can sinh moi (32 truyen): {len(missing_story)} | Bo sung game/truyen cu: {len(missing_extra)}")
+
     batch = missing[:MAX_NEW_PER_RUN]
     sem = asyncio.Semaphore(CONCURRENCY)
-    done_ok = 0
-
     if batch:
         tasks = [synth_one(sem, h, txt, fp) for (h, txt, fp) in batch]
         results = await asyncio.gather(*tasks)
         done_ok = sum(1 for r in results if r)
         print(f"Da sinh thanh cong {done_ok}/{len(batch)} tep MP3 Hoai My moi.")
 
-    # Cap nhat danh-sach.json (hop nhat toan bo ma .mp3 hien co trong thu muc giong/)
+    # Hợp nhất toàn bộ tệp MP3 vào danh-sach.json
     existing = set()
     if os.path.exists(DANH_SACH_PATH):
         try:
@@ -238,12 +334,16 @@ async def main_async():
         if fn.endswith(".mp3") and len(fn) == 12:
             existing.add(fn[:-4])
 
-    sorted_list = sorted(existing)
     with open(DANH_SACH_PATH, "w", encoding="utf-8") as f:
-        json.dump(sorted_list, f, ensure_ascii=False)
+        json.dump(sorted(existing), f, ensure_ascii=False)
 
-    # Cap nhat trang thai giong MP3 de Rap Ke Chuyen hien thi
-    da_co_sau = sum(
+    da_co_story = sum(
+        1
+        for h in story_hashes
+        if os.path.exists(os.path.join(GIONG_DIR, f"{h}.mp3"))
+        and os.path.getsize(os.path.join(GIONG_DIR, f"{h}.mp3")) > 400
+    )
+    da_co_all = sum(
         1
         for h in phrases
         if os.path.exists(os.path.join(GIONG_DIR, f"{h}.mp3"))
@@ -251,14 +351,16 @@ async def main_async():
     )
     status = {
         "so_truyen": len(stories),
-        "tong": len(phrases),
-        "da_co": da_co_sau,
+        "tong": len(story_hashes),
+        "da_co": da_co_story,
+        "tong_toan_he_thong": len(phrases),
+        "da_co_toan_he_thong": da_co_all,
         "giong": VOICE_VI,
         "cap_nhat": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
     }
     with open(TRANG_THAI_PATH, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
-    print(f"Hoan tat! Hoai My MP3 dat {da_co_sau}/{len(phrases)} cau cho {len(stories)} truyen.")
+    print(f"Hoan tat! 32 truyen: {da_co_story}/{len(story_hashes)} | Toan he thong: {da_co_all}/{len(phrases)}")
 
 
 if __name__ == "__main__":

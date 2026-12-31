@@ -202,7 +202,12 @@
     ["pointerdown", "touchstart", "mousedown", "click"].forEach(function (ev) { n.addEventListener(ev, function (e) { e.stopPropagation(); }); });
     return { n: n, dong: function () { removeEventListener("keydown", phim, true); removeEventListener("keyup", chan, true); n.remove(); HoiDap.dangMo = false; } };
   }
-  function laAnh(s) { return /[a-z]{2}/i.test(s) && !/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(s); }
+  function laAnh(s, mon) {
+    if (mon && !/anh|english|flyer/i.test(String(mon))) return false;
+    var t = String(s || "").trim();
+    if (!t || /^(lucie|lucas|ciecas|level|combo|boss|ok|top|vip|mini|game)\b/i.test(t)) return false;
+    return /[a-z]{2}/i.test(t) && !/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(t);
+  }
 
   function hoi(o) {
     var be = o.be === "lucas" ? "lucas" : "lucie";
@@ -247,10 +252,10 @@
         var gyEl = h.n.querySelector(".hdGoiY");
         if (gyEl) gyEl.onclick = kichGoiY;
         function docHet() {
-          var dsDoc = [{ text: q[2], en: laAnh(q[2]) }];
+          var dsDoc = [{ text: q[2], en: laAnh(q[2], q[0]) }];
           for (var di = 0; di < dap.length; di++) {
             dsDoc.push({ text: "Đáp án " + (di + 1), en: false });
-            dsDoc.push({ text: dap[di], en: laAnh(dap[di]) });
+            dsDoc.push({ text: dap[di], en: laAnh(dap[di], q[0]) });
           }
           noiChuoi(dsDoc, 180);
         }
@@ -319,8 +324,8 @@
           if (ok) {
             noi(khen);
           } else {
-            var dsSai = [{ text: "Đáp án đúng là", en: false }, { text: q[3], en: laAnh(q[3]) }];
-            if (q[7]) dsSai.push({ text: q[7], en: laAnh(q[7]) });
+            var dsSai = [{ text: "Đáp án đúng là", en: false }, { text: q[3], en: laAnh(q[3], q[0]) }];
+            if (q[7]) dsSai.push({ text: q[7], en: laAnh(q[7], q[0]) });
             noiChuoi(dsSai, 60);
           }
           function tiep() { if (het) return; het = true; choNoi++; try { speechSynthesis.cancel(); } catch (e) {} clearTimeout(hen); h.dong(); tra({ dung: ok, mon: q[0], chuoi: chuoi[be], cau: q[2] }); }
