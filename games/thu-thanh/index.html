@@ -185,6 +185,11 @@
   function themChu(x, y, text, mau) {
     G.chu.push({ x: x, y: y, text: text, mau: mau || "#fde047", life: 1.3 });
   }
+  function themSong(x, y, mau, rMax) {
+    if (!G.rings) G.rings = [];
+    G.rings.push({ x: x, y: y, mau: mau || "#fde047", rMax: rMax || 150, t0: G.t, dur: 0.62 });
+    if (G.rings.length > 10) G.rings.shift();
+  }
 
   function batDauDot(soDot) {
     G.dot = soDot;
@@ -193,6 +198,9 @@
     G.spawnCd = 0.6;
     var bIdx = Math.min(DS_BOSS_6.length - 1, Math.floor(soDot / 5) - 1);
     var msg = soDot % 5 === 0 ? ("⚠️ " + DS_BOSS_6[bIdx].ten + " XUẤT HIỆN!") : ("🛡️ ĐỢT QUÁI " + soDot + "/" + G.maxDot + "!");
+    if (soDot % 5 === 0) {
+      G.bossBanner = { t: G.t, text: "⚠️ CẢNH BÁO ĐẠI BOSS ĐỢT " + soDot + " ⚠️", sub: DS_BOSS_6[bIdx].ten + " đang tiến vào Lâu Đài Kẹo Ngọt!" };
+    }
     themChu(W * 0.5, H * 0.28, msg, "#fde047");
     tieng("trong-tran");
     capHud();
@@ -236,6 +244,7 @@
 
     if (sieuCap) {
       G.flash = 0.75; G.rung = 0.5;
+      themSong(W * 0.5, H * 0.52, "#fde047", Math.min(W, H) * 0.42);
       tieng("set"); tieng("reo-to", { to: 0.7 });
       for (var i = 0; i < G.quai.length; i++) {
         var q = G.quai[i];
@@ -272,6 +281,7 @@
     var dmg = Math.round(135 * (sk.dmgHeSo || 2) * th.atkMult * lvB.dmgMult * (1 + G.dot * 0.1));
     G.skillFx = { loai: sk.loai, be: be, t: 1.45, maxT: 1.45 };
     G.flash = 0.6; G.rung = 0.55;
+    themSong(W * 0.55, H * 0.52, sk.mau || "#38bdf8", 240);
     G.danQuai = [];
     for (var i = 0; i < G.quai.length; i++) {
       var q = G.quai[i];
@@ -295,6 +305,8 @@
     var dmg = Math.round(165 * rf.mult * th.atkMult * lvB.dmgMult * tb.atkMult * (1 + G.dot * 0.1));
     G.fusionFx = { mau1: rf.mau1, mau2: rf.mau2, dir: 1, t: 1.6, maxT: 1.6 };
     G.flash = 0.75; G.rung = 0.65; G.danQuai = [];
+    themSong(W * 0.55, H * 0.52, rf.mau1 || "#f97316", 280);
+    themSong(W * 0.55, H * 0.52, "#fde047", 200);
     if (G.tim < G.timMax) G.tim++;
     for (var i = 0; i < G.quai.length; i++) {
       var q = G.quai[i];
@@ -519,9 +531,11 @@
           if (d.be === "lucie") {
             d.target.cham = 4.0;
             themHat(d.target.x, d.target.y, "#67e8f9", 10);
+            if (d.crit) themSong(d.target.x, d.target.y, "#38bdf8", 125);
             themChu(d.target.x, d.target.y - 28, (d.crit ? "💥-" : "-") + thucDmg + " ❄️", "#67e8f9");
           } else {
             themHat(d.target.x, d.target.y, "#fb923c", 14);
+            themSong(d.target.x, d.target.y, d.crit ? "#fde047" : "#fb923c", d.crit ? 145 : 95);
             themChu(d.target.x, d.target.y - 28, (d.crit ? "💥-" : "-") + thucDmg + " 🔥", "#fde047");
             for (var qi = 0; qi < G.quai.length; qi++) {
               if (G.quai[qi] !== d.target && Math.abs(G.quai[qi].x - d.target.x) < 125) {
@@ -835,6 +849,38 @@
     }
     if (G.fusionFx && window.LinhVat && LinhVat.veHopThe3D) {
       LinhVat.veHopThe3D(ctx, G.fusionFx, W, H);
+    }
+
+    // Sóng xung kích khi pháo nổ / tuyệt chiêu / hợp thể
+    if (G.rings && G.rings.length) {
+      for (var rgi = G.rings.length - 1; rgi >= 0; rgi--) {
+        var rg0 = G.rings[rgi], eu = (G.t - rg0.t0) / rg0.dur;
+        if (eu >= 1 || eu < 0) { G.rings.splice(rgi, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = (1 - eu) * 0.85;
+        ctx.strokeStyle = rg0.mau;
+        ctx.lineWidth = Math.max(2, (1 - eu) * 12);
+        ctx.beginPath(); ctx.arc(rg0.x, rg0.y, 14 + rg0.rMax * eu, 0, 6.28); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Banner Cảnh Báo Đại Boss mỗi 5 đợt!
+    if (G.bossBanner && G.t - G.bossBanner.t < 2.8) {
+      var bu = (G.t - G.bossBanner.t) / 2.8;
+      var bal = bu < 0.14 ? bu / 0.14 : (bu > 0.78 ? (1 - bu) / 0.22 : 1);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, bal));
+      var bbw = Math.min(W - 40, 640), bbh = 74, bbx = (W - bbw) / 2, bby = H * 0.16;
+      ctx.fillStyle = "rgba(127,29,29,0.92)";
+      ctx.fillRect(bbx, bby, bbw, bbh);
+      ctx.strokeStyle = "#fde047"; ctx.lineWidth = 4; ctx.strokeRect(bbx, bby, bbw, bbh);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 22px 'Baloo 2',system-ui,sans-serif"; ctx.fillStyle = "#fde047";
+      ctx.fillText(G.bossBanner.text, W * 0.5, bby + 26);
+      ctx.font = "800 16px 'Baloo 2',system-ui,sans-serif"; ctx.fillStyle = "#ffffff";
+      ctx.fillText(G.bossBanner.sub, W * 0.5, bby + 53);
+      ctx.restore();
     }
 
     // Hạt nổ & chữ bay

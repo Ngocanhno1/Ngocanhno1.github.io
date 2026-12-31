@@ -250,6 +250,40 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;font:900 13.5px/1.1 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 3px 0 #b45309;}
 .q-doc-btn{border:1.5px solid #38bdf8;background:#0369a1;color:#fff;border-radius:9px;
   padding:3px 9px;font:800 12px/1.1 'Baloo 2',sans-serif;cursor:pointer;margin-left:6px;}
+
+/* ===== XƯỞNG BÉ TỰ SÁNG TÁC, GHÉP TRANH 3D & RADIO Ô TÔ ===== */
+.pill.btn-radio{cursor:pointer;border:2px solid #fb923c;color:#fff;background:linear-gradient(135deg,#ea580c,#c2410c);box-shadow:0 3px 0 #7c2d12;}
+.builder-box{display:none;background:linear-gradient(160deg,#1e1b4b,#312e81 55%,#0f172a);border:2.5px solid #fde047;border-radius:22px;padding:16px;}
+.builder-box h2{font-size:22px;color:#fde047;margin-bottom:4px;}
+.builder-box .b-sub{font-size:14px;color:#cbd5e1;font-weight:700;margin-bottom:14px;}
+.b-sec{margin-bottom:13px;}
+.b-sec label{display:block;font-size:15px;font-weight:900;color:#fef08a;margin-bottom:7px;}
+.b-opts{display:flex;flex-wrap:wrap;}
+.b-opt{margin:3px 7px 4px 0;padding:8px 13px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(15,23,42,.75);color:#e2e8f0;font:800 14px/1.2 'Baloo 2',sans-serif;cursor:pointer;}
+.b-opt.on{background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e1b4b;border-color:#fff;box-shadow:0 3px 0 #b45309;}
+.b-go{width:100%;margin-top:8px;padding:13px 18px;border-radius:16px;border:3px solid #fef08a;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font:900 19px/1.15 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 5px 0 #581c87;}
+.b-saved{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+.b-scard{background:rgba(15,23,42,.75);border:2px solid #38bdf8;border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;color:#fff;}
+.b-scard b{display:block;font-size:15px;color:#fde047;margin-bottom:3px;}
+.b-scard span{font-size:12.5px;color:#cbd5e1;font-weight:700;}
+
+.ov-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:900;background:rgba(2,6,23,.88);align-items:center;justify-content:center;padding:14px;overflow-y:auto;}
+.ov-modal.mo{display:flex;}
+.ov-card{width:100%;max-width:680px;background:linear-gradient(160deg,#1e1b4b,#0f172a);border:3px solid #fde047;border-radius:24px;padding:18px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.6);}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ov-head h3{font-size:21px;color:#fde047;}
+.pz-grid{display:grid;gap:6px;margin:10px auto;max-width:520px;background:#020617;padding:8px;border-radius:16px;border:2px solid #38bdf8;}
+.pz-tile{position:relative;border:3px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;background:#1e293b;display:block;width:100%;}
+.pz-tile canvas{display:block;width:100%;height:auto;}
+.pz-tile.sel{border-color:#fde047;transform:scale(1.04);box-shadow:0 0 0 3px #f59e0b;}
+.pz-tile.dung{border-color:#4ade80;}
+.pz-tile .pz-ok{position:absolute;top:4px;right:5px;background:#16a34a;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:1px 6px;}
+.rd-art{width:100%;max-height:240px;object-fit:cover;border-radius:18px;border:3px solid #fde047;margin:8px 0;display:block;background:#312e81;}
+.rd-ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.rd-btn{border:3px solid #fef08a;border-radius:18px;padding:16px 10px;font:900 18px/1.1 'Baloo 2',sans-serif;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8);box-shadow:0 5px 0 #1e3a8a;}
+.rd-btn.big-play{background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;box-shadow:0 5px 0 #14532d;}
+.rd-btn:active{transform:translateY(3px);}
+.the-ct .t-pz-btn{margin-top:7px;border:1.5px solid #fde047;border-radius:10px;padding:4px 10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#1e1b4b;font:900 12.5px/1.1 'Baloo 2',sans-serif;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -266,6 +300,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     <div class="tb-right">
       <button type="button" class="pill btn-mode" id="btnCheDoDoc">🔊 Cô Kể AI Tự Động</button>
       <button type="button" class="pill btn-sleep" id="btnGioNgu">🌙 Giờ Ngủ: Tắt</button>
+      <button type="button" class="pill btn-radio" id="btnRadioXe">🎧 Radio Ô Tô</button>
       <button type="button" class="pill btn-rand" id="btnNgauNhien">🎲 Kể Ngẫu Nhiên</button>
       <span class="pill" id="statVoice">🎙️ Giọng Hoài My HD</span>
       <span class="pill" id="statThe">🎴 0/32 Thẻ</span>
@@ -294,11 +329,13 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
       <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
       <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
       <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>
+      <button type="button" class="tab-btn" data-tab="sangtac">🎨 Bé Tự Sáng Tác</button>
       <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 32 Thẻ</button>
     </div>
 
     <div id="gridTruyen" class="grid"></div>
     <div id="gridThe" class="cards-grid" style="display:none;"></div>
+    <div id="builderBox" class="builder-box"></div>
   </div>
 
   <!-- THEATER VIEW -->
@@ -376,10 +413,51 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
           <b id="unlockTitle">Đã mở khóa Thẻ Cổ Tích!</b>
           <span id="unlockSub">Cộng Xu CIECAS, EXP Anh Hùng &amp; Mảnh Tinh Thạch cho cả Lucie và Lucas!</span>
         </div>
-        <button type="button" class="sbtn gold" id="btnTruyenTiep">📖 Kể Truyện Tiếp Theo ▶</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="sbtn blue" id="btnGhepTranhEnd">🧩 Ghép Tranh 3D (+15 Xu)</button>
+          <button type="button" class="sbtn gold" id="btnTruyenTiep">📖 Kể Truyện Tiếp Theo ▶</button>
+        </div>
       </div>
       <div class="quiz-kids" id="quizKids"></div>
       <div class="sleep-next" id="sleepNext"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MINI-GAME GHÉP TRANH CỔ TÍCH 3D -->
+<div id="puzzleModal" class="ov-modal">
+  <div class="ov-card">
+    <div class="ov-head">
+      <h3 id="pzTitle">🧩 Ghép Tranh Cổ Tích 3D</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="sbtn blue" id="pzModeLucas">👦 Lucas (6 mảnh)</button>
+        <button type="button" class="sbtn pink" id="pzModeLucie">👧 Lucie (9 mảnh)</button>
+        <button type="button" class="sbtn" id="pzClose">✖ Đóng</button>
+      </div>
+    </div>
+    <div id="pzSub" style="font-size:14px;color:#fef08a;font-weight:700;">Chạm 2 mảnh tranh bất kỳ để đổi chỗ cho nhau. Ghép đúng nhận ngay +15 Xu CIECAS &amp; +20 EXP!</div>
+    <div id="pzGrid" class="pz-grid"></div>
+    <div id="pzMsg" style="text-align:center;font-size:16px;font-weight:900;color:#4ade80;min-height:24px;"></div>
+  </div>
+</div>
+
+<!-- MODAL RADIO CỔ TÍCH ĐI Ô TÔ -->
+<div id="radioModal" class="ov-modal">
+  <div class="ov-card">
+    <div class="ov-head">
+      <h3>🎧 Radio Cổ Tích Đi Ô Tô (Phát Liên Tục 32 Truyện)</h3>
+      <button type="button" class="sbtn" id="rdClose">✖ Đóng</button>
+    </div>
+    <img id="rdArt" class="rd-art" alt="Tranh truyện">
+    <div id="rdTitle" style="font-size:22px;font-weight:900;color:#fde047;text-align:center;"></div>
+    <div id="rdStatus" style="font-size:14.5px;color:#bae6fd;font-weight:700;text-align:center;margin-top:4px;"></div>
+    <div class="rd-ctrl">
+      <button type="button" class="rd-btn" id="rdPrev">⏮ Truyện Trước</button>
+      <button type="button" class="rd-btn big-play" id="rdToggle">⏸ Tạm Dừng</button>
+      <button type="button" class="rd-btn" id="rdNext">⏭ Truyện Sau</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;">
+      <button type="button" class="sbtn gold" id="rdShuffle">🔀 Phát Ngẫu Nhiên 1 Truyện Khác</button>
     </div>
   </div>
 </div>
@@ -925,6 +1003,14 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   function renderThuVien() {
     var grid = document.getElementById("gridTruyen");
     var gridThe = document.getElementById("gridThe");
+    var bBox = document.getElementById("builderBox");
+    if (bBox) bBox.style.display = "none";
+    if (curTab === "sangtac") {
+      grid.style.display = "none";
+      gridThe.style.display = "none";
+      if (bBox) { bBox.style.display = "block"; renderXuongSangTac(); }
+      return;
+    }
     if (curTab === "the") {
       grid.style.display = "none";
       gridThe.style.display = "grid";
@@ -937,9 +1023,17 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
           (mo ? '' : '<div class="t-lock">🔒</div>') + '</div>' +
           '<b>' + tr.icon + ' ' + tr.the_bai + '</b>' +
           '<span>' + (mo ? '✅ Đã sưu tập · ' + tr.tieu_de : 'Nghe hết "' + tr.tieu_de + '" để mở!') + '</span>' +
+          (mo ? ('<div><button type="button" class="t-pz-btn" data-pz-ma="' + tr.ma + '">🧩 Ghép Tranh 3D</button></div>') : '') +
         '</div>';
       }
       gridThe.innerHTML = h;
+      var pzb = gridThe.querySelectorAll("[data-pz-ma]");
+      for (var pi = 0; pi < pzb.length; pi++) {
+        pzb[pi].onclick = function () {
+          var f = window.KhoTruyenCoTich ? window.KhoTruyenCoTich.timTheoMa(this.getAttribute("data-pz-ma")) : null;
+          if (f) moGhepTranh(f);
+        };
+      }
       return;
     }
 
@@ -1529,6 +1623,320 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     else moKetTruyen();
   };
   document.getElementById("btnTruyenTiep").onclick = keTruyenTiepTheo;
+  var btnGzEnd = document.getElementById("btnGhepTranhEnd");
+  if (btnGzEnd) btnGzEnd.onclick = function () { if (curTruyen) moGhepTranh(curTruyen); };
+
+  /* ==================== 1. MINI-GAME GHÉP TRANH CỔ TÍCH 3D ==================== */
+  var pzTruyen = null, pzCols = 3, pzRows = 2, pzOrder = [], pzSel = -1, pzDone = false, pzImgObj = null;
+  function veManhTranh() {
+    var grid = document.getElementById("pzGrid");
+    if (!grid || !pzTruyen) return;
+    grid.style.gridTemplateColumns = "repeat(" + pzCols + ",1fr)";
+    grid.innerHTML = "";
+    var total = pzCols * pzRows;
+    var tileW = 240, tileH = Math.round(tileW * (512 / 768) * (pzCols / pzRows));
+    for (var pos = 0; pos < total; pos++) {
+      var orig = pzOrder[pos];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pz-tile" + (pos === pzSel ? " sel" : "") + (orig === pos ? " dung" : "");
+      var c = document.createElement("canvas");
+      c.width = tileW; c.height = tileH;
+      var g = c.getContext("2d");
+      var oc = orig % pzCols, or = Math.floor(orig / pzCols);
+      if (pzImgObj && pzImgObj.complete && pzImgObj.naturalWidth > 0) {
+        var sw = pzImgObj.naturalWidth / pzCols, sh = pzImgObj.naturalHeight / pzRows;
+        g.drawImage(pzImgObj, oc * sw, or * sh, sw, sh, 0, 0, tileW, tileH);
+      } else {
+        var colsFb = ["#312e81", "#7c3aed", "#0284c7", "#059669", "#d97706", "#db2777"];
+        g.fillStyle = colsFb[orig % colsFb.length];
+        g.fillRect(0, 0, tileW, tileH);
+        g.fillStyle = "#fde047"; g.font = "900 44px 'Baloo 2',sans-serif";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText((pzTruyen.icon || "✨") + " " + (orig + 1), tileW / 2, tileH / 2);
+      }
+      if (!pzDone) {
+        g.fillStyle = "rgba(15,23,42,0.68)";
+        g.fillRect(6, 6, 30, 26);
+        g.fillStyle = "#fde047"; g.font = "900 16px 'Baloo 2',sans-serif";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(String(orig + 1), 21, 19);
+      }
+      btn.appendChild(c);
+      if (orig === pos) {
+        var sp = document.createElement("span"); sp.className = "pz-ok"; sp.textContent = "✓";
+        btn.appendChild(sp);
+      }
+      (function (pIdx) {
+        btn.onclick = function () {
+          if (pzDone) return;
+          if (pzSel < 0) { pzSel = pIdx; phatSfx("bam"); veManhTranh(); return; }
+          if (pzSel === pIdx) { pzSel = -1; veManhTranh(); return; }
+          var tmp = pzOrder[pzSel]; pzOrder[pzSel] = pzOrder[pIdx]; pzOrder[pIdx] = tmp;
+          pzSel = -1; phatSfx("nhay");
+          var allOk = true;
+          for (var k = 0; k < pzOrder.length; k++) { if (pzOrder[k] !== k) { allOk = false; break; } }
+          if (allOk) {
+            pzDone = true;
+            phatSfx("thang");
+            congXuNho(15, "Ghép Tranh Cổ Tích: " + pzTruyen.tieu_de);
+            try {
+              if (window.TienHoaNV && TienHoaNV.congExp) { TienHoaNV.congExp("lucie", 20, 0); TienHoaNV.congExp("lucas", 20, 0); }
+            } catch (e) {}
+            document.getElementById("pzMsg").textContent = "🎉 XUẤT SẮC! Ghép xong tranh cổ tích! +15 Xu CIECAS & +20 EXP cho hai chị em!";
+            docNhanh("Tuyệt đỉnh! Con đã ghép xong bức tranh cổ tích thật đẹp! Thưởng mười lăm xu Xi Cát nhé!");
+          }
+          veManhTranh();
+        };
+      })(pos);
+      grid.appendChild(btn);
+    }
+  }
+  function taoBanGhep(cols, rows) {
+    pzCols = cols; pzRows = rows; pzSel = -1; pzDone = false;
+    var n = cols * rows;
+    pzOrder = [];
+    for (var i = 0; i < n; i++) pzOrder.push(i);
+    // Đảo bảo đảm chưa giải sẵn
+    for (var s = n - 1; s > 0; s--) {
+      var j = Math.floor(Math.random() * (s + 1));
+      var t = pzOrder[s]; pzOrder[s] = pzOrder[j]; pzOrder[j] = t;
+    }
+    if (pzOrder.every(function (v, idx) { return v === idx; })) {
+      var t0 = pzOrder[0]; pzOrder[0] = pzOrder[1]; pzOrder[1] = t0;
+    }
+    document.getElementById("pzMsg").textContent = "";
+    veManhTranh();
+  }
+  function moGhepTranh(truyen) {
+    dungDoc();
+    pzTruyen = truyen;
+    document.getElementById("pzTitle").textContent = "🧩 Ghép Tranh: " + truyen.tieu_de;
+    document.getElementById("puzzleModal").classList.add("mo");
+    pzImgObj = new Image();
+    pzImgObj.onload = function () { veManhTranh(); };
+    pzImgObj.onerror = function () { veManhTranh(); };
+    pzImgObj.src = truyen.anh || "";
+    taoBanGhep(3, 2);
+  }
+  document.getElementById("pzModeLucas").onclick = function () { taoBanGhep(3, 2); };
+  document.getElementById("pzModeLucie").onclick = function () { taoBanGhep(3, 3); };
+  document.getElementById("pzClose").onclick = function () { document.getElementById("puzzleModal").classList.remove("mo"); };
+
+  /* ==================== 2. XƯỞNG BÉ TỰ SÁNG TÁC TRUYỆN CỔ TÍCH ==================== */
+  var ST_HERO = [
+    { ten: "Công Chúa Lucie Thông Minh", ic: "👧" },
+    { ten: "Hiệp Sĩ Lucas Dũng Cảm", ic: "👦" },
+    { ten: "Hai Chị Em Lucie và Lucas", ic: "👧👦" },
+    { ten: "Chú Rồng Con Tốt Bụng", ic: "🐉" }
+  ];
+  var ST_PET = [
+    { ten: "Kỳ Lân Cầu Vồng", ic: "🦄" },
+    { ten: "Phượng Hoàng Lửa Nhí", ic: "🔥" },
+    { ten: "Mèo Thần Tài Vui Nhộn", ic: "🐱" },
+    { ten: "Rùa Thần Pha Lê", ic: "🐢" }
+  ];
+  var ST_WORLD = [
+    { ten: "Lâu Đài Kẹo Ngọt Trên Mây", ic: "🏰", mood: "le_hoi", anh: "anh/tg-ba-heo.svg", mau: ["#ec4899", "#7c3aed", "#fde047"] },
+    { ten: "Vương Quốc San Hô Dưới Biển", ic: "🌊", mood: "bien_song", anh: "anh/tg-nang-tien-ca.svg", mau: ["#0284c7", "#0f766e", "#7dd3fc"] },
+    { ten: "Đảo Bay Ngân Hà Lấp Lánh", ic: "🌌", mood: "dem_trang", anh: "anh/tg-aladdin.svg", mau: ["#312e81", "#6d28d9", "#fde047"] },
+    { ten: "Khu Rừng Cổ Tích Ánh Sao", ic: "🌲", mood: "lang_que", anh: "anh/tg-cay-dau-than.svg", mau: ["#15803d", "#0f766e", "#fde047"] }
+  ];
+  var ST_ITEM = [
+    { ten: "Đũa Thần Ánh Sáng", ic: "✨" },
+    { ten: "Cây Đàn Phép Diệu Kỳ", ic: "🎸" },
+    { ten: "Bản Đồ Kho Báu Sao Băng", ic: "🗺️" },
+    { ten: "Đôi Giày Bay Gió Lốc", ic: "👟" }
+  ];
+  var stPick = { h: 2, p: 0, w: 0, it: 0 };
+
+  function taoTruyenTuSangTac(pk) {
+    var hr = ST_HERO[pk.h], pt = ST_PET[pk.p], wd = ST_WORLD[pk.w], it = ST_ITEM[pk.it];
+    var title = hr.ten + " Ở " + wd.ten;
+    return {
+      ma: "custom-" + pk.h + "-" + pk.p + "-" + pk.w + "-" + pk.it,
+      nhom: "cotich",
+      so: 99,
+      tieu_de: title,
+      phu_de: "Truyện cổ tích do chính Lucie & Lucas sáng tác!",
+      icon: hr.ic,
+      the_bai: "Tác Giả Nhí: " + it.ten,
+      anh: wd.anh,
+      mau: wd.mau,
+      bai_hoc: "Sáng tạo, dũng cảm và biết hợp sức cùng bạn bè sẽ tạo nên phép màu kỳ diệu nhất!",
+      canh: [
+        {
+          tieu: "Cảnh 1: Lời mời bí ẩn",
+          mood: wd.mood, sfx: "lap-lanh", props: [hr.ic, pt.ic, it.ic],
+          loi: "Một buổi sáng nắng vàng rực rỡ, " + hr.ten + " cùng người bạn thân " + pt.ten + " bất ngờ tìm thấy một phong thư phát sáng. Phong thư mời cả hai tiến vào " + wd.ten + " để giải cứu khu vườn ánh sao đang bị đám mây buồn bã che phủ."
+        },
+        {
+          tieu: "Cảnh 2: Thử thách trước cổng phép thuật",
+          mood: "bau_troi", sfx: "trong-tran", props: [wd.ic, "🌈", "🔑"],
+          loi: "Trước cánh cổng lớn của " + wd.ten + ", một chú Cú Già thông thái đứng gác và mỉm cười hỏi cách mở cửa bằng lòng tốt và trí tuệ.",
+          tuong_tac: {
+            loai: "chon", tieu_de: "✨ Lựa chọn của tác giả nhí!",
+            hoi: hr.ten + " nên làm gì trước cánh cổng phép thuật?",
+            dap: [
+              { chu: "Lễ phép chào chú Cú Già và dùng " + it.ten + " thắp sáng nụ cười!", dung: true, phan_hoi: "Tuyệt vời! Cánh cổng phép thuật mở tung trong tiếng nhạc rộn ràng!" },
+              { chu: "Quay về ngủ thêm một giấc đã!", dung: false, phan_hoi: "Hì hì, ngủ thêm thì các bạn nhỏ trong lâu đài sẽ chờ mãi đó! Thử chọn lại nhé!" }
+            ]
+          }
+        },
+        {
+          tieu: "Cảnh 3: Đánh thức phép màu!",
+          mood: "chien_tran", sfx: "set", props: [it.ic, "⚡", "🌟"],
+          loi: "Bước vào trung tâm " + wd.ten + ", đám mây xám vẫn đang làm mọi bông hoa cúi rủ. " + pt.ten + " vỗ cánh tung bụi sao lấp lánh, còn " + hr.ten + " giơ cao " + it.ten + " để xua tan bóng tối!",
+          tuong_tac: {
+            loai: "cham", tieu_de: "🌟 Chạm kích hoạt " + it.ten + "!",
+            huong_dan: "Hãy chạm liên tiếp 5 lần để giúp " + hr.ten + " và " + pt.ten + " thắp sáng cả thế giới!",
+            nut: it.ic + " Phát Sáng Phép Màu!", muc_tieu: 5, sfx: "lap-lanh",
+            loi_khen: "BÙM! Ánh sáng cầu vồng bừng nở rực rỡ khắp " + wd.ten + "!"
+          }
+        },
+        {
+          tieu: "Cảnh 4: Vũ hội rực rỡ",
+          mood: "le_hoi", sfx: "reo-to", props: ["🎉", pt.ic, "🎂"],
+          loi: "Đám mây buồn bã hóa thành cơn mưa kẹo ngọt và hoa thơm mát lành. Toàn bộ cư dân ở " + wd.ten + " reo hò, tổ chức một bữa tiệc lung linh để cảm ơn " + hr.ten + " cùng " + pt.ten + "."
+        },
+        {
+          tieu: "Cảnh 5: Ngôi sao của tác giả nhí",
+          mood: "dem_trang", sfx: "thang", props: ["👑", "⭐", hr.ic],
+          loi: "Từ hôm đó, câu chuyện diệu kỳ về " + hr.ten + ", " + pt.ten + " và " + it.ten + " được kể lại khắp muôn nơi, nhắc mọi người rằng trí tưởng tượng và trái tim nhân hậu luôn chiến thắng mọi khó khăn."
+        }
+      ],
+      hoi_lucie: [
+        { cau: "Ai đã đồng hành cùng " + hr.ten + " trong câu chuyện con vừa sáng tác?", dung: pt.ten, sai: ["Chú Cá Voi Ngủ Gật", "Ông Bụt Khó Tính"] },
+        { cau: "Bảo vật phép thuật nào đã giúp thắp sáng " + wd.ten + "?", dung: it.ten, sai: ["Chiếc Chổi Cũ", "Cái Ấm Trà"] }
+      ],
+      hoi_lucas: [
+        { cau: "Câu chuyện diễn ra ở thế giới kỳ diệu nào?", dung: wd.ten, sai: ["Bãi Đỗ Xe", "Cửa Hàng Gạo"] },
+        { cau: "Nhân vật chính trong truyện có dũng cảm và tốt bụng không?", dung: "Có, rất dũng cảm và tốt bụng!", sai: ["Không hề"] }
+      ]
+    };
+  }
+
+  function renderXuongSangTac() {
+    var box = document.getElementById("builderBox");
+    if (!box) return;
+    function grp(title, list, key) {
+      var s = '<div class="b-sec"><label>' + title + '</label><div class="b-opts">';
+      for (var i = 0; i < list.length; i++) {
+        s += '<button type="button" class="b-opt' + (stPick[key] === i ? ' on' : '') + '" data-st-k="' + key + '" data-st-i="' + i + '">' + list[i].ic + ' ' + list[i].ten + '</button>';
+      }
+      return s + '</div></div>';
+    }
+    var saved = rdJson("sachtruyen_tu_sang_tac", []);
+    var svHtml = "";
+    if (saved.length) {
+      svHtml = '<div style="margin-top:16px;font-size:15px;font-weight:900;color:#7dd3fc;">📚 Truyện Con Đã Tự Sáng Tác (' + saved.length + '):</div><div class="b-saved">';
+      for (var si = 0; si < saved.length; si++) {
+        svHtml += '<button type="button" class="b-scard" data-open-sv="' + si + '"><b>' + saved[si].icon + ' ' + saved[si].tieu_de + '</b><span>Bấm để xem lại trong Rạp 3D ▶</span></button>';
+      }
+      svHtml += '</div>';
+    }
+    box.innerHTML =
+      '<h2>🎨 Xưởng Bé Tự Sáng Tác Truyện Cổ Tích 3D</h2>' +
+      '<div class="b-sub">Lucie và Lucas tự chọn 4 yếu tố bên dưới — hệ thống sẽ dựng ngay một bộ truyện cổ tích 5 cảnh có lồng tiếng Việt, nhạc cổ tích và 2 thử thách tương tác!</div>' +
+      grp("1. Chọn Nhân Vật Chính:", ST_HERO, "h") +
+      grp("2. Chọn Thần Thú Đồng Hành:", ST_PET, "p") +
+      grp("3. Chọn Thế Giới Phiêu Lưu:", ST_WORLD, "w") +
+      grp("4. Chọn Bảo Vật Phép Thuật:", ST_ITEM, "it") +
+      '<button type="button" class="b-go" id="btnKhoiChieuST">🎬 KHỞI CHIẾU TRUYỆN DO CON SÁNG TÁC!</button>' +
+      svHtml;
+
+    var opts = box.querySelectorAll("[data-st-k]");
+    for (var o = 0; o < opts.length; o++) {
+      opts[o].onclick = function () {
+        stPick[this.getAttribute("data-st-k")] = parseInt(this.getAttribute("data-st-i"), 10);
+        phatSfx("bam");
+        renderXuongSangTac();
+      };
+    }
+    document.getElementById("btnKhoiChieuST").onclick = function () {
+      var tr = taoTruyenTuSangTac(stPick);
+      var arr = rdJson("sachtruyen_tu_sang_tac", []);
+      arr.unshift(tr);
+      if (arr.length > 8) arr = arr.slice(0, 8);
+      wrJson("sachtruyen_tu_sang_tac", arr);
+      phatSfx("thang");
+      moTruyen(tr);
+    };
+    var svBtns = box.querySelectorAll("[data-open-sv]");
+    for (var sb0 = 0; sb0 < svBtns.length; sb0++) {
+      svBtns[sb0].onclick = function () {
+        var idx = parseInt(this.getAttribute("data-open-sv"), 10);
+        var arr = rdJson("sachtruyen_tu_sang_tac", []);
+        if (arr[idx]) moTruyen(arr[idx]);
+      };
+    }
+  }
+
+  /* ==================== 3. CHẾ ĐỘ RADIO CỔ TÍCH ĐI Ô TÔ ==================== */
+  var rdOn = false, rdPaused = false, rdIdx = 0, rdScene = 0;
+  function phatCanhRadio() {
+    if (!rdOn || rdPaused || !dsCoTich.length) return;
+    var tr = dsCoTich[rdIdx % dsCoTich.length];
+    document.getElementById("rdArt").src = tr.anh || "";
+    document.getElementById("rdTitle").textContent = (tr.icon || "📖") + " " + tr.tieu_de;
+    if (rdScene === 0) {
+      document.getElementById("rdStatus").textContent = "🎙️ Đang giới thiệu truyện " + (rdIdx + 1) + "/" + dsCoTich.length + " · Cảnh 1/" + tr.canh.length;
+    } else {
+      document.getElementById("rdStatus").textContent = "🎙️ Truyện " + (rdIdx + 1) + "/" + dsCoTich.length + " · Cảnh " + (rdScene + 1) + "/" + tr.canh.length;
+    }
+    var canh = tr.canh[rdScene];
+    if (!canh) {
+      rdIdx = (rdIdx + 1) % dsCoTich.length;
+      rdScene = 0;
+      setTimeout(phatCanhRadio, 1400);
+      return;
+    }
+    if (window.NhacCoTich) window.NhacCoTich.datTamTrang(canh.mood || "lang_que");
+    var txt = (rdScene === 0 ? ("Truyện " + tr.tieu_de + ". ") : "") + canh.loi;
+    docLoi(txt, function () {
+      if (!rdOn || rdPaused) return;
+      if (rdScene < tr.canh.length - 1) {
+        rdScene++;
+        setTimeout(phatCanhRadio, 800);
+      } else {
+        docNhanh("Bài học của câu chuyện là: " + (tr.bai_hoc || ""));
+        rdIdx = (rdIdx + 1) % dsCoTich.length;
+        rdScene = 0;
+        setTimeout(phatCanhRadio, 5200);
+      }
+    });
+  }
+  function moRadioXe() {
+    dungDoc();
+    rdOn = true; rdPaused = false; rdScene = 0;
+    document.getElementById("rdToggle").textContent = "⏸ Tạm Dừng";
+    document.getElementById("radioModal").classList.add("mo");
+    phatCanhRadio();
+  }
+  function dongRadioXe() {
+    rdOn = false; rdPaused = false;
+    dungDoc();
+    document.getElementById("radioModal").classList.remove("mo");
+  }
+  document.getElementById("btnRadioXe").onclick = moRadioXe;
+  document.getElementById("rdClose").onclick = dongRadioXe;
+  document.getElementById("rdPrev").onclick = function () {
+    dungDoc(); rdIdx = (rdIdx - 1 + dsCoTich.length) % dsCoTich.length; rdScene = 0; rdPaused = false;
+    document.getElementById("rdToggle").textContent = "⏸ Tạm Dừng"; phatCanhRadio();
+  };
+  document.getElementById("rdNext").onclick = function () {
+    dungDoc(); rdIdx = (rdIdx + 1) % dsCoTich.length; rdScene = 0; rdPaused = false;
+    document.getElementById("rdToggle").textContent = "⏸ Tạm Dừng"; phatCanhRadio();
+  };
+  document.getElementById("rdShuffle").onclick = function () {
+    dungDoc(); rdIdx = Math.floor(Math.random() * dsCoTich.length); rdScene = 0; rdPaused = false;
+    document.getElementById("rdToggle").textContent = "⏸ Tạm Dừng"; phatCanhRadio();
+  };
+  document.getElementById("rdToggle").onclick = function () {
+    rdPaused = !rdPaused;
+    if (rdPaused) { dungDoc(); this.textContent = "▶ Tiếp Tục Nghe"; }
+    else { this.textContent = "⏸ Tạm Dừng"; phatCanhRadio(); }
+  };
 
   // Bảng hiệu ứng trực tiếp cho Bố Mẹ
   var sfxBtns = document.querySelectorAll("#sfxBoard [data-sfx]");
