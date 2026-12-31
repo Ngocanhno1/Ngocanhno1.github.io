@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#14532d"/><stop offset="100%" stop-color="#052e16"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#bg)"/>
+  <circle cx="384" cy="235" r="245" fill="url(#glow)"/>
+  <ellipse cx="384" cy="485" rx="450" ry="110" fill="#166534"/>
+  <!-- Princess Snow White -->
+  <g transform="translate(384,265)">
+    <!-- Yellow Fairytale Gown -->
+    <path d="M-54,40 L54,40 L92,185 L-92,185 Z" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+    <path d="M-46,-2 L46,-2 L54,46 L-54,46 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4"/>
+    <!-- Black Bob Hair + Red Bow -->
+    <circle cx="0" cy="-42" r="54" fill="#0f172a"/>
+    <circle cx="-18" cy="-86" r="14" fill="#ef4444"/><circle cx="18" cy="-86" r="14" fill="#ef4444"/><circle cx="0" cy="-84" r="9" fill="#dc2626"/>
+    <!-- Gentle Face -->
+    <circle cx="0" cy="-36" r="38" fill="#fff1e6" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="-13" cy="-38" r="4.5" fill="#1e293b"/><circle cx="13" cy="-38" r="4.5" fill="#1e293b"/>
+    <circle cx="-22" cy="-28" r="5" fill="#fb7185" opacity="0.5"/><circle cx="22" cy="-28" r="5" fill="#fb7185" opacity="0.5"/>
+    <path d="M-9,-20 Q0,-12 9,-20" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Cute Forest Friends & 7 Dwarfs Cottage -->
+  <g font-size="44"><text x="125" y="340">🦌</text><text x="580" y="345">🐿️</text><text x="200" y="180">🐦</text><text x="545" y="175">🐦</text><text x="120" y="210">🏡</text><text x="615" y="215">💎</text></g>
+</svg>

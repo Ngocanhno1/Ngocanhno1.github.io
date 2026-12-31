@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#86efac"/></linearGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <ellipse cx="384" cy="492" rx="460" ry="110" fill="#16a34a"/>
+  <!-- Wooden Grape Trellis Overhead -->
+  <rect x="64" y="42" width="640" height="22" rx="8" fill="#78350f"/>
+  <rect x="640" y="42" width="26" height="420" rx="8" fill="#92400e"/>
+  <g fill="#15803d"><ellipse cx="260" cy="64" rx="88" ry="34"/><ellipse cx="420" cy="68" rx="108" ry="38"/><ellipse cx="565" cy="62" rx="82" ry="32"/></g>
+  <!-- Lush Purple Grape Bunch -->
+  <g transform="translate(435,130)" stroke="#581c87" stroke-width="3">
+    <circle cx="-30" cy="0" r="22" fill="#9333ea"/><circle cx="0" cy="0" r="22" fill="#a855f7"/><circle cx="30" cy="0" r="22" fill="#9333ea"/>
+    <circle cx="-18" cy="30" r="22" fill="#a855f7"/><circle cx="18" cy="30" r="22" fill="#7e22ce"/>
+    <circle cx="0" cy="60" r="22" fill="#9333ea"/>
+    <circle cx="-6" cy="-6" r="6" fill="#f3e8ff" stroke="none" opacity="0.7"/>
+  </g>
+  <!-- Cute Jumping Orange Fox Reaching Up -->
+  <g transform="translate(310,335)">
+    <path d="M-76,65 Q-138,32 -118,-18 Q-76,-12 -52,40 Z" fill="#ea580c" stroke="#9a3412" stroke-width="4"/>
+    <ellipse cx="0" cy="36" rx="52" ry="62" fill="#f97316" stroke="#9a3412" stroke-width="4"/>
+    <ellipse cx="14" cy="40" rx="28" ry="40" fill="#ffedd5"/>
+    <!-- Head Looking Up -->
+    <circle cx="14" cy="-38" r="44" fill="#f97316" stroke="#9a3412" stroke-width="4"/>
+    <polygon points="-24,-66 -38,-108 0,-78" fill="#ea580c" stroke="#9a3412" stroke-width="3.5"/>
+    <polygon points="36,-72 62,-112 56,-62" fill="#ea580c" stroke="#9a3412" stroke-width="3.5"/>
+    <circle cx="2" cy="-46" r="5" fill="#1e293b"/><circle cx="30" cy="-46" r="5" fill="#1e293b"/>
+    <circle cx="22" cy="-26" r="7" fill="#1e293b"/>
+    <!-- Reaching Paw -->
+    <path d="M36,-4 L84,-52" stroke="#f97316" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <text x="550" y="175" font-size="44">🐿️</text>
+</svg>

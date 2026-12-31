@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#fde68a"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient>
+    <radialGradient id="bloom" cx="50%" cy="52%" r="48%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/><stop offset="100%" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="384" cy="260" r="245" fill="url(#bloom)"/>
+  <ellipse cx="384" cy="495" rx="460" ry="95" fill="#22c55e"/>
+  <!-- Giant Radiant Pink Tulip -->
+  <g transform="translate(384,325)">
+    <rect x="-12" y="40" width="24" height="145" rx="10" fill="#15803d"/>
+    <path d="M-12,135 Q-110,95 -125,25 Q-52,55 -12,105 Z" fill="#16a34a"/>
+    <path d="M12,135 Q110,95 125,25 Q52,55 12,105 Z" fill="#16a34a"/>
+    <!-- Petals -->
+    <path d="M-108,-68 Q-128,45 0,68 Q128,45 108,-68 Q56,-12 0,-95 Q-56,-12 -108,-68 Z" fill="#ec4899" stroke="#be185d" stroke-width="5"/>
+    <path d="M-64,-52 Q-72,38 0,58 Q72,38 64,-52 Q28,-10 0,-70 Q-28,-10 -64,-52 Z" fill="#f9a8d4"/>
+  </g>
+  <!-- Tiny Thumbelina with Sparkling Fairy Wings Sitting in Tulip -->
+  <g transform="translate(384,218)">
+    <!-- Sparkling Wings -->
+    <ellipse cx="-52" cy="8" rx="42" ry="24" transform="rotate(-24 -52 8)" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3" opacity="0.86"/>
+    <ellipse cx="52" cy="8" rx="42" ry="24" transform="rotate(24 52 8)" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3" opacity="0.86"/>
+    <!-- Golden Hair & Face -->
+    <circle cx="0" cy="-24" r="36" fill="#facc15"/>
+    <circle cx="0" cy="-20" r="28" fill="#ffedd5" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="-10" cy="-22" r="4" fill="#1e293b"/><circle cx="10" cy="-22" r="4" fill="#1e293b"/>
+    <path d="M-8,-8 Q0,-1 8,-8" stroke="#db2777" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- Petal Dress -->
+    <path d="M-26,12 L26,12 L42,74 L-42,74 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="3"/>
+  </g>
+  <!-- Friendly Swallow & Butterflies -->
+  <g font-size="44"><text x="145" y="155">🐦</text><text x="580" y="160">🦋</text><text x="175" y="340">✨</text><text x="565" y="340">✨</text></g>
+</svg>

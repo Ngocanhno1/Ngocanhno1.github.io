@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="60%" stop-color="#fef08a"/><stop offset="100%" stop-color="#4ade80"/></linearGradient>
+    <radialGradient id="eggGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <ellipse cx="384" cy="485" rx="460" ry="125" fill="#16a34a"/>
+  <!-- Cozy Straw Nest -->
+  <ellipse cx="470" cy="395" rx="125" ry="42" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+  <circle cx="470" cy="345" r="108" fill="url(#eggGlow)"/>
+  <!-- Glowing Golden Egg -->
+  <ellipse cx="470" cy="348" rx="44" ry="58" fill="#fde047" stroke="#b45309" stroke-width="5"/>
+  <ellipse cx="454" cy="326" rx="12" ry="22" transform="rotate(-18 454 326)" fill="#ffffff" opacity="0.72"/>
+  <!-- Cute White Goose -->
+  <g transform="translate(260,312)">
+    <ellipse cx="0" cy="42" rx="98" ry="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/>
+    <path d="M44,12 C66,-44 42,-112 78,-118 C102,-120 108,-90 88,-84" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="84" cy="-108" r="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+    <polygon points="108,-114 148,-102 108,-92" fill="#f97316" stroke="#c2410c" stroke-width="3"/>
+    <circle cx="92" cy="-112" r="5" fill="#0f172a"/>
+    <ellipse cx="-12" cy="32" rx="58" ry="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="3"/>
+  </g>
+  <g font-size="38"><text x="410" y="235">✨</text><text x="530" y="245">✨</text><text x="120" y="130">🌾</text></g>
+</svg>

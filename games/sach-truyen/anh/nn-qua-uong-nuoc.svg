@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="60%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="640" cy="88" r="52" fill="#fde047"/>
+  <ellipse cx="384" cy="485" rx="460" ry="118" fill="#4ade80"/>
+  <!-- Tall Terracotta Pitcher with Rising Blue Water -->
+  <g transform="translate(384,315)">
+    <ellipse cx="0" cy="52" rx="92" ry="104" fill="#ea580c" stroke="#9a3412" stroke-width="6"/>
+    <rect x="-46" y="-128" width="92" height="96" rx="14" fill="#ea580c" stroke="#9a3412" stroke-width="6"/>
+    <ellipse cx="0" cy="-126" rx="58" ry="18" fill="#c2410c" stroke="#7c2d12" stroke-width="5"/>
+    <!-- Cutaway Window Showing Pebbles Pushing Water Up -->
+    <ellipse cx="0" cy="52" rx="64" ry="74" fill="#38bdf8" opacity="0.88"/>
+    <g fill="#64748b" stroke="#334155" stroke-width="3">
+      <ellipse cx="-24" cy="95" rx="18" ry="12"/><ellipse cx="14" cy="98" rx="20" ry="12"/><ellipse cx="-4" cy="76" rx="17" ry="11"/><ellipse cx="26" cy="78" rx="16" ry="10"/><ellipse cx="-26" cy="74" rx="15" ry="10"/>
+    </g>
+    <ellipse cx="0" cy="-124" rx="44" ry="11" fill="#7dd3fc"/>
+  </g>
+  <!-- Clever Black Crow Dropping Pebble -->
+  <g transform="translate(268,175)">
+    <ellipse cx="-24" cy="30" rx="56" ry="38" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <circle cx="24" cy="-12" r="34" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <circle cx="34" cy="-18" r="7" fill="#ffffff"/><circle cx="36" cy="-18" r="3.5" fill="#0f172a"/>
+    <polygon points="52,-18 96,-2 52,8" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+    <!-- Falling Pebble -->
+    <ellipse cx="106" cy="8" rx="13" ry="9" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+  </g>
+  <text x="530" y="165" font-size="56">💡</text>
+  <!-- Extra Pebbles on Ground -->
+  <g fill="#94a3b8" stroke="#475569" stroke-width="3">
+    <ellipse cx="170" cy="435" rx="20" ry="12"/><ellipse cx="215" cy="450" rx="18" ry="11"/><ellipse cx="565" cy="442" rx="22" ry="12"/><ellipse cx="615" cy="432" rx="17" ry="10"/>
+  </g>
+</svg>

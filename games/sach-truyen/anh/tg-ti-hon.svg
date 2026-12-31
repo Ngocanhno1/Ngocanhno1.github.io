@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <!-- Fluffy Cloud Kingdom at Top -->
+  <g fill="#ffffff" opacity="0.95">
+    <circle cx="220" cy="135" r="56"/><circle cx="295" cy="120" r="68"/><circle cx="384" cy="118" r="76"/><circle cx="478" cy="122" r="68"/><circle cx="555" cy="138" r="54"/>
+  </g>
+  <!-- Cloud Castle -->
+  <g transform="translate(384,82)">
+    <rect x="-78" y="-26" width="156" height="58" rx="8" fill="#fef08a" stroke="#d97706" stroke-width="4"/>
+    <polygon points="-92,-26 -62,-76 -32,-26" fill="#ec4899" stroke="#9d174d" stroke-width="3.5"/>
+    <polygon points="-24,-26 0,-82 24,-26" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+    <polygon points="32,-26 62,-76 92,-26" fill="#ec4899" stroke="#9d174d" stroke-width="3.5"/>
+  </g>
+  <!-- Giant Swirling Emerald Beanstalk -->
+  <path d="M356,512 C320,410 448,345 352,250 C295,195 430,160 375,115" fill="none" stroke="#15803d" stroke-width="42" stroke-linecap="round"/>
+  <path d="M356,512 C320,410 448,345 352,250 C295,195 430,160 375,115" fill="none" stroke="#4ade80" stroke-width="22" stroke-linecap="round"/>
+  <!-- Giant Beanstalk Leaves -->
+  <ellipse cx="290" cy="405" rx="68" ry="26" transform="rotate(-18 290 405)" fill="#22c55e" stroke="#14532d" stroke-width="4"/>
+  <ellipse cx="468" cy="330" rx="72" ry="26" transform="rotate(20 468 330)" fill="#22c55e" stroke="#14532d" stroke-width="4"/>
+  <ellipse cx="288" cy="240" rx="64" ry="24" transform="rotate(-14 288 240)" fill="#4ade80" stroke="#14532d" stroke-width="4"/>
+  <ellipse cx="462" cy="188" rx="58" ry="22" transform="rotate(16 462 188)" fill="#4ade80" stroke="#14532d" stroke-width="4"/>
+  <!-- Green Hill & Cottage Below -->
+  <ellipse cx="384" cy="512" rx="440" ry="72" fill="#16a34a"/>
+  <!-- Cute Jack Climbing -->
+  <g transform="translate(392,292)">
+    <circle cx="0" cy="-26" r="24" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+    <path d="M-24,-30 Q0,-56 24,-30 Z" fill="#92400e"/>
+    <circle cx="-8" cy="-26" r="3" fill="#1e293b"/><circle cx="8" cy="-26" r="3" fill="#1e293b"/>
+    <rect x="-20" y="0" width="40" height="48" rx="12" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+  </g>
+  <g font-size="38"><text x="155" y="135">🎵</text><text x="580" y="135">🥚</text></g>
+</svg>
