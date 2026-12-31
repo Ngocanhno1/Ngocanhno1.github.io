@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#78350f"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#fef9c3" stop-opacity="0.75"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="384" cy="230" r="270" fill="url(#sun)"/>
+  <ellipse cx="384" cy="488" rx="450" ry="118" fill="#15803d"/>
+  <ellipse cx="384" cy="510" rx="390" ry="86" fill="#22c55e"/>
+  <!-- Friendly Majestic Golden Lion (Left) -->
+  <g transform="translate(278,275)">
+    <!-- Mane -->
+    <circle cx="0" cy="-22" r="118" fill="#b45309" stroke="#78350f" stroke-width="5"/>
+    <circle cx="0" cy="-22" r="102" fill="#d97706"/>
+    <!-- Ears -->
+    <circle cx="-68" cy="-98" r="26" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+    <circle cx="68" cy="-98" r="26" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+    <!-- Face -->
+    <circle cx="0" cy="-18" r="78" fill="#fbbf24" stroke="#92400e" stroke-width="4"/>
+    <ellipse cx="0" cy="14" rx="38" ry="26" fill="#fef3c7"/>
+    <polygon points="-14,-4 14,-4 0,14" fill="#7c2d12"/>
+    <circle cx="-26" cy="-30" r="9" fill="#1e293b"/><circle cx="-29" cy="-33" r="3" fill="#fff"/>
+    <circle cx="26" cy="-30" r="9" fill="#1e293b"/><circle cx="23" cy="-33" r="3" fill="#fff"/>
+    <path d="M-18,22 Q0,38 18,22" stroke="#7c2d12" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <!-- Golden Paws -->
+    <ellipse cx="-48" cy="112" rx="44" ry="26" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+    <ellipse cx="52" cy="112" rx="44" ry="26" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+  </g>
+  <!-- Sparkling Broken Rope Netting -->
+  <g stroke="#fde047" stroke-width="5" stroke-dasharray="10 7" fill="none" opacity="0.9">
+    <path d="M365,365 Q420,335 470,385"/><path d="M380,395 Q440,360 490,410"/>
+  </g>
+  <!-- Cute Brave Little Mouse (Right) -->
+  <g transform="translate(555,345)">
+    <path d="M44,32 Q92,16 86,-22" stroke="#f472b6" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="14" cy="24" rx="44" ry="34" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+    <circle cx="-16" cy="-26" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><circle cx="-16" cy="-26" r="14" fill="#fbcfe8"/>
+    <circle cx="22" cy="-28" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><circle cx="22" cy="-28" r="14" fill="#fbcfe8"/>
+    <circle cx="-12" cy="4" r="32" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+    <circle cx="-24" cy="-2" r="5" fill="#0f172a"/><circle cx="-4" cy="-2" r="5" fill="#0f172a"/>
+    <circle cx="-38" cy="10" r="7" fill="#ec4899"/>
+  </g>
+  <!-- Friendship Heart -->
+  <text x="448" y="195" font-size="64" text-anchor="middle">💛</text>
+</svg>

@@ -483,7 +483,7 @@ const GAMES = [
     art: `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">` }
 ];
 // Tranh bìa của từng game (img/bia/<tên game>.webp, 640x326, nhẹ cho TV): có tranh thì dùng tranh, kèm mặt thật hai bé ở góc
-const CO_BIA = "thu-thanh boss-cuoi-tuan dao-kho-bau-toan-hoc dua-thuyen dua-xe duoi-hinh-bat-chu fun-for-flyers hoi-cho-tet hoi-lang-ca-dao ky-nang lucie-lucas nong-trai phat-den phat-qua pho-cho-nhi rung-chuong-vang sach-truyen tho-mo-nhi".split(" ");
+const CO_BIA = "thu-thanh boss-cuoi-tuan dao-kho-bau-toan-hoc dua-thuyen dua-xe duoi-hinh-bat-chu fun-for-flyers hoi-cho-tet hoi-lang-ca-dao ky-nang lucie-lucas nong-trai phat-den phat-qua pho-cho-nhi rung-chuong-vang tho-mo-nhi".split(" ");
 GAMES.forEach(g => { const t = (/games\/([^\/]+)\//.exec(g.href) || [])[1]; if (CO_BIA.indexOf(t) < 0) return;
   g.bg = `url(img/bia/${t}.webp) center/cover, #3b2f8f`;
   g.art = `<img class="gocMat pink" src="${F.lucie}" alt="Lucie"><img class="gocMat blue" src="${F.lucas}" alt="Lucas">`; });

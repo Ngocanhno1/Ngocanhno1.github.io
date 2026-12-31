@@ -491,7 +491,7 @@
       phu_de: "Cây đa thần kỳ và ánh trăng đêm Rằm Trung Thu",
       icon: "🌕",
       the_bai: "Thẻ Cây Đa Cung Trăng",
-      anh: "anh/ct-chu-cuoi.jpg",
+      anh: "anh/ct-chu-cuoi.svg",
       mau: ["#0f172a", "#312e81", "#fde047"],
       canh: [
         {
@@ -568,7 +568,7 @@
       phu_de: "Câu thần chú kỳ diệu 'Khắc nhập! Khắc xuất!'",
       icon: "🎋",
       the_bai: "Thẻ Thần Chú Cây Tre Trăm Đốt",
-      anh: "anh/ct-cay-tre.jpg",
+      anh: "anh/ct-cay-tre.svg",
       mau: ["#14532d", "#065f46", "#84cc16"],
       canh: [
         {
@@ -877,7 +877,7 @@
       phu_de: "Đoàn kết là sức mạnh vô địch của anh chị em!",
       icon: "🤝",
       the_bai: "Thẻ Bó Đũa Đoàn Kết",
-      anh: "anh/nn-bo-dua.jpg",
+      anh: "anh/nn-bo-dua.svg",
       mau: ["#7c2d12", "#b45309", "#fbbf24"],
       canh: [
         {
@@ -1031,7 +1031,7 @@
       phu_de: "Chăm chỉ hôm nay, ấm no ngày mai — và biết sẻ chia!",
       icon: "🐜",
       the_bai: "Thẻ Chú Kiến Chăm Chỉ",
-      anh: "anh/nn-kien-ve.jpg",
+      anh: "anh/nn-kien-ve.svg",
       mau: ["#1e3a8a", "#15803d", "#38bdf8"],
       canh: [
         {
@@ -1108,7 +1108,7 @@
       phu_de: "Nhìn nhận toàn diện mới hiểu đúng mọi sự vật!",
       icon: "🐘",
       the_bai: "Thẻ Chú Voi Toàn Diện",
-      anh: "anh/nn-thay-boi.jpg",
+      anh: "anh/nn-thay-boi.svg",
       mau: ["#312e81", "#0f766e", "#f59e0b"],
       canh: [
         {
@@ -1185,7 +1185,7 @@
       phu_de: "Dù nhỏ bé nhưng trái tim biết ơn luôn tỏa sáng!",
       icon: "🦁",
       the_bai: "Thẻ Tình Bạn Sư Tử & Chuột Con",
-      anh: "anh/nn-chuot-su-tu.jpg",
+      anh: "anh/nn-chuot-su-tu.svg",
       mau: ["#78350f", "#14532d", "#f59e0b"],
       canh: [
         {

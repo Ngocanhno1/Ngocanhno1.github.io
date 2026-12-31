@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="645" cy="92" r="56" fill="#fde047"/><circle cx="645" cy="92" r="76" fill="#fef08a" opacity="0.35"/>
+  <ellipse cx="220" cy="435" rx="340" ry="150" fill="url(#hill)"/>
+  <ellipse cx="595" cy="450" rx="320" ry="135" fill="#22c55e"/>
+  <!-- Cozy Mushroom Ant Home (Left) -->
+  <g transform="translate(155,220)">
+    <rect x="-48" y="65" width="96" height="105" rx="22" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+    <path d="M-92,75 Q0,-50 92,75 Z" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+    <circle cx="-36" cy="36" r="14" fill="#fef9c3"/><circle cx="30" cy="24" r="12" fill="#fef9c3"/><circle cx="52" cy="54" r="10" fill="#fef9c3"/>
+    <path d="M-18,170 L-18,118 Q0,98 18,118 L18,170 Z" fill="#78350f"/>
+  </g>
+  <!-- Hardworking Cute Ants Carrying Golden Wheat -->
+  <g transform="translate(330,375)">
+    <ellipse cx="-24" cy="6" rx="18" ry="14" fill="#b91c1c"/><ellipse cx="0" cy="4" rx="14" ry="11" fill="#dc2626"/><circle cx="22" cy="-2" r="14" fill="#ef4444"/>
+    <circle cx="27" cy="-6" r="3" fill="#fff"/><circle cx="28" cy="-6" r="1.5" fill="#1e293b"/>
+    <ellipse cx="-4" cy="-20" rx="32" ry="13" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+  </g>
+  <g transform="translate(430,395) scale(0.86)">
+    <ellipse cx="-24" cy="6" rx="18" ry="14" fill="#b91c1c"/><ellipse cx="0" cy="4" rx="14" ry="11" fill="#dc2626"/><circle cx="22" cy="-2" r="14" fill="#ef4444"/>
+    <circle cx="27" cy="-6" r="3" fill="#fff"/><circle cx="28" cy="-6" r="1.5" fill="#1e293b"/>
+    <ellipse cx="-4" cy="-20" rx="32" ry="13" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+  </g>
+  <!-- Musical Green Cicada on Giant Leaf (Right) -->
+  <g transform="translate(575,285)">
+    <ellipse cx="0" cy="70" rx="95" ry="26" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <ellipse cx="0" cy="18" rx="34" ry="42" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+    <ellipse cx="-32" cy="12" rx="22" ry="32" transform="rotate(24 -32 12)" fill="#a7f3d0" opacity="0.8"/>
+    <ellipse cx="32" cy="12" rx="22" ry="32" transform="rotate(-24 32 12)" fill="#a7f3d0" opacity="0.8"/>
+    <circle cx="0" cy="-26" r="22" fill="#34d399" stroke="#065f46" stroke-width="3"/>
+    <circle cx="-8" cy="-28" r="4" fill="#1e293b"/><circle cx="8" cy="-28" r="4" fill="#1e293b"/>
+    <path d="M-8,-16 Q0,-10 8,-16" stroke="#064e3b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- Floating Music Notes -->
+    <text x="-76" y="-44" font-size="38" fill="#fef08a" font-family="sans-serif">🎵</text>
+    <text x="52" y="-62" font-size="34" fill="#f472b6" font-family="sans-serif">🎶</text>
+  </g>
+</svg>
