@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="655" cy="86" r="48" fill="#fde047"/>
+  <ellipse cx="384" cy="485" rx="460" ry="135" fill="url(#grass)"/>
+  <!-- Brick House (Center Hero) -->
+  <g transform="translate(384,228)">
+    <rect x="-126" y="10" width="252" height="175" rx="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+    <g stroke="#fca5a5" stroke-width="3" opacity="0.55">
+      <line x1="-124" y1="45" x2="124" y2="45"/><line x1="-124" y1="80" x2="124" y2="80"/><line x1="-124" y1="115" x2="124" y2="115"/><line x1="-124" y1="150" x2="124" y2="150"/>
+    </g>
+    <polygon points="-152,18 0,-96 152,18" fill="#b45309" stroke="#78350f" stroke-width="5"/>
+    <rect x="64" y="-88" width="38" height="66" rx="6" fill="#991b1b" stroke="#7f1d1d" stroke-width="4"/>
+    <path d="M-32,185 L-32,102 Q0,78 32,102 L32,185 Z" fill="#92400e" stroke="#451a03" stroke-width="4"/>
+    <circle cx="18" cy="146" r="6" fill="#fde047"/>
+    <rect x="-102" y="60" width="48" height="44" rx="8" fill="#fef08a" stroke="#78350f" stroke-width="4"/>
+    <rect x="54" y="60" width="48" height="44" rx="8" fill="#fef08a" stroke="#78350f" stroke-width="4"/>
+  </g>
+  <!-- 3 Cute Smiling Piglets in Front -->
+  <g transform="translate(215,388)">
+    <circle cx="0" cy="0" r="34" fill="#f9a8d4" stroke="#be185d" stroke-width="3.5"/>
+    <polygon points="-28,-22 -36,-44 -10,-32" fill="#f472b6"/><polygon points="28,-22 36,-44 10,-32" fill="#f472b6"/>
+    <ellipse cx="0" cy="8" rx="16" ry="11" fill="#f472b6"/><circle cx="-5" cy="8" r="2.5" fill="#831843"/><circle cx="5" cy="8" r="2.5" fill="#831843"/>
+    <circle cx="-12" cy="-8" r="4" fill="#1e293b"/><circle cx="12" cy="-8" r="4" fill="#1e293b"/>
+  </g>
+  <g transform="translate(384,412)">
+    <circle cx="0" cy="0" r="38" fill="#fbcfe8" stroke="#be185d" stroke-width="3.5"/>
+    <polygon points="-30,-24 -40,-48 -12,-34" fill="#f472b6"/><polygon points="30,-24 40,-48 12,-34" fill="#f472b6"/>
+    <ellipse cx="0" cy="9" rx="18" ry="12" fill="#f472b6"/><circle cx="-6" cy="9" r="3" fill="#831843"/><circle cx="6" cy="9" r="3" fill="#831843"/>
+    <circle cx="-14" cy="-9" r="4.5" fill="#1e293b"/><circle cx="14" cy="-9" r="4.5" fill="#1e293b"/>
+    <rect x="-26" y="-52" width="52" height="16" rx="8" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+  </g>
+  <g transform="translate(552,388)">
+    <circle cx="0" cy="0" r="34" fill="#f9a8d4" stroke="#be185d" stroke-width="3.5"/>
+    <polygon points="-28,-22 -36,-44 -10,-32" fill="#f472b6"/><polygon points="28,-22 36,-44 10,-32" fill="#f472b6"/>
+    <ellipse cx="0" cy="8" rx="16" ry="11" fill="#f472b6"/><circle cx="-5" cy="8" r="2.5" fill="#831843"/><circle cx="5" cy="8" r="2.5" fill="#831843"/>
+    <circle cx="-12" cy="-8" r="4" fill="#1e293b"/><circle cx="12" cy="-8" r="4" fill="#1e293b"/>
+  </g>
+</svg>

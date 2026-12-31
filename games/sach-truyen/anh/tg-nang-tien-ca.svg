@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+    <radialGradient id="pearl" cx="50%" cy="42%" r="48%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.6"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sea)"/>
+  <circle cx="384" cy="215" r="245" fill="url(#pearl)"/>
+  <!-- Coral Reefs -->
+  <ellipse cx="384" cy="495" rx="450" ry="85" fill="#1e1b4b" opacity="0.65"/>
+  <path d="M75,465 Q65,375 110,360 Q100,415 135,400 Q125,445 160,465 Z" fill="#f472b6"/>
+  <path d="M625,465 Q635,365 680,355 Q668,410 705,395 Q692,445 725,465 Z" fill="#fb923c"/>
+  <!-- Cute Mermaid Princess -->
+  <g transform="translate(365,260)">
+    <!-- Shimmering Teal Tail -->
+    <path d="M-24,45 Q-10,135 76,148 Q126,154 146,112 Q105,112 75,84 Q30,52 24,42 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="4"/>
+    <path d="M138,116 Q178,76 184,126 Q170,152 136,136 Z" fill="#34d399" stroke="#a7f3d0" stroke-width="3"/>
+    <path d="M138,128 Q174,162 152,188 Q124,174 128,136 Z" fill="#34d399" stroke="#a7f3d0" stroke-width="3"/>
+    <!-- Flowing Red-Coral Hair -->
+    <path d="M-54,-45 Q-86,10 -52,65 L52,65 Q82,10 50,-45 Q0,-92 -54,-45 Z" fill="#ef4444"/>
+    <!-- Face -->
+    <circle cx="0" cy="-24" r="40" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/>
+    <circle cx="-13" cy="-26" r="5" fill="#1e293b"/><circle cx="13" cy="-26" r="5" fill="#1e293b"/>
+    <path d="M-10,-8 Q0,2 10,-8" stroke="#9a3412" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <!-- Starfish Hairpin -->
+    <polygon points="34,-54 39,-44 50,-44 41,-37 44,-26 34,-33 24,-26 27,-37 18,-44 29,-44" fill="#fde047"/>
+    <!-- Seashell Top -->
+    <ellipse cx="0" cy="36" rx="28" ry="18" fill="#a855f7" stroke="#f5d0fe" stroke-width="3"/>
+  </g>
+  <!-- Floating Bubbles & Friendly Fish -->
+  <g fill="none" stroke="#e0f2fe" stroke-width="3" opacity="0.78">
+    <circle cx="165" cy="180" r="18"/><circle cx="205" cy="130" r="11"/><circle cx="585" cy="155" r="20"/><circle cx="540" cy="105" r="12"/>
+  </g>
+  <g font-size="44"><text x="150" y="295">🐬</text><text x="580" y="280">🐠</text></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+  </defs>
+  <rect width="768" height="310" fill="url(#sky)"/>
+  <rect y="305" width="768" height="207" fill="url(#lake)"/>
+  <!-- Rainbow -->
+  <path d="M90,305 A295,215 0 0,1 678,305" fill="none" stroke="#f472b6" stroke-width="14" opacity="0.5"/>
+  <path d="M108,305 A277,197 0 0,1 660,305" fill="none" stroke="#fde047" stroke-width="14" opacity="0.55"/>
+  <path d="M126,305 A259,179 0 0,1 642,305" fill="none" stroke="#4ade80" stroke-width="14" opacity="0.5"/>
+  <!-- Majestic White Swan in Center -->
+  <g transform="translate(384,295)">
+    <!-- Wings Spread -->
+    <path d="M-20,10 Q-165,-105 -155,15 Q-110,65 -20,45 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="4"/>
+    <path d="M20,10 Q165,-105 155,15 Q110,65 20,45 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="4"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="48" rx="92" ry="44" fill="#ffffff" stroke="#93c5fd" stroke-width="4"/>
+    <!-- Graceful Neck & Head -->
+    <path d="M-12,26 C-28,-36 16,-96 52,-76 C70,-66 64,-38 42,-44" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="48" cy="-70" r="22" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>
+    <polygon points="66,-74 96,-64 66,-56" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
+    <circle cx="54" cy="-74" r="4" fill="#0f172a"/>
+    <!-- Tiny Golden Crown -->
+    <polygon points="34,-90 40,-108 48,-95 56,-108 62,-90" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+  </g>
+  <!-- Water Ripples & Lotus -->
+  <ellipse cx="384" cy="365" rx="145" ry="16" fill="none" stroke="#bae6fd" stroke-width="4" opacity="0.7"/>
+  <ellipse cx="384" cy="382" rx="195" ry="20" fill="none" stroke="#7dd3fc" stroke-width="3" opacity="0.5"/>
+  <g font-size="36"><text x="115" y="425">🪷</text><text x="615" y="430">🪷</text><text x="200" y="135">✨</text><text x="560" y="130">✨</text></g>
+</svg>

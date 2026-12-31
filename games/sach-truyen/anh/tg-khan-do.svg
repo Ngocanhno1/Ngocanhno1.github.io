@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="55%" stop-color="#15803d"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="30%" r="48%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#bg)"/>
+  <circle cx="384" cy="175" r="250" fill="url(#sun)"/>
+  <!-- Forest Trees -->
+  <g fill="#064e3b"><rect x="64" y="100" width="38" height="360"/><rect x="665" y="90" width="42" height="370"/></g>
+  <ellipse cx="85" cy="110" rx="95" ry="75" fill="#166534"/><ellipse cx="685" cy="105" rx="100" ry="78" fill="#166534"/>
+  <!-- Sunlit Winding Path -->
+  <path d="M275,512 Q384,395 450,335 Q495,295 430,245 L350,245 Q395,295 340,340 Q245,415 160,512 Z" fill="#fde68a" opacity="0.88"/>
+  <!-- Grandma's Cozy Cottage in Background -->
+  <g transform="translate(530,210) scale(0.65)">
+    <rect x="-75" y="0" width="150" height="105" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="5"/>
+    <polygon points="-95,5 0,-70 95,5" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+    <rect x="-22" y="42" width="44" height="63" rx="6" fill="#78350f"/>
+  </g>
+  <!-- Little Red Riding Hood -->
+  <g transform="translate(335,285)">
+    <path d="M-46,42 L46,42 L68,162 L-68,162 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+    <circle cx="0" cy="-2" r="46" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+    <circle cx="0" cy="4" r="34" fill="#fed7aa"/>
+    <circle cx="-11" cy="2" r="4.5" fill="#1e293b"/><circle cx="11" cy="2" r="4.5" fill="#1e293b"/>
+    <circle cx="-18" cy="12" r="5" fill="#fb7185" opacity="0.55"/><circle cx="18" cy="12" r="5" fill="#fb7185" opacity="0.55"/>
+    <path d="M-9,16 Q0,24 9,16" stroke="#9a3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Honey Cake Basket -->
+    <g transform="translate(76,105)">
+      <path d="M-32,0 Q0,-44 32,0" stroke="#92400e" stroke-width="6" fill="none"/>
+      <path d="M-36,0 L36,0 L26,42 L-26,42 Z" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+      <circle cx="-10" cy="-4" r="12" fill="#fde68a"/><circle cx="12" cy="-5" r="12" fill="#fbbf24"/>
+    </g>
+  </g>
+  <!-- Wildflowers -->
+  <g font-size="30"><text x="120" y="455">🌼</text><text x="600" y="445">🌸</text><text x="515" y="475">🌺</text></g>
+</svg>

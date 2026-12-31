@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#312e81"/><stop offset="100%" stop-color="#581c87"/></linearGradient>
+    <radialGradient id="magic" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/><stop offset="60%" stop-color="#a855f7" stop-opacity="0.35"/><stop offset="100%" stop-color="#312e81" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="768" height="512" fill="url(#sky)"/>
+  <circle cx="425" cy="215" r="245" fill="url(#magic)"/>
+  <!-- Crescent Moon & Stars -->
+  <circle cx="115" cy="95" r="44" fill="#fde047"/><circle cx="134" cy="84" r="38" fill="#1e1b4b"/>
+  <g fill="#fef9c3"><circle cx="240" cy="70" r="3.5"/><circle cx="585" cy="85" r="4"/><circle cx="675" cy="145" r="3"/><circle cx="200" cy="160" r="2.5"/></g>
+  <!-- Persian Palace Silhouette -->
+  <g fill="#1e1b4b" opacity="0.88">
+    <rect x="40" y="370" width="688" height="142"/>
+    <path d="M90,370 Q140,285 190,370 Z M580,370 Q630,285 680,370 Z"/>
+    <rect x="132" y="255" width="16" height="50"/><rect x="622" y="255" width="16" height="50"/>
+  </g>
+  <!-- Swirling Magic Genie Smoke -->
+  <path d="M292,355 Q320,290 385,260 Q450,230 445,155 Q440,95 510,95 Q575,95 570,165 Q565,245 480,285 Q395,320 318,362 Z" fill="#38bdf8" opacity="0.72"/>
+  <circle cx="500" cy="155" r="56" fill="#0ea5e9" stroke="#bae6fd" stroke-width="4"/>
+  <circle cx="482" cy="146" r="6" fill="#fff"/><circle cx="518" cy="146" r="6" fill="#fff"/>
+  <path d="M476,174 Q500,196 524,174" stroke="#fef08a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Golden Magic Lamp -->
+  <g transform="translate(265,372)">
+    <ellipse cx="0" cy="46" rx="64" ry="16" fill="#b45309"/>
+    <path d="M-86,10 C-64,-34 54,-34 94,-24 C66,22 36,42 -20,42 C-66,42 -82,24 -86,10 Z" fill="#facc15" stroke="#92400e" stroke-width="5"/>
+    <path d="M-82,12 C-122,-8 -116,-42 -78,-30" stroke="#f59e0b" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-6" cy="-26" rx="22" ry="10" fill="#fde047" stroke="#92400e" stroke-width="3.5"/>
+    <circle cx="-6" cy="-38" r="8" fill="#fef08a"/>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#fef08a"><circle cx="385" cy="190" r="8"/><circle cx="445" cy="300" r="7"/><circle cx="600" cy="215" r="9"/><circle cx="330" cy="275" r="6"/></g>
+</svg>
