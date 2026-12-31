@@ -74,7 +74,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#6cc644;font-family:
   <button class="btn" data-b="0" id="bSeed">Gieo hạt</button>
   <button class="btn" data-b="1" id="bOrder">Đơn hàng</button>
   <button class="btn" data-b="2" id="bDecor">Trang trí</button>
-  <button class="btn pri" data-b="3" id="bVisit">Thăm nhà</button>
+  <button class="btn" data-b="3" id="bRain" style="background:linear-gradient(#38bdf8,#0284c7);border-color:#0369a1;color:#fff;box-shadow:0 4px 0 #075985">🌈 Mưa Phép</button>
+  <button class="btn pri" data-b="4" id="bVisit">Thăm nhà</button>
 </div>
 <div id="toast"></div>
 <div id="modal"><div id="mBox"><div id="mHead"><span id="mTitle">Cửa hàng</span><button id="mClose">Đóng</button></div><div id="mBody"></div></div></div>
@@ -147,7 +148,7 @@ var faceImg={lucie:new Image(),lucas:new Image()};
 if(window.MatThat&&MatThat.url){faceImg.lucie.src=MatThat.url("lucie");faceImg.lucas.src=MatThat.url("lucas");}
 var focus={area:"plot",idx:0}, modal={open:false,type:"",idx:0,plotIdx:0,items:[]};
 var player={x:260,y:245,tx:260,ty:245,walk:0,dir:1};
-var fx=[], hearts=[], confetti=[], clouds=[], bugs=[], animState=[];
+var fx=[], hearts=[], confetti=[], clouds=[], bugs=[], animState=[], rainDrops=[], rainT=0;
 var timeSec=0, lastT=0, toastT=0, tutStep=0, started=false;
 
 function rRect(c,x,y,w,h,r){
@@ -270,6 +271,7 @@ function syncUI(){
   document.getElementById("bSeed").style.display=isHome()?"":"none";
   document.getElementById("bOrder").style.display=isHome()?"":"none";
   document.getElementById("bDecor").style.display=isHome()?"":"none";
+  document.getElementById("bRain").style.display=isHome()?"":"none";
   var btns=document.querySelectorAll("#botBar .btn");
   for(var i=0;i<btns.length;i++)btns[i].classList.toggle("sel",!modal.open&&focus.area==="bar"&&focus.idx===i);
 }
@@ -538,7 +540,17 @@ function render(){
 
   for(var b=0;b<bugs.length;b++){
     var bf=bugs[b], flap=Math.sin(timeSec*14+b)*5;
+    cx.fillStyle="rgba(254,240,138,0.28)"; cx.beginPath(); cx.arc(bf.x,bf.y,11+Math.sin(timeSec*6+b)*3,0,6.28); cx.fill();
     cx.fillStyle=bf.c; cx.beginPath(); cx.ellipse(bf.x-4,bf.y,5,3+Math.abs(flap)*0.4,-0.4,0,6.28); cx.ellipse(bf.x+4,bf.y,5,3+Math.abs(flap)*0.4,0.4,0,6.28); cx.fill();
+  }
+  if(rainT>0){
+    var rCols=["#38bdf8","#fde047","#f472b6","#4ade80","#a78bfa"];
+    cx.lineWidth=3.2; cx.lineCap="round";
+    for(var ri=0;ri<rainDrops.length;ri++){
+      var rd=rainDrops[ri];
+      cx.strokeStyle=rCols[ri%rCols.length];
+      cx.beginPath(); cx.moveTo(rd.x,rd.y); cx.lineTo(rd.x-6,rd.y+18); cx.stroke();
+    }
   }
   for(var f=0;f<fx.length;f++){
     var it=fx[f];
@@ -752,7 +764,31 @@ function barAct(bi){
     openModal("seed",em);
   }else if(bi===1)openModal("order");
   else if(bi===2)openModal("decor");
-  else{
+  else if(bi===3){
+    if(!isHome()){toast("Hãy về nông trại của em để gọi Mưa Phép nhé!");return;}
+    HoiDap.hoi({be:me,game:MA,tieuDe:"🌈 Trả lời để gọi Mưa Phép Thần Nông giúp cả vườn lớn nhanh gấp đôi!"}).then(function(r){
+      var d=farms[me], nowM=Date.now(), heSo=r&&r.dung?0.5:0.78, dem=0;
+      for(var oi=0;oi<16;oi++){
+        if(d.o[oi]&&d.o[oi].end>nowM){ d.o[oi].end=nowM+(d.o[oi].end-nowM)*heSo; dem++; }
+      }
+      for(var ai=0;ai<d.con.length;ai++){
+        if(d.con[ai]&&d.con[ai].st===1&&d.con[ai].end>nowM){ d.con[ai].end=nowM+(d.con[ai].end-nowM)*heSo; dem++; }
+      }
+      rainT=3.2; rainDrops=[];
+      for(var k=0;k<44;k++) rainDrops.push({x:Math.random()*W,y:-Math.random()*H,vy:240+Math.random()*180});
+      saveFarm(me); sfx("tuoi"); sfx("lap-lanh",{sau:0.25,to:0.8});
+      if(r&&r.dung){
+        if(window.ViSao&&ViSao.cong){try{ViSao.cong(me,5,"Gọi Mưa Phép Thần Nông");}catch(e){}}
+        if(window.TienHoaNV&&TienHoaNV.congExp){try{TienHoaNV.congExp(me,20,0);}catch(e){}}
+        addXpXu(me,25,30);
+        toast("🌈 MƯA PHÉP THẦN NÔNG! Tăng tốc gấp đôi "+dem+" cây/thú & +5 Xu CIECAS!",1);
+        say("Cầu vồng thần nông! Mưa phép thuật giúp tất cả cây và vật nuôi lớn nhanh gấp đôi!");
+      }else{
+        addXpXu(me,10,10);
+        toast("🌧️ Mưa nhỏ mát lành! Tất cả cây và thú lớn nhanh hơn 22%!",1);
+      }
+    });
+  }else{
     viewing=isHome()?(me==="lucie"?"lucas":"lucie"):me;
     focus={area:"plot",idx:0}; syncUI();
     toast(isHome()?"Đã về nông trại của em!":"Đang thăm nông trại "+(viewing==="lucie"?"chị Lucie":"em Lucas")+"! Chọn cây đang lớn để tưới giúp nhé!");
@@ -784,16 +820,16 @@ function handleKey(e){
       if(k===37&&c>0)focus.idx--;
       else if(k===39){if(c<3)focus.idx++;else if(anList.length){focus.area="animal";focus.idx=anList[0];}}
       else if(k===38&&r>0)focus.idx-=4;
-      else if(k===40){if(r<3)focus.idx+=4;else{focus.area="bar";focus.idx=isHome()?0:3;}}
+      else if(k===40){if(r<3)focus.idx+=4;else{focus.area="bar";focus.idx=isHome()?0:4;}}
     }else if(focus.area==="animal"){
       var pos=anList.indexOf(focus.idx);
       if(k===37){focus.area="plot";focus.idx=3;}
       else if(k===38&&pos>0)focus.idx=anList[pos-1];
-      else if(k===40){if(pos<anList.length-1)focus.idx=anList[pos+1];else{focus.area="bar";focus.idx=3;}}
+      else if(k===40){if(pos<anList.length-1)focus.idx=anList[pos+1];else{focus.area="bar";focus.idx=4;}}
     }else{
       if(k===38){focus.area="plot";focus.idx=12;}
-      else if(k===37&&isHome())focus.idx=(focus.idx+3)%4;
-      else if(k===39&&isHome())focus.idx=(focus.idx+1)%4;
+      else if(k===37&&isHome())focus.idx=(focus.idx+4)%5;
+      else if(k===39&&isHome())focus.idx=(focus.idx+1)%5;
     }
     syncUI();
   }else if(k===13||k===32){
@@ -845,6 +881,14 @@ function loop(now){
   }
   for(var f=fx.length-1;f>=0;f--){var it=fx[f];it.t-=dt;it.x+=(it.tx-it.x)*dt*4;it.y+=(it.ty-it.y)*dt*4;if(it.t<=0)fx.splice(f,1);}
   for(var hi=hearts.length-1;hi>=0;hi--){hearts[hi].y-=hearts[hi].vy*dt;hearts[hi].a-=dt*0.9;if(hearts[hi].a<=0)hearts.splice(hi,1);}
+  if(rainT>0){
+    rainT-=dt;
+    for(var ri=0;ri<rainDrops.length;ri++){
+      rainDrops[ri].y+=rainDrops[ri].vy*dt;
+      rainDrops[ri].x-=40*dt;
+      if(rainDrops[ri].y>H){rainDrops[ri].y=-16;rainDrops[ri].x=Math.random()*(W+80);}
+    }
+  }
   for(var ci=confetti.length-1;ci>=0;ci--){var cf=confetti[ci];cf.x+=cf.vx*dt;cf.y+=cf.vy*dt;cf.a+=dt*5;if(cf.y>H+40)confetti.splice(ci,1);}
   render();
   var d=cur();
