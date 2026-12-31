@@ -1319,7 +1319,20 @@
   // ==================== HUY HIỆU LINH VẬT GỌN GÀNG TRONG CÁC GAME KHÁC ====================
   function ganTheTrongGame(be) {
     if (location.pathname.indexOf("/games/") < 0) return;
-    if (/\/games\/(boss-cuoi-tuan|phat-den|phat-qua|nong-trai|thu-thanh)\//.test(location.pathname)) return;
+    if (/\/games\/(boss-cuoi-tuan|phat-den|phat-qua|nong-trai|thu-thanh|dua-xe)\//.test(location.pathname)) {
+      var cu = document.getElementById("ll-lv-badge-game");
+      if (cu && cu.parentNode) cu.parentNode.removeChild(cu);
+      return;
+    }
+    if (!document.getElementById("ll-lv-badge-css")) {
+      var stCss = document.createElement("style");
+      stCss.id = "ll-lv-badge-css";
+      stCss.textContent =
+        "#ll-lv-badge-game{position:fixed;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:7px;background:rgba(15,23,42,.86);color:#fff;padding:5px 11px 5px 6px;border-radius:999px;border:2px solid #fde047;pointer-events:none;font:800 12px/1.15 'Baloo 2',system-ui,sans-serif;}" +
+        "body.q-open #ll-lv-badge-game{display:none!important;}" +
+        "@media (max-width:900px),(max-aspect-ratio:4/5),(max-height:620px){#ll-lv-badge-game{display:none!important;}}";
+      (document.head || document.documentElement).appendChild(stCss);
+    }
     var b = be === "lucas" ? "lucas" : (be === "lucie" ? "lucie" : BE_CUR);
     var info = thongTinBuff(b);
     var el = document.getElementById("ll-lv-badge-game");
@@ -1327,7 +1340,6 @@
       el = document.createElement("div");
       el.id = "ll-lv-badge-game";
       el.setAttribute("data-giu-icon", "");
-      el.style.cssText = "position:fixed;right:12px;bottom:68px;z-index:9950;display:flex;align-items:center;gap:7px;background:rgba(15,23,42,.86);color:#fff;padding:5px 11px 5px 6px;border-radius:999px;border:2px solid #fde047;pointer-events:none;font:800 12px/1.15 'Baloo 2',system-ui,sans-serif;";
       document.body.appendChild(el);
     }
     el.innerHTML = veHtml(info.lv, info.cap, 36) +

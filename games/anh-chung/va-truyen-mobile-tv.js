@@ -20,7 +20,8 @@
     stAll.textContent = [
       "@media (max-width: 900px) {",
       "  #nutVeNha { top: max(8px, env(safe-area-inset-top, 0px)) !important; left: max(8px, env(safe-area-inset-left, 0px)) !important; bottom: auto !important; transform: none !important; width: 38px !important; height: 38px !important; opacity: 0.88 !important; z-index: 9975 !important; }",
-      "  #ll-nut-nhac, button[aria-label*='nhạc'], button[title*='nhạc'], #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: max(8px, env(safe-area-inset-right, 0px)) !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 9980 !important; }",
+      "  #ll-nut-nhac, button[aria-label*='nhạc']:not(#ll-nut-jukebox), button[title*='nhạc']:not(#ll-nut-jukebox), #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: max(8px, env(safe-area-inset-right, 0px)) !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 9980 !important; }",
+      "  #ll-lv-badge-game { display: none !important; }",
       "}"
     ].join("\n");
     (document.head || document.documentElement).appendChild(stAll);
@@ -40,7 +41,7 @@
       "  #pad { position: fixed !important; left: 16px !important; bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important; z-index: 95 !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }",
       "  #pad button, #pad .btn { min-width: 56px !important; min-height: 56px !important; touch-action: none !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; opacity: 0.94 !important; }",
       "  #homeBtn { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 54px !important; bottom: auto !important; left: auto !important; padding: 6px 12px !important; font-size: 13px !important; min-height: 38px !important; z-index: 90 !important; }",
-      "  #ll-nut-nhac, button[aria-label*='nhạc'], button[title*='nhạc'], #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 8px !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 91 !important; }",
+      "  #ll-nut-nhac, button[aria-label*='nhạc']:not(#ll-nut-jukebox), button[title*='nhạc']:not(#ll-nut-jukebox), #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: 8px !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 91 !important; }",
       "  canvas#cv { touch-action: none !important; }",
       "}"
     ].join("\n");

@@ -274,6 +274,20 @@
   var viTri = d.vitri || "left:14px;bottom:14px";
   if (/right\s*:/i.test(viTri) && /bottom\s*:\s*1\dpx/i.test(viTri) && game) viTri = viTri.replace(/bottom\s*:\s*\d+px/i, "bottom:58px");
 
+  if (!document.getElementById("ll-nhac-css")) {
+    var nhacSt = document.createElement("style");
+    nhacSt.id = "ll-nhac-css";
+    nhacSt.textContent =
+      "#ll-nut-nhac{width:44px;height:44px;flex:none}" +
+      "#ll-nut-jukebox{height:36px;padding:0 11px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}" +
+      "@media (max-width:760px),(max-aspect-ratio:4/5){" +
+        "#ll-nut-nhac{width:38px!important;height:38px!important}" +
+        "#ll-nut-jukebox{width:38px!important;height:38px!important;padding:0!important;border-radius:50%!important}" +
+        "#ll-nut-jukebox .ll-jb-txt{display:none!important}" +
+      "}";
+    (document.head || document.documentElement).appendChild(nhacSt);
+  }
+
   var box = document.createElement("div");
   box.id = "ll-nhac-wrap";
   box.setAttribute("data-giu-icon", "");
@@ -288,8 +302,8 @@
   btnChon.id = "ll-nut-jukebox"; btnChon.type = "button";
   btnChon.title = "Chọn nhạc hiện đại & âm lượng";
   btnChon.setAttribute("aria-label", "Đổi bài nhạc nền");
-  btnChon.style.cssText = "height:34px;padding:0 11px;border-radius:999px;border:2px solid #f7c948;background:rgba(30,15,60,.88);color:#fff;font:800 12px/1 'Baloo 2',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.35);";
-  btnChon.textContent = "🎵 Nhạc Studio";
+  btnChon.style.cssText = "height:36px;padding:0 11px;border-radius:999px;border:2px solid #f7c948;background:rgba(30,15,60,.88);color:#fff;font:800 12px/1 'Baloo 2',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;";
+  btnChon.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffe066" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="18" x2="5" y2="11"/><line x1="10" y1="18" x2="10" y2="6"/><line x1="15" y1="18" x2="15" y2="9"/><line x1="20" y1="18" x2="20" y2="13"/></svg><span class="ll-jb-txt">Nhạc Studio</span>';
 
   function ve() {
     btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M9 17.5A2.5 2.5 0 1 1 7 15V5l12-2v11.5a2.5 2.5 0 1 1-2-2.45V7.2l-8 1.35z"/>' + (on ? "" : '<path d="M3 3l18 18" stroke="#ff6b6b" stroke-width="2.8" stroke-linecap="round"/>') + "</svg>";

@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261231-mega-upgrade-v13";
+const CACHE = "ngocanh-v20261231-mobile-fix-v14";
 const TINH = "ngocanh-tinh-1";   // hình, thư viện: hiện ngay bản đã lưu, đồng thời tải bản mới cho lần sau (TV mở nhanh hơn)
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
