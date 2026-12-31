@@ -491,7 +491,7 @@
       phu_de: "Cây đa thần kỳ và ánh trăng đêm Rằm Trung Thu",
       icon: "🌕",
       the_bai: "Thẻ Cây Đa Cung Trăng",
-      anh: "anh/ct-thach-sanh.jpg",
+      anh: "anh/ct-chu-cuoi.jpg",
       mau: ["#0f172a", "#312e81", "#fde047"],
       canh: [
         {
@@ -568,7 +568,7 @@
       phu_de: "Câu thần chú kỳ diệu 'Khắc nhập! Khắc xuất!'",
       icon: "🎋",
       the_bai: "Thẻ Thần Chú Cây Tre Trăm Đốt",
-      anh: "anh/ct-thanh-giong.jpg",
+      anh: "anh/ct-cay-tre.jpg",
       mau: ["#14532d", "#065f46", "#84cc16"],
       canh: [
         {
@@ -800,7 +800,7 @@
       phu_de: "Lời nói thật là chiếc chìa khóa của niềm tin",
       icon: "🐑",
       the_bai: "Thẻ Trái Tim Trung Thực",
-      anh: "anh/ct-cay-khe.jpg",
+      anh: "anh/nn-chan-cuu.jpg",
       mau: ["#15803d", "#0369a1", "#facc15"],
       canh: [
         {
@@ -877,7 +877,7 @@
       phu_de: "Đoàn kết là sức mạnh vô địch của anh chị em!",
       icon: "🤝",
       the_bai: "Thẻ Bó Đũa Đoàn Kết",
-      anh: "anh/ct-banh-chung.jpg",
+      anh: "anh/nn-bo-dua.jpg",
       mau: ["#7c2d12", "#b45309", "#fbbf24"],
       canh: [
         {
@@ -954,7 +954,7 @@
       phu_de: "Tỉnh táo trước những lời khen nịnh ngọt ngào!",
       icon: "🦊",
       the_bai: "Thẻ Đôi Mắt Tinh Anh",
-      anh: "anh/nn-rua-tho.jpg",
+      anh: "anh/nn-cao-qua.jpg",
       mau: ["#7c2d12", "#1e293b", "#f97316"],
       canh: [
         {
@@ -1031,7 +1031,7 @@
       phu_de: "Chăm chỉ hôm nay, ấm no ngày mai — và biết sẻ chia!",
       icon: "🐜",
       the_bai: "Thẻ Chú Kiến Chăm Chỉ",
-      anh: "anh/ct-cay-khe.jpg",
+      anh: "anh/nn-kien-ve.jpg",
       mau: ["#1e3a8a", "#15803d", "#38bdf8"],
       canh: [
         {
@@ -1108,7 +1108,7 @@
       phu_de: "Nhìn nhận toàn diện mới hiểu đúng mọi sự vật!",
       icon: "🐘",
       the_bai: "Thẻ Chú Voi Toàn Diện",
-      anh: "anh/ct-son-tinh.jpg",
+      anh: "anh/nn-thay-boi.jpg",
       mau: ["#312e81", "#0f766e", "#f59e0b"],
       canh: [
         {
@@ -1185,7 +1185,7 @@
       phu_de: "Dù nhỏ bé nhưng trái tim biết ơn luôn tỏa sáng!",
       icon: "🦁",
       the_bai: "Thẻ Tình Bạn Sư Tử & Chuột Con",
-      anh: "anh/nn-ech-gieng.jpg",
+      anh: "anh/nn-chuot-su-tu.jpg",
       mau: ["#78350f", "#14532d", "#f59e0b"],
       canh: [
         {
