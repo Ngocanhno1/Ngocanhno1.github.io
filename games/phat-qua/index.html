@@ -24,7 +24,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1533;font-family:"Baloo 2",system-ui,sans-serif;color:#fff}
-canvas{display:block;width:100%;height:100%;touch-action:none}
+#cv,canvas{position:fixed;top:0;left:0;right:0;bottom:0;display:block;width:100%;height:100%;touch-action:none}
 #nut-nha{position:fixed;top:12px;left:12px;z-index:20;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff8a00,#e52e71);color:#fff;text-decoration:none;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 #hud{position:fixed;top:10px;left:76px;right:74px;z-index:10;display:flex;flex-wrap:wrap;align-items:center;pointer-events:none}
 .the{background:rgba(12,24,58,.78);border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 12px;margin:0 8px 6px 0;font-size:17px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap}
@@ -465,10 +465,10 @@ function veNhanVat(){
     ctx.restore();
   }
   if(window.LinhVat&&LinhVat.veTrongGame){
-    LinhVat.veTrongGame(ctx,{be:be,x:x-kidH*0.72,y:y-kidH*0.36,co:Math.max(40,kidH*0.48),t:st.gioBay,attackT:0});
+    LinhVat.veTrongGame(ctx,{be:be,x:Math.max(34,x-kidH*0.65),y:y-kidH*0.36,co:Math.max(34,Math.min(kidH*0.48,W*0.11)),t:st.gioBay,attackT:0});
   }
   if(chuDe!=="ngay"&&window.DoHoa&&DoHoa.veXeTruotCaoCap){
-    DoHoa.veXeTruotCaoCap(ctx,{x:x,y:y,be:be,t:st.gioBay,sc:Math.max(0.75,Math.min(1.25,kidH/112)),tilt:Math.sin(st.gioBay*4)*0.035,matImg:matSan?anhMat:null});
+    DoHoa.veXeTruotCaoCap(ctx,{x:x,y:y,be:be,t:st.gioBay,sc:Math.max(0.58,Math.min(1.25,kidH/112,W/520)),tilt:Math.sin(st.gioBay*4)*0.035,matImg:matSan?anhMat:null});
     return;
   }
   var rMat=kidH*0.33,sledY=y+kidH*0.34;

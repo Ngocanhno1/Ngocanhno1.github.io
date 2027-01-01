@@ -109,7 +109,18 @@ button{font-family:inherit;cursor:pointer;border:0}
 .dt-noi{position:absolute;right:1.6vw;top:5.6vh;font-size:clamp(12px,1.2vw,16px);font-weight:800;color:#2b8a3e;background:#d3f9d8;border-radius:999px;padding:0 .7em}
 .cup{font-size:clamp(20px,2.4vw,34px);color:#fff;font-weight:800;background:rgba(0,0,0,.18);border-radius:18px;padding:.3em 1em}
 #demGio{top:12px!important;bottom:auto!important}
-@media (max-aspect-ratio:1/1){ #ban{grid-template-columns:1fr;grid-template-rows:1fr 1fr} .dapan button{font-size:clamp(16px,4.2vw,26px)} .cau{font-size:clamp(18px,4.8vw,30px)} }
+@media (max-aspect-ratio:1/1){
+  #song{height:24vh}
+  #ban{top:24vh;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:4px}
+  .nua{padding:6px 10px 22px;gap:5px}
+  .dau{font-size:clamp(14px,3.8vw,20px);gap:6px}
+  .dau img{width:30px}
+  .mon{font-size:11px;padding:0 8px}
+  .cau{font-size:clamp(15px,4.1vw,22px);min-height:1.7em;line-height:1.15}
+  .dapan{gap:6px}
+  .dapan button{font-size:clamp(14px,3.8vw,20px);border-radius:14px;padding:4px 8px 4px 1.65em}
+  .loi{font-size:12px;bottom:2px}
+}
 </style>
 <style>/* chỉnh màn hình 23/12/2026 */
 .man{overflow-y:auto;justify-content:safe center}
@@ -649,8 +660,11 @@ window.__dt = { V: () => V, chon, KHO, MA: () => MA };
   var glints = [];
   for (var gi = 0; gi < 22; gi++) glints.push({ x: Math.random(), y: 0.30 + Math.random() * 0.66, p: Math.random() * 6.28, w: 12 + Math.random() * 24 });
   var lastT = 0;
+  var elT1 = document.getElementById("t1"), elT2 = document.getElementById("t2");
+  var manDauEl = document.getElementById("manDau");
   function tick(ms) {
     requestAnimationFrame(tick);
+    if (document.hidden || (manDauEl && !manDauEl.classList.contains("hide"))) { lastT = ms; return; }
     var dt = Math.min(0.05, (ms - (lastT || ms)) / 1000); lastT = ms;
     var sec = ms * 0.001;
     ctx.clearRect(0, 0, W, H);
@@ -689,17 +703,17 @@ window.__dt = { V: () => V, chon, KHO, MA: () => MA };
         ctx.beginPath(); ctx.ellipse(dx, H * d.lane + 2, 16 * (1 - arc * 0.5), 4, 0, 0, Math.PI * 2); ctx.stroke();
       }
     }
-    // Vẽ Linh Vật đồng hành bay kế bên thuyền của Lucie & Lucas
+    // Vẽ Linh Vật đồng hành bay kế bên thuyền của Lucie & Lucas (tính từ style.left, 0 reflow mỗi khung hình!)
     if (window.LinhVat && LinhVat.veTrongGame) {
-      var bRect = box.getBoundingClientRect();
-      [["lucie", "t1"], ["lucas", "t2"]].forEach(function(pair, idx) {
-        var el = document.getElementById(pair[1]); if (!el) return;
-        var tr = el.getBoundingClientRect();
-        var px = tr.left - bRect.left - 18, py = tr.top - bRect.top + tr.height * 0.32 + Math.sin(sec * 4.5 + idx * 2) * 5;
+      var pairs = [["lucie", elT1, 0.50], ["lucas", elT2, 0.83]];
+      for (var pi = 0; pi < 2; pi++) {
+        var el = pairs[pi][1]; if (!el) continue;
+        var pct = parseFloat(el.style.left); if (isNaN(pct)) pct = 2;
+        var px = (pct / 100) * W - 18, py = H * pairs[pi][2] - 8 + Math.sin(sec * 4.5 + pi * 2) * 5;
         if (px > 4 && px < W - 20) {
-          LinhVat.veTrongGame(ctx, { be: pair[0], x: px, y: py, co: Math.min(46, Math.max(30, H * 0.2)), t: sec, attackT: 0 });
+          LinhVat.veTrongGame(ctx, { be: pairs[pi][0], x: px, y: py, co: Math.min(46, Math.max(28, H * 0.2)), t: sec, attackT: 0 });
         }
-      });
+      }
     }
   }
   requestAnimationFrame(tick);

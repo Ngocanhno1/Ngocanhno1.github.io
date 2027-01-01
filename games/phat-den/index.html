@@ -190,10 +190,11 @@ function drawFace(id, x, y, r, border){
 }
 
 function getGoalRect(){
-  var gw = Math.min(W * 0.8, H * 0.98, 900);
-  var gh = gw * 0.44;
+  var portrait = H > W;
+  var gw = portrait ? Math.min(W * 0.92, 540) : Math.min(W * 0.8, H * 0.98, 900);
+  var gh = portrait ? Math.min(H * 0.27, gw * 0.54) : (gw * 0.44);
   var gx = (W - gw) * 0.5;
-  var gy = Math.max(118, H * 0.24);
+  var gy = portrait ? Math.max(112, H * 0.24) : Math.max(118, H * 0.24);
   return {x:gx, y:gy, w:gw, h:gh, cy:gy+gh, cx:gx+gw*0.5};
 }
 
@@ -813,11 +814,12 @@ function drawKicker(){
   if(G.state === "KEEP_HINT" || G.state === "OPP_FLIGHT" || (G.state === "CELEB" && G.afterCeleb === "NEXT_ONE")) return;
   var id = G.mode === "ca" ? G.twoTurn : G.mode;
   var runOff = G.kicker.run * 28;
-  var kx = W * 0.5 - 74 * Math.max(1, Math.min(1.5, H / 600)) + runOff * 1.1;
+  var sc = Math.max(0.85, Math.min(2, H / 440, W / 300));
+  var offX = Math.min(W * 0.19, 74 * Math.max(1, Math.min(1.5, H / 600)));
+  var kx = Math.max(66 * sc, W * 0.5 - offX) + runOff * 1.1;
   var ky = H * 0.83 - runOff * 0.45;
-  var sc = Math.max(1.15, Math.min(2, H / 440));
   if (window.LinhVat && LinhVat.veTrongGame) {
-    LinhVat.veTrongGame(ctx, { be: id, x: kx - 52 * sc, y: ky - 36 * sc, co: Math.max(40, 42 * sc), t: G.t, attackT: G.kicker.run });
+    LinhVat.veTrongGame(ctx, { be: id, x: Math.max(36, kx - 50 * sc), y: ky - 36 * sc, co: Math.max(36, 40 * sc), t: G.t, attackT: G.kicker.run });
   }
   if (window.DoHoa && DoHoa.veCauThu) {
     DoHoa.veCauThu(ctx, { id: id, x: kx, y: ky, sc: sc, kick: G.kicker.run, t: (Date.now() % 1000000) * 0.001 });

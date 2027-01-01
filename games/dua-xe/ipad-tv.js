@@ -17,7 +17,7 @@
   css.textContent =
     ".char.ipad{background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 55%,#ec4899 100%);box-shadow:0 8px 0 #3730a3}" +
     ".char.ipad .tab{font-size:2.6em;line-height:1.1}" +
-    "#ipadRoom{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;" +
+    "#ipadRoom{position:fixed;top:0;left:0;right:0;bottom:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;" +
     "background:radial-gradient(circle at 50% 120%,rgba(56,189,248,.45),transparent 55%),linear-gradient(160deg,#0b1a40 0,#261a6b 60%,#4a1b6b 100%)}" +
     "#ipadRoom h2{font-size:clamp(28px,4.4vw,64px);color:#ffe14d;text-shadow:0 4px 0 #c2410c;text-align:center;line-height:1}" +
     "#ipadRoom .huong{font-size:clamp(15px,1.8vw,26px);text-align:center;max-width:1100px;opacity:.95}" +

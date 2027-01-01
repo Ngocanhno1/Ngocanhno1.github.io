@@ -1113,7 +1113,7 @@ function veTranDanh() {
   veQuai(p.qx, p.qy, p.qCo, anMung, anMung);
   if (window.LinhVat && LinhVat.veTrongGame) {
     var lvAtk = (st.man === "dien" && st.dienLoai === "danh") ? Math.min(1, st.dienT / st.dienMax) : 0;
-    LinhVat.veTrongGame(ctx, { be: st.beHienTai, x: p.hx - p.hCo * 0.58, y: p.hy - p.hCo * 0.42, co: Math.max(46, p.hCo * 0.46), t: st.t, attackT: lvAtk });
+    LinhVat.veTrongGame(ctx, { be: st.beHienTai, x: Math.max(40, p.hx - p.hCo * 0.58), y: p.hy - p.hCo * 0.42, co: Math.max(42, p.hCo * 0.46), t: st.t, attackT: lvAtk });
   }
   veNhanVat(st.beHienTai, p.hx - st.heroGiut * 22, p.hy, p.hCo, nhun);
 
@@ -2097,6 +2097,7 @@ function capNhatKichThuoc() {
 }
 
 window.addEventListener("resize", capNhatKichThuoc);
+window.addEventListener("orientationchange", function(){ setTimeout(capNhatKichThuoc, 120); });
 
 window.__tm = {
   trangThai: function(){
