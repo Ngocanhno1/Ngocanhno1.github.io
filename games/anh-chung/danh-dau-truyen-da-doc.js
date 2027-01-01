@@ -38,6 +38,9 @@
         });
       }
     });
+    // 01/01/2027: trang truyện mới chỉ ghi chung vào sachtruyen_doc (hai bé cùng nghe). Không đọc khóa này thì nghe xong mà tập sau vẫn khóa mãi.
+    var chung = docJsonLS("sachtruyen_doc");
+    if (chung && typeof chung === "object") Object.keys(chung).forEach(function (ma) { if (/^tuan-\d+$/.test(ma) && !kq[ma]) kq[ma] = { lucie: true, lucas: true }; });
     return kq;
   }
 
@@ -161,13 +164,15 @@
         el.style.display = "";
       }
 
+      el.style.order = { mo: 1, hoat_hinh_mo: 1, hoat_hinh_khoa: 3, khoa: 3, xong: 2 }[mode] || 1;   // tập xem được lên đầu, tập khóa xuống cuối
+
       if (mode === "xong") {
         el.classList.remove("ll-card-khoa");
         el.classList.add("ll-card-dadoc");
         var bk = el.querySelector(".ll-badge-khoa");
         if (bk) bk.remove();
         var info = st[ma] || {};
-        var nhan = (info.lucie && info.lucas) ? "✓ Đã đọc & trả lời hết (Cả 2 bé)"
+        var nhan = (info.lucie && info.lucas) ? "✓ Đã xem"
                  : info.lucie ? "✓ Lucie đã đọc xong"
                  : "✓ Lucas đã đọc xong";
         var old = el.querySelector(".ll-badge-dadoc");

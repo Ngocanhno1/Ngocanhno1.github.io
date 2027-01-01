@@ -94,7 +94,7 @@
       }
       if (head && /sach-truyen/i.test(location.href) && !window.__danhDauTruyenDaDoc && !document.querySelector('script[src*="danh-dau-truyen-da-doc.js"]')) {
         var sc3 = document.createElement("script");
-        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20261216";
+        sc3.src = ROOT_AC + "danh-dau-truyen-da-doc.js?v=20270101";
         sc3.defer = true;
         head.appendChild(sc3);
       }
@@ -106,7 +106,7 @@
       }
       if (head && CO_VIDEO_TRUYEN && !window.__hoatHinhTruyenV8 && !document.querySelector('script[src*="hoat-hinh-truyen.js"]')) {
         var scHH = document.createElement("script");
-        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20261216";
+        scHH.src = ROOT_AC + "hoat-hinh-truyen.js?v=20270101";
         scHH.defer = true;
         head.appendChild(scHH);
       }

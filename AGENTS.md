@@ -148,3 +148,8 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 ## 19. Nhạc tự động, cài đặt để cuối trang (anh yêu cầu 01/01/2027)
 - KHÔNG thêm lại bảng chọn nhạc, nút nhạc, nút loa trong game. Nhạc tự chọn, tự bật (`nhac-nen.js`); chỉ có một nút bật/tắt `#caiDatNhac` ở cuối trang chủ (khóa `nhacNen2`).
 - Mở trang nào cũng phải thấy nội dung chơi trước. Mọi cài đặt, dải tiện ích, chọn màu, hồ sơ đặt ở CUỐI trang.
+
+## 20. Phim trong Sách truyện (01/01/2027)
+- 40 truyện `tuan-XX` có phim từng trang: `video/tuan-XX-N.mp4`, tranh `anh/tuan-XX-N.webp`. Trong `truyen/*.json`, trường `anh` và `bia` là CÂU MÔ TẢ để vẽ, không phải đường dẫn.
+- Phim hiện được nhờ thẻ `#tranhTrang` nằm dưới khung vẽ; `hoat-hinh-truyen.js` thay nó bằng `<video>`. Làm lại giao diện thì phải giữ thẻ này và khung vẽ trong suốt. Ảnh bìa ngoài kệ phải có class `bia` để không tốn bộ giải mã.
+- Tập đã xem ghi ở `sachtruyen_doc`.

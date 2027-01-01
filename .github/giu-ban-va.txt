@@ -72,3 +72,5 @@ games/lucie-lucas/index.html | hoiNguoiLon
 index.html | caiDatNhac
 games/anh-chung/nhac-nen.js | nhacNen2
 games/sach-truyen/index.html | cai-dat
+games/sach-truyen/index.html | tranhTrang
+games/anh-chung/danh-dau-truyen-da-doc.js | sachtruyen_doc

@@ -83,7 +83,7 @@ body.dem-ngu{background:radial-gradient(circle at 50% 10%,#172554 0%,#0b1120 55%
 .card:hover{transform:translateY(-4px);border-color:#fde047;}
 .card.da-nghe{border-color:#4ade80;}
 .card-art{position:relative;width:100%;height:164px;overflow:hidden;background:#312e81;}
-.card-art img{width:100%;height:100%;object-fit:cover;display:block;}
+.card-art img{position:relative;width:100%;height:100%;object-fit:cover;display:block;}.card-badge,.card-done{z-index:2;}
 .card-art .art-fb{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:66px;}
 .card-badge{position:absolute;top:9px;left:9px;background:rgba(15,23,42,.82);color:#fde047;
   padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1.5px solid #facc15;}
@@ -134,7 +134,10 @@ body.dem-ngu{background:radial-gradient(circle at 50% 10%,#172554 0%,#0b1120 55%
 .stage-col{display:flex;flex-direction:column;gap:9px;}
 .stage-box{position:relative;width:100%;border-radius:22px;overflow:hidden;
   border:3px solid #facc15;background:#0f172a;box-shadow:0 12px 32px rgba(0,0,0,.45);}
-.stage-box canvas{display:block;width:100%;height:auto;cursor:pointer;}
+.stage-box canvas{display:block;width:100%;height:auto;cursor:pointer;position:relative;z-index:1;}
+/* truyện Lucie & Lucas: phim (hoat-hinh-truyen.js đặt <video> vào chỗ #tranhTrang) nằm dưới, khung vẽ trong suốt chỉ còn sao và pháo hoa */
+#tranhTrang,.stage-box video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.stage-cap{z-index:2;}
 .stage-cap{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px;}
 .cap-pill{background:rgba(15,23,42,.82);color:#fef08a;padding:4px 11px;border-radius:999px;
   font-size:13px;font-weight:800;border:1.5px solid rgba(250,204,21,.6);}
@@ -312,10 +315,10 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
   <!-- LIBRARY VIEW -->
   <div id="viewThuVien">
     <div class="tabs" id="tabBar">
-      <button type="button" class="tab-btn on" autofocus data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
+      <button type="button" class="tab-btn on" autofocus data-tab="phieuluu">🎬 Phim Lucie &amp; Lucas</button>
+      <button type="button" class="tab-btn" data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
       <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
       <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
-      <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>
       <button type="button" class="tab-btn" data-tab="sangtac">🎨 Bé Tự Sáng Tác</button>
       <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 32 Thẻ</button>
     </div>
@@ -349,6 +352,7 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
       <!-- LEFT: LIVE 3D CANVAS STAGE -->
       <div class="stage-col">
         <div class="stage-box">
+          <img id="tranhTrang" alt="" style="display:none">
           <canvas id="sanKhauCanvas" width="768" height="480"></canvas>
           <div class="stage-cap">
             <span class="cap-pill" id="capCanh">Cảnh 1 / 5</span>
@@ -583,7 +587,7 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
   var dsCoTich = (window.KhoTruyenCoTich && window.KhoTruyenCoTich.TRUYEN) ? window.KhoTruyenCoTich.TRUYEN : [];
   var dsPhieuLuu = [];
 
-  var curTab = "cotich";
+  var curTab = "phieuluu";
   var curTruyen = null;
   var curTrang = 0;
   var cheDoBoMe = false;
@@ -743,7 +747,15 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
   var lastFrame = 0;
   var rafId = 0;
 
+  // Truyện phiêu lưu có phim từng trang: đưa tranh vào #tranhTrang để hoat-hinh-truyen.js thay bằng video
+  function datPhim(src) {
+    var im = document.getElementById("tranhTrang"), co = !!(src && curTruyen && curTruyen.nhom === "phieuluu");
+    if (!co) { if (im.getAttribute("src")) im.removeAttribute("src"); im.style.display = "none"; return; }
+    if (im.getAttribute("src") !== src) { im.style.display = ""; im.src = src; }
+  }
+
   function napAnhSanKhau(src) {
+    datPhim(src);
     if (!src || src === stageImgSrc) return;
     stageImgSrc = src;
     stageImgReady = false;
@@ -836,7 +848,10 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
     }
 
     var canh = (curTruyen && curTruyen.canh && curTruyen.canh[curTrang]) ? curTruyen.canh[curTrang] : null;
-    if (stageImgReady && stageImg) {
+    var coPhim = !!(curTruyen && curTruyen.nhom === "phieuluu");
+    if (coPhim) {
+      ctx.clearRect(0, 0, w, h);
+    } else if (stageImgReady && stageImg) {
       // Hiệu ứng máy quay điện ảnh Ken Burns nhẹ nhàng theo từng cảnh
       var panDir = (curTrang % 2 === 0) ? 1 : -1;
       var zoom = 1.06 + Math.sin(stageTime * 0.35 + curTrang) * 0.045;
@@ -858,7 +873,9 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
     // Lớp khí quyển hoạt hình 2.5D theo tâm trạng cảnh
     var mood = canh ? (canh.mood || "lang_que") : "lang_que";
     var i;
-    if (mood === "dem_trang") {
+    if (coPhim) {
+      // đã có phim, không vẽ thêm
+    } else if (mood === "dem_trang") {
       // Trăng sáng & sao lấp lánh dịu mắt
       for (i = 0; i < 18; i++) {
         var sx = (i * 97 + 41) % w;
@@ -1090,7 +1107,7 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
           html += '<button type="button" class="card' + (done ? ' da-nghe' : '') + '" data-open-pl="' + item.ma + '">' +
             '<div class="card-art" style="background:linear-gradient(135deg,#312e81,#1e3a8a)">' +
               '<div class="art-fb">📘</div>' +
-              '<img src="anh/' + item.ma + '-bia.webp" alt="' + item.tieu_de + '" onerror="this.style.display=\'none\'">' +
+              '<img class="bia" src="anh/' + item.ma + '-bia.webp" alt="' + item.tieu_de + '" onerror="this.style.display=\'none\'">' +
               '<span class="card-badge">✨ Tập ' + item.so + '</span>' +
               (done ? '<span class="card-done">⭐ Đã nghe</span>' : '') +
             '</div>' +
@@ -1098,7 +1115,7 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
               '<h3>📘 ' + item.tieu_de + '</h3>' +
               '<p>Truyện phiêu lưu của chị Lucie &amp; em Lucas · ' + (item.trang || 6) + ' trang</p>' +
               '<div class="card-foot">' +
-                '<span class="tag-mini">👧👦 Có câu đố 2 bé</span>' +
+                '<span class="tag-mini">🎬 Có phim · câu đố 2 bé</span>' +
                 '<span class="play-pill">Đọc ngay ▶</span>' +
               '</div>' +
             '</div>' +
@@ -1134,9 +1151,9 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
             tieu: "Trang " + (i + 1) + " / " + arr.length,
             mood: (i % 2 === 0) ? "lang_que" : "bau_troi",
             sfx: (i === 0) ? "lap-lanh" : "bam",
-            props: ["📖", "✨", "🌟"],
+            props: [],
             loi: arr[i].loi || "",
-            anhRieng: arr[i].anh || d.bia || ("anh/" + ma + "-bia.webp")
+            anhRieng: "anh/" + ma + "-" + (i + 1) + ".webp"   // arr[i].anh là câu mô tả để vẽ tranh, KHÔNG phải đường dẫn
           });
         }
         moTruyen({
@@ -1146,12 +1163,12 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
           phu_de: "Truyện phiêu lưu của Lucie & Lucas",
           icon: "📘",
           the_bai: "Huy Hiệu Phiêu Lưu Tập " + (d.so || ""),
-          anh: d.bia || ("anh/" + ma + "-bia.webp"),
+          anh: "anh/" + ma + "-bia.webp",
           mau: ["#312e81", "#1e3a8a", "#fde047"],
           canh: canhList,
           bai_hoc: d.bai_hoc || "Chăm ngoan, yêu thương gia đình và học hỏi mỗi ngày!",
-          hoi_lucie: d.hoi_lucie || [],
-          hoi_lucas: d.hoi_lucas || []
+          hoi_lucie: d.hoi_lucie || d.hoi || [],
+          hoi_lucas: d.hoi_lucas || d.hoi || []
         });
       })
       .catch(function () {});
@@ -1184,8 +1201,9 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
   function veThuVien() {
     dungDoc();
     if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
+    datPhim(null);   // trả lại bộ giải mã video cho TV
     document.getElementById("viewRap").classList.remove("mo");
-    document.getElementById("viewThuVien").style.display = "block";
+    document.getElementById("viewThuVien").style.display = "block"; window.scrollTo(0, 0); setTimeout(function () { var t = document.querySelector("#tabBar .tab-btn.on"); if (t) try { t.focus({ preventScroll: true }); } catch (e) {} }, 60);
     if (window.NhacCoTich) window.NhacCoTich.datTamTrang("lang_que");
     capNhatThongSoTop();
     renderChuoi7Dem();
@@ -2009,7 +2027,7 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
       if (Array.isArray(arr)) {
         dsPhieuLuu = arr;
         var tabPl = document.querySelector('[data-tab="phieuluu"]');
-        if (tabPl) tabPl.textContent = "✨ Phiêu Lưu Lucie & Lucas (" + arr.length + ")";
+        if (tabPl) tabPl.textContent = "🎬 Phim Lucie & Lucas (" + arr.length + ")";
         if (curTab === "phieuluu") renderThuVien();
       }
     })
