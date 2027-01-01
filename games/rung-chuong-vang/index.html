@@ -120,13 +120,15 @@
 <button id="nutNhac" title="Bật/tắt nhạc nền" class="fixed top-3 right-[4.25rem] w-12 h-12 rounded-2xl bg-white/90 hover:bg-white text-2xl shadow-lg" style="z-index:45">🎵</button>
 <button id="nutAmThanh" title="Bật/tắt âm thanh" class="fixed top-3 right-3 w-12 h-12 rounded-2xl bg-white/90 hover:bg-white text-2xl shadow-lg" style="z-index:45">🔊</button>
 
+<style>/* màn mở đầu: tên game và lời mời nằm gọn giữa hai thẻ nhân vật, không bị thẻ che (01/01/2027) */
+@media (min-width:1000px) and (orientation:landscape){#manBatDau h1{font-size:min(4.5rem,calc((100vw - 800px)/11))}#manBatDau .loi-moi{width:fit-content;max-width:calc(100vw - 800px);margin-left:auto;margin-right:auto;background:rgba(30,27,75,.78);border-radius:16px;padding:4px 16px}}</style>
 <!-- MÀN HÌNH MỞ ĐẦU -->
 <div id="manBatDau" class="fixed inset-0 pointer-events-none" style="z-index:30">
   <div class="absolute top-0 inset-x-0 pt-5 md:pt-8 pb-20 text-center bg-gradient-to-b from-indigo-950/85 via-indigo-950/40 to-transparent">
     <div class="chip bg-white/10 text-amber-200 text-xs md:text-sm tracking-widest">GAMESHOW KIẾN THỨC · TRƯỜNG TH&amp;THCS CHU VĂN AN</div>
     <h1 class="mt-2 text-5xl md:text-7xl font-extrabold leading-none"><span>🔔</span> <span class="chu-vang">RUNG CHUÔNG VÀNG</span></h1>
-    <p class="text-indigo-100 text-base md:text-xl mt-2 font-semibold px-4">Chọn Lucie hoặc Lucas để thi tài cùng 99 bạn – ai sẽ rung được chuông vàng?</p>
-    <p class="text-amber-200 mt-2 text-base md:text-lg font-bold">👇 Chọn nhân vật chính của con</p>
+    <p class="text-indigo-100 text-base md:text-xl mt-2 font-semibold px-4 loi-moi">Chọn Lucie hoặc Lucas để thi tài cùng 99 bạn – ai sẽ rung được chuông vàng?</p>
+    <p class="text-amber-200 mt-2 text-base md:text-lg font-bold loi-moi">👇 Chọn nhân vật chính của con</p>
   </div>
 
   <button id="theLucie" class="the-chon pointer-events-auto absolute bottom-3 left-2 w-[48%] md:w-80 md:left-8 lg:left-14 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:mt-8 max-h-[78vh] overflow-y-auto rounded-[28px] p-4 md:p-6 text-center text-white border-4 border-pink-200/80 shadow-2xl" style="background:linear-gradient(160deg,rgba(255,143,190,.92),rgba(214,51,132,.92))">
@@ -159,7 +161,7 @@
 </div>
 
 <!-- HUD -->
-<div id="hud" class="an fixed top-3 left-3 right-32 flex flex-wrap gap-2 pointer-events-none" style="z-index:20">
+<div id="hud" style="margin-left:52px" class="an fixed top-3 left-3 right-32 flex flex-wrap gap-2 pointer-events-none" style="z-index:20">
   <div class="chip bg-indigo-600 text-white shadow-lg text-base md:text-lg">❓ <span id="hudCau">Câu 1/10</span></div>
   <div class="chip bg-white/95 text-indigo-900 shadow-lg text-base md:text-lg">👥 Trên sàn: <span id="hudConLai" class="text-emerald-600">100</span>/<span id="hudTong">100</span></div>
   <div class="chip bg-amber-300 text-amber-900 shadow-lg text-base md:text-lg">🛟 Phao cứu trợ: <span id="hudPhao">1</span></div>

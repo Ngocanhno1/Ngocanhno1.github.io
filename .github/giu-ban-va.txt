@@ -63,3 +63,9 @@ games/tho-mo-nhi/index.html | __dangBan
 games/anh-chung/sieu-nang-cap-toan-dien.js | choRoiMo
 games/anh-chung/che-do-tv.js | KHOA_KIEU
 games/duoi-hinh-bat-chu/index.html | TV3D
+games/anh-chung/tuong-thich.js | __phimHop
+games/anh-chung/dieu-khien-tv.js | hopPhu
+sw.js | vaXungDot
+index.html | raNgoai
+games/dua-xe/index.html | datTrack
+games/lucie-lucas/index.html | hoiNguoiLon

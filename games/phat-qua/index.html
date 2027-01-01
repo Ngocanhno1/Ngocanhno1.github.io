@@ -238,7 +238,7 @@ function ketThucMan(){
   var nut=st.man<100?["Màn tiếp theo","Chơi lại","Chọn màn","Trang chủ"]:["Chơi lại","Chọn màn","Trang chủ"];
   if(!window.HoiDap){moChonMan();return;}
   HoiDap.ketQua({be:be,sao:sao,tieuDe:sao>=1?"Tuyệt vời! Xong màn "+st.man+"/100":"Cố lên nhé! Màn "+st.man,
-    dong:["Phát trúng: "+p+"/"+n+" gói quà","Tổng điểm: "+st.diem+" điểm"+(sao>=1&&st.man%5===0?" · 🎁 Đã mở Rương Mốc + Ngọc Tiến Hóa!":"")],noi:sao>=1?"Tuyệt vời! Con đã phát quà xong màn "+st.man+"!":"Cố lên nhé! Mình thử lại lần nữa nào!",nut:nut}).then(function(idx){
+    dong:["Phát trúng "+p+" gói quà (cần "+n+" gói)","Tổng điểm: "+st.diem+" điểm"+(sao>=1&&st.man%5===0?" · 🎁 Đã mở Rương Mốc + Ngọc Tiến Hóa!":"")],noi:sao>=1?"Tuyệt vời! Con đã phát quà xong màn "+st.man+"!":"Cố lên nhé! Mình thử lại lần nữa nào!",nut:nut}).then(function(idx){
     if(st.man<100){
       if(idx===0){manChon=Math.min(luu.man,st.man+1);batDauMan(manChon);}
       else if(idx===1)batDauMan(st.man);

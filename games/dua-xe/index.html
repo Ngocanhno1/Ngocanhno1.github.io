@@ -72,6 +72,7 @@ button{font-family:inherit;cursor:pointer;outline:none}
 #speedo{position:fixed;left:1.2vw;bottom:1.6vh;transition:opacity .3s,transform .2s,border-color .2s;z-index:10;width:clamp(110px,11vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1e293b 0 58%,#0f172a 59%);border:5px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 #speedo b{font-size:clamp(28px,3.4vw,52px);line-height:1}
 #speedo span{font-size:clamp(12px,1.2vw,18px);opacity:.8}
+body.q-open #speedo{opacity:0!important}
 #speedo.hot{border-color:#ff3b30;box-shadow:0 0 28px #ff3b30,0 0 60px #38bdf8;transform:scale(1.1)}
 #speedo.hot b{color:#ff453a;text-shadow:0 0 12px #ff9f0a}
 #nitroBar{position:absolute;left:12%;right:12%;bottom:14%;height:8px;border-radius:5px;background:#334155;overflow:hidden}
@@ -98,7 +99,7 @@ button{font-family:inherit;cursor:pointer;outline:none}
 #qexp.ok{color:#15803d}#qexp.no{color:#b91c1c}
 
 /* Thông báo giữa màn & hiệu ứng tốc độ */
-#big{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:25;font-weight:800;font-size:clamp(40px,8vw,140px);color:#ffe14d;text-shadow:0 6px 0 #c2410c,0 12px 24px rgba(0,0,0,.5);pointer-events:none;text-align:center;line-height:1;white-space:nowrap}
+#big{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:25;font-weight:800;font-size:clamp(34px,6vw,110px);color:#ffe14d;text-shadow:0 6px 0 #c2410c,0 12px 24px rgba(0,0,0,.5);pointer-events:none;text-align:center;line-height:1;white-space:nowrap}
 #big.pop{animation:pop .7s ease-out}
 #big.turbo{color:#38bdf8;text-shadow:0 0 25px #fff,0 6px 0 #0369a1,0 12px 30px rgba(0,0,0,.7)}
 #big.super{color:#e879f9;text-shadow:0 0 30px #fff,0 6px 0 #7e22ce,0 12px 30px rgba(0,0,0,.7)}
@@ -231,6 +232,8 @@ body.q-open #pad{opacity:0!important;visibility:hidden!important;pointer-events:
 <style>/* chỉnh màn hình 23/12/2026 */
 #nn-btn,#llNutNhac{}
 </style>
+<style>/* rà soát 01/01/2027: màn thấp và điện thoại */
+@media (max-height:560px) and (orientation:landscape){#start{justify-content:flex-start!important;overflow-y:auto;-webkit-overflow-scrolling:touch}#start>:first-child{margin-top:auto}#start>:last-child{margin-bottom:auto}#start{gap:8px!important;padding-top:10px!important}#start h1{font-size:30px!important}#start .char{padding-top:6px!important;padding-bottom:6px!important}#start .sub{font-size:13px!important}#start .char img{max-width:72px}}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -1738,6 +1741,16 @@ function buildTrack(twoMode) {
   }
 }
 
+// Thanh đường đua nằm gọn giữa hai ô thông tin: trước đây đè lên trái tim và số xu
+function datTrack() {
+  if (!$("end").classList.contains("hide")) { $("overtake").classList.add("hide"); $("big").textContent = ""; }   // bảng kết quả hiện rồi thì dọn chữ bay
+  const tk = $("track"); if (!tk || tk.classList.contains("hide")) return;
+  const doc = innerWidth < innerHeight || document.body.classList.contains("splitMode") || tk.classList.contains("duoTrack") || $("hud").classList.contains("hide");
+  const a = $("meBox").getBoundingClientRect(), b = $("rankBox").getBoundingClientRect(), nua = 30, trai = a.right + nua + 8, rong = b.left - nua - 8 - trai;
+  if (doc || rong < 120) { tk.style.left = tk.style.width = tk.style.transform = ""; return; }
+  tk.style.left = Math.round(trai) + "px"; tk.style.width = Math.round(rong) + "px"; tk.style.transform = "none";
+}
+setInterval(datTrack, 400);
 let loiVe = 0;
 function ve3D(dt) {   // vẽ 3D hỏng 10 khung liền: sang bản 2D, không để màn đen
   try { render3(dt); loiVe = 0; } catch (e) { if (++loiVe >= 10) { console.warn(e); window.__matHinh3D(); } else if (loiVe === 1) setTimeout(() => { throw e; }, 0); }

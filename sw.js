@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20270101-ve-3d-tv-v18";
+const CACHE = "ngocanh-v20270101-ra-soat-v19";
 const TINH = "ngocanh-tinh-1";   // hình, thư viện: hiện ngay bản đã lưu, đồng thời tải bản mới cho lần sau (TV mở nhanh hơn)
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
@@ -7,6 +7,16 @@ self.addEventListener("activate", (e) => {
       .then(() => self.clients.claim())
   );
 });
+// Chốt an toàn: công cụ tự đồng bộ từng đẩy lên tệp còn dấu xung đột git làm mọi game mất nhạc, mất đồng hồ (01/01/2027).
+// Gặp tệp như vậy thì bỏ dấu, giữ phần đang có trên trang, để game vẫn chạy.
+function vaXungDot(res) {
+  if (!res || res.status !== 200 || res.redirected || !/javascript|html/.test(res.headers.get("content-type") || "") || +(res.headers.get("content-length") || 0) > 700000) return res;
+  return res.clone().text().then((t) => {
+    if (!/^<<<<<<< /m.test(t) || !/^>>>>>>> /m.test(t)) return res;
+    const sach = t.replace(/^<<<<<<< .*\r?\n([\s\S]*?)^=======\r?\n[\s\S]*?^>>>>>>> .*(\r?\n|$)/gm, "$1");
+    return new Response(sach, { status: 200, headers: { "content-type": res.headers.get("content-type") } });
+  }).catch(() => res);
+}
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
@@ -22,7 +32,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request).then(vaXungDot).then((res) => {
       if (res && res.status === 200 && /\.(js|css|json|html|webp|png|svg)$/i.test(u.pathname)) {
         const clone = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});

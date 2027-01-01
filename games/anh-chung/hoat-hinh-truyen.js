@@ -204,7 +204,7 @@
         vid.preload = "auto";
         vid.style.cssText = (img.style.cssText || "").replace(/display\s*:\s*none\s*;?/gi, "") +
           ";display:block;object-fit:cover;border-radius:inherit;width:100%;opacity:1;" +
-          "background:#000 url('" + src.replace(/'/g, "%27") + "') center/cover no-repeat;" +
+          "background:#dbeafe url('" + src.replace(/'/g, "%27") + "') center/cover no-repeat;" +
           (lapDay ? "height:100%;" : "height:auto;aspect-ratio:" + tile + ";") +
           (cs.position === "absolute" ? "position:absolute;top:" + cs.top + ";left:" + cs.left + ";" : "");
 

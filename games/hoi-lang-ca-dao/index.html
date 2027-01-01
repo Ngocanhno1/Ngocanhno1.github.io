@@ -740,7 +740,7 @@ function choiTiep(){
   S.mode = o.mode; S.list = o.ids.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean); S.players = o.players || {}; if (o.mode !== "lucie" && !S.players.lucas) S.players.lucas = newPlayer(); if (o.mode !== "lucas" && !S.players.lucie) S.players.lucie = newPlayer(); if (!S.list.length) { try { localStorage.removeItem(KHOA_VAN); } catch(e) {} return startGame(o.mode); } S.idx = Math.max(0, Math.min(o.idx, S.list.length - 1));
   camMode = "game"; showScreen("scrGame"); showQuestion();
 }
-function fullText(q){ return /\[\.\.\.\]|_{2,}/.test(q.questionText) ? q.questionText.replace(/\[\.\.\.\]|_{2,}/, q.correctAnswer) : q.questionText + " Đó là " + q.correctAnswer + "."; }
+function fullText(q){ return /\[\.\.\.\]|_{2,}/.test(q.questionText) ? q.questionText.replace(/\[\.\.\.\]|_{2,}/, q.correctAnswer) : q.questionText + " Đó là: " + String(q.correctAnswer).replace(/[.\s]+$/, "") + "."; }
 function renderQuestion(q, filled){
   const el = $("#qText"); el.innerHTML = "";
   const addText = t => t.split(" / ").forEach((line, i) => { if (i) el.appendChild(document.createElement("br")); el.appendChild(document.createTextNode(line)); });

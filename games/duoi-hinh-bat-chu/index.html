@@ -62,9 +62,9 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
   font-weight:800; font-size:clamp(16px,1.8vw,26px); }
 #who img { width:clamp(40px,4vw,56px); height:clamp(40px,4vw,56px); border-radius:50%; object-fit:cover; border:4px solid #ff8fc8; }
 #who.lucas img { border-color:#5ab0ff; }
-#bar { flex:1; height:clamp(30px,3.2vw,44px); background:rgba(255,255,255,.35); border-radius:999px; position:relative; overflow:hidden; border:3px solid rgba(255,255,255,.85); }
+#bar { flex:1; height:clamp(30px,3.2vw,44px); background:rgba(43,20,95,.72); border-radius:999px; position:relative; overflow:hidden; border:3px solid rgba(255,255,255,.85); }
 #barFill { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#ffd93d,#ff8fc8,#7ad1ff); transition:width .6s; }
-#barTxt { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.6); font-size:clamp(15px,1.6vw,22px); }
+#barTxt { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; text-shadow:0 0 4px #2b145f,0 1px 3px #2b145f,0 0 8px #2b145f!important; font-size:clamp(15px,1.6vw,22px); }
 #starBox { background:#fff3c4; color:#8a5200; }
 
 #puzzle { position:absolute; left:30%; top:16%; width:40%; height:36%; display:flex; align-items:center; justify-content:center; gap:2%;
@@ -733,7 +733,7 @@ function renderMenu() {
     b.querySelector(".prog").textContent = n ? `Đã giải ${n}/${tot} · ⭐${st} — bấm để chơi tiếp` : "Bấm để bắt đầu";
     let r = b.querySelector(".reset");
     if (n && !r) { r = document.createElement("span"); r.className = "reset"; r.textContent = "↺ Làm lại"; r.setAttribute("role", "button"); r.tabIndex = 0; r.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); r.click(); } };
-      r.onclick = ev => { ev.stopPropagation(); localStorage.removeItem("dhbc_tienDo_" + m); SFX.click(); renderMenu(); }; b.appendChild(r); }
+      r.onclick = ev => { ev.stopPropagation(); if (!r.chac) { r.chac = 1; const cu = r.textContent; r.textContent = "Bấm lần nữa để làm lại từ đầu"; setTimeout(() => { r.chac = 0; r.textContent = cu; }, 3500); return; } localStorage.removeItem("dhbc_tienDo_" + m); SFX.click(); renderMenu(); }; b.appendChild(r); }
     if (!n && r) r.remove();
   });
   emojify($("menu"));

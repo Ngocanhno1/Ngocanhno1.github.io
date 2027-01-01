@@ -200,6 +200,8 @@ button{font-family:inherit;cursor:pointer}
 <style>/* chỉnh màn hình 23/12/2026 */
 #pad.hide,body.manDau #pad{display:none!important}@media(max-width:600px){#start{padding-top:64px}}
 </style>
+<style>/* rà soát 01/01/2027: màn thấp và điện thoại */
+@media (max-height:560px) and (orientation:landscape),(max-width:600px){#start{justify-content:flex-start!important;overflow-y:auto;-webkit-overflow-scrolling:touch}#start>:first-child{margin-top:auto}#start>:last-child{margin-bottom:auto}}@media (max-height:560px) and (orientation:landscape){#start{gap:8px!important;padding-top:8px!important}#start h1{font-size:32px!important}}@media (max-width:600px){body:not(.manDau) #hud{padding-right:92px}}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>

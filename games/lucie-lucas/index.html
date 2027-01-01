@@ -120,7 +120,7 @@
   @keyframes jump { 0% { transform: translateY(0); } 45% { transform: translateY(-160px) rotate(-12deg); } 100% { transform: translateY(0); } }
 
   @media (max-width: 520px) { .lvTop { padding-left: 56px !important; gap: 6px !important; } .lvTop h1 { font-size: 20px !important; width: 100%; margin: 4px 0 !important; } .lvTop .btn { font-size: 14px !important; padding: 7px 11px !important; } }
-  .hud { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 10px; flex-wrap: wrap; }
+  .hud { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(62px + env(safe-area-inset-left, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); display: flex; justify-content: space-between; align-items: center; z-index: 5; gap: 10px; flex-wrap: wrap; }
   .hud .group { display: flex; gap: 10px; flex-wrap: wrap; }
   .hud .box { background: #fff; border-radius: 20px; padding: 8px 16px; font-size: 22px; font-weight: bold; box-shadow: 0 4px 0 #bbb; color: #333; }
   #comboBox.hot { background: #ffe066; animation: pulse .6s infinite alternate; }
@@ -235,7 +235,7 @@
   #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   #bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
   .bub { position: absolute; transform: translate(-50%, -100%); background: #fff; color: #222; border: 2px solid #222; border-radius: 10px;
-         padding: 2px 8px; font-size: 13px; font-weight: 800; line-height: 1.25; white-space: nowrap; max-width: 44vw; overflow: hidden; text-overflow: ellipsis;
+         padding: 3px 10px; font-size: clamp(13px,1.6vw,22px); font-weight: 800; line-height: 1.35; white-space: nowrap; max-width: 44vw; overflow: hidden; text-overflow: ellipsis;
          animation: pop .25s; box-shadow: 0 2px 0 rgba(0,0,0,.2); opacity: .95; }
   .bub::after { content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #222; }
   .bub.kid { background: #fff3bf; } .bub.pop { background: #ffe3e3; color: #c92a2a; font-size: 14px; }
@@ -271,6 +271,8 @@
 <style>/* chỉnh màn hình 23/12/2026 */
 @media(max-width:600px){.tapBox{width:100%;padding:12px}.tapTitle{font-size:30px}.tapHeroes{gap:8px}.tapHero{width:40vw;height:40vw}.tapHero.car{width:46vw;height:27vw}.tapHero svg,.tapHero img{max-width:100%}.tapBtn{font-size:22px;padding:16px 20px}#startScreen h1{font-size:30px!important;overflow-wrap:anywhere}#startScreen img,#startScreen svg{max-width:42vw}#startScreen{padding-top:60px!important}}
 </style>
+<style>/* rà soát 01/01/2027: màn thấp và điện thoại */
+@media (max-width:900px){.toast{white-space:normal;width:max-content;max-width:90vw;text-align:center;font-size:17px;padding:10px 16px}}</style>
 </head>
 <body>
 
@@ -3806,13 +3808,16 @@ function wipe(char) {
   try { localStorage.removeItem("lucieLucas_v3_" + char); if (char === "lucas") localStorage.removeItem("lucieLucas_carColor2"); } catch (e) {}
   streak[char] = 0;
 }
+// Xóa tiến độ: bé bấm OK hai lần là mất hết nên phải giải một phép tính của người lớn; trên TV thì ẩn hẳn nút này
+if (window.CHE_DO_TV) { const an = document.createElement("style"); an.textContent = "#resetAllBtn,[onclick=\"resetChar()\"]{display:none!important}"; document.head.appendChild(an); }
+function hoiNguoiLon() { const a = 13 + Math.floor(Math.random() * 6), b = 12 + Math.floor(Math.random() * 7), r = window.prompt("Dành cho bố mẹ: " + a + " × " + b + " = ?"); return r !== null && +r === a * b; }
 function resetAll() {
-  if (!askTwice("all", $("resetAllBtn"), "⚠️ Bấm thêm 1 lần nữa để xóa hết tiến độ của cả 2 bạn")) return;
+  if (!askTwice("all", $("resetAllBtn"), "⚠️ Bấm thêm 1 lần nữa để xóa hết tiến độ của cả 2 bạn") || !hoiNguoiLon()) return;
   wipe("lucie"); wipe("lucas"); showProgress(); toast("✅ Đã xóa hết. Cả 2 bạn chơi lại từ Level 1!");
 }
 function resetChar() {
   const btn = (typeof event !== "undefined" && event) ? event.currentTarget : null;
-  if (!askTwice(currentChar, btn, "⚠️ Bấm thêm 1 lần nữa để " + CHARS[currentChar].name + " chơi lại từ đầu")) return;
+  if (!askTwice(currentChar, btn, "⚠️ Bấm thêm 1 lần nữa để " + CHARS[currentChar].name + " chơi lại từ đầu") || !hoiNguoiLon()) return;
   wipe(currentChar); renderLevels(); toast("✅ " + CHARS[currentChar].name + " chơi lại từ Level 1!");
 }
 function unlockAll() {

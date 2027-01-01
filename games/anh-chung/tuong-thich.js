@@ -35,6 +35,18 @@
   })();
   if (window.__tuongThich.khung) return;
 
+  // ---------- 0z. Hộp thoại dùng chung đang mở thì phím KHÔNG lọt xuống game bên dưới (từng trả lời nhầm câu bị che) ----------
+  // Đăng ký ở đây vì đây là tệp chạy đầu tiên: bắt phím trước mọi game. Điều khiển hộp do dieu-khien-tv.js lo (window.__phimHop).
+  var HOP_CHUNG = "#ll-jukebox-pop,[id^='ll-pop-'],[id^='ll-modal-']:not(#ll-modal-thap):not(#ll-modal-dautruong)";
+  ["keydown", "keyup", "keypress"].forEach(function (loai) {
+    window.addEventListener(loai, function (e) {
+      if (!window.__phimHop) return; var h = document.querySelectorAll(HOP_CHUNG), mo = null;
+      for (var i = 0; i < h.length; i++) { var r = h[i].getBoundingClientRect(); if (r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9 && getComputedStyle(h[i]).visibility !== "hidden") mo = h[i]; }
+      if (!mo) return; var g = document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (!g || !mo.contains(g)) return;
+      e.stopImmediatePropagation(); if (loai === "keydown") window.__phimHop(e);
+    }, true);
+  });
+
   // ---------- 0a. Chống màn hình đen ở game 3D (01/01/2027) ----------
   // TV LG ít bộ nhớ hình: đang chơi có thể bị hệ thống thu mất phần vẽ 3D ("webglcontextlost"), chữ vẫn chạy mà hình đen kịt.
   // Chờ hình tự về 2,5 giây; không về thì gọi window.__matHinh3D (game có bản 2D dự phòng) hoặc mở lại trang; đen 3 lần thì game nào có bản 2D sẽ chơi bản 2D.
@@ -232,7 +244,10 @@
   function xem(n) { if (n.nodeType !== 1) { if (n.parentNode && n.parentNode.nodeName === "STYLE") dichThe(n.parentNode); return; }
     if (n.nodeName === "STYLE") dichThe(n); else if (n.nodeName === "LINK") dichTep(n); else { if (n.hasAttribute("style")) dichTrong(n); if (n.firstElementChild) { var ds = n.querySelectorAll('style,link,[style*="inset"],[style*="clamp("],[style*="min("],[style*="max("],[style*="aspect-ratio"]'); for (var i = 0; i < ds.length; i++) xem1(ds[i]); } } }
   function xem1(e) { if (e.nodeName === "STYLE") dichThe(e); else if (e.nodeName === "LINK") dichTep(e); else dichTrong(e); }
-  new MutationObserver(function (ds) { var can = false; for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.type === "childList") { if (d.target.nodeName === "STYLE" && d.target !== bang) dichThe(d.target); for (var k = 0; k < d.addedNodes.length; k++) if (d.addedNodes[k] !== bang) xem(d.addedNodes[k]); if (d.addedNodes.length) can = true; } else can = true; } if (can) hen(); })
+  var lanGap = 0;
+  new MutationObserver(function (ds) { var can = false, man = false; for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.type === "childList") { if (d.target.nodeName === "STYLE" && d.target !== bang) dichThe(d.target); for (var k = 0; k < d.addedNodes.length; k++) if (d.addedNodes[k] !== bang) xem(d.addedNodes[k]); if (d.addedNodes.length) { can = true; for (var m = 0; m < d.addedNodes.length; m++) if (d.addedNodes[m].firstElementChild) man = true; } } else can = true; }
+    // màn mới dựng xong: tính khoảng cách NGAY trước khi vẽ, không thì nút dính vào nhau rồi mới giãn ra
+    if (man && performance.now() - lanGap > 120) { lanGap = performance.now(); if (cho) { clearTimeout(cho); cho = 0; } lang = 0; quet(); } else if (can) hen(); })
     .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open"] });
   document.addEventListener("DOMContentLoaded", quet); window.addEventListener("load", function () { quetLuat = true; quet(); });
   window.addEventListener("resize", function () { var ds = document.querySelectorAll("*"); for (var i = 0; i < ds.length; i++) if (ds[i].__tl) ds[i].__tl = -1; hen(); });

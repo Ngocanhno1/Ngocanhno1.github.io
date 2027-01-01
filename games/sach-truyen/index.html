@@ -291,6 +291,11 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 </style>
 </head>
 <body>
+<script>/* TV mở trang này ở khổ 1920 (không qua khung phóng): nhân cỡ px trong kiểu trang lên 1,32 cho dễ đọc từ ghế sofa.
+   KHÔNG dùng CSS zoom: trình duyệt TV đời cũ tính sai vị trí nút, điều khiển mất ô sáng. */
+if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelectorAll("head style:not([id])"), function (t) {
+  t.textContent = t.textContent.replace(/@media[^{]*|(\d+(?:\.\d+)?)px/g, function (m, so) { return so && +so > 3 ? Math.round(so * 13.2) / 10 + "px" : m; }); });
+</script>
 <div class="wrap" data-giu-icon="">
   <!-- TOP BAR -->
   <div class="topbar">
@@ -329,7 +334,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
     <div class="streak-box" id="chuoi7Dem"></div>
 
     <div class="tabs" id="tabBar">
-      <button type="button" class="tab-btn on" data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
+      <button type="button" class="tab-btn on" autofocus data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
       <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
       <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
       <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>

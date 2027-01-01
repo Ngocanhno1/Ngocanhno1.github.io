@@ -32,7 +32,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 /* Sông Biển Nhiệt Đới Ultra-HD */
 #song{position:fixed;left:0;right:0;top:0;height:31vh;overflow:hidden;
   background:radial-gradient(circle at 84% 14%,#fef9c3 0 6%,rgba(254,240,138,.45) 14%,transparent 28%),linear-gradient(180deg,#38bdf8 0,#bae6fd 26%,#06b6d4 27%,#0284c7 62%,#075985 100%)}
-#song::before{content:"";position:absolute;left:8%;top:5%;width:14%;height:14%;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:18vw 2vh 0 -2px rgba(255,255,255,.65),46vw -1vh 0 2px rgba(255,255,255,.55);pointer-events:none}
+#song::before{content:"";position:absolute;left:8%;top:5%;width:130px;height:46px;background:radial-gradient(circle at 26% 66%,rgba(255,255,255,.85) 0 15px,transparent 16px),radial-gradient(circle at 48% 48%,rgba(255,255,255,.85) 0 21px,transparent 22px),radial-gradient(circle at 72% 64%,rgba(255,255,255,.85) 0 16px,transparent 17px);pointer-events:none}
 #song .song-ve{position:absolute;top:27%;bottom:0;left:-140px;right:-140px;background:repeating-linear-gradient(104deg,rgba(255,255,255,.28) 0 14px,transparent 14px 58px,rgba(186,230,253,.22) 58px 66px,transparent 66px 112px);animation:troi 2.4s linear infinite;will-change:transform}
 .thuyen::before{content:"";position:absolute;left:-38%;bottom:4%;width:60%;height:22%;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.88));pointer-events:none}
 @keyframes troi{to{transform:translate3d(-140px,0,0)}}
@@ -135,6 +135,8 @@ button{font-family:inherit;cursor:pointer;border:0}
  #tayCam{max-width:100%;order:9}#tayCam figure div{width:36vw;height:36vw}
 }
 </style>
+<style>/* rà soát 01/01/2027: màn thấp và điện thoại */
+@media (max-height:560px) and (orientation:landscape){#manDau{overflow-y:auto;align-content:start!important;padding-top:6px!important;gap:6px 2vw!important}#manDau h1{font-size:26px!important;margin:0!important}#manDau .nutRow{position:sticky;bottom:4px}}@media (max-width:700px){#hopSucBanner{width:92vw;white-space:normal;text-align:center}}</style>
 </head>
 <body>
 <div id="song"><div class="song-ve"></div><canvas id="songCv"></canvas><div class="lan" id="lan1"></div><div class="lan" id="lan2"></div>
@@ -710,7 +712,7 @@ window.__dt = { V: () => V, chon, KHO, MA: () => MA };
       for (var pi = 0; pi < 2; pi++) {
         var el = pairs[pi][1]; if (!el) continue;
         var pct = parseFloat(el.style.left); if (isNaN(pct)) pct = 2;
-        var px = (pct / 100) * W - 18, py = H * pairs[pi][2] - 8 + Math.sin(sec * 4.5 + pi * 2) * 5;
+        var px = Math.max(58, (pct / 100) * W - 18), py = H * pairs[pi][2] - 8 + Math.sin(sec * 4.5 + pi * 2) * 5;
         if (px > 4 && px < W - 20) {
           LinhVat.veTrongGame(ctx, { be: pairs[pi][0], x: px, y: py, co: Math.min(46, Math.max(28, H * 0.2)), t: sec, attackT: 0 });
         }

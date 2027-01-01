@@ -1337,7 +1337,7 @@
   // ==================== HUY HIỆU LINH VẬT GỌN GÀNG TRONG CÁC GAME KHÁC ====================
   function ganTheTrongGame(be) {
     if (location.pathname.indexOf("/games/") < 0) return;
-    if (/\/games\/(boss-cuoi-tuan|phat-den|phat-qua|nong-trai|thu-thanh|dua-xe)\//.test(location.pathname)) {
+    if (/\/games\//.test(location.pathname)) {   // trong game thẻ này từng che đáp án và nút chọn: chỉ hiện ngoài trang chủ
       var cu = document.getElementById("ll-lv-badge-game");
       if (cu && cu.parentNode) cu.parentNode.removeChild(cu);
       return;
@@ -1364,7 +1364,7 @@
     }
     el.innerHTML = veHtml(info.lv, info.cap, 36) +
       '<div><div style="color:#fde047;">' + info.lv.ten + ' · Lv.' + info.cap + (info.lvPhu ? (" + " + info.lvPhu.ten.split(" ")[0]) : "") + '</div>' +
-      '<div style="font-size:10.5px;color:#bae6fd;">' + info.moTaNgan + '</div></div>';
+      '<div style="font-size:12.5px;color:#bae6fd;">' + info.moTaNgan + '</div></div>';
   }
 
   root.LinhVat = {

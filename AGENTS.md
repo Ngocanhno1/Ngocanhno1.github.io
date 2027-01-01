@@ -136,3 +136,11 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Hộp thưởng bật giữa màn hình (rương, quà) KHÔNG được hiện khi đang có câu hỏi, trận boss hay đang đua. Game khai báo `window.__dangBan = () => true/false`, hộp thưởng chờ tới lúc rảnh (`choRoiMo` trong sieu-nang-cap-toan-dien.js).
 - Bản 2 (v18): TV thật vẫn đen dù không mất ngữ cảnh. `che-do-tv.js` vẽ WebGL vào khung ẩn rồi chép sang canvas 2D; tự soi điểm ảnh, đen thì đổi kiểu vẽ 0→1→2→bản 2D (khóa `cheDoTV_kieu3D`). Dòng chữ nhỏ góc dưới trái (`#nhanKieu3D`) ghi phiên bản, kiểu vẽ, chip hình để đọc qua ảnh chụp: giữ tới khi anh xác nhận TV hết đen. Đổi cách vẽ thì tăng `PHIEN_BAN`.
 - Game dùng three dạng module: `new (window.TV3D ? TV3D(THREE.WebGLRenderer) : THREE.WebGLRenderer)({...})`.
+
+## 18. Rà soát toàn bộ (01/01/2027) — quy tắc rút ra
+- Thử trên trình duyệt đời cũ bằng `tools/choi-thu/ra.js` (bấm phím ngẫu nhiên như trẻ, tự soi chữ tràn, nút bị đè, màn đứng yên). Màn đứng yên trên 40 bước thường là KẸT.
+- Hộp thoại dùng chung đặt id `ll-pop-...` hoặc `ll-modal-...`: `tuong-thich.js` mục 0z tự chặn phím lọt xuống game.
+- Hộp chỉ có nút "Đóng" vẫn đóng được bằng điều khiển nhờ `hopPhu` trong dieu-khien-tv.js. Đừng bỏ.
+- KHÔNG dùng CSS `zoom` trên TV (trình duyệt cũ tính sai vị trí nút). KHÔNG đặt huy hiệu, thẻ nổi ở góc dưới phải khi đang chơi: che đáp án.
+- Nút xóa tiến độ: ẩn trên TV, ở máy khác phải giải phép tính của người lớn.
+- Trang chủ trên TV và điện thoại nằm ngang: lưới trò chơi đứng trước, dải tiện ích (`ll-dai-...`) đứng sau bằng CSS order. Lưới có `autofocus` ở game đầu.

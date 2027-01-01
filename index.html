@@ -325,6 +325,9 @@
 <script src="games/anh-chung/thong-tin.js"></script>
 <script src="games/anh-chung/giong-noi.js"></script>
 <script src="games/anh-chung/vi-sao.js"></script>
+<style>/* TV và điện thoại nằm ngang: trò chơi lên trước, hai dải tiện ích xuống dưới lưới game (01/01/2027) */
+html.tv-nhe body{display:flex;flex-direction:column}html.tv-nhe body>header,html.tv-nhe body>nav,html.tv-nhe body>main,html.tv-nhe body>section,html.tv-nhe body>footer,html.tv-nhe #ll-dai-linh-vat,html.tv-nhe #ll-dai-nhiem-vu{width:100%;box-sizing:border-box;flex:none}html.tv-nhe #ll-dai-linh-vat,html.tv-nhe #ll-dai-nhiem-vu{order:5}html.tv-nhe #moRongBar{order:6}html.tv-nhe body>footer{order:7}
+@media (orientation:landscape) and (max-height:560px){html body{display:flex;flex-direction:column}html body>header,html body>nav,html body>main,html body>section,html body>footer,html #ll-dai-linh-vat,html #ll-dai-nhiem-vu{width:100%;box-sizing:border-box;flex:none}html #ll-dai-linh-vat,html #ll-dai-nhiem-vu{order:5}html #moRongBar{order:6}html body>footer{order:7}}</style>
 </head>
 <body>
 <header>
@@ -570,6 +573,7 @@ function renderGrid(autoFocusFirst) {
       <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>${g.cups ? cupsHTML(g.cups) : ""}
       <span class="play">Chơi ngay ▶</span></div>`;
     grid.appendChild(a);
+    if (i === 0) a.setAttribute("autofocus", "");   // TV: ô sáng đầu tiên là trò chơi, không phải dải nút phụ
     if (autoFocusFirst && i === 0) setTimeout(() => a.focus({ preventScroll: true }), 300);
   });
   renderMoRong();
@@ -599,21 +603,23 @@ document.querySelectorAll("a.game").forEach((a, i) => {
 });
 hienHero(0);
 // Điều khiển TV đi được tới MỌI nút phía trên lưới trò chơi (nhiệm vụ, vòng quay, thú cưng, phòng cúp, bộ lọc)
-window.addEventListener("keydown", e => {
+const diNgoai = e => {
   const h = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = document.activeElement;
-  if (!h || !a || a === document.body || a.closest("#grid")) return;
+  if (!h || !a || a === document.body || (a.closest("#grid") && !e.raNgoai)) return;
   /* goc-on-tap-hk: dieu huong TV mac dinh */
   const noi = x => { for (; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).position === "fixed") return true; return false; };
   if (noi(a)) return;                                   // đang ở trong hộp thoại nổi: để hộp thoại tự lo
   const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let tot = null, it = 1e9;
   document.querySelectorAll("a[href],button").forEach(b => {
-    if (b === a || !b.offsetParent || noi(b)) return;
+    if (b === a || !b.offsetParent || noi(b) || (e.raNgoai && b.closest("#grid"))) return;
     const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - x, dy = q.top + q.height / 2 - y, t = dx * h[0] + dy * h[1];
     if (t < 10) return; const d = t + (h[0] ? 4 * Math.abs(dy) : 0.6 * Math.abs(dx)); if (d < it) { it = d; tot = b; }
   });
-  e.preventDefault(); e.stopImmediatePropagation();
+  e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
   if (tot) { tot.focus({ preventScroll: true }); tot.scrollIntoView({ block: "nearest" }); }
-}, true);
+  return !!tot;
+};
+window.addEventListener("keydown", diNgoai, true);
 // Phím mũi tên & phím số 1-9 trên điều khiển TV để chuyển nhanh giữa các trò chơi
 document.addEventListener("keydown", e => {
   const items = [...document.querySelectorAll("a.game")];
@@ -632,6 +638,9 @@ document.addEventListener("keydown", e => {
   const step = ngang ? { ArrowRight: hang, ArrowLeft: -hang, ArrowDown: 1, ArrowUp: -1 }[e.key]
                      : { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cot, ArrowUp: -cot }[e.key];
   let j = Math.max(0, i) + step;
+  // hết lưới: lên thanh lọc hoặc xuống dải tiện ích (trước đây quay vòng trong lưới nên điều khiển không tới được)
+  if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !ngang && (j < 0 || Math.floor(i / cot) === Math.floor((items.length - 1) / cot) && e.key === "ArrowDown")) { diNgoai({ key: e.key, raNgoai: true, preventDefault() {} }); return; }
+  if (j >= items.length && e.key === "ArrowDown") j = items.length - 1;
   if (j < 0 || j >= items.length) j = (Math.max(0, i) + (step > 0 ? 1 : -1) + items.length) % items.length;
   items[j].focus({ preventScroll: true });
   items[j].scrollIntoView({ block: "nearest", inline: "center", behavior: (document.documentElement.classList.contains("che-do-tv") || document.body.classList.contains("che-do-tv") || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth" });

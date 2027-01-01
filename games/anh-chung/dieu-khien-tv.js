@@ -39,6 +39,7 @@
   function dangChon(L) { var a = document.activeElement; if (!a || phu(a)) return null; for (var i = 0; i < L.length; i++) if (L[i].el === a) return L[i]; return null; }
   function nutDau(L) {
     var C = L.filter(function (x) { return x.chinh && trong(x.r); }); if (!C.length) return null;
+    var san = C.filter(function (x) { return x.el.hasAttribute("autofocus"); }); if (san.length) return san[0];   // trang đã chỉ rõ nút chính
     var uu = C.filter(function (x) { return x.el.hasAttribute("autofocus") || /tiếp|bắt đầu|chơi ngay|vào trận|vào đấu|nhận|đồng ý/i.test((x.el.innerText || "").slice(0, 30)); }); if (uu.length === 1) return uu[0];
     return C.sort(function (a, b) { return Math.abs(a.r.top - b.r.top) > 30 ? a.r.top - b.r.top : a.r.left - b.r.left; })[0];
   }
@@ -70,6 +71,12 @@
     if (Date.now() - lanBack < 3000) { location.href = "/"; return; } lanBack = Date.now(); loi("Bấm QUAY LẠI lần nữa để về trang chủ");
   }
 
+  // Hộp phủ kín màn mà chỉ có nút phụ ("Đóng", "Quay lại"...): vẫn phải chọn được nút đó, kể cả khi dưới nền có canvas game
+  function hopPhu(L) {
+    var g = document.elementFromPoint(innerWidth / 2, innerHeight / 2); if (!g || g.nodeName === "CANVAS") return null;
+    for (var x = g; x && !phu(x); x = x.parentElement) { var s = getComputedStyle(x), r = x.getBoundingClientRect(); if ((s.position === "fixed" || s.position === "absolute") && r.width >= innerWidth * 0.95 && r.height >= innerHeight * 0.95) { if (x.querySelector("canvas")) return null; var T = L.filter(function (o) { return x.contains(o.el); }); return T.length ? T : null; } }
+    return null;
+  }
   function phim(e) {
     if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return; var a = document.activeElement, k = e.key;
     var go = a && (/^(TEXTAREA|SELECT)$/.test(a.tagName) || a.tagName === "INPUT" && !/^(button|checkbox|radio|submit|range)$/.test(a.type));
@@ -79,7 +86,9 @@
     if (ok && a && !phu(a) && /^(BUTTON|A|SUMMARY)$/.test(a.tagName)) { var r0 = a.getBoundingClientRect(); if (laNut(a, r0) && trong(r0) && loRa(a, r0)) return; }   // trình duyệt tự bấm nút đang sáng
     var L = danhSach(); if (!L.length) { if (h === "U" || h === "D") cuon(h); return; }
     var c = dangChon(L), chinh = L.filter(function (x) { return x.chinh && trong(x.r); });
-    if (!chinh.length && coCanvas()) return;           // đang chơi trên canvas: mũi tên là của game
+    var hop = chinh.length ? null : hopPhu(L);
+    if (hop && !dangChon(hop)) { e.preventDefault(); sang(hop[0].el); return; }
+    if (!hop && !chinh.length && coCanvas()) return;           // đang chơi trên canvas: mũi tên là của game
     if (ok) {
       if (c) { if ((c.el.hasAttribute("onclick") || typeof c.el.onclick === "function" || c.el.getAttribute("role") === "button") && !/^(BUTTON|A|INPUT|SELECT|SUMMARY)$/.test(c.el.tagName)) { e.preventDefault(); c.el.click(); } return; }
       var d0 = nutDau(L); if (!d0) return; e.preventDefault(); sang(d0.el); if (chinh.length === 1) d0.el.click(); return;
@@ -95,7 +104,7 @@
   function tuSang() { hen = 0; if (document.hidden || Date.now() - chuot < 4000) return; var a = document.activeElement; if (a && !phu(a)) { var r = a.getBoundingClientRect(); if (a.tagName === "IFRAME" || r.width && trong(r) && loRa(a, r)) return; } if (window.TV_KHONG_TU_SANG) return; var L = danhSach(), d = nutDau(L); if (d) try { d.el.focus({ preventScroll: true }); } catch (e) {} }
   function henSang() { if (!hen) hen = setTimeout(tuSang, 450); }
   function batDau() {
-    window.addEventListener("keydown", phim);
+    window.addEventListener("keydown", phim); window.__phimHop = phim;
     if (window.CHE_DO_TV) { window.addEventListener("mousemove", function () { chuot = Date.now(); }, { passive: true }); new MutationObserver(henSang).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open", "disabled"] }); henSang(); }
   }
   if (document.readyState === "complete") setTimeout(batDau, 0); else window.addEventListener("load", function () { setTimeout(batDau, 0); });

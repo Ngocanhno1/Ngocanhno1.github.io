@@ -101,6 +101,7 @@
   var ruongDangMo = false;
 
   function hienFever(be, chuoi, xuCong) {
+    var thanh = document.getElementById("track"); if (thanh && thanh.offsetWidth) return;   // Đua Xe đã tự báo chuỗi đúng, dải này che thanh đường đua
     if (!feverBanner) {
       feverBanner = document.createElement("div");
       feverBanner.id = "ll-fever-bar";
