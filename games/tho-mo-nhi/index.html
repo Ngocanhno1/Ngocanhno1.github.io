@@ -185,7 +185,7 @@ button{font-family:inherit;cursor:pointer}
 #end .stars{font-size:clamp(40px,6vw,90px);color:#ffe066;letter-spacing:8px;text-shadow:3px 3px 0 #7a3a00}
 #end .btns{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
 #end .btns .btn{padding:1vh 2.4vw;font-size:clamp(20px,2.4vw,36px)}
-#toast{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:70;padding:8px 20px;font-size:clamp(16px,1.9vw,28px);font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+#toast{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:70;padding:8px 20px;font-size:clamp(16px,1.9vw,28px);font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
 @media (max-width:760px){
   #qbox{grid-template-columns:1fr;gap:1.4vh}
   #qimgBox{width:38%;margin:0 auto}
@@ -1372,6 +1372,8 @@ function startGame(child) {
   { const mb = manBai(moTMN(child)), cn = canhHien(moTMN(child)); setTimeout(() => showBanner(document.createTextNode("Màn " + (mb.man + 1) + " · Bài " + (mb.bai + 1)), MAN_TEN[mb.man] + " · " + cn.ten), 400);
   setTimeout(() => Voice.say(cu ? "Chào mừng con quay lại! Mình đào tiếp tầng " + (G.layer + 1) + " nhé!" : (mb.bai === 0 ? "Màn " + (mb.man + 1) + ". " + MAN_TEN[mb.man] + ". " : "Bài " + (mb.bai + 1) + ". ") + cn.ten + ". " + (mb.man === 0 && mb.bai === 0 ? KB.chao : "Cùng đào thôi!")), 300); }
   if (cu) hint("Đào tiếp từ chỗ cũ nhé! Tầng " + (G.layer + 1));
+  // lần trước thoát ra giữa lúc đánh boss: cửa cuối đã mở rồi thì vào thẳng trận boss, không thì hầm kẹt mãi
+  if (cu && G.world.grid[rowOfLayer(NL - 1) + LROWS][G.world.doors[NL - 1]].t !== "door") { const g0 = G; G.busy = true; hint(""); setTimeout(() => { if (G === g0) danhBoss(); }, 2600); }
 }
 function buildDepth() {
   const d = $("depth"); d.innerHTML = "";
@@ -1390,7 +1392,7 @@ function updateHUD() {
 function capNhatBuaSam() {
   const b = $("btnBuaSam"); if (!b || !G) return;
   const pct = Math.min(100, Math.round(G.buaSam || 0));
-  b.textContent = pct >= 100 ? "⚡ BÚA SẤM 3×3! (Space)" : "⚡ Búa Sấm: " + pct + "%";
+  b.textContent = pct >= 100 ? "⚡ BÚA SẤM 3×3! (bấm OK)" : "⚡ Búa Sấm: " + pct + "%";
   b.classList.toggle("san", pct >= 100);
 }
 function kichBuaSam() {
@@ -1868,6 +1870,7 @@ document.addEventListener("keydown", e => {
   }
   if (/^Arrow/.test(k)) { e.preventDefault(); SFX.init(); act(k); }
   else if (k === " " || k === "f" || k === "F") { e.preventDefault(); SFX.init(); kichBuaSam(); }
+  else if (k === "Enter" && G && !G.over) { const a = document.activeElement; if (!a || a === document.body || a === $("btnBuaSam") || !a.offsetParent) { e.preventDefault(); SFX.init(); kichBuaSam(); } }   // điều khiển TV không có phím cách
 });
 let padTimer = null; function stopPad() { clearInterval(padTimer); padTimer = null; } addEventListener("pointerup", stopPad); addEventListener("pointercancel", stopPad); addEventListener("blur", stopPad);
 document.querySelectorAll("#pad button").forEach(b => {
@@ -1906,6 +1909,7 @@ function loop() {
 R.get().resize(); requestAnimationFrame(loop);
 
 /* Móc cho máy tự kiểm tra (không ảnh hưởng người chơi) */
+window.__dangBan = () => !G || G.busy || G.over || !!Q || !!overlayOpen() || !$("trophy").classList.contains("hide");
 window.__tm = { get G() { return G; }, get Q() { return Q; }, act, answer, layerOfRow, rowOfLayer, COLS, TOTAL_ROWS, NL, LROWS, renderer: () => (R3 ? "3d" : "2d"), buy, openShop, openShelf, loadKho, saveKho, loadCups };
 </script>
 <script src="../anh-chung/vi-sao.js" defer></script>

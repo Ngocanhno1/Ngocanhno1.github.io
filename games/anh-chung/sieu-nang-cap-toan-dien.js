@@ -153,7 +153,7 @@
     if (btn) btn.focus();
 
     function dongRuong() {
-      document.removeEventListener("keydown", onKey, true);
+      root.removeEventListener("keydown", onKey, true);
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
       ruongDangMo = false;
     }
@@ -195,13 +195,30 @@
       if (e.key === "Enter" || e.key === " " || e.keyCode === 13) {
         e.preventDefault(); e.stopImmediatePropagation();
         xuLyDap();
-      } else if (e.key === "Escape") {
+      } else if (e.key === "Escape" || e.key === "GoBack" || e.keyCode === 461) {
         e.preventDefault(); e.stopImmediatePropagation();
         dongRuong();
-      }
+      } else { e.preventDefault(); e.stopImmediatePropagation(); }
     }
-    document.addEventListener("keydown", onKey, true);
+    root.addEventListener("keydown", onKey, true);
     btn.onclick = xuLyDap;
+  }
+
+  // Rương chỉ hiện lúc rảnh: không đè lên câu hỏi, trận boss hay lúc đang đua (bấm OK sẽ trả lời nhầm câu bị che).
+  // Game báo bận bằng window.__dangBan = () => true/false. Thoát game khi chưa mở thì lần sau vào game mở tiếp.
+  var henRuong = null;
+  function choRoiMo() {
+    if (henRuong) return;
+    var ranh = 0;
+    henRuong = setInterval(function () {
+      var ban = false; try { ban = !!(root.__dangBan && root.__dangBan()); } catch (e) {}
+      ranh = ban || ruongDangMo || document.hidden ? 0 : ranh + 1;
+      if (ranh < 3) return;
+      var be = ["lucie", "lucas"].filter(function (c) { return (rdJson("ll_snc_" + c, {}).choMo || 0) > 0; })[0];
+      if (!be) { clearInterval(henRuong); henRuong = null; return; }
+      var st = rdJson("ll_snc_" + be, {}); st.choMo--; wrJson("ll_snc_" + be, st);
+      ranh = 0; moRuongBatNgo(be);
+    }, 400);
   }
 
   /* ==================== 3. GHI NHẬN KHI TRẢ LỜI ĐÚNG Ở MỌI GAME ==================== */
@@ -224,7 +241,8 @@
     }
     if (st.demDung % 5 === 0) {
       kq.roiRuong = true;
-      setTimeout(function () { moRuongBatNgo(b); }, 1100);
+      st.choMo = Math.min(3, (st.choMo || 0) + 1); wrJson("ll_snc_" + b, st);
+      choRoiMo();
     }
     return kq;
   }
@@ -241,6 +259,7 @@
   function boot() {
     ganNutThemeTrangChu();
     setTimeout(ganNutThemeTrangChu, 850);
+    if (root.__dangBan) setTimeout(choRoiMo, 3000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

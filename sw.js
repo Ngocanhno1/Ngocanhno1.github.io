@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20270101-chong-den-man-v16";
+const CACHE = "ngocanh-v20270101-tho-mo-v17";
 const TINH = "ngocanh-tinh-1";   // hình, thư viện: hiện ngay bản đã lưu, đồng thời tải bản mới cho lần sau (TV mở nhanh hơn)
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

@@ -100,7 +100,7 @@
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20270101v15";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20270101v17";
         scUx.defer = true;
         head.appendChild(scUx);
       }

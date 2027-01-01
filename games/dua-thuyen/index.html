@@ -531,6 +531,7 @@ function chon(c, i) {
   }, dung ? 1100 : 2600);
 }
 
+window.__dangBan = () => { try { return !!V.lucie && !(V.lucie.xong && V.lucas.xong); } catch (e) { return false; } };   // đang đua: khoan hiện rương thưởng
 function ketThuc() {
   try { localStorage.setItem("duaThuyen_hanhTrinh", Math.min(50, HT + 1)); } catch (e) {}
   if (window.NhacNen && NhacNen.chucMung) try { NhacNen.chucMung(); } catch (e) {}

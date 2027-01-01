@@ -133,3 +133,4 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - `che-do-tv.js`: KHÔNG gọi `setPixelRatio`/`setSize` giữa ván; ảnh dán 3D tối đa 512 điểm trên TV. Canvas chỉ để thử WebGL phải đặt `__boQua3D = true` và trả lại bằng `WEBGL_lose_context`.
 - Game 3D mới nên có bản 2D dự phòng (như `init2D` của dua-xe) và thêm tên vào `CO_2D`.
 - Trước khi đẩy LUÔN chạy `node tools/kiem_tra_tv.js`. Ngày 01/01/2027 `dem-gio.js` và `nhac-nen.js` bị đẩy lên kèm dấu `<<<<<<<` làm mọi game mất nhạc, mất đồng hồ. Công cụ tự đồng bộ không được đẩy khi còn dấu xung đột.
+- Hộp thưởng bật giữa màn hình (rương, quà) KHÔNG được hiện khi đang có câu hỏi, trận boss hay đang đua. Game khai báo `window.__dangBan = () => true/false`, hộp thưởng chờ tới lúc rảnh (`choRoiMo` trong sieu-nang-cap-toan-dien.js).
