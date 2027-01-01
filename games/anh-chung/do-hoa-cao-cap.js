@@ -126,25 +126,38 @@
   }
 
   // Quầng sáng pre-baked 128x128 (thay thế hoàn toàn shadowBlur trên TV LG)
-  function layQuang(mauRgb, alpha) {
-    var k = mauRgb + "_" + alpha;
+  // Chỉ lưu 1 canvas/màu RGB ở alpha=1 (tối đa 24 màu) và đổi độ mờ bằng globalAlpha để tuyệt đối KHÔNG rò rỉ GPU RAM!
+  var HAO_KEYS = [];
+  function layQuang(mauRgb) {
+    var k = String(mauRgb || "255,220,100");
     if (HAO[k]) return HAO[k];
     var c = document.createElement("canvas");
     c.width = 128; c.height = 128;
     var x = c.getContext("2d");
     var g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, "rgba(" + mauRgb + "," + alpha + ")");
-    g.addColorStop(0.42, "rgba(" + mauRgb + "," + (alpha * 0.45) + ")");
-    g.addColorStop(1, "rgba(" + mauRgb + ",0)");
+    g.addColorStop(0, "rgba(" + k + ",1)");
+    g.addColorStop(0.42, "rgba(" + k + ",0.45)");
+    g.addColorStop(1, "rgba(" + k + ",0)");
     x.fillStyle = g;
     x.fillRect(0, 0, 128, 128);
     HAO[k] = c;
+    HAO_KEYS.push(k);
+    if (HAO_KEYS.length > 24) {
+      var oldK = HAO_KEYS.shift();
+      if (oldK && oldK !== k) delete HAO[oldK];
+    }
     return c;
   }
 
   function veQuang(ctx, x, y, r, mauRgb, alpha) {
-    var q = layQuang(mauRgb || "255,220,100", alpha == null ? 0.65 : alpha);
+    var a = alpha == null ? 0.65 : Number(alpha);
+    if (!(a > 0.01) || !(r > 0)) return;
+    if (a > 1) a = 1;
+    var q = layQuang(mauRgb || "255,220,100");
+    var prevA = ctx.globalAlpha;
+    ctx.globalAlpha = prevA * a;
     ctx.drawImage(q, x - r, y - r, r * 2, r * 2);
+    ctx.globalAlpha = prevA;
   }
 
   // Vẽ ảnh phủ kín khung hình (cover) + tùy chọn phủ màu khí quyển & viền tối điện ảnh
@@ -2041,11 +2054,23 @@
     }
     return WX_SEEDS;
   }
+  var _wxCfgMode = null, _wxCfgAt = 0;
+  function _xoaWxCache() { _wxCfgAt = 0; }
+  if (root.addEventListener) {
+    root.addEventListener("storage", _xoaWxCache);
+    root.addEventListener("dongbo", _xoaWxCache);
+  }
   function docCheDoThoiTiet(macDinh) {
-    try {
-      var cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
-      if (cfg && cfg.thoiTiet && cfg.thoiTiet !== "auto") return cfg.thoiTiet;
-    } catch (e) {}
+    var now = Date.now();
+    if (!_wxCfgAt || now - _wxCfgAt > 30000) {
+      _wxCfgAt = now;
+      _wxCfgMode = null;
+      try {
+        var cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
+        if (cfg && cfg.thoiTiet && cfg.thoiTiet !== "auto") _wxCfgMode = cfg.thoiTiet;
+      } catch (e) {}
+    }
+    if (_wxCfgMode) return _wxCfgMode;
     if (macDinh) return macDinh;
     var h = new Date().getHours();
     if (h >= 6 && h < 11) return "binh_minh";

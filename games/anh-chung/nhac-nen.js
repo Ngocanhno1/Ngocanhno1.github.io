@@ -247,6 +247,7 @@
     }
   }
 
+<<<<<<< Updated upstream
   // ===== Tiếng động thật (tieng/*.mp3) =====
   var TG = GOC.replace(/nhac\/$/, "tieng/"), TB = {}, TD = {}, TL = {}, dangKeu = 0, tRa = null;
   var NHIEU = { kiem: 2, "quai-dau": 3, "quai-cuoi": 2, phao: 3, vut: 2, sut: 2 }, DAI = { thang: 1, gioi: 1, "len-cap": 1, "co-len": 1, "reo-to": 1, chuong: 1 };
@@ -257,6 +258,31 @@
       return new Promise(function (ok, loi) { if (!taoAudioCtx()) return loi(); var p = ctx.decodeAudioData(b, ok, loi); if (p && p.catch) p.catch(loi); });
     }).then(function (b) { TB[t] = b; delete TD[t]; return b; }, function () { delete TD[t]; return null; });
     return TD[t];
+=======
+  // Nhạc hiệu kèn + chuông pha lê hiện đại chuẩn Nintendo/Pixar!
+  function chucMung() {
+    try {
+      if (!taoAudioCtx()) return;
+      if (ctx.state !== "running" && ctx.resume) ctx.resume().catch(function () {});
+      var now = ctx.currentTime + 0.02;
+      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+      for (var i = 0; i < notes.length; i++) {
+        (function (freq, t0, dur) {
+          var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+          o1.type = "triangle"; o2.type = "sine";
+          o1.frequency.setValueAtTime(freq, t0);
+          o2.frequency.setValueAtTime(freq * 2, t0);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.linearRampToValueAtTime(0.18, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+          o1.onended = function () { try { o1.disconnect(); o2.disconnect(); g.disconnect(); } catch (e) {} };
+          o1.start(t0); o2.start(t0);
+          o1.stop(t0 + dur + 0.03); o2.stop(t0 + dur + 0.03);
+        })(notes[i], now + i * 0.075, i === notes.length - 1 ? 0.65 : 0.24);
+      }
+    } catch (e) {}
+>>>>>>> Stashed changes
   }
   function keu(b, o) {
     if (!b || dangKeu > 9 || !taoAudioCtx()) return;

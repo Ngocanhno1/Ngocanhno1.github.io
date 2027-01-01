@@ -217,8 +217,17 @@
     return st && st.da_nhan_hc ? Object.keys(st.da_nhan_hc).length : 0;
   }
 
+  var _lvCache = { lucie: null, lucas: null }, _lvCacheAt = { lucie: 0, lucas: 0 };
+  function _xoaLvCache() { _lvCache.lucie = null; _lvCache.lucas = null; _lvCacheAt.lucie = 0; _lvCacheAt.lucas = 0; }
+  if (root.addEventListener) {
+    root.addEventListener("storage", _xoaLvCache);
+    root.addEventListener("dongbo", _xoaLvCache);
+  }
+
   function docState(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    var now = Date.now();
+    if (_lvCache[b] && now - _lvCacheAt[b] < 2500) return _lvCache[b];
     var k = "ll_linhvat_" + b;
     var def = {
       daMo: ["rong_lua"],
@@ -230,25 +239,34 @@
       nvNhan: {}
     };
     var o = rdJson(k, null);
-    if (!o || typeof o !== "object") return def;
-    if (!Array.isArray(o.daMo)) o.daMo = ["rong_lua"];
-    if (o.daMo.indexOf("rong_lua") < 0) o.daMo.push("rong_lua");
-    if (!o.exp || typeof o.exp !== "object") o.exp = { rong_lua: 0 };
-    if (!o.nvNhan || typeof o.nvNhan !== "object") o.nvNhan = {};
-    if (!o.dangChon) o.dangChon = "rong_lua";
-    if (typeof o.dangChonPhu !== "string") o.dangChonPhu = "";
-    if (o.dangChonPhu === o.dangChon) o.dangChonPhu = "";
-    // Tu dong trang bi Thu Thu neu be da so huu >= 2 Linh Vat ma chua chon Thu Phu
-    if (!o.dangChonPhu && o.daMo.length >= 2) {
-      for (var i = 0; i < o.daMo.length; i++) {
-        if (o.daMo[i] !== o.dangChon) { o.dangChonPhu = o.daMo[i]; break; }
+    var res;
+    if (!o || typeof o !== "object") {
+      res = def;
+    } else {
+      if (!Array.isArray(o.daMo)) o.daMo = ["rong_lua"];
+      if (o.daMo.indexOf("rong_lua") < 0) o.daMo.push("rong_lua");
+      if (!o.exp || typeof o.exp !== "object") o.exp = { rong_lua: 0 };
+      if (!o.nvNhan || typeof o.nvNhan !== "object") o.nvNhan = {};
+      if (!o.dangChon) o.dangChon = "rong_lua";
+      if (typeof o.dangChonPhu !== "string") o.dangChonPhu = "";
+      if (o.dangChonPhu === o.dangChon) o.dangChonPhu = "";
+      // Tu dong trang bi Thu Thu neu be da so huu >= 2 Linh Vat ma chua chon Thu Phu
+      if (!o.dangChonPhu && o.daMo.length >= 2) {
+        for (var i = 0; i < o.daMo.length; i++) {
+          if (o.daMo[i] !== o.dangChon) { o.dangChonPhu = o.daMo[i]; break; }
+        }
       }
+      res = Object.assign(def, o);
     }
-    return Object.assign(def, o);
+    _lvCache[b] = res;
+    _lvCacheAt[b] = now;
+    return res;
   }
 
   function luuState(be, st) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    _lvCache[b] = st;
+    _lvCacheAt[b] = Date.now();
     wrJson("ll_linhvat_" + b, st);
     try {
       var stNv = rdJson("ll_nv_ngay_" + b, {});

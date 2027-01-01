@@ -588,6 +588,8 @@ return tinf_uncompress;
       Object.keys(xaDL).forEach(function (k) {
         var r = xaDL[k]; if (!dongBoDuoc(k) || !r) return;
         if (k === NHAT_KY) {
+          // Tránh giải nén & gộp 6.000 dòng nhật ký khi không có thay đổi mới (tránh khựng TV giữa trận!)
+          if (!dau && !cho[k] && !(r.t > (tg[k] || 0))) return;
           viec.push(giaiNen(r.v).then(function (v) {
             var cu = goc.get.call(LS, k), gop = gopNhatKy(cu, v);
             if (gop === null) return null;
@@ -639,7 +641,15 @@ return tinf_uncompress;
 
   try { if (sessionStorage.getItem("_db_tai") === "1") setTimeout(function () { sessionStorage.removeItem("_db_tai"); }, 20000); } catch (e) {}
   var san = keo();
-  setInterval(function () { if (!document.hidden && Date.now() - lanKeoCuoi > 60000) keo(); }, 30000);
+  var trongGame = (location.pathname || "").indexOf("/games/") !== -1;
+  setInterval(function () {
+    if (document.hidden) return;
+    var now = Date.now();
+    // Khi đang chơi game mượt, không kéo đồng bộ chen ngang lúc bé đang bấm (tránh giật trên TV LG)
+    if (trongGame && now - lanCham < 30000) return;
+    var chuKy = trongGame ? (window.CHE_DO_TV ? 180000 : 120000) : 60000;
+    if (now - lanKeoCuoi > chuKy) keo();
+  }, 30000);
   window.DongBo = { gui: gui, keo: keo, san: san, MAY: MAY, tuXa: function (k) { return !!xa[k]; }, bayGio: bayGio };
 })();
 

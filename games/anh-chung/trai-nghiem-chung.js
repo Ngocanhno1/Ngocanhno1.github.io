@@ -104,11 +104,11 @@
     }
     if (laTrangChu || laTrangBoMe) napScriptPhu("/games/anh-chung/bo-me-tang-thuong-ciecas.js?v=20261211");
     napScriptPhu("/games/anh-chung/bo-me-dieu-khien.js?v=20261230v1");
-    napScriptPhu("/games/anh-chung/tien-hoa-nhan-vat.js?v=20261231v1");
-    napScriptPhu("/games/anh-chung/trang-bi-va-hoc-vien.js?v=20261231v1");
-    napScriptPhu("/games/anh-chung/sieu-nang-cap-toan-dien.js?v=20261231v1");
+    napScriptPhu("/games/anh-chung/tien-hoa-nhan-vat.js?v=20270101v15");
+    napScriptPhu("/games/anh-chung/trang-bi-va-hoc-vien.js?v=20270101v15");
+    napScriptPhu("/games/anh-chung/sieu-nang-cap-toan-dien.js?v=20270101v15");
     // Luôn nạp module siêu nhẹ bảo vệ hiển thị iPhone/iPad/TV (không setInterval)
-    napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20261231v2");
+    napScriptPhu("/games/anh-chung/va-truyen-mobile-tv.js?v=20270101v15");
     // Đọc chữ tự động khi di chuyển Remote TV qua thẻ game hoặc nút hộp thoại (không cắt ngang câu hỏi đang đọc)
     if (!window.__llFocusReader) {
       window.__llFocusReader = true;

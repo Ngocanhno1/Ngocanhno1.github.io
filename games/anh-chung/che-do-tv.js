@@ -94,7 +94,7 @@
           var n = performance.now(), dt = n - truoc; truoc = n;
           if (dt <= 400 && dt >= 4) {
             tb += (dt - tb) * 0.06; dem++;
-            if (dem > 45 && tb > 41 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { localStorage.setItem("cheDoTV_tiLe", String(tiLe)); } catch (e) {} }
+            if (dem > 45 && tb > 58 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { localStorage.setItem("cheDoTV_tiLe", String(tiLe)); } catch (e) {} }
           }
         }
         ve.call(r, a, b);
@@ -126,7 +126,7 @@
     if (document.head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
       var lk = document.createElement("link");
       lk.rel = "stylesheet";
-      lk.href = "/games/anh-chung/toi-uu-tv-muot.css";
+      lk.href = "/games/anh-chung/toi-uu-tv-muot.css?v=20270101v15";
       document.head.appendChild(lk);
     }
 

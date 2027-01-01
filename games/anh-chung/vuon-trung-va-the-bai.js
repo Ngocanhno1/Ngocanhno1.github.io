@@ -97,17 +97,38 @@
     localStorage.setItem("ll_ciecas_" + be, String(Math.max(0, docXu(be) + delta)));
   }
 
+  var _vtCache = { lucie: null, lucas: null }, _vtAt = { lucie: 0, lucas: 0 };
+  function _xoaVtCache() { _vtCache.lucie = _vtCache.lucas = null; _vtAt.lucie = _vtAt.lucas = 0; }
+  if (root.addEventListener) {
+    root.addEventListener("storage", _xoaVtCache);
+    root.addEventListener("dongbo", _xoaVtCache);
+  }
+
   function docState(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    var now = Date.now();
+    if (_vtCache[b] && now - _vtAt[b] < 2500) return _vtCache[b];
     var k = "ll_trung_the_" + b;
     var def = { bacIdx: 0, diemAp: 0, daNo: 0, the: [], boDaNhan: {}, dongDoiNgay: "" };
     var o = rdJson(k, null);
-    if (!o || typeof o !== "object") return def;
-    if (!Array.isArray(o.the)) o.the = [];
-    if (!o.boDaNhan || typeof o.boDaNhan !== "object") o.boDaNhan = {};
-    return Object.assign(def, o);
+    var res;
+    if (!o || typeof o !== "object") {
+      res = def;
+    } else {
+      if (!Array.isArray(o.the)) o.the = [];
+      if (!o.boDaNhan || typeof o.boDaNhan !== "object") o.boDaNhan = {};
+      res = Object.assign(def, o);
+    }
+    _vtCache[b] = res;
+    _vtAt[b] = now;
+    return res;
   }
-  function luuState(be, st) { wrJson("ll_trung_the_" + (be === "lucas" ? "lucas" : "lucie"), st); }
+  function luuState(be, st) {
+    var b = be === "lucas" ? "lucas" : "lucie";
+    _vtCache[b] = st;
+    _vtAt[b] = Date.now();
+    wrJson("ll_trung_the_" + b, st);
+  }
 
   function demCauHomNay(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
@@ -166,7 +187,8 @@
     try {
       var AC = root.AudioContext || root.webkitAudioContext;
       if (!AC) return;
-      var ac = root.__nhacCtx || new AC();
+      var ac = root.__nhacCtx || root.__llRacCtx;
+      if (!ac) { ac = new AC(); root.__llRacCtx = ac; }
       if (ac.state !== "running" && ac.resume) ac.resume().catch(function () {});
       var t = ac.currentTime;
       var osc = ac.createOscillator();
@@ -177,6 +199,7 @@
       g.gain.setValueAtTime(0.26, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
       osc.connect(g); g.connect(ac.destination);
+      osc.onended = function () { try { osc.disconnect(); g.disconnect(); } catch (e) {} };
       osc.start(t); osc.stop(t + 0.14);
     } catch (e) {}
   }

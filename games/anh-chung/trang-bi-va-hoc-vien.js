@@ -89,39 +89,74 @@
     return kq;
   }
 
+  var _tbCache = { lucie: null, lucas: null }, _tbAt = { lucie: 0, lucas: 0 };
+  var _hvCache = { lucie: null, lucas: null }, _hvAt = { lucie: 0, lucas: 0 };
+  function _xoaTbHvCache() {
+    _tbCache.lucie = _tbCache.lucas = _hvCache.lucie = _hvCache.lucas = null;
+    _tbAt.lucie = _tbAt.lucas = _hvAt.lucie = _hvAt.lucas = 0;
+  }
+  if (root.addEventListener) {
+    root.addEventListener("storage", _xoaTbHvCache);
+    root.addEventListener("dongbo", _xoaTbHvCache);
+  }
+
   function docTB(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    var now = Date.now();
+    if (_tbCache[b] && now - _tbAt[b] < 2500) return _tbCache[b];
     var k = "ll_trangbi_" + b;
     var def = { tinhThach: 4, cap: { vukhi: 1, giap: 1, aochoang: 1, vuongmien: 1 } };
     var o = rdJson(k, null);
-    if (!o || typeof o !== "object") return def;
-    if (typeof o.tinhThach !== "number") o.tinhThach = 4;
-    if (!o.cap || typeof o.cap !== "object") o.cap = { vukhi: 1, giap: 1, aochoang: 1, vuongmien: 1 };
-    ["vukhi", "giap", "aochoang", "vuongmien"].forEach(function (id) {
-      if (!o.cap[id] || o.cap[id] < 1) o.cap[id] = 1;
-    });
-    return Object.assign(def, o);
+    var res;
+    if (!o || typeof o !== "object") {
+      res = def;
+    } else {
+      if (typeof o.tinhThach !== "number") o.tinhThach = 4;
+      if (!o.cap || typeof o.cap !== "object") o.cap = { vukhi: 1, giap: 1, aochoang: 1, vuongmien: 1 };
+      ["vukhi", "giap", "aochoang", "vuongmien"].forEach(function (id) {
+        if (!o.cap[id] || o.cap[id] < 1) o.cap[id] = 1;
+      });
+      res = Object.assign(def, o);
+    }
+    _tbCache[b] = res;
+    _tbAt[b] = now;
+    return res;
   }
 
   function luuTB(be, st) {
-    wrJson("ll_trangbi_" + (be === "lucas" ? "lucas" : "lucie"), st);
+    var b = be === "lucas" ? "lucas" : "lucie";
+    _tbCache[b] = st;
+    _tbAt[b] = Date.now();
+    wrJson("ll_trangbi_" + b, st);
   }
 
   function docHV(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    var now = Date.now();
+    if (_hvCache[b] && now - _hvAt[b] < 2500) return _hvCache[b];
     var k = "ll_hocvien_" + b;
     var hn = homNay();
     var def = { diem: { toan: 0, tv: 0, anh: 0 }, ngay: hn, homNay: { toan: 0, tv: 0, anh: 0 }, daThuongTamMon: "" };
     var o = rdJson(k, null);
-    if (!o || typeof o !== "object") return def;
-    if (!o.diem) o.diem = { toan: 0, tv: 0, anh: 0 };
-    if (o.ngay !== hn) { o.ngay = hn; o.homNay = { toan: 0, tv: 0, anh: 0 }; }
-    if (!o.homNay) o.homNay = { toan: 0, tv: 0, anh: 0 };
-    return Object.assign(def, o);
+    var res;
+    if (!o || typeof o !== "object") {
+      res = def;
+    } else {
+      if (!o.diem) o.diem = { toan: 0, tv: 0, anh: 0 };
+      if (o.ngay !== hn) { o.ngay = hn; o.homNay = { toan: 0, tv: 0, anh: 0 }; }
+      if (!o.homNay) o.homNay = { toan: 0, tv: 0, anh: 0 };
+      res = Object.assign(def, o);
+    }
+    _hvCache[b] = res;
+    _hvAt[b] = now;
+    return res;
   }
 
   function luuHV(be, hv) {
-    wrJson("ll_hocvien_" + (be === "lucas" ? "lucas" : "lucie"), hv);
+    var b = be === "lucas" ? "lucas" : "lucie";
+    _hvCache[b] = hv;
+    _hvAt[b] = Date.now();
+    wrJson("ll_hocvien_" + b, hv);
   }
 
   function maMonTuTen(mon) {

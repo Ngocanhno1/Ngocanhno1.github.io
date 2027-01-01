@@ -77,12 +77,12 @@
       if (head && !document.querySelector('link[href*="toi-uu-tv-muot.css"]')) {
         var lk = document.createElement("link");
         lk.rel = "stylesheet";
-        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20261216";
+        lk.href = ROOT_AC + "toi-uu-tv-muot.css?v=20270101v15";
         head.appendChild(lk);
       }
       if (head && !window.__toiUuTvMuot && !document.querySelector('script[src*="toi-uu-tv-muot.js"]')) {
         var sc1 = document.createElement("script");
-        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20261216";
+        sc1.src = ROOT_AC + "toi-uu-tv-muot.js?v=20270101v15";
         sc1.defer = true;
         head.appendChild(sc1);
       }
@@ -100,7 +100,7 @@
       }
       if (head && !window.__traiNghiemChung && !document.querySelector('script[src*="trai-nghiem-chung.js"]')) {
         var scUx = document.createElement("script");
-        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20261216";
+        scUx.src = ROOT_AC + "trai-nghiem-chung.js?v=20270101v15";
         scUx.defer = true;
         head.appendChild(scUx);
       }
@@ -156,18 +156,33 @@
 
   // --- Kênh 1: Web Audio API cho TV LG & trang có Video (KHÔNG tranh luồng UMS với <video>) ---
   var voiceCtx = null;
+  var voiceOut = null;
   var activeSrc = null;
   var activeGain = null;
   var bufCache = {};
   var bufKeys = [];
   var rawCache = {};
+  var MAX_BUF = LA_TV ? 10 : 20;
 
   function layVoiceCtx() {
     if (!DUNG_WEBAUDIO) return null;
     if (!voiceCtx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      try { voiceCtx = new AC(); } catch (e) { return null; }
+      try {
+        voiceCtx = new AC();
+        // Tạo 1 chuỗi lọc EQ DUY NHẤT dùng chung suốt phiên (tránh rò rỉ BiquadFilterNode trên TV LG!)
+        if (voiceCtx.createBiquadFilter) {
+          var hp = voiceCtx.createBiquadFilter();
+          hp.type = "highpass"; hp.frequency.value = 85;
+          var pres = voiceCtx.createBiquadFilter();
+          pres.type = "peaking"; pres.frequency.value = 2800; pres.Q.value = 1.1; pres.gain.value = 3.0;
+          hp.connect(pres); pres.connect(voiceCtx.destination);
+          voiceOut = hp;
+        } else {
+          voiceOut = voiceCtx.destination;
+        }
+      } catch (e) { return null; }
     }
     if (voiceCtx && voiceCtx.state !== "running" && voiceCtx.state !== "closed") {
       try { var p = voiceCtx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
@@ -204,7 +219,7 @@
       delete rawCache[url];
       bufCache[url] = audioBuf;
       bufKeys.push(url);
-      if (bufKeys.length > 24) {
+      if (bufKeys.length > MAX_BUF) {
         var oldK = bufKeys.shift();
         delete bufCache[oldK];
       }
@@ -410,16 +425,7 @@
         src.buffer = audioBuf;
         gain.gain.value = job.u.volume == null ? 1 : job.u.volume;
         src.connect(gain);
-        // Studio Voice Clarity EQ: loc am u <85Hz + tang do trong sang giong doc @ 2.8kHz cho loa TV LG!
-        if (ctx.createBiquadFilter) {
-          var hp = ctx.createBiquadFilter();
-          hp.type = "highpass"; hp.frequency.value = 85;
-          var pres = ctx.createBiquadFilter();
-          pres.type = "peaking"; pres.frequency.value = 2800; pres.Q.value = 1.1; pres.gain.value = 3.0;
-          gain.connect(hp); hp.connect(pres); pres.connect(ctx.destination);
-        } else {
-          gain.connect(ctx.destination);
-        }
+        gain.connect(voiceOut || ctx.destination);
         activeSrc = src;
         activeGain = gain;
 

@@ -19,6 +19,7 @@
     stAll.id = "ll-clean-all-games-mobile";
     stAll.textContent = [
       "@media (max-width: 900px) {",
+      "  canvas#cv, canvas#c, canvas#c3d, #cv, #cv2, #c, #c3d, #three > canvas, #khung3d > canvas { width: 100% !important; height: 100% !important; max-width: none !important; }",
       "  #nutVeNha { top: max(8px, env(safe-area-inset-top, 0px)) !important; left: max(8px, env(safe-area-inset-left, 0px)) !important; bottom: auto !important; transform: none !important; width: 38px !important; height: 38px !important; opacity: 0.88 !important; z-index: 9975 !important; }",
       "  #ll-nut-nhac, button[aria-label*='nhạc']:not(#ll-nut-jukebox), button[title*='nhạc']:not(#ll-nut-jukebox), #nutNhac { top: max(8px, env(safe-area-inset-top, 0px)) !important; right: max(8px, env(safe-area-inset-right, 0px)) !important; bottom: auto !important; left: auto !important; width: 38px !important; height: 38px !important; z-index: 9980 !important; }",
       "  #ll-lv-badge-game { display: none !important; }",

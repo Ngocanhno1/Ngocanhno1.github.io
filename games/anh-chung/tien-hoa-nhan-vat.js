@@ -96,20 +96,39 @@
     return res;
   }
 
+  var _evoCache = { lucie: null, lucas: null }, _evoAt = { lucie: 0, lucas: 0 };
+  function _xoaEvoCache() { _evoCache.lucie = null; _evoCache.lucas = null; _evoAt.lucie = 0; _evoAt.lucas = 0; }
+  if (root.addEventListener) {
+    root.addEventListener("storage", _xoaEvoCache);
+    root.addEventListener("dongbo", _xoaEvoCache);
+  }
+
   function docState(be) {
     var b = be === "lucas" ? "lucas" : "lucie";
+    var now = Date.now();
+    if (_evoCache[b] && now - _evoAt[b] < 2500) return _evoCache[b];
     var k = "ll_hero_evo_" + b;
     var def = { exp: 0, ngoc: 2, stats: { atk: 0, def: 0, crit: 0, luck: 0 }, skillLv: { sk1: 1, sk2: 1, sk3: 1, sk4: 1 } };
     var o = rdJson(k, null);
-    if (!o || typeof o !== "object") return def;
-    if (!o.stats || typeof o.stats !== "object") o.stats = { atk: 0, def: 0, crit: 0, luck: 0 };
-    if (!o.skillLv || typeof o.skillLv !== "object") o.skillLv = { sk1: 1, sk2: 1, sk3: 1, sk4: 1 };
-    if (typeof o.ngoc !== "number") o.ngoc = 2;
-    return Object.assign(def, o);
+    var res;
+    if (!o || typeof o !== "object") {
+      res = def;
+    } else {
+      if (!o.stats || typeof o.stats !== "object") o.stats = { atk: 0, def: 0, crit: 0, luck: 0 };
+      if (!o.skillLv || typeof o.skillLv !== "object") o.skillLv = { sk1: 1, sk2: 1, sk3: 1, sk4: 1 };
+      if (typeof o.ngoc !== "number") o.ngoc = 2;
+      res = Object.assign(def, o);
+    }
+    _evoCache[b] = res;
+    _evoAt[b] = now;
+    return res;
   }
 
   function luuState(be, st) {
-    wrJson("ll_hero_evo_" + (be === "lucas" ? "lucas" : "lucie"), st);
+    var b = be === "lucas" ? "lucas" : "lucie";
+    _evoCache[b] = st;
+    _evoAt[b] = Date.now();
+    wrJson("ll_hero_evo_" + b, st);
   }
 
   function thongTin(be) {

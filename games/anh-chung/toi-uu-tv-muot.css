@@ -70,9 +70,11 @@ a.game:active,
     min-height: 44px;
     touch-action: manipulation;
   }
-  img, canvas, svg {
+  img {
     max-width: 100%;
-    height: auto;
+  }
+  canvas#cv, canvas#c, canvas#c3d, #three canvas, #khung3d canvas {
+    max-width: none;
   }
   .anh-icon img {
     width: 100% !important;
