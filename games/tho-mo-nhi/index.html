@@ -16,7 +16,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
-canvas#cv{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;display:block}
+canvas#cv{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
 button{font-family:inherit;cursor:pointer}
 .px{image-rendering:auto}
 /* khung kiểu khối vuông */
@@ -597,8 +597,8 @@ if ("speechSynthesis" in window) { Voice.pick(); speechSynthesis.onvoiceschanged
 const SFX = {
   ctx: null, out: null,
   init() { try { if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; this.ctx = new AC(); this.out = this.ctx.createGain(); this.out.gain.value = 0.5; this.out.connect(this.ctx.destination); } catch (e) {} },
-  tone(f, d, type, vol, t0, slide) { const c = this.ctx; if (!c) return; const t = c.currentTime + (t0 || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || "square"; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + d + 0.02); },
-  noise(d, freq, vol) { const c = this.ctx; if (!c) return; const b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * d)), c.sampleRate), a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(this.out); s.start(); },
+  tone(f, d, type, vol, t0, slide) { const c = this.ctx; if (!c) return; const t = c.currentTime + (t0 || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || "square"; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(this.out); o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} }; o.start(t); o.stop(t + d + 0.02); },
+  noise(d, freq, vol) { const c = this.ctx; if (!c) return; const b = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * d)), c.sampleRate), a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(this.out); s.onended = () => { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} }; s.start(); },
   dig() { this.noise(0.12, 900, 0.5); this.tone(120, 0.08, "square", 0.08); },
   brk() { this.noise(0.22, 1600, 0.55); },
   step() { this.tone(200, 0.04, "triangle", 0.06); },
@@ -1075,7 +1075,13 @@ function makeR3() {
   // hạt vỡ khối
   const parts = [], pGeo = new T.BoxGeometry(0.14, 0.14, 0.14), pMat = {}, crackGeo = new T.PlaneGeometry(1.002, 1.002), crackMat = {};
   function burst(c, r, color, n, up) {
-    const pm = pMat[color] || (pMat[color] = new T.MeshBasicMaterial({ color })); for (let i = 0; i < (n || 10); i++) { const m = new T.Mesh(pGeo, pm); m.position.set(cellX(c) + rnd(-0.3, 0.3), cellY(r) + rnd(-0.3, 0.3), rnd(0, 0.5)); m.userData = { vx: rnd(-2.5, 2.5), vy: rnd(1, 4) + (up || 0), vz: rnd(0, 2), life: 0.9 }; scene.add(m); parts.push(m); }
+    const maxP = window.CHE_DO_TV ? 28 : 64;
+    const cnt = window.CHE_DO_TV ? Math.min(n || 8, 6) : (n || 10);
+    const pm = pMat[color] || (pMat[color] = new T.MeshBasicMaterial({ color }));
+    for (let i = 0; i < cnt; i++) {
+      if (parts.length >= maxP) { const old = parts.shift(); if (old) scene.remove(old); }
+      const m = new T.Mesh(pGeo, pm); m.position.set(cellX(c) + rnd(-0.3, 0.3), cellY(r) + rnd(-0.3, 0.3), rnd(0, 0.5)); m.userData = { vx: rnd(-2.5, 2.5), vy: rnd(1, 4) + (up || 0), vz: rnd(0, 2), life: 0.9 }; scene.add(m); parts.push(m);
+    }
   }
   let crack = null;
   function setCrack(c, r, lvl) {
@@ -1116,7 +1122,7 @@ function makeR3() {
     amb.intensity = 0.8 - depthK * 0.38; sun.intensity = 0.6 - depthK * 0.4;
     skyTop.set(SKY[0]); skyBot.set(SKY[1]); const sky = skyCur.copy(skyTop).lerp(skyBot, Math.min(1, G.pr / 6));
     scene.background = sky;
-    const aspect = camera.aspect, dist = Math.max(10.5, 8 / aspect);
+    const aspect = camera.aspect, dist = aspect < 1 ? Math.min(14.2, Math.max(10.2, 6.0 / Math.max(0.45, aspect))) : Math.max(10.5, 8 / aspect);
     camPos.lerp(tmpPos.set(G.vx * 0.55, G.vy + 1.6, dist), Math.min(1, dt * 4));
     camLook.lerp(tmpLook.set(G.vx * 0.55, G.vy - 0.6, 0), Math.min(1, dt * 4));
     camera.position.copy(camPos); camera.lookAt(camLook);
@@ -1322,15 +1328,17 @@ const R = { get: () => R3 || R2 };
 /* ---------- Tự lưu hầm đang đào: thoát ra vào lại là đứng đúng chỗ cũ ---------- */
 const KHOA_HAM = c => "thomo_ham_" + c;
 const LUU_TRUONG = ["pc", "pr", "layer", "maxLayer", "score", "inv", "asked", "right", "chests", "totalChests", "lucky", "streak", "bestStreak", "monRight", "doorsOpen", "t0", "monIdx", "face", "dir"];
-function luuHam() {
+function luuHam(force) {
   if (!G || G.over) return;
+  if (!force && !G._dirty) return;
+  G._dirty = false;
   try { const o = { world: G.world, used: [...G.used], visited: [...G.visited] }; LUU_TRUONG.forEach(k => o[k] = G[k]); localStorage.setItem(KHOA_HAM(G.child), JSON.stringify(o)); } catch (e) {}
 }
 function docHam(c) { try { const o = JSON.parse(localStorage.getItem(KHOA_HAM(c)) || "null"); return o && o.world && Array.isArray(o.world.grid) && o.world.grid.length === TOTAL_ROWS && Array.isArray(o.world.doors) && o.world.doors.length === NL ? o : null; } catch (e) { return null; } }
 function xoaHam(c) { try { localStorage.removeItem(KHOA_HAM(c)); } catch (e) {} }
-setInterval(luuHam, 3000);
-addEventListener("pagehide", luuHam);
-document.addEventListener("visibilitychange", () => { if (document.hidden) luuHam(); });
+setInterval(() => luuHam(false), 15000);
+addEventListener("pagehide", () => luuHam(true));
+document.addEventListener("visibilitychange", () => { if (document.hidden) luuHam(true); });
 
 function startGame(child) {
   SFX.init(); PANEL_CHILD = child; Voice.stop(); stopPad(); cupQueue.length = 0; trophyShowing = null; Q = null; ["qwrap", "reward", "trophy"].forEach(id => $(id).classList.add("hide")); $("flyLayer").innerHTML = "";
@@ -1431,7 +1439,7 @@ function act(dir) {
   const cell = G.world.grid[nr][nc];
   const sec = t / 1000;
   if (cell.t === "air") {
-    G.pc = nc; G.pr = nr; G.walkT = sec + 0.15; SFX.step(); G.digHits = null; R.get().setCrack(0, 0, 0);
+    G.pc = nc; G.pr = nr; G._dirty = true; G.walkT = sec + 0.15; SFX.step(); G.digHits = null; R.get().setCrack(0, 0, 0);
     onEnter(); return;
   }
   G.swingT = sec + 0.18;
@@ -1453,6 +1461,7 @@ const COLOR = { grass: 0x6b8e23, dirt: 0x8b5a2b, stone: 0x8c8c8c, deep: 0x4b4b58
 function breakBlock(c, r, cell, tuBuaSam) {
   const t = cell.t;
   G.world.grid[r][c] = { t: "air", hp: 0 };
+  G._dirty = true;
   R.get().setCell(c, r); R.get().burst(c, r, COLOR[t] || 0x888888, tuBuaSam ? 6 : 10);
   if (!tuBuaSam) { SFX.brk(); G.buaSam = Math.min(100, (G.buaSam || 0) + 9); }
   if (ORE[t]) {
@@ -1521,7 +1530,7 @@ function answer(i) {
   if (!Q || Q.done || i < 0 || i >= Q.opts.length) return;
   Q.done = true;
   const ok = Q.opts[i] === Q.q.dung;
-  G.asked++;
+  G.asked++; G._dirty = true;
   if (ok) { G.right++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.monRight[Q.q.mon] = (G.monRight[Q.q.mon] || 0) + 1; }
   else G.streak = 0;
   updateStreak();
