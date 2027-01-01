@@ -812,6 +812,11 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
   }
 
   function veSanKhau(ts) {
+    if (document.hidden || !curTruyen) {
+      lastFrame = ts;
+      rafId = requestAnimationFrame(veSanKhau);
+      return;
+    }
     if (!lastFrame) lastFrame = ts;
     var dt = Math.min(0.05, (ts - lastFrame) / 1000);
     lastFrame = ts;

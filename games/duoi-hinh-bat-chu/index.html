@@ -17,7 +17,7 @@
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; overflow:hidden; font-family:"Baloo 2",system-ui,sans-serif; color:var(--ink);
   background:radial-gradient(ellipse at 50% 0%,#ffd6f2 0,#b388ff 38%,#4a2a9a 75%,#22124f 100%); }
-#c3d { position:fixed; inset:0; width:100%; height:100%; display:block; }
+#c3d { position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100%; display:block; }
 button { font-family:inherit; cursor:pointer; border:0; }
 button:focus-visible, a:focus-visible { outline:6px solid var(--focus); outline-offset:3px; }
 .hidden { display:none !important; }
@@ -28,7 +28,7 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
 .tile img.ph.real { border-width:.05em; height:1.25em; width:1.25em; }
 
 /* ---------- MÀN HÌNH MỞ ĐẦU ---------- */
-#menu { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh; padding:2vh 3vw; z-index:20; overflow-y:auto;
+#menu { position:fixed; top:0; left:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh; padding:2vh 3vw; z-index:20; overflow-y:auto;
   background:linear-gradient(180deg,rgba(40,15,90,.55),rgba(40,15,90,.25) 45%,rgba(40,15,90,.65)); }
 #menu h1 { margin:0; text-align:center; color:#fff; font-size:clamp(30px,6vw,76px); line-height:1; letter-spacing:1px;
   text-shadow:0 4px 0 #b4207a,0 8px 18px rgba(0,0,0,.45); }
@@ -52,7 +52,7 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
   box-shadow:0 5px 0 rgba(0,0,0,.2); display:inline-flex; align-items:center; gap:6px; }
 
 /* ---------- MÀN CHƠI ---------- */
-#game { position:fixed; inset:0; z-index:10; pointer-events:none; }
+#game { position:fixed; top:0; left:0; right:0; bottom:0; z-index:10; pointer-events:none; }
 #game > * { pointer-events:auto; }
 #top { position:absolute; left:1.5vw; right:1.5vw; top:1.5vh; display:flex; align-items:center; gap:1vw; }
 .ib { background:rgba(255,255,255,.92); border-radius:18px; min-width:clamp(44px,4.4vw,64px); height:clamp(44px,4.4vw,64px); font-size:clamp(20px,2.2vw,32px);
@@ -64,7 +64,7 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
 #who.lucas img { border-color:#5ab0ff; }
 #bar { flex:1; height:clamp(30px,3.2vw,44px); background:rgba(255,255,255,.35); border-radius:999px; position:relative; overflow:hidden; border:3px solid rgba(255,255,255,.85); }
 #barFill { position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,#ffd93d,#ff8fc8,#7ad1ff); transition:width .6s; }
-#barTxt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.6); font-size:clamp(15px,1.6vw,22px); }
+#barTxt { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; text-shadow:0 2px 3px rgba(0,0,0,.6); font-size:clamp(15px,1.6vw,22px); }
 #starBox { background:#fff3c4; color:#8a5200; }
 
 #puzzle { position:absolute; left:30%; top:16%; width:40%; height:36%; display:flex; align-items:center; justify-content:center; gap:2%;
@@ -98,7 +98,7 @@ img.ph.real { object-fit:cover; border-radius:16%; border:4px solid #fff; box-sh
 @keyframes pop { 50% { transform:scale(1.08); } }
 
 /* thẻ giải thích khi trả lời đúng */
-#card, #endCard { position:fixed; inset:0; z-index:30; display:flex; align-items:flex-end; justify-content:center; padding-bottom:4vh; background:rgba(30,10,70,.25); }
+#card, #endCard { position:fixed; top:0; left:0; right:0; bottom:0; z-index:30; display:flex; align-items:flex-end; justify-content:center; padding-bottom:4vh; background:rgba(30,10,70,.25); }
 #endCard { align-items:center; background:rgba(30,10,70,.55); }
 .cardIn { width:min(92vw,880px); max-height:92vh; overflow-y:auto; background:#fff; border-radius:30px; padding:2.4vh 3vw; text-align:center; box-shadow:0 12px 0 rgba(0,0,0,.18),0 30px 60px rgba(0,0,0,.4);
   border:6px solid var(--gold); animation:rise .4s cubic-bezier(.2,1.4,.5,1); }
@@ -683,7 +683,9 @@ function tone(f, d = .15, type = "sine", v = .18, delay = 0, f2) {
   if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+  o.connect(g); g.connect(a.destination);
+  o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+  o.start(t); o.stop(t + d + .05);
 }
 const SFX = {
   click: () => tone(660, .07, "triangle", .12),
@@ -992,18 +994,24 @@ function resize() {
   const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), needW = asp < 1 ? 3.0 : 5.3;
   const d = Math.max(9.2, needW / (t * asp)); cam.position.set(0, 3.0, d); cam.lookAt(0, 2.5, 0); cam.updateProjectionMatrix();
 }
-addEventListener("resize", resize); resize();
+addEventListener("resize", resize); addEventListener("orientationchange", () => { setTimeout(resize, 120); }); resize();
 
 const clock = new THREE.Clock(), v = new THREE.Vector3();
-function puzzleRect() {
+let prevRect = "";
+function puzzleRect(force) {
   frame.updateMatrixWorld(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const [x, y] of [[-FW / 2, -FH / 2], [FW / 2, -FH / 2], [-FW / 2, FH / 2], [FW / 2, FH / 2]]) {
     v.set(x, y, 0).applyMatrix4(frame.matrixWorld).project(cam); const sx = (v.x + 1) / 2 * innerWidth, sy = (1 - v.y) / 2 * innerHeight;
     x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
-  if (window.onPuzzleRect) window.onPuzzleRect(x0 + 6, y0 + 6, x1 - x0 - 12, y1 - y0 - 12);
+  const rx = Math.round(x0 + 6), ry = Math.round(y0 + 6), rw = Math.round(x1 - x0 - 12), rh = Math.round(y1 - y0 - 12);
+  const key = (rx >> 2) + "," + (ry >> 2) + "," + (rw >> 2) + "," + (rh >> 2);
+  if (!force && key === prevRect) return;
+  prevRect = key;
+  if (window.onPuzzleRect) window.onPuzzleRect(rx, ry, rw, rh);
 }
 let lastRect = 0, nhipTV = 33, demTV = 0, truocTV = 0;
 R.setAnimationLoop(() => {
+  if (document.hidden) return;
   const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
   // khung tranh: bay lơ lửng, xoay nhẹ, lật khi sang câu mới
   frame.position.y = 3.25 + Math.sin(t * 1.3) * .08;
@@ -1030,8 +1038,8 @@ R.setAnimationLoop(() => {
     for (let j = 0; j < b.vel.length; j++) { b.vel[j].y -= 2.2 * dt; b.vel[j].multiplyScalar(.985); a.array[j * 3] += b.vel[j].x * dt; a.array[j * 3 + 1] += b.vel[j].y * dt; a.array[j * 3 + 2] += b.vel[j].z * dt; }
     a.needsUpdate = true; b.pts.material.opacity = Math.max(0, 1 - b.t / 1.8);
     if (b.t > 1.8) { scene.remove(b.pts); b.pts.geometry.dispose(); b.pts.material.dispose(); bursts.splice(i, 1); } }
-  if (flipT < 0 && t - lastRect > .25) { lastRect = t; puzzleRect(); }
-  if (TV) { const n = performance.now(), d = n - truocTV; truocTV = n; if (d < 400) { nhipTV += (d - nhipTV) * .06; if (++demTV > 45 && nhipTV > 41 && tiLeTV > .35) { tiLeTV -= .1; demTV = 0; nhipTV = 33; R.setPixelRatio(tiLeTV); resize(); } } }
+  if (flipT < 0 && t - lastRect > .6) { lastRect = t; puzzleRect(); }
+  if (TV) { const n = performance.now(), d = n - truocTV; truocTV = n; if (d < 400) { nhipTV += (d - nhipTV) * .06; if (++demTV > 45 && nhipTV > 58 && tiLeTV > .35) { tiLeTV -= .1; demTV = 0; nhipTV = 33; R.setPixelRatio(tiLeTV); resize(); } } }
   R.render(scene, cam);
 });
 </script>

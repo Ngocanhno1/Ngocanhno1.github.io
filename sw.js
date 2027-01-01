@@ -1,4 +1,4 @@
-const CACHE = "ngocanh-v20261231-iphone-tv-nhac8";
+const CACHE = "ngocanh-v20270101-fix-tv-lag-mobile-full-v15";
 const TINH = "ngocanh-tinh-1";   // hình, thư viện: hiện ngay bản đã lưu, đồng thời tải bản mới cho lần sau (TV mở nhanh hơn)
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

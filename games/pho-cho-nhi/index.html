@@ -62,7 +62,7 @@ button:focus-visible,button:focus{outline:5px solid #ffb703;outline-offset:3px}
 .wallet{font-size:22px;font-weight:800;background:#fff;border-radius:14px;padding:6px 14px}
 .wallet img,.xu{width:1.1em;height:1.1em;vertical-align:-.2em}
 .stars{font-size:54px;letter-spacing:6px}
-.modal{position:fixed;inset:0;background:rgba(30,20,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(30,20,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 .modal.on{display:flex}
 .modal .panel{max-width:760px;width:100%;max-height:92vh;overflow:auto}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -178,7 +178,7 @@ function nhatKy(c, s, q, ok) {
 
 // ---------- âm thanh & giọng ----------
 let AC = null;
-function tone(f, d = .12, t = "triangle", v = .15, w = 0) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); o.type = t; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); const s = AC.currentTime + w; o.start(s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.stop(s + d + .02); } catch (e) {} }
+function tone(f, d = .12, t = "triangle", v = .15, w = 0) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const o = AC.createOscillator(), g = AC.createGain(); o.type = t; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} }; const s = AC.currentTime + w; o.start(s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.stop(s + d + .02); } catch (e) {} }
 // 31/12/2026: tiếng động thu thật
 const Tg = (k, o) => window.Tieng && Tieng.phat(k, o);
 const sDung = () => Tg("dung"), sSai = () => Tg("sai"), sXu = () => Tg("nhieu-xu");
