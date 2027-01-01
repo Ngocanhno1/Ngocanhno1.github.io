@@ -16,7 +16,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1630;font-family:'Baloo 2',system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
-#cv,#cv2{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;display:block}
+#cv,#cv2{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
 button{font-family:inherit;cursor:pointer;outline:none}
 .hide{display:none!important}
 .btn{border:0;border-radius:18px;padding:.45em 1.1em;font-weight:800;font-size:clamp(18px,2.2vw,30px);color:#fff;background:linear-gradient(#ff7a3d,#e8410f);box-shadow:0 6px 0 #9c2a06,0 10px 22px rgba(0,0,0,.35);transition:transform .08s}
@@ -631,7 +631,9 @@ const SFX = {
     if (!this.ctx) return; const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
     g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + d + 0.02);
+    o.connect(g); g.connect(this.master);
+    o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+    o.start(t); o.stop(t + d + 0.02);
   },
   noise(d, vol, f0, f1) {
     if (!this.ctx) return; const t = this.ctx.currentTime, n = Math.floor(this.ctx.sampleRate * d), b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), a = b.getChannelData(0);
@@ -639,7 +641,9 @@ const SFX = {
     const s = this.ctx.createBufferSource(), bp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
     s.buffer = b; bp.type = "bandpass"; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + d); bp.Q.value = 0.8;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    s.connect(bp); bp.connect(g); g.connect(this.master); s.start(t);
+    s.connect(bp); bp.connect(g); g.connect(this.master);
+    s.onended = () => { try { s.disconnect(); bp.disconnect(); g.disconnect(); } catch (e) {} };
+    s.start(t);
   },
   coin() { this.tone(988, 0.08, "square", 0.08); setTimeout(() => this.tone(1319, 0.18, "square", 0.08), 70); },
   turbo(superT) {
@@ -705,11 +709,19 @@ function curveOffset(d, dist) {
   const bX = trackCurveX(d), bY = trackHillY(d), sX = trackSlopeX(d), sY = trackSlopeY(d);
   return { x: trackCurveX(d + dist) - bX - sX * dist, y: trackHillY(d + dist) - bY - sY * dist };
 }
+let _dxWxCache = null, _dxWxAt = 0;
+addEventListener("storage", () => { _dxWxAt = 0; });
+addEventListener("dongbo", () => { _dxWxAt = 0; });
 function weatherModeDX(stIdx) {
-  try {
-    const cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
-    if (cfg && cfg.thoiTiet && cfg.thoiTiet !== "auto") return cfg.thoiTiet;
-  } catch (e) {}
+  const now = Date.now();
+  if (!_dxWxAt || now - _dxWxAt > 30000) {
+    _dxWxAt = now; _dxWxCache = null;
+    try {
+      const cfg = JSON.parse(localStorage.getItem("ll_bome_cfg") || "null");
+      if (cfg && cfg.thoiTiet && cfg.thoiTiet !== "auto") _dxWxCache = cfg.thoiTiet;
+    } catch (e) {}
+  }
+  if (_dxWxCache) return _dxWxCache;
   return (STAGES[stIdx] && STAGES[stIdx].wx) || "sunset";
 }
 
@@ -1031,8 +1043,9 @@ function initThree() {
     roadTex.needsUpdate = true; };
   drawRoad("#272d3d");
   roadTex.wrapS = roadTex.wrapT = T.RepeatWrapping; roadTex.repeat.set(1, 26);
-  // Mặt đường 3D PHÂN ĐOẠN 65 lát để uốn lượn cua trái/phải & lên xuống đồi dốc 3D mượt 60fps!
-  const ROAD_SEGS = 65, ROAD_LEN = 260;
+  // Mặt đường 3D phân đoạn uốn lượn cua trái/phải & lên xuống đồi dốc (giảm lát trên TV LG cho mượt bền bỉ!)
+  const IS_TV_DX = !!window.CHE_DO_TV;
+  const ROAD_SEGS = IS_TV_DX ? 32 : 65, ROAD_LEN = 260;
   function makeCurvedStrip(w, xOff, yOff, mat) {
     const geo = new T.PlaneGeometry(w, ROAD_LEN, w > 3 ? 4 : 1, ROAD_SEGS);
     geo.rotateX(-Math.PI / 2);
@@ -1055,7 +1068,7 @@ function initThree() {
   curbTex.wrapS = curbTex.wrapT = T.RepeatWrapping; curbTex.repeat.set(1, 65);
   const curbs = [-5.75, 5.75].map(x => makeCurvedStrip(0.95, x, 0.03, new T.MeshLambertMaterial({ map: curbTex })));
   const railMat = new T.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: T.DoubleSide });
-  const rails = [-6.35, 6.35].map(x => makeCurvedStrip(0.28, x, 0.45, railMat));
+  const rails = IS_TV_DX ? null : [-6.35, 6.35].map(x => makeCurvedStrip(0.28, x, 0.45, railMat));
   const sea = new T.Mesh(new T.PlaneGeometry(460, 800), new T.MeshLambertMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.92 })); sea.rotation.x = -Math.PI / 2; sea.position.set(240, -6.2, -100); sea.visible = false; scene.add(sea);
   const mountains = new T.Group(); scene.add(mountains);
   for (let i = 0; i < 9; i++) {
@@ -1115,6 +1128,7 @@ function initThree() {
   }));
   const padGeo = S(new T.PlaneGeometry(2.35, 5.2)), padMat = S(new T.MeshBasicMaterial({ map: padTex, transparent: true, opacity: 0.94 }));
   const rampGeo = S(new T.BoxGeometry(2.45, 0.22, 4.6));
+  const rampRailGeo = S(new T.BoxGeometry(0.14, 0.9, 4.2));
   const rampTex = S(canvasTex(128, 256, (x, w, h) => {
     const gr = x.createLinearGradient(0, 0, 0, h);
     gr.addColorStop(0, "#ec4899"); gr.addColorStop(0.35, "#facc15"); gr.addColorStop(0.7, "#38bdf8"); gr.addColorStop(1, "#7c3aed");
@@ -1127,7 +1141,7 @@ function initThree() {
     cone: () => { const g = new T.Group(), c = new T.Mesh(coneGeo1, M(0xf97316)); c.position.y = 0.6; g.add(c); const b = new T.Mesh(coneGeo2, M(0xffffff)); b.position.y = 0.55; g.add(b); const base = new T.Mesh(coneGeo3, M(0xf97316)); base.position.y = 0.05; g.add(base); return g; },
     pad: () => { const g = new T.Group(), p = new T.Mesh(padGeo, padMat); p.rotation.x = -Math.PI / 2; p.position.y = 0.08; g.add(p); return g; },
     ramp: () => { const g = new T.Group(); const r = new T.Mesh(rampGeo, rampMat); r.rotation.x = 0.32; r.position.set(0, 0.68, 0); g.add(r);
-      [-1.22, 1.22].forEach(sx => { const gl = new T.Mesh(new T.BoxGeometry(0.14, 0.9, 4.2), M(0xfde047)); gl.position.set(sx, 0.45, 0); g.add(gl); });
+      [-1.22, 1.22].forEach(sx => { const gl = new T.Mesh(rampRailGeo, M(0xfde047)); gl.position.set(sx, 0.45, 0); g.add(gl); });
       return g; },
     tim: () => { const g = new T.Group(), h = new T.Mesh(timGeo, timMat); h.scale.setScalar(1.25); h.position.y = 1.35; g.add(h);
       const ring = new T.Mesh(timRingGeo, timRingMat); ring.position.y = 1.35; g.add(ring);
@@ -1201,20 +1215,30 @@ function initThree() {
   }
   const pet3D = makePet3D(G.child); scene.add(pet3D);
 
-  // Hạt thời tiết 3D động (Mưa sao băng, Tuyết rơi xoáy 3D, Hoa rơi, Tia nắng hoàng hôn)
+  // Hạt thời tiết 3D động (dùng chung 1 Material & giảm số lượng trên TV LG)
   const wxParts = [];
   const wxGeo = new T.OctahedronGeometry(0.24, 0);
-  for (let wi = 0; wi < 36; wi++) {
-    const wm = new T.Mesh(wxGeo, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  const wxMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+  const wxCount = IS_TV_DX ? 14 : 30;
+  for (let wi = 0; wi < wxCount; wi++) {
+    const wm = new T.Mesh(wxGeo, wxMat);
     wm.position.set(rnd(-26, 26), rnd(1, 20), -rnd(5, 120));
     scene.add(wm);
     wxParts.push({ m: wm, vy: rnd(2, 6), vx: rnd(-1.5, 1.5), ph: rnd(0, 6.28) });
   }
 
-  R3 = { renderer, scene, cam, cam2, sky, skyTex, sunDisc, clouds, rainbow, ground, road, roadTex, drawRoad, curbs, curbTex, rails, sea, mountains, props, builders, mk, objMeshes: new Map(), gateMeshes: new Map(), arches, speedRings, pet3D, makePet3D, wxParts, player, player2, rivalMeshes, parts, puff, curStage: -1 };
+  R3 = { renderer, scene, cam, cam2, sky, skyTex, sunDisc, clouds, rainbow, ground, road, roadTex, drawRoad, curbs, curbTex, rails, sea, mountains, props, builders, mk, objMeshes: new Map(), gateMeshes: new Map(), arches, speedRings, pet3D, makePet3D, wxParts, wxMat, player, player2, rivalMeshes, parts, puff, curStage: -1 };
   resize3();
 }
-function resize3() { if (!R3) return; const w = innerWidth, h = innerHeight; R3.renderer.setSize(w, h, false); R3.cam.aspect = w / h; R3.cam.fov = w / h < 1 ? 78 : 62; R3.cam.updateProjectionMatrix(); }
+function resize3() {
+  if (!R3) return;
+  const w = innerWidth, h = innerHeight, asp = w / Math.max(1, h);
+  const portK = asp < 1 ? Math.min(1, (1 - asp) / 0.55) : 0;
+  R3.renderer.setSize(w, h, false);
+  R3.cam.aspect = asp;
+  R3.cam.fov = asp < 1 ? (64 + portK * 22) : 64;
+  R3.cam.updateProjectionMatrix();
+}
 
 function setStage3(i) {
   if (!R3 || R3.curStage === i) return; R3.curStage = i; const S = STAGES[i];
@@ -1285,8 +1309,8 @@ function renderSceneForView(d, gates, objs, rivals, cam, dt, aspect, vi) {
   if (r.wxParts) {
     const wx = weatherModeDX(stNow);
     const wxCol = (wx === "snow" || wx === "tuyet_roi") ? 0xffffff : (wx === "sao_bang" ? 0xfde047 : (wx === "petals" ? 0xf9a8d4 : 0xfef08a));
-    r.wxParts.forEach((wp, idx) => {
-      wp.m.material.color.setHex(wxCol);
+    if (r.wxMat) r.wxMat.color.setHex(wxCol);
+    r.wxParts.forEach((wp) => {
       wp.m.position.z += (wx === "sao_bang" ? 48 : 22) * dt;
       wp.m.position.y -= wp.vy * dt;
       wp.m.position.x += Math.sin(tNow * 2.4 + wp.ph) * 2.6 * dt + wp.vx * dt;
@@ -1296,7 +1320,6 @@ function renderSceneForView(d, gates, objs, rivals, cam, dt, aspect, vi) {
       if (wp.m.position.z > 8 || wp.m.position.y < -1) {
         wp.m.position.set(rnd(-24, 24), rnd(10, 24), -rnd(25, 130));
       }
-      void idx;
     });
   }
   const propStep = 18, baseS = Math.floor(d / propStep) * propStep;
@@ -1319,7 +1342,8 @@ function renderSceneForView(d, gates, objs, rivals, cam, dt, aspect, vi) {
     const dist = p.s - d, co = curveOffset(d, dist);
     p.mesh.position.set(p.side * p.off + co.x, co.y, -dist);
   });
-  const vis = new Set();
+  const vis = r._visSet || (r._visSet = new Set());
+  vis.clear();
   const gotKey = G.mode === 2 && G2.players.length === 2 ? (d === G2.players[0].d ? "got0" : "got1") : "got";
   const magP = (G.mode === 2 && G2.players.length === 2) ? (d === G2.players[0].d ? G2.players[0] : G2.players[1]) : G;
   const magActive = !!(magP && (magP.superTurbo || magP.nitroOn > 0 || magP.starMode > 0));
@@ -1379,12 +1403,14 @@ function renderSceneForView(d, gates, objs, rivals, cam, dt, aspect, vi) {
 function updateCamFor(cam, st, dt, aspect) {
   const turbo = st.boost > 0 || st.nitroOn > 0;
   const sh = (st.shake > 0 ? st.shake : 0) + (turbo ? 0.08 : 0);
-  const back = 6.9 + (turbo ? 2.1 : (st.gas ? 0.45 : 0)) + (st.airY || 0) * 0.35;
-  const baseFov = aspect < 1 ? 76 : 64;
+  // Trên điện thoại màn dọc (aspect < 1), lùi camera & mở góc nhìn đủ rộng để thấy TRỌN 3 làn đường + cả 3 cổng đáp án như trên TV LG!
+  const portK = aspect < 1 ? Math.min(1, (1 - aspect) / 0.55) : 0;
+  const back = 6.9 + portK * 6.4 + (turbo ? 2.1 : (st.gas ? 0.45 : 0)) + (st.airY || 0) * 0.35;
+  const baseFov = aspect < 1 ? (64 + portK * 22) : 64;
   st.fovKick = Math.max(0, (st.fovKick || 0) - dt * 22);
-  const fov = baseFov + (turbo ? (st.superTurbo ? 20 : 15) : (st.gas ? 4 : 0)) + (st.fovKick || 0);
-  cam.position.x += (st.x * 0.72 - cam.position.x) * Math.min(1, dt * 6);
-  const targetY = 4.45 + (st.airY || 0) * 0.52 + rnd(-sh, sh);
+  const fov = baseFov + (turbo ? (st.superTurbo ? 18 : 14) : (st.gas ? 4 : 0)) + (st.fovKick || 0);
+  cam.position.x += (st.x * (aspect < 1 ? 0.55 : 0.72) - cam.position.x) * Math.min(1, dt * 6);
+  const targetY = 4.45 + portK * 1.45 + (st.airY || 0) * 0.52 + rnd(-sh, sh);
   cam.position.y += (targetY - cam.position.y) * Math.min(1, dt * 9);
   cam.position.z += (back - cam.position.z) * Math.min(1, dt * 5);
   cam.fov += (fov - cam.fov) * Math.min(1, dt * 7);
@@ -1394,7 +1420,7 @@ function updateCamFor(cam, st, dt, aspect) {
   const bank = clamp(-trackSlopeX(st.d) * 0.24 - (st.x - LANES[st.lane]) * 0.018, -0.14, 0.14);
   cam.up.set(Math.sin(bank), Math.cos(bank), 0);
   const lookCo = curveOffset(st.d, 26);
-  cam.lookAt(st.x * 0.5 + lookCo.x * 0.35 + rnd(-sh * 0.4, sh * 0.4), -0.8 + lookCo.y * 0.45 + (st.airY || 0) * 0.4, -18);
+  cam.lookAt(st.x * (aspect < 1 ? 0.38 : 0.5) + lookCo.x * 0.35 + rnd(-sh * 0.4, sh * 0.4), -0.8 + lookCo.y * 0.45 + (st.airY || 0) * 0.4, -18);
 }
 
 function stepParticles3(dt) {
@@ -2556,6 +2582,8 @@ document.querySelectorAll(".char").forEach(b => b.onclick = () => {
   }
 });
 addEventListener("resize", () => { resize3(); resize2(); });
+addEventListener("orientationchange", () => { setTimeout(() => { resize3(); resize2(); }, 120); });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { resize3(); resize2(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
 /* ---------- màn bắt đầu ---------- */
