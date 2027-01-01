@@ -1738,6 +1738,10 @@ function buildTrack(twoMode) {
   }
 }
 
+let loiVe = 0;
+function ve3D(dt) {   // vẽ 3D hỏng 10 khung liền: sang bản 2D, không để màn đen
+  try { render3(dt); loiVe = 0; } catch (e) { if (++loiVe >= 10) { console.warn(e); window.__matHinh3D(); } else if (loiVe === 1) setTimeout(() => { throw e; }, 0); }
+}
 function loop(t) {
   rafId = requestAnimationFrame(loop);
   let dt = Math.min(0.05, (t - (last || t)) / 1000) * (window.__nhanh || 1); last = t;
@@ -1751,7 +1755,7 @@ function loop(t) {
     const maxSp = Math.max((G2.players[0] || {}).speed || 0, (G2.players[1] || {}).speed || 0);
     const anyGas = !!((G2.players[0] || {}).gas || (G2.players[1] || {}).gas || (G2.players[0] || {}).boost > 0 || (G2.players[1] || {}).boost > 0);
     SFX.engine(maxSp, G2.state === "race" || G2.state === "count", anyGas);
-    if (G2.state !== "menu") { if (R3) render3(G2.state === "pause" ? 0 : dt); else if (C2) render2(dt); }
+    if (G2.state !== "menu") { if (R3) ve3D(G2.state === "pause" ? 0 : dt); else if (C2) render2(dt); }
     return;
   }
   if (G.state === "count") {
@@ -1761,8 +1765,8 @@ function loop(t) {
   }
   if (G.state === "race") step(dt);
   SFX.engine(G.speed, G.state === "race" || G.state === "count", G.gas || G.boost > 0);
-  if (G.state !== "menu") { if (R3) render3(G.state === "pause" ? 0 : dt); else if (C2) render2(dt); }
-  else if (R3) { G.d += dt * 6; render3(dt); }
+  if (G.state !== "menu") { if (R3) ve3D(G.state === "pause" ? 0 : dt); else if (C2) render2(dt); }
+  else if (R3) { G.d += dt * 6; ve3D(dt); }
 }
 
 function stageBaseSpeed(d) {

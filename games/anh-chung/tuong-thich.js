@@ -43,6 +43,7 @@
     var KHOA = "matHinh_" + ten, dang = false, henMo = null;
     function doc() { try { return JSON.parse(sessionStorage.getItem(KHOA) || "[]").filter(function (t) { return Date.now() - t < 900000; }); } catch (e) { return []; } }
     var CO_2D = /^(dua-xe|tho-mo-nhi|hoi-lang-ca-dao|duoi-hinh-bat-chu)$/.test(ten);   // các game chơi được khi không có 3D
+    window.__CO_2D = CO_2D;
     if (CO_2D && doc().length >= 3) {
       var goc = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (loai) { return /webgl/.test(loai) ? null : goc.apply(this, arguments); };
@@ -67,9 +68,11 @@
         location.reload();
       }, 2500);
     }
+    function coLai() { clearTimeout(henMo); dang = false; setTimeout(function () { bao(false); }, 300); }
+    window.__baoMat3D = mat; window.__baoCo3D = coLai;   // khung vẽ ẩn của che-do-tv.js không nằm trong trang nên báo thẳng
     // sự kiện này không nổi bọt nhưng bắt được ở pha "capture": một chỗ lo cho mọi game
     window.addEventListener("webglcontextlost", function (e) { e.preventDefault(); mat(e.target); }, true);
-    window.addEventListener("webglcontextrestored", function (e) { if (e.target && e.target.__boQua3D) return; clearTimeout(henMo); dang = false; setTimeout(function () { bao(false); }, 300); }, true);
+    window.addEventListener("webglcontextrestored", function (e) { if (e.target && e.target.__boQua3D) return; coLai(); }, true);
     // có TV không báo sự kiện: tự hỏi lại mỗi 2 giây
     setInterval(function () { try { var r = window.__tv3d && window.__tv3d.r; if (r && !dang && !document.hidden && r.getContext().isContextLost()) mat(r.domElement); } catch (e) {} }, 2000);
   })();

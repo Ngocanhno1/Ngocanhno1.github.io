@@ -76,41 +76,99 @@
       });
     });
   }
-  function bocThreeRenderer() {
-    if (!cheDoTV || !window.THREE || !window.THREE.WebGLRenderer) return;
-    var T = window.THREE; if (T.WebGLRenderer.__daBocTV) return;
-    var Goc = T.WebGLRenderer; nhe3D(T);
+  // ---- Vẽ 3D trên TV (01/01/2027, bản 2) ----
+  // Chip hình TV LG thật từng ra MÀN ĐEN dù mọi bản giả lập đều tốt. Cách làm hiện tại:
+  //  a) WebGL vẽ vào khung ẩn, rồi chép sang canvas 2D thường để hiện: TV ghép lớp 2D chắc chắn hơn lớp WebGL trong khung phóng to.
+  //  b) Tự soi vài điểm ảnh: đen liên tục thì đổi kiểu vẽ và mở lại. Kiểu 0 = WebGL2, 1 = WebGL1, 2 = WebGL1 độ chính xác thấp, 3 = bỏ 3D (game có bản 2D).
+  // KHÔNG quay lại ép precision "mediump" cho kiểu 0/1.
+  var PHIEN_BAN = "v18", KHOA_KIEU = "cheDoTV_kieu3D";
+  function kieu3D() { try { var k = JSON.parse(localStorage.getItem(KHOA_KIEU) || "null"); return k && k.pb === PHIEN_BAN ? k.k : 0; } catch (e) { return 0; } }
+  function nhanKieu(gl, them) {
+    var n = document.getElementById("nhanKieu3D");
+    if (!n) { if (!document.body) return; n = document.createElement("div"); n.id = "nhanKieu3D"; n.style.cssText = "position:fixed;left:6px;bottom:2px;z-index:2147483000;font:600 11px/1.2 sans-serif;color:#fff;opacity:.55;pointer-events:none"; document.body.appendChild(n); }
+    var chip = ""; try { var x = gl && gl.getExtension("WEBGL_debug_renderer_info"); chip = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)).slice(0, 40) : ""; } catch (e) {}
+    n.textContent = PHIEN_BAN + " · kiểu " + kieu3D() + " · Chrome " + ((/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] || "?") + (chip ? " · " + chip : "") + (them ? " · " + them : "");
+  }
+  // lỗi lặp lại mỗi khung hình: hiện ra góc để chụp ảnh là biết
+  var demLoi = {};
+  if (cheDoTV) window.addEventListener("error", function (e) { var m = String(e.message || "").slice(0, 110); if (!m) return; demLoi[m] = (demLoi[m] || 0) + 1; if (demLoi[m] === 15) nhanKieu(null, "LỖI " + m + " @" + (e.lineno || "")); });
+
+  function bocRenderer(Goc, tuyChon) {
+    tuyChon = tuyChon || {};
     function TVRenderer(p) {
-      p = Object.assign({}, p || {}, { antialias: false, stencil: false, powerPreference: "default", precision: "mediump" });
-      // Ảnh dán 3D tối đa 512 điểm: bớt khoảng nửa bộ nhớ hình, hết bộ nhớ là TV LG thu luôn phần 3D (màn đen)
-      try {
-        var cv = p.canvas || document.createElement("canvas"), ts = { alpha: !!p.alpha, depth: true, stencil: false, antialias: false, premultipliedAlpha: p.premultipliedAlpha !== false, preserveDrawingBuffer: !!p.preserveDrawingBuffer, powerPreference: "default" };
-        var gl = p.context || cv.getContext("webgl2", ts) || cv.getContext("webgl", ts);
-        if (gl) { var hoi = gl.getParameter.bind(gl); gl.getParameter = function (m) { var v = hoi(m); return m === 3379 ? Math.min(512, v) : v; }; p.canvas = cv; p.context = gl; if (!cv.style.display) cv.style.display = "block"; }
-      } catch (e) {}
+      var kieu = kieu3D(); p = Object.assign({}, p || {});
+      if (kieu >= 3 && window.__CO_2D) nhanKieu(null, "bản 2D");
+      if (kieu >= 3 && window.__CO_2D) throw new Error("TV này không vẽ được 3D, dùng bản 2D");
+      if (tuyChon.chiWebGL2) kieu = 0;
+      var hien = p.canvas || document.createElement("canvas"), x2 = null, an = document.createElement("canvas");
+      try { x2 = hien.getContext("2d", { alpha: !!p.alpha }); } catch (e) {}
+      if (!x2) an = hien;      // canvas đã có ngữ cảnh khác: vẽ thẳng như cũ
+      var ts = { alpha: !!p.alpha, depth: true, stencil: false, antialias: false, premultipliedAlpha: p.premultipliedAlpha !== false, preserveDrawingBuffer: false, powerPreference: "default" }, gl = null;
+      if (kieu === 0) gl = an.getContext("webgl2", ts);
+      if (!gl && !tuyChon.chiWebGL2) gl = an.getContext("webgl", ts) || an.getContext("experimental-webgl", ts);
+      if (!gl) throw new Error("Không mở được WebGL");
+      // Ảnh dán 3D tối đa 512 điểm: bớt khoảng nửa bộ nhớ hình
+      var hoi = gl.getParameter.bind(gl); gl.getParameter = function (m) { var v = hoi(m); return m === 3379 ? Math.min(512, v) : v; };
+      p.canvas = an; p.context = gl; p.antialias = false; p.stencil = false; p.powerPreference = "default"; p.precision = kieu === 2 ? "mediump" : "highp";
       var r = new Goc(p);
-      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.6, mot = 0, truoc = 0, tb = 33, dem = 0;
+      if (an !== hien) {
+        r.domElement = hien; if (!hien.style.display) hien.style.display = "block";
+        an.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (window.__baoMat3D) __baoMat3D(hien); });
+        an.addEventListener("webglcontextrestored", function () { if (window.__baoCo3D) __baoCo3D(); });
+      }
+      var dat = r.setPixelRatio, co = r.setSize, ve = r.render, tiLe = 0.6, mot = 0, truoc = 0, tb = 33, dem = 0;
       try { tiLe = Math.max(0.4, Math.min(0.85, Number(localStorage.getItem("cheDoTV_tiLe")) || 0.6)); } catch (e) {}
       if (Math.max(window.innerWidth, window.innerHeight) > 1400) tiLe = Math.min(tiLe, 0.6);    // app TV chạy khung 1920: 0.6 là vừa
-      r.setPixelRatio = function (v) { return dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); };
+      function khop() { if (an !== hien && an.width && (hien.width !== an.width || hien.height !== an.height)) { hien.width = an.width; hien.height = an.height; } }
+      r.setPixelRatio = function (v) { dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); khop(); };
+      r.setSize = function (w, h, kieuDang) { co.call(r, w, h, false); khop(); if (kieuDang !== false) { hien.style.width = w + "px"; hien.style.height = h + "px"; } };
       r.setPixelRatio(1);
       if (r.shadowMap) { r.shadowMap.enabled = false; try { Object.defineProperty(r.shadowMap, "enabled", { get: function () { return false; }, set: function () {}, configurable: true }); } catch (e) {} }
-      // Đo nhịp vẽ thật: chậm liên tục thì hạ độ nét từng nấc thay vì để giật. Phải đổi cỡ TRƯỚC khi vẽ, đổi sau khi vẽ sẽ chớp đen một khung.
+      // Chép hình sang canvas hiện: một lần cho mỗi khung, sau khi game vẽ xong mọi lượt (màn chia đôi vẽ 2 lượt)
+      var henChep = false, soKhung = 0, lanDen = 0, nho = null, xn = null;
+      function chep() {
+        henChep = false; khop();
+        if (p.alpha) x2.clearRect(0, 0, hien.width, hien.height);
+        x2.drawImage(an, 0, 0); soKhung++;
+        if (!p.alpha && (soKhung === 20 || soKhung === 35 || soKhung === 50 || soKhung % 200 === 0)) soi();
+      }
+      function soi() {
+        try {
+          if (!nho) { nho = document.createElement("canvas"); nho.width = 16; nho.height = 9; xn = nho.getContext("2d"); }
+          xn.drawImage(hien, 0, 0, 16, 9); var d = xn.getImageData(0, 0, 16, 9).data, sang = 0;
+          for (var i = 0; i < d.length; i += 4) sang = Math.max(sang, d[i], d[i + 1], d[i + 2]);
+          window.__tv3d.sang = sang; if (sang > 12) { lanDen = 0; return; }
+          if (++lanDen < 3) return;
+          var cu = kieu3D(), het = cu >= (window.__CO_2D ? 3 : 2); nhanKieu(gl, "ĐEN, mã " + gl.getError());
+          if (het) return;
+          localStorage.setItem(KHOA_KIEU, JSON.stringify({ pb: PHIEN_BAN, k: tuyChon.chiWebGL2 ? 3 : cu + 1 })); location.reload();
+        } catch (e) { nhanKieu(gl, "soi lỗi " + String(e.message).slice(0, 60)); }
+      }
       r.render = function (a, b) {
-        if (!(r.getRenderTarget && r.getRenderTarget())) {
+        var raMan = !(r.getRenderTarget && r.getRenderTarget());
+        if (raMan) {
           var n = performance.now(), dt = n - truoc; truoc = n;
           if (dt <= 400 && dt >= 4) {
             tb += (dt - tb) * 0.06; dem++;
-            // Không đổi cỡ khung vẽ giữa lúc chơi nữa (TV phải cấp lại bộ nhớ hình, dễ đen màn): chỉ ghi lại để lần mở sau dùng cỡ nhỏ hơn
+            // Không đổi cỡ khung vẽ giữa lúc chơi: chỉ ghi lại để lần mở sau dùng cỡ nhỏ hơn
             if (!mot && dem > 150 && tb > 50 && tiLe > 0.4) { mot = 1; try { localStorage.setItem("cheDoTV_tiLe", String(Math.max(0.4, tiLe - 0.1))); } catch (e) {} }
           }
         }
         ve.call(r, a, b);
+        if (raMan && an !== hien && !henChep) { henChep = true; Promise.resolve().then(chep); }
       };
-      window.__tv3d = { r: r, tiLe: function () { return tiLe; }, nhip: function () { return tb; } };
+      window.__tv3d = { r: r, tiLe: function () { return tiLe; }, nhip: function () { return tb; }, kieu: kieu, gl: gl };
+      nhanKieu(gl);
       return r;
     }
-    TVRenderer.prototype = Goc.prototype; TVRenderer.__daBocTV = true; T.WebGLRenderer = TVRenderer;
+    TVRenderer.prototype = Goc.prototype; TVRenderer.__daBocTV = true; return TVRenderer;
+  }
+  // game dùng three dạng module: new (window.TV3D ? TV3D(THREE.WebGLRenderer) : THREE.WebGLRenderer)({...})
+  if (cheDoTV) window.TV3D = function (Goc) { return bocRenderer(Goc, { chiWebGL2: true }); };
+  function bocThreeRenderer() {
+    if (!cheDoTV || !window.THREE || !window.THREE.WebGLRenderer) return;
+    var T = window.THREE; if (T.WebGLRenderer.__daBocTV) return;
+    nhe3D(T); T.WebGLRenderer = bocRenderer(T.WebGLRenderer);
   }
 
   // Sổ đo: ghi lại TV là đời nào, mỗi game chạy bao nhiêu hình/giây (khóa tvDo, tự đồng bộ như điểm số) để biết game nào còn nặng mà sửa

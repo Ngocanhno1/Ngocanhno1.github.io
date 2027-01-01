@@ -879,7 +879,7 @@ setTimeout(() => rong(document.querySelector(".mode")).focus(), 100);
 import * as THREE from "/games/anh-chung/thu-vien/three.170.module.min.js";
 const canvas = document.getElementById("c3d");
 const TV = !!window.CHE_DO_TV;                              // TV: vẽ ít điểm ảnh, chất liệu nhẹ, bớt pháo giấy
-const R = new THREE.WebGLRenderer({ canvas, antialias: !TV, alpha: true, powerPreference: "high-performance" });
+const R = new (window.TV3D ? TV3D(THREE.WebGLRenderer) : THREE.WebGLRenderer)({ canvas, antialias: !TV, alpha: true, powerPreference: "high-performance" });
 let tiLeTV = innerWidth > 1400 ? .5 : .65; R.setPixelRatio(TV ? tiLeTV : Math.min(devicePixelRatio, 1.5));
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 100);
 scene.add(new THREE.HemisphereLight(0xfff2ff, 0x5a3a9a, 1.5));

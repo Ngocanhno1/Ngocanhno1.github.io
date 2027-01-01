@@ -61,3 +61,5 @@ games/anh-chung/che-do-tv.js | 3379
 games/dua-xe/index.html | __matHinh3D
 games/tho-mo-nhi/index.html | __dangBan
 games/anh-chung/sieu-nang-cap-toan-dien.js | choRoiMo
+games/anh-chung/che-do-tv.js | KHOA_KIEU
+games/duoi-hinh-bat-chu/index.html | TV3D

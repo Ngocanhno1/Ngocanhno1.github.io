@@ -134,3 +134,5 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Game 3D mới nên có bản 2D dự phòng (như `init2D` của dua-xe) và thêm tên vào `CO_2D`.
 - Trước khi đẩy LUÔN chạy `node tools/kiem_tra_tv.js`. Ngày 01/01/2027 `dem-gio.js` và `nhac-nen.js` bị đẩy lên kèm dấu `<<<<<<<` làm mọi game mất nhạc, mất đồng hồ. Công cụ tự đồng bộ không được đẩy khi còn dấu xung đột.
 - Hộp thưởng bật giữa màn hình (rương, quà) KHÔNG được hiện khi đang có câu hỏi, trận boss hay đang đua. Game khai báo `window.__dangBan = () => true/false`, hộp thưởng chờ tới lúc rảnh (`choRoiMo` trong sieu-nang-cap-toan-dien.js).
+- Bản 2 (v18): TV thật vẫn đen dù không mất ngữ cảnh. `che-do-tv.js` vẽ WebGL vào khung ẩn rồi chép sang canvas 2D; tự soi điểm ảnh, đen thì đổi kiểu vẽ 0→1→2→bản 2D (khóa `cheDoTV_kieu3D`). Dòng chữ nhỏ góc dưới trái (`#nhanKieu3D`) ghi phiên bản, kiểu vẽ, chip hình để đọc qua ảnh chụp: giữ tới khi anh xác nhận TV hết đen. Đổi cách vẽ thì tăng `PHIEN_BAN`.
+- Game dùng three dạng module: `new (window.TV3D ? TV3D(THREE.WebGLRenderer) : THREE.WebGLRenderer)({...})`.
