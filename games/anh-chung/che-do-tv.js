@@ -81,9 +81,16 @@
     var T = window.THREE; if (T.WebGLRenderer.__daBocTV) return;
     var Goc = T.WebGLRenderer; nhe3D(T);
     function TVRenderer(p) {
-      var r = new Goc(Object.assign({}, p || {}, { antialias: false, powerPreference: "high-performance", precision: "mediump" }));
-      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.85, truoc = 0, tb = 33, dem = 0;
-      try { tiLe = Math.max(0.4, Math.min(0.85, Number(localStorage.getItem("cheDoTV_tiLe")) || 0.85)); } catch (e) {}
+      p = Object.assign({}, p || {}, { antialias: false, stencil: false, powerPreference: "default", precision: "mediump" });
+      // Ảnh dán 3D tối đa 512 điểm: bớt khoảng nửa bộ nhớ hình, hết bộ nhớ là TV LG thu luôn phần 3D (màn đen)
+      try {
+        var cv = p.canvas || document.createElement("canvas"), ts = { alpha: !!p.alpha, depth: true, stencil: false, antialias: false, premultipliedAlpha: p.premultipliedAlpha !== false, preserveDrawingBuffer: !!p.preserveDrawingBuffer, powerPreference: "default" };
+        var gl = p.context || cv.getContext("webgl2", ts) || cv.getContext("webgl", ts);
+        if (gl) { var hoi = gl.getParameter.bind(gl); gl.getParameter = function (m) { var v = hoi(m); return m === 3379 ? Math.min(512, v) : v; }; p.canvas = cv; p.context = gl; if (!cv.style.display) cv.style.display = "block"; }
+      } catch (e) {}
+      var r = new Goc(p);
+      var dat = r.setPixelRatio, ve = r.render, tiLe = 0.6, mot = 0, truoc = 0, tb = 33, dem = 0;
+      try { tiLe = Math.max(0.4, Math.min(0.85, Number(localStorage.getItem("cheDoTV_tiLe")) || 0.6)); } catch (e) {}
       if (Math.max(window.innerWidth, window.innerHeight) > 1400) tiLe = Math.min(tiLe, 0.6);    // app TV chạy khung 1920: 0.6 là vừa
       r.setPixelRatio = function (v) { return dat.call(r, Math.min(typeof v === "number" && v > 0 ? v : 1, tiLe)); };
       r.setPixelRatio(1);
@@ -94,7 +101,8 @@
           var n = performance.now(), dt = n - truoc; truoc = n;
           if (dt <= 400 && dt >= 4) {
             tb += (dt - tb) * 0.06; dem++;
-            if (dem > 45 && tb > 58 && tiLe > 0.4) { tiLe = Math.max(0.4, tiLe - 0.1); dem = 0; tb = 33; r.setPixelRatio(tiLe); try { localStorage.setItem("cheDoTV_tiLe", String(tiLe)); } catch (e) {} }
+            // Không đổi cỡ khung vẽ giữa lúc chơi nữa (TV phải cấp lại bộ nhớ hình, dễ đen màn): chỉ ghi lại để lần mở sau dùng cỡ nhỏ hơn
+            if (!mot && dem > 150 && tb > 50 && tiLe > 0.4) { mot = 1; try { localStorage.setItem("cheDoTV_tiLe", String(Math.max(0.4, tiLe - 0.1))); } catch (e) {} }
           }
         }
         ve.call(r, a, b);

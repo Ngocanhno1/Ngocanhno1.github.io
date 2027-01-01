@@ -56,3 +56,6 @@ games/anh-chung/nhac-nen.js | window.Tieng
 games/anh-chung/tuong-thich.js | dien-thoai
 games/sach-truyen/index.html | dong-bo.js
 games/sach-truyen/nhac-co-tich.js | NhacNen
+games/anh-chung/tuong-thich.js | webglcontextlost
+games/anh-chung/che-do-tv.js | 3379
+games/dua-xe/index.html | __matHinh3D

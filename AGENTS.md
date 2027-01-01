@@ -127,3 +127,9 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - Trong game chỉ có MỘT nút nhạc nổi, tự né nút bấm. Đồng hồ chơi và thẻ linh vật chỉ hiện vài giây. Không thêm nút, huy hiệu nổi mới ở góc màn hình.
 - Câu nói ghép lúc chơi: thêm vào `tools/cau_doc_hoi_dap.js` rồi chạy lại (mục 15). Không đưa số tự do vào câu nói.
 - Trang nào cũng phải nạp `tuong-thich.js`, `dong-bo.js`, `che-do-tv.js`, `dem-gio.js` (sách truyện từng bị mất 3 tệp sau nên không đồng bộ được TV).
+
+## 17. Chống màn hình đen ở game 3D trên TV LG (01/01/2027) — đọc trước khi sửa
+- TV LG ít bộ nhớ hình, có thể thu mất phần vẽ 3D giữa lúc chơi: chữ vẫn chạy, hình đen. Bộ cứu nằm ở `tuong-thich.js` mục 0a (chờ 2,5 giây, rồi gọi `window.__matHinh3D` hoặc mở lại trang). Số lần mất hình ghi ở `tvDo.matHinh`.
+- `che-do-tv.js`: KHÔNG gọi `setPixelRatio`/`setSize` giữa ván; ảnh dán 3D tối đa 512 điểm trên TV. Canvas chỉ để thử WebGL phải đặt `__boQua3D = true` và trả lại bằng `WEBGL_lose_context`.
+- Game 3D mới nên có bản 2D dự phòng (như `init2D` của dua-xe) và thêm tên vào `CO_2D`.
+- Trước khi đẩy LUÔN chạy `node tools/kiem_tra_tv.js`. Ngày 01/01/2027 `dem-gio.js` và `nhac-nen.js` bị đẩy lên kèm dấu `<<<<<<<` làm mọi game mất nhạc, mất đồng hồ. Công cụ tự đồng bộ không được đẩy khi còn dấu xung đột.

@@ -835,7 +835,9 @@ function layout() {
 
 /* ================= KẾT XUẤT 3D (Three.js) ================= */
 let R3 = null;
-function hasWebGL() { try { const c = document.createElement("canvas"); return !!(window.THREE && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } }
+function hasWebGL() { try { const c = document.createElement("canvas"); c.__boQua3D = true; const gl = window.THREE && (c.getContext("webgl") || c.getContext("experimental-webgl")); if (!gl) return false; const tra = gl.getExtension("WEBGL_lose_context"); if (tra) tra.loseContext(); return true; } catch (e) { return false; } }
+// TV mất phần vẽ 3D giữa chừng: chuyển sang bản 2D, cuộc đua đang chạy không bị mất
+window.__matHinh3D = () => { R3 = null; if (!C2) init2D(); };
 function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 2; return t; }
 function boDi(obj, scene) {
   if (!obj) return;

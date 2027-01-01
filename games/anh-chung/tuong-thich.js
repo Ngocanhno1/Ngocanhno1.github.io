@@ -35,6 +35,45 @@
   })();
   if (window.__tuongThich.khung) return;
 
+  // ---------- 0a. Chống màn hình đen ở game 3D (01/01/2027) ----------
+  // TV LG ít bộ nhớ hình: đang chơi có thể bị hệ thống thu mất phần vẽ 3D ("webglcontextlost"), chữ vẫn chạy mà hình đen kịt.
+  // Chờ hình tự về 2,5 giây; không về thì gọi window.__matHinh3D (game có bản 2D dự phòng) hoặc mở lại trang; đen 3 lần thì game nào có bản 2D sẽ chơi bản 2D.
+  (function () {
+    var ten = (/\/games\/([^\/]+)/.exec(location.pathname) || [])[1]; if (!ten) return;
+    var KHOA = "matHinh_" + ten, dang = false, henMo = null;
+    function doc() { try { return JSON.parse(sessionStorage.getItem(KHOA) || "[]").filter(function (t) { return Date.now() - t < 900000; }); } catch (e) { return []; } }
+    var CO_2D = /^(dua-xe|tho-mo-nhi|hoi-lang-ca-dao|duoi-hinh-bat-chu)$/.test(ten);   // các game chơi được khi không có 3D
+    if (CO_2D && doc().length >= 3) {
+      var goc = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (loai) { return /webgl/.test(loai) ? null : goc.apply(this, arguments); };
+    }
+    function bao(hien) {
+      var b = document.getElementById("baoMatHinh");
+      if (!hien) { if (b) b.parentNode.removeChild(b); return; }
+      if (b || !document.body) return;
+      b = document.createElement("div"); b.id = "baoMatHinh"; b.textContent = "Đợi một chút nhé, mình đang vẽ lại hình...";
+      b.style.cssText = "position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2147483600;background:#fff7d6;color:#7c2d12;font:800 26px/1.3 'Baloo 2',system-ui,sans-serif;padding:16px 28px;border-radius:22px;border:4px solid #ffb703;text-align:center";
+      document.body.appendChild(b);
+    }
+    function mat(cv) {
+      if (dang || cv && cv.__boQua3D) return; dang = true;
+      var ds = doc(); ds.push(Date.now()); try { sessionStorage.setItem(KHOA, JSON.stringify(ds)); } catch (e) {}
+      try { var o = JSON.parse(localStorage.getItem("tvDo") || "{}"); o.matHinh = o.matHinh || {}; o.matHinh[ten] = (o.matHinh[ten] || 0) + 1; localStorage.setItem("tvDo", JSON.stringify(o));
+        localStorage.setItem("cheDoTV_tiLe", String(Math.max(0.4, (Number(localStorage.getItem("cheDoTV_tiLe")) || 0.6) - 0.1))); } catch (e) {}
+      bao(true);
+      henMo = setTimeout(function () {
+        if (typeof window.__matHinh3D === "function") { try { window.__matHinh3D(); bao(false); return; } catch (e) {} }
+        if (ds.length > 4) { var b = document.getElementById("baoMatHinh"); if (b) b.textContent = "TV đang hết bộ nhớ hình. Nhờ bố mẹ tắt hẳn TV rồi bật lại nhé!"; return; }   // đừng mở lại mãi
+        location.reload();
+      }, 2500);
+    }
+    // sự kiện này không nổi bọt nhưng bắt được ở pha "capture": một chỗ lo cho mọi game
+    window.addEventListener("webglcontextlost", function (e) { e.preventDefault(); mat(e.target); }, true);
+    window.addEventListener("webglcontextrestored", function (e) { if (e.target && e.target.__boQua3D) return; clearTimeout(henMo); dang = false; setTimeout(function () { bao(false); }, 300); }, true);
+    // có TV không báo sự kiện: tự hỏi lại mỗi 2 giây
+    setInterval(function () { try { var r = window.__tv3d && window.__tv3d.r; if (r && !dang && !document.hidden && r.getContext().isContextLost()) mat(r.domElement); } catch (e) {} }, 2000);
+  })();
+
   // ---------- 0b. iPhone / iPad / điện thoại ----------
   (function () {
     var ua = navigator.userAgent || "", IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);

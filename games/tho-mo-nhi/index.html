@@ -923,7 +923,7 @@ function nextQuestion(level) {
    ============================================================ */
 const cv = $("cv");
 let R3 = null, R2 = null;
-function hasGL() { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } }
+function hasGL() { try { const c = document.createElement("canvas"); c.__boQua3D = true; const gl = window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")); if (!gl) return false; const tra = gl.getExtension("WEBGL_lose_context"); if (tra) tra.loseContext(); return true; } catch (e) { return false; } }
 const cellX = c => c - (COLS - 1) / 2, cellY = r => -r;
 
 function makeR3() {
