@@ -325,9 +325,8 @@
 <script src="games/anh-chung/thong-tin.js"></script>
 <script src="games/anh-chung/giong-noi.js"></script>
 <script src="games/anh-chung/vi-sao.js"></script>
-<style>/* TV và điện thoại nằm ngang: trò chơi lên trước, hai dải tiện ích xuống dưới lưới game (01/01/2027) */
-html.tv-nhe body{display:flex;flex-direction:column}html.tv-nhe body>header,html.tv-nhe body>nav,html.tv-nhe body>main,html.tv-nhe body>section,html.tv-nhe body>footer,html.tv-nhe #ll-dai-linh-vat,html.tv-nhe #ll-dai-nhiem-vu{width:100%;box-sizing:border-box;flex:none}html.tv-nhe #ll-dai-linh-vat,html.tv-nhe #ll-dai-nhiem-vu{order:5}html.tv-nhe #moRongBar{order:6}html.tv-nhe body>footer{order:7}
-@media (orientation:landscape) and (max-height:560px){html body{display:flex;flex-direction:column}html body>header,html body>nav,html body>main,html body>section,html body>footer,html #ll-dai-linh-vat,html #ll-dai-nhiem-vu{width:100%;box-sizing:border-box;flex:none}html #ll-dai-linh-vat,html #ll-dai-nhiem-vu{order:5}html #moRongBar{order:6}html body>footer{order:7}}</style>
+<style>/* Mọi thiết bị: vào là thấy trò chơi; dải tiện ích và cài đặt nằm cuối trang (01/01/2027) */
+body{display:flex;flex-direction:column}body>header,body>nav,body>main,body>section,body>footer,#ll-dai-linh-vat,#ll-dai-nhiem-vu{width:100%;box-sizing:border-box;flex:none}#ll-dai-linh-vat,#ll-dai-nhiem-vu{order:5}#moRongBar{order:4}#caiDat{order:6;text-align:center;margin:14px auto 4px}#caiDat button{font:800 15px/1.2 "Baloo 2",system-ui,sans-serif;border:2px solid rgba(95,61,196,.3);background:rgba(255,255,255,.92);color:#3b2d66;border-radius:999px;padding:9px 18px;cursor:pointer}body>footer{order:7}</style>
 </head>
 <body>
 <header>
@@ -343,6 +342,7 @@ html.tv-nhe body{display:flex;flex-direction:column}html.tv-nhe body>header,html
 <nav class="filter-bar" id="filterBar" aria-label="Lọc nhanh trò chơi"></nav>
 <main class="grid" id="grid"></main>
 <section class="mo-rong-bar" id="moRongBar" aria-label="Mở rộng kho học tập và tiện ích"></section>
+<section id="caiDat" aria-label="Cài đặt"><button type="button" id="caiDatNhac" data-giu-icon="">🎵 Nhạc nền: Đang bật</button></section>
 <footer>Bố mẹ làm tặng Lucie &amp; Lucas 💛<br><small><a href="games/anh-chung/nhac/nguon.html" style="color:inherit">Nhạc nền: FreePD.com (CC0) và Kevin MacLeod (incompetech.com), CC BY 4.0</a> · <a href="games/anh-chung/tieng/nguon.html" style="color:inherit">Nguồn tiếng động</a></small></footer>
 
 <script>

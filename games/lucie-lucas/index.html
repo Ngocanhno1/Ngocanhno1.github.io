@@ -307,10 +307,10 @@
   <div class="lvTop">
     <button class="btn" onclick="goHome()">⬅ Đổi nhân vật</button>
     <h1 id="lvTitle"></h1>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn fsBtn" onclick="toggleFull()">⛶ Toàn màn hình</button><button class="btn" id="cupBtn" onclick="openCups()">🏆 Phòng cúp</button><button class="btn" id="musicBtn2" onclick="toggleMusic()">🔇 Tắt nhạc</button></div>
   </div>
-  <div id="carPicker"></div>
   <div class="lvGrid" id="lvGrid"></div>
+  <div id="carPicker"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn fsBtn" onclick="toggleFull()">⛶ Toàn màn hình</button><button class="btn" id="cupBtn" onclick="openCups()">🏆 Phòng cúp</button><button class="btn" id="musicBtn2" onclick="toggleMusic()">🔇 Tắt nhạc</button></div>
   <div class="parentRow">
     <button class="parentBtn" onclick="unlockAll()">🔓 Mở khóa tất cả level (dành cho bố mẹ)</button>
     <button class="parentBtn" onclick="resetChar()">🔄 Chơi lại từ đầu cho bạn này</button>
@@ -5373,7 +5373,7 @@ function preloadSounds() { Object.keys(SOUNDS).forEach(n => loadSound(n).catch((
 /* Nhạc nền: "Are you sleeping" bản nhẹ nhàng, lặp liền mạch, tự chuyển bài có làm mờ dần */
 const MUSIC_FOR = { menu: "music1", lucie: "music1", lucas: "music2" };   // music1 = bản cổ điển, music2 = bản thiếu nhi
 const MUSIC_VOLUME = 0.32;
-let musicOn = (() => { try { return localStorage.getItem("nhacNen") !== "tat"; } catch (e) { return true; } })(), music = null, musicWant = "menu";
+let musicOn = (() => { try { return localStorage.getItem("nhacNen2") !== "tat"; } catch (e) { return true; } })(), music = null, musicWant = "menu";
 function setMusic(where) {
   musicWant = where || "menu";
   if (musicOn) startMusic();

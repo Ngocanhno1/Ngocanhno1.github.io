@@ -289,6 +289,7 @@ body.dem-ngu .sent.active{background:#eab308;color:#0f172a;}
 .rd-btn:active{transform:translateY(3px);}
 .the-ct .t-pz-btn{margin-top:7px;border:1.5px solid #fde047;border-radius:10px;padding:4px 10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#1e1b4b;font:900 12.5px/1.1 'Baloo 2',sans-serif;cursor:pointer;}
 </style>
+<style>.cai-dat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;padding:10px 14px;border-radius:18px;background:rgba(15,23,42,.55);border:2px solid rgba(148,163,184,.35);font-size:15px;color:#cbd5e1}.hero-kids,.streak-box{margin-top:18px}.th-duoi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}@media (max-width:780px){.tabs{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.tabs .tab-btn{flex:none;white-space:nowrap}}</style>
 </head>
 <body>
 <script>/* TV mở trang này ở khổ 1920 (không qua khung phóng): nhân cỡ px trong kiểu trang lên 1,32 cho dễ đọc từ ghế sofa.
@@ -306,18 +307,20 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
         <p>32 Cổ Tích VN, Thế Giới &amp; Ngụ Ngôn Tương Tác · Giọng Hoài My MP3 TV LG · +40 Truyện Lucie &amp; Lucas</p>
       </div>
     </div>
-    <div class="tb-right">
-      <button type="button" class="pill btn-mode" id="btnCheDoDoc">🔊 Cô Kể AI Tự Động</button>
-      <button type="button" class="pill btn-sleep" id="btnGioNgu">🌙 Giờ Ngủ: Tắt</button>
-      <button type="button" class="pill btn-radio" id="btnRadioXe">🎧 Radio Ô Tô</button>
-      <button type="button" class="pill btn-rand" id="btnNgauNhien">🎲 Kể Ngẫu Nhiên</button>
-      <span class="pill" id="statVoice">🎙️ Giọng Hoài My HD</span>
-      <span class="pill" id="statThe">🎴 0/32 Thẻ</span>
-    </div>
   </div>
 
   <!-- LIBRARY VIEW -->
   <div id="viewThuVien">
+    <div class="tabs" id="tabBar">
+      <button type="button" class="tab-btn on" autofocus data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
+      <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
+      <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
+      <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>
+      <button type="button" class="tab-btn" data-tab="sangtac">🎨 Bé Tự Sáng Tác</button>
+      <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 32 Thẻ</button>
+    </div>
+
+    <div id="gridTruyen" class="grid"></div>
     <div class="hero-kids">
       <div class="kid-box">
         <img class="k-lucie" id="imgLucieTop" alt="Lucie">
@@ -329,20 +332,8 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
         <div class="kid-meta"><b id="tenLucasTop">Lucas · Lớp 1A5</b><span id="statLucas">⭐ 0 câu đố đúng</span></div>
       </div>
     </div>
-
     <!-- NHIỆM VỤ CHUỖI 7 ĐÊM NGHE TRUYỆN (#5) -->
     <div class="streak-box" id="chuoi7Dem"></div>
-
-    <div class="tabs" id="tabBar">
-      <button type="button" class="tab-btn on" autofocus data-tab="cotich">🏮 Cổ Tích Việt Nam (8)</button>
-      <button type="button" class="tab-btn" data-tab="thegioi">🌍 Cổ Tích Thế Giới (12)</button>
-      <button type="button" class="tab-btn" data-tab="ngungon">🦊 Truyện Ngụ Ngôn (12)</button>
-      <button type="button" class="tab-btn" data-tab="phieuluu">✨ Phiêu Lưu Lucie &amp; Lucas</button>
-      <button type="button" class="tab-btn" data-tab="sangtac">🎨 Bé Tự Sáng Tác</button>
-      <button type="button" class="tab-btn" data-tab="the">🎴 Bộ Sưu Tập 32 Thẻ</button>
-    </div>
-
-    <div id="gridTruyen" class="grid"></div>
     <div id="gridThe" class="cards-grid" style="display:none;"></div>
     <div id="builderBox" class="builder-box"></div>
   </div>
@@ -352,13 +343,6 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
     <div class="th-head">
       <button type="button" class="sbtn" id="btnVeThuVien">⬅ Tủ Truyện</button>
       <div class="th-title" id="thTitle">Tên truyện</div>
-      <div class="th-btns">
-        <button type="button" class="sbtn blue" id="btnDocLai">🔊 Đọc Trang Này</button>
-        <button type="button" class="sbtn" id="btnNhacCanh">🎵 Nhạc: 🎋 Sáo Trúc</button>
-        <button type="button" class="sbtn" id="btnTocDo">🐢 Tốc độ: Vừa</button>
-        <button type="button" class="sbtn green" id="btnTuLat">⏩ Tự lật: Bật</button>
-        <button type="button" class="sbtn pink" id="btnModeRap">👨‍👧‍👦 Bố Mẹ Đọc</button>
-      </div>
     </div>
 
     <div class="th-body">
@@ -413,6 +397,14 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
       </div>
     </div>
 
+    <div class="th-btns th-duoi">
+        <button type="button" class="sbtn blue" id="btnDocLai">🔊 Đọc Trang Này</button>
+        <button type="button" class="sbtn" id="btnNhacCanh">🎵 Nhạc: 🎋 Sáo Trúc</button>
+        <button type="button" class="sbtn" id="btnTocDo">🐢 Tốc độ: Vừa</button>
+        <button type="button" class="sbtn green" id="btnTuLat">⏩ Tự lật: Bật</button>
+        <button type="button" class="sbtn pink" id="btnModeRap">👨‍👧‍👦 Bố Mẹ Đọc</button>
+      </div>
+
     <!-- END STORY: MORAL + CARD UNLOCK + QUIZZES -->
     <div id="endBox" class="end-box">
       <div class="moral-card" id="moralTxt"></div>
@@ -431,6 +423,15 @@ if (window.CHE_DO_TV && innerWidth >= 1700) [].forEach.call(document.querySelect
       <div class="sleep-next" id="sleepNext"></div>
     </div>
   </div>
+  <!-- CÀI ĐẶT: để cuối trang, vào là thấy truyện ngay -->
+  <div class="cai-dat"><b>⚙️ Cài đặt</b><div class="tb-right">
+      <button type="button" class="pill btn-mode" id="btnCheDoDoc">🔊 Cô Kể AI Tự Động</button>
+      <button type="button" class="pill btn-sleep" id="btnGioNgu">🌙 Giờ Ngủ: Tắt</button>
+      <button type="button" class="pill btn-radio" id="btnRadioXe">🎧 Radio Ô Tô</button>
+      <button type="button" class="pill btn-rand" id="btnNgauNhien">🎲 Kể Ngẫu Nhiên</button>
+      <span class="pill" id="statVoice">🎙️ Giọng Hoài My HD</span>
+      <span class="pill" id="statThe">🎴 0/32 Thẻ</span>
+    </div></div>
 </div>
 
 <!-- MODAL MINI-GAME GHÉP TRANH CỔ TÍCH 3D -->

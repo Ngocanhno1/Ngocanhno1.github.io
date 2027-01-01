@@ -69,3 +69,6 @@ sw.js | vaXungDot
 index.html | raNgoai
 games/dua-xe/index.html | datTrack
 games/lucie-lucas/index.html | hoiNguoiLon
+index.html | caiDatNhac
+games/anh-chung/nhac-nen.js | nhacNen2
+games/sach-truyen/index.html | cai-dat

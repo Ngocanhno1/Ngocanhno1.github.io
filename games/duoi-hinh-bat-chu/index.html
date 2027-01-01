@@ -677,7 +677,7 @@ function picHTML(t) {
 }
 
 /* ---------- ÂM THANH (Web Audio, không cần file) ---------- */
-let soundOn = readJSON("dhbc_sound") !== false, AC = null;
+let soundOn = true, AC = null;
 function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume().catch(() => {}); return AC; }
 function tone(f, d = .15, type = "sine", v = .18, delay = 0, f2) {
   if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();

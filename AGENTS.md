@@ -144,3 +144,7 @@ Gốc: https://lucie-lucas-ciecas-default-rtdb.asia-southeast1.firebasedatabase.
 - KHÔNG dùng CSS `zoom` trên TV (trình duyệt cũ tính sai vị trí nút). KHÔNG đặt huy hiệu, thẻ nổi ở góc dưới phải khi đang chơi: che đáp án.
 - Nút xóa tiến độ: ẩn trên TV, ở máy khác phải giải phép tính của người lớn.
 - Trang chủ trên TV và điện thoại nằm ngang: lưới trò chơi đứng trước, dải tiện ích (`ll-dai-...`) đứng sau bằng CSS order. Lưới có `autofocus` ở game đầu.
+
+## 19. Nhạc tự động, cài đặt để cuối trang (anh yêu cầu 01/01/2027)
+- KHÔNG thêm lại bảng chọn nhạc, nút nhạc, nút loa trong game. Nhạc tự chọn, tự bật (`nhac-nen.js`); chỉ có một nút bật/tắt `#caiDatNhac` ở cuối trang chủ (khóa `nhacNen2`).
+- Mở trang nào cũng phải thấy nội dung chơi trước. Mọi cài đặt, dải tiện ích, chọn màu, hồ sơ đặt ở CUỐI trang.
